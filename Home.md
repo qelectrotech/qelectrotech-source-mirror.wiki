@@ -16,7 +16,7 @@ reads and writes, plus pointers for developers building QET itself.
 
 ## Status
 
-This wiki covers the core structure of both XML formats but not every child
-element yet -- the sidebar only links to pages that actually exist. See
-[contributing to this wiki](contributor_to_wiki_guidelines) if you'd like to
-fill in a gap.
+Both XML formats are now documented down to their child elements, verified
+against the QET source and a corpus of real `.qet` and `.elmt` files. See
+[contributing to this wiki](contributor_to_wiki_guidelines) if you spot a gap
+or something that has drifted.

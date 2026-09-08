@@ -7,5 +7,5 @@ parent : [project](project_XML)
 attribute : none
 
 ## child elements
- *  category _(not yet documented)_
+ *  [category](project_collection_child_category)
  
