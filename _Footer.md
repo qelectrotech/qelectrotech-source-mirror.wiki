@@ -1,4 +1,4 @@
 [Home](Home)
 [tools](tools)
 
-![qelectrotech](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/logo.png)
+![qelectrotech](https://raw.githubusercontent.com/qelectrotech/qelectrotech-source-mirror/master/logo.png)
