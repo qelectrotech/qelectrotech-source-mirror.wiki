@@ -27,8 +27,8 @@ attribute :
    * indexrev
    * rowsize
 ## child elements
-   * [defaultconductor](project_diagram_child_defaultconductor)
-   * [elements](project_diagram_child_elements)
-   * [conductors](project_diagram_child_conductors)
-   * [inputs](project_diagram_child_inputs)
+   * defaultconductor _(not yet documented)_
+   * elements _(not yet documented)_
+   * conductors _(not yet documented)_
+   * inputs _(not yet documented)_
   
