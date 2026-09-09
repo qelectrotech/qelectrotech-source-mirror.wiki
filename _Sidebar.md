@@ -67,6 +67,8 @@
 
 **[Contributing Code](contributing)**
 
+**[API Reference](api_reference)** — Scripting & plugin development
+
 **[Development Roadmap](development_roadmap)**
 
 **[Developer Tools](tools)**
