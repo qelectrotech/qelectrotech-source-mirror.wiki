@@ -1,22 +1,72 @@
-# QElectroTech source-mirror wiki
+# QElectroTech Wiki
 
-Reference documentation for the two hand-editable XML formats QElectroTech
-reads and writes, plus pointers for developers building QET itself.
+**QElectroTech** is a free, open-source application for creating electrical diagrams and schematics. This wiki serves users, contributors, and developers.
 
-## I want to...
+---
 
-**...write or understand an element file (`.elmt`)**
-→ [Elements XML structure](elements_XML)
+## 🚀 Getting Started
 
-**...write or understand a project file (`.qet`)**
-→ [Project XML structure](project_XML)
+New to QElectroTech? Start here:
 
-**...build or hack on QET itself**
-→ [Doxygen API docs](https://download.qelectrotech.org/qet/doxygen/html/) · [Generated developer docs](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html) · [Developer tools](tools)
+- **[Quick Start Guide](quick_start_guide)** — Download, install, and create your first diagram (5 minutes)
+- **[Download QElectroTech](https://qelectrotech.org/downloads/)** — Official releases and nightly builds
 
-## Status
+---
 
-Both XML formats are now documented down to their child elements, verified
-against the QET source and a corpus of real `.qet` and `.elmt` files. See
-[contributing to this wiki](contributor_to_wiki_guidelines) if you spot a gap
-or something that has drifted.
+## 📚 User Documentation
+
+**Using QElectroTech:**
+
+- **[User Manual](user_manual)** — Complete guide to features, tools, and workflows
+- **[Creating Elements](elements_XML)** — Write and understand element files (`.elmt`)
+- **[Project Files](project_XML)** — Understand and edit project files (`.qet`)
+- **[Tips & Tricks](tips_and_tricks)** — Common workflows and best practices
+
+**Getting Help:**
+
+- **[FAQ](faq)** — Frequently asked questions
+- **[Forum & Support](https://forum.qelectrotech.org/)** — Community support
+- **[Issue Tracker](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report bugs and request features
+
+---
+
+## 🔧 Development
+
+**Building & Contributing:**
+
+- **[Building QET](building)** — Compile from source
+- **[Developer Tools](tools)** — Utilities and debugging resources
+- **[Contributing to QET](contributing)** — Guidelines for submitting code and improvements
+- **[Contributing to the Wiki](contributor_to_wiki_guidelines)** — Help improve this documentation
+
+**API & Architecture:**
+
+- **[API Documentation](https://download.qelectrotech.org/qet/doxygen/html/)** — Doxygen reference
+- **[Generated Docs](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html)** — Architecture overview
+- **[Current Development Work](development_roadmap)** — What's being worked on
+
+---
+
+## ℹ️ About QElectroTech
+
+- **[History](history)** — The story of QET's development
+- **[Features](features)** — What QET can do
+- **[License](license)** — Licensing information
+- **[Community](community)** — Join us
+
+---
+
+## 🔍 Quick Reference
+
+**I want to...**
+
+| Goal | Link |
+|------|------|
+| Draw my first diagram | [Quick Start Guide](quick_start_guide) |
+| Learn how to use QET | [User Manual](user_manual) |
+| Create custom elements | [Elements XML Structure](elements_XML) |
+| Understand project files | [Project XML Structure](project_XML) |
+| Build QET from source | [Building QET](building) |
+| Contribute to QET | [Contributing Guide](contributing) |
+| Report a bug | [Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues) |
+| Get API documentation | [Doxygen Docs](https://download.qelectrotech.org/qet/doxygen/html/) |
