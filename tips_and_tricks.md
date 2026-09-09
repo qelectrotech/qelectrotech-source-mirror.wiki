@@ -1,128 +1,509 @@
 # Tips & Tricks
 
-Advanced workflows and best practices for QElectroTech users.
+Advanced workflows, techniques, and best practices to master QElectroTech and create professional diagrams efficiently.
 
-## Drawing Efficiently
+---
 
-### Wire Drawing Tips
+## Drawing Faster
 
-*Shortcuts for faster wire drawing, auto-routing, and connection strategies*
+### Wire Drawing Power Moves
 
-### Element Placement
+**Quick Multi-Segment Wires:**
+1. Click Wire tool
+2. Click start terminal
+3. Click waypoints for routing
+4. Click end terminal
+5. Press **Escape** to finish
+6. Repeat without reselecting tool — it stays active
 
-*Keyboard shortcuts for rotation, precise positioning, and alignment tricks*
+**Shortcut:** Wires stay selected during drawing; create multiple wires without clicking the tool again.
 
-### Selection Tricks
+**Smart Routing:**
+- Let QET auto-route when elements are aligned
+- Click waypoints to override automatic routing
+- Delete waypoints by right-clicking them
+- Press **Escape** during draw to cancel without creating
 
-*Multi-select patterns, selecting by type, and selection filters*
+**Parallel Wires:**
+- Draw first wire
+- Select it, copy (Ctrl+C), paste (Ctrl+V)
+- Drag pasted wire to new location
+- Saves manual routing time for complex diagrams
 
-### Copy & Paste Workflows
+### Rapid Element Placement
 
-*Duplicating complex sections, pasting across diagrams, and reference libraries*
+**Continuous Placement:**
+1. Click element in Elements panel (don't release)
+2. Keep holding, click canvas multiple times
+3. Places element repeatedly — efficient for many identical components
+
+**Alignment Shortcuts:**
+- Drag element near another → snaps into alignment
+- Hold **Shift** while dragging → constrains to horizontal/vertical
+- Grid snap makes neat layouts automatic
+
+**Quick Rotation:**
+- Place element
+- Press **R** to toggle rotation mode
+- Click to rotate 90°
+- Or right-click → Rotate 90°
+
+### Selection Techniques
+
+**Multi-Select Tricks:**
+- **Ctrl+click** elements one by one to add to selection
+- Drag selection box to select all within box
+- **Edit → Select All** (Ctrl+A) for entire diagram
+- **Edit → Select** → by type (select all switches, all motors, etc.)
+
+**Smart Copying:**
+1. Select element(s)
+2. **Ctrl+C** to copy
+3. **Ctrl+V** to paste (appears offset)
+4. **Drag to position** (offset helps avoid overlap)
+5. Repeat Ctrl+V for multiple copies
+
+**Duplicate Trick:**
+- Select element
+- **Edit → Duplicate** (or use menu)
+- New copy placed nearby
+- Quick way to avoid manual positioning
+
+---
 
 ## Organization & Navigation
 
-### Organizing Large Projects
+### Master Large Projects
 
-*Using multiple diagrams effectively, naming conventions, and structure*
+**Folio Strategy:**
+- **One folio per major section:** Power Supply, Control Logic, Outputs, Safety, etc.
+- **Clear naming:** "01-Power Distribution", "02-Motor Control", "03-Safety"
+- **Cross-references:** Use automatic xref for inter-folio connections
 
-### Navigation Shortcuts
+**Naming Conventions** (Best Practice):
 
-*Zoom shortcuts, fit-to-page, and quick navigation between diagrams*
+For **Elements:**
+- Use **reference designators:** S1, S2, R1, M1, U1 (switch, relay, motor, IC)
+- Helps identify components in bills of materials
+- Makes troubleshooting easier
 
-### Layer Management
+For **Wires:**
+- Use **signal names:** "Enable", "Speed_Feedback", "Alarm"
+- Electrical properties: "24V", "GND", "Signal"
+- Improves readability and documentation
 
-*Using layers to organize complex diagrams*
+**Hierarchical Organization:**
+- Level 1: Single folio (simple projects)
+- Level 2: 3-5 folios (medium projects)
+- Level 3: 10+ folios (split into multiple files)
 
-## Creating Professional Diagrams
+### Navigate Like a Pro
 
-### Best Practices for Schematics
+**Zoom Shortcuts:**
+- **+ key:** Zoom in
+- **- key:** Zoom out
+- **Ctrl+0** (Cmd+0 Mac): Fit to page
+- **Mouse wheel:** Fine zoom control
+- **Ctrl+Scroll:** Precise zoom
 
-*Standard conventions for electrical diagrams*
+**Pan Tricks:**
+- Hold **Space + drag** to pan without selecting
+- **Middle mouse button** drag to pan
+- **Arrow keys** nudge view (when nothing selected)
 
-### Naming Conventions
+**Quick Navigation:**
+- **Project panel** (left): Click folio to jump to it
+- **Tab key:** Cycle through folios (if available)
+- **View → Go To** (if available): Jump to specific folio
 
-*Reference designations (R1, C1, etc.) and signal naming*
+### Color Coding for Clarity
 
-### Labeling Standards
+**Use Wire Colors Meaningfully:**
+- **Red** → Power/Phase
+- **Blue/Green** → Neutral/Ground
+- **Yellow** → Safety/Fault
+- **Gray** → Signals/Control
+- Improves readability at a glance
 
-*IEC standards, wire labels, and documentation practices*
+**Element Coloring:**
+- Right-click element → Properties
+- Assign background/outline colors
+- Group by function or type
+- Helps distinguish sections visually
 
-### Page Layout
+---
 
-*Multi-page projects, cross-references, and diagram indexing*
+## Creating Professional Documentation
 
-## Working with Elements
+### Standards for Quality Schematics
 
-### Creating Custom Elements
+**IEC Standards Compliance:**
+- Use IEC symbols (included in QET)
+- Follow IEC 81346 classification
+- Consistent symbol size and spacing
+- Clear signal flow direction
 
-*Designing elements for your specific needs*
+**Good Diagram Habits:**
+1. **One function per folio** — Easier to understand
+2. **Logical flow** — Left to right, top to bottom
+3. **Consistent spacing** — Use grid alignment
+4. **Minimal crossing** — Reduce complexity
+5. **Clear labels** — Every wire and element
 
-### Building Element Libraries
+**Labeling Best Practices:**
 
-*Organizing and sharing custom element collections*
+| Element | Label | Wire Label |
+|---------|-------|-----------|
+| Switches | S1, S2, S3 | "Enable", "Reset" |
+| Relays | R1, R2 | "Alarm", "Trip" |
+| Motors | M1, M2 | "Run", "Stop" |
+| Sensors | B1, B2 (proximity) | "Sensor 1" |
+| Power | U1 (supply) | "24V", "GND", "Phase" |
 
-### Editing Existing Elements
+### Generate Documentation Automatically
 
-*Modifying elements and maintaining consistency*
+**Auto-Numbered Reports:**
+1. **Project → Reports** → Nomenclature
+2. Creates element list with counts
+3. Useful for bills of materials
+4. Export to file or print
+
+**Conductor Documentation:**
+1. **Project → Reports** → Conductor List
+2. Lists all connections
+3. Export for manufacturing
+4. Useful for wiring technicians
+
+**Numbering Schemes:**
+- **Elements:** Auto-number as S1, S2, R1, R2, etc.
+- **Conductors:** Auto-number L1, L2, L3, N, PE, etc.
+- **Folios:** Use consistent naming: "Sheet 1 of 10"
+
+---
+
+## Advanced Element Management
+
+### Create a Reusable Element Library
+
+**Design Custom Elements:**
+1. Identify repeated patterns in your work
+2. Create as custom elements (.elmt files)
+3. Define terminals for connections
+4. Add metadata (properties, information)
+
+**Examples to Create:**
+- Complex subsystem blocks (controller units)
+- Your company's standard components
+- Industry-specific symbols not in library
+- Custom logic or control blocks
+
+**Share Across Projects:**
+- Save .elmt files to shared folder
+- Team members import via Elements panel
+- Maintains consistency
+- Saves time on repeated designs
+
+**Maintain Your Library:**
+- Version custom elements
+- Document what each does
+- Update when standards change
+- Keep backup copies
+
+### Organize Collections
+
+**Collection Strategy:**
+- Group by function: Power, Control, Sensors, etc.
+- Group by manufacturer for specific products
+- Create company-standard library
+- Add "Favorites" for frequently used
+
+**Access Community Elements:**
+- Browse [Elements Repository](https://github.com/qelectrotech/qelectrotech-elements)
+- Download and import new symbols
+- Contribute your own
+- Share with community
+
+---
 
 ## Performance & Optimization
 
-### Large Diagram Handling
+### Handle Large Complex Diagrams
 
-*Working efficiently with complex projects*
+**For 100+ Elements:**
+- **Disable grid display** (View → Grid) if not needed
+- **Close unused panels** (View → Panels) to free memory
+- **Zoom to working area** rather than whole page
+- **Split into multiple folios** if very large
 
-### File Size Optimization
+**For 500+ Elements:**
+- **Split into separate .qet files** instead of one massive file
+- **Use simplified symbols** (outline only) in overview diagrams
+- **Detail complex sections** in separate diagrams
+- Improves both performance and readability
 
-*Reducing project file size and improving performance*
+**Responsiveness Tips:**
+- Save frequently (Ctrl+S) to reduce potential data loss
+- Don't undo extremely far back; can slow performance
+- Close files you're not actively editing
+- Restart QET occasionally for fresh memory
 
-### Backup & Recovery
+### Reduce File Size
 
-*Protecting your work and recovering from mistakes*
+**Cleanup Techniques:**
+- **Delete unused elements** (select, press Delete)
+- **Remove extra wires** (clean up old drafts)
+- **Consolidate symbols** (use one library symbol instead of many)
 
-## Collaboration
+**Save Space:**
+- **File → Save** (not Save As) overwrites current, efficient
+- **PNG export** for archival (smaller than .qet if size matters)
+- Compress .qet files if storing on limited space
 
-### Sharing Projects
+---
 
-*Exporting, version control, and team workflows*
+## Collaboration Workflows
 
-### Merging Changes
+### Team Project Management
 
-*Combining work from multiple contributors*
+**Basic Sharing:**
+1. Each team member works on **different folios**
+2. Save .qet file to **shared network drive**
+3. Work in sequence (one at a time) or parallel (different folios)
+4. Merge changes manually if editing same folio
 
-### Version Control Integration
+**Git Integration:**
+1. **Initialize Git** in project directory
+2. Commit .qet files to repository
+3. Each team member branches for their work
+4. Merge via pull request
+5. Resolve conflicts in XML if needed
 
-*Using Git with QElectroTech projects*
+**Best Practices:**
+- **Communicate** who's working on what
+- **Save frequently** to avoid conflicts
+- **Use meaningful names** for files and folios
+- **Document changes** in commit messages or notes
+
+### Combining Work from Multiple Contributors
+
+**Manual Merge:**
+1. Open **Version A** of diagram
+2. Export sections as PNG/SVG
+3. Open **Version B** (base)
+4. Copy elements from Version A into Version B
+5. Resolve conflicts (overlapping elements)
+
+**Git Merge:**
+1. Both contributors push branches
+2. Create **pull request** with changes
+3. Review differences (XML diffs)
+4. **Merge** when ready
+5. Manually adjust conflicts in resulting .qet
+
+---
+
+## Export & Output Workflows
+
+### Professional Document Generation
+
+**PDF Workflow (Best for Sharing):**
+1. Ensure all folios are complete and labeled
+2. **File → Print** or **Export → PDF**
+3. Configure: scale, color/B&W, margins
+4. Generate PDF
+5. Share with clients, collaborators, installers
+
+**SVG Export (For Editing):**
+1. **File → Export → SVG**
+2. Exports as vector format
+3. Editable in Inkscape, Adobe Illustrator
+4. Good for further refinement in other tools
+
+**PNG/JPG (For Web/Documents):**
+1. **File → Export → PNG** (or JPG)
+2. Choose resolution (DPI)
+3. Good for embedded in documents, web pages
+4. Not editable but shareable
+
+**Multi-Format Export:**
+1. Generate documentation in multiple formats
+2. Use PDF for official documents
+3. Use PNG for web embedding
+4. Use SVG for future editing
+5. Archival strategy
+
+### Bills of Materials & Parts Lists
+
+**Generate Automatically:**
+1. **Project → Reports → Nomenclature**
+2. Creates element count and reference list
+3. Export to **CSV** for spreadsheet
+4. Use for purchasing, inventory
+
+**CSV Workflow:**
+1. Export nomenclature as CSV
+2. Open in Excel/Google Sheets
+3. Add supplier information, costs
+4. Maintain parts list in spreadsheet
+5. Reference during assembly
+
+---
 
 ## Advanced Techniques
 
-### Scripting & Automation
+### Using Dynamic Text Fields
 
-*Writing scripts to automate repetitive tasks*
+**Available Variables:**
+- **%id** — Element ID/reference
+- **%label** — Element label
+- **%comment** — Custom comment
+- **%author** — Project author
+- **%date** — Current date
+- **%filename** — File name
 
-### Batch Operations
+**Example:** Add text "%date" to diagram → displays "2026-09-09"
 
-*Bulk editing and batch exports*
+### Keyboard Shortcut Mastery
 
-### Custom Formatting
+**Essential Shortcuts:**
+| Action | Shortcut |
+|--------|----------|
+| New | Ctrl+N |
+| Open | Ctrl+O |
+| Save | Ctrl+S |
+| Print | Ctrl+P |
+| Undo | Ctrl+Z |
+| Redo | Ctrl+Y |
+| Select All | Ctrl+A |
+| Copy | Ctrl+C |
+| Paste | Ctrl+V |
+| Delete | Delete |
+| Rotate | R |
+| Zoom In | + |
+| Zoom Out | - |
+| Fit to Page | Ctrl+0 |
 
-*Advanced text formatting and styling options*
+**Power-User Series:**
+- Learn 5 shortcuts at a time
+- Practice until muscle memory
+- Gradually build speed
+- Dramatically increases productivity
 
-## Troubleshooting & Tips
+---
 
-### Common Gotchas
+## Troubleshooting Tips
 
-*Avoiding common mistakes and understanding QET's behavior*
+### Common Issues & Solutions
 
-### Performance Tips
+**"Wires won't connect"**
+- Ensure you're clicking directly on terminals (small dots)
+- Not all points on symbols are connectable
+- Check element definition for terminal locations
 
-*Speeding up your workflow*
+**"Elements look wrong after rotation"**
+- Some symbols aren't symmetric
+- Rotate before finalizing placement if possible
+- Or use simpler symbol and rotate after
 
-### Keyboard Shortcuts You Should Know
+**"Diagram is slow"**
+- Large projects (500+ elements) may lag
+- Split into multiple files
+- Close unused panels
+- Save and restart QET
 
-*Essential shortcuts for power users*
+**"Lost work/file corrupt"**
+- Auto-save enabled by default (check Preferences)
+- Recover from auto-save backup
+- Keep .qet files under version control
+- Regular manual backups recommended
 
-## See Also
+### Recovery Strategies
 
-- **[User Manual](user_manual)** — Complete feature reference
-- **[FAQ](faq)** — Quick answers
+**File Corruption:**
+1. Check backup/auto-save files
+2. Open .qet in text editor (it's XML)
+3. Look for obvious corruption
+4. Try opening in different QET version
+
+**Accidental Deletion:**
+- Use **Ctrl+Z** immediately after mistake
+- Undo history very deep (many steps back possible)
+- Version control (.git) has full history
+
+---
+
+## Industry-Specific Workflows
+
+### Industrial Control Systems
+
+**Pattern:**
+1. Create power distribution folio
+2. Create PLC/controller folio
+3. Create I/O terminal folio
+4. Create sensor/actuator folio
+5. Use cross-references between folios
+6. Generate wiring list for technicians
+
+### Automotive Wiring
+
+**Pattern:**
+1. One folio per major system (engine, lights, climate)
+2. Label with wire gauge (AWG)
+3. Color code per standard
+4. Export for manufacturing/assembly instructions
+
+### Home Automation
+
+**Pattern:**
+1. Power distribution diagram
+2. Switch/outlet layout diagram
+3. Network/control diagram
+4. Device connectivity diagram
+5. Generate for electrician and homeowner
+
+### Solar/Renewable Energy
+
+**Pattern:**
+1. Power generation (panels, inverters)
+2. Battery storage (if applicable)
+3. AC distribution
+4. Grounding and safety
+5. Metering and monitoring
+
+---
+
+## Learning Path
+
+**Start Here:**
+1. **[Quick Start Guide](quick_start_guide)** — Basic skills
+2. **[User Manual](user_manual)** — All features
+
+**Build Skills:**
+3. Create simple projects (5-10 elements)
+4. Try multi-folio projects
+5. Learn export and reports
+6. Create custom elements
+
+**Master Advanced:**
+7. Collaborate with team
+8. Build element libraries
+9. Automate reporting
+10. Develop workflows for your industry
+
+---
+
+## Resources
+
+- **[User Manual](user_manual)** — Complete reference
+- **[FAQ](faq)** — Common questions
+- **[Forum](https://forum.qelectrotech.org/)** — Ask community
+- **[YouTube Tutorials](https://www.youtube.com/user/scorpio8101/videos)** — Video guides
+- **[Example Projects](https://download.qelectrotech.org/qet/schemas_pdf)** — Real-world examples
+
+---
+
+## Share Your Tips!
+
+Found a great workflow? Have a technique to share?
+
+→ **[Post on the Forum](https://forum.qelectrotech.org/)** to share your tips with the community!

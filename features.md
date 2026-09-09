@@ -1,173 +1,344 @@
 # QElectroTech Features
 
-A comprehensive overview of what QElectroTech can do.
+Everything you can do with QElectroTech — a powerful, free tool for creating professional electrical diagrams and technical documentation.
 
-## Core Features
+## What Makes QET Special
+
+### Open Source & Free
+- ✅ **100% free** — No licensing fees, subscriptions, or paywalls
+- ✅ **Open source** — Source code available on GitHub (GNU GPL v3)
+- ✅ **No vendor lock-in** — You own your files, can use them anywhere
+- ✅ **Transparent** — Community-driven development
+
+### Professional Quality
+- ✅ **Industrial-grade output** — Used by professionals worldwide
+- ✅ **8,200+ professional symbols** — Electrical, logic, hydraulic, pneumatic, fluid systems
+- ✅ **Automatic documentation** — Generate bills of materials, nomenclature, wiring lists
+- ✅ **Configurable reports** — Customizable for your needs
+
+### Multi-Industry Support
+Beyond electrical diagrams, QET handles:
+- **Plumbing & water systems**
+- **HVAC & climate control**
+- **Hydraulics & pneumatics**
+- **Home automation (domotics)**
+- **PID control systems**
+- **Solar & renewable energy**
+- **Facility layout & design**
+- **And more...**
+
+---
+
+## Core Drawing Features
+
+### Extensive Symbol Library
+
+- **8,200+ built-in symbols** covering:
+  - Electrical components (switches, relays, motors, etc.)
+  - Logic gates and digital circuits
+  - Hydraulic and pneumatic components
+  - Fluid system symbols
+  - Control and instrumentation symbols
+- **Fast search** — Find components instantly
+- **Community elements** — Access thousands of user-contributed symbols
+- **Custom elements** — Design your own symbols with the element editor
 
 ### Diagram Creation & Editing
 
-- **Free-form drawing** — Create electrical schematics with precision
-- **Element library** — Thousands of pre-made electrical symbols
-- **Custom elements** — Design your own symbols for specific needs
-- **Wire routing** — Connect elements with automatic or manual routing
-- **Text & labels** — Add descriptive text, signal names, and annotations
-- **Grid & snap** — Align elements perfectly with grid snapping
+- **Drag-and-drop placement** — Quickly add elements to canvas
+- **Smart routing** — Automatic wire routing between elements
+- **Manual control** — Full control over wire paths when needed
+- **Point-to-point connectivity** — Precise terminal-to-terminal connections
+- **Automatic alignment** — Elements snap to grid for neat organization
+- **Multi-folio projects** — Organize work across multiple pages/diagrams
 
-### Organization
+### Text & Annotations
 
-- **Multiple diagrams** — Organize large projects across multiple pages
-- **Layers** — Group elements on separate layers for complex diagrams
-- **Page templates** — Create standardized diagram layouts
-- **Naming conventions** — Support for reference designations (R1, C1, etc.)
+- **Labels on elements** — Reference designators (S1, R1, M1, etc.)
+- **Labels on wires** — Signal names, voltages, identifiers
+- **Free text** — Add notes and descriptions anywhere
+- **Dynamic text fields** — Auto-populate with project data (%date, %author, etc.)
+- **Customizable fonts** — Font, size, color, rotation, alignment
 
-### Editing Tools
+### Essential Editing Tools
 
-- **Full undo/redo** — Revert any action, step by step
-- **Copy & paste** — Duplicate elements and sections
-- **Cut, copy, paste, delete** — Standard editing operations
-- **Multi-select** — Select and edit multiple elements at once
-- **Alignment tools** — Align, distribute, and group elements
-- **Zoom & pan** — Navigate easily through large diagrams
-
----
-
-## File & Project Management
-
-### File Formats
-
-- **QET projects** (`.qet`) — Native XML format for complete projects
-- **Element files** (`.elmt`) — XML format for custom elements
-- **Import/Export** — Support for multiple export formats
-
-### Export Options
-
-- **PNG** — Raster export for sharing and documentation
-- **SVG** — Vector export for editing in other tools
-- **PDF** — Professional documents for printing
-- **Other formats** — Extensible export system
-
-### Printing
-
-- **Print preview** — See how your diagram will look before printing
-- **Multi-page printing** — Print large diagrams across multiple pages
-- **Page setup** — Customize margins, scale, and orientation
-- **Print-friendly options** — Black & white, grayscale, quality settings
+- **Full undo/redo** — Unlimited steps, with keyboard shortcuts
+- **Copy/paste/duplicate** — Reuse elements and sections
+- **Multi-select** — Edit multiple objects at once
+- **Alignment & distribution** — Professional-looking layouts
+- **Grid & snap-to-grid** — Precise, organized positioning
+- **Keyboard shortcuts** — Power-user navigation
 
 ---
 
-## Advanced Features
+## Professional Documentation
 
-### Libraries & Repositories
+### Automatic Report Generation
 
-- **Element collections** — Organize elements into categories
-- **Element repository** — Access community-created elements
-- **Custom libraries** — Create and manage your own symbol libraries
+**Nomenclature Report**
+- Automatically list all elements with reference numbers
+- Count quantities of each type
+- Extract bills of materials
 
-### Electrical Properties
+**Conductor List Report**
+- Document all wiring connections
+- Export conductor numbering for manufacturing
+- Trace signal paths throughout project
+- Generate cross-reference documentation
 
-- **Terminal connections** — Define connection points on elements
-- **Electrical properties** — Track voltage, current, and signal information
-- **Wire properties** — Color, style, thickness, and electrical properties
+**I/O Documentation**
+- Summarize project inputs and outputs
+- Create connectivity matrices
+- Document electrical relationships
 
-### Automation & Scripting
+### Configurable Pages & Title Blocks
 
-- **Scripting API** — Automate tasks with Python scripts
-- **Batch operations** — Process multiple files or elements
-- **Custom workflows** — Extend QET with custom functionality
+- **Customizable folios** — Set headers, columns, rows per page
+- **Embedded titleblock editor** — Add project info, author, date
+- **Custom variables** — Store project metadata
+- **Page styles** — Define look and feel
+- **Real-time table of contents** — Auto-generated project index
+- **Professional formatting** — Print-ready output
 
-### Collaboration
+### Data Export & Integration
 
-- **Version control** — Work with Git and other VCS
-- **File sharing** — Portable `.qet` files for team collaboration
+- **CSV export** — Export element data for parts lists, BOM
+- **Nomenclature tables** — Configurable output formats
+- **Conductor numbering** — Export for wiring list printers
+- **SQLite database** — Backend for project metadata
+- **Search & replace** — Find and modify across entire projects
+- **Auto-numbering** — Intelligent conductor and element numbering
+
+---
+
+## Advanced Connectivity Features
+
+### Smart Wiring
+
+- **Automatic connection detection** — Elements connect when aligned
+- **Manual routing control** — Adjust wire paths for clarity
+- **Wire properties** — Customize color, style, thickness
+- **Conductor types** — Define phase, neutral, ground, signal lines
+- **Cross-reference generation** — Automatic connectivity documentation
+
+### Element Intelligence
+
+- **Terminal definitions** — Specify connection points on custom elements
+- **Master/slave relationships** — Define element interactions
+- **Electrical properties** — Track voltage, current, signal type
+- **Information storage** — Embed metadata in elements
+- **Custom attributes** — Store application-specific data
+
+---
+
+## Export & Output Options
+
+### Multiple Format Support
+
+- **PDF** — Professional documents for sharing, archiving, printing
+- **SVG** — Vector format, editable in other design tools
+- **PNG/JPG/BMP** — Raster formats for web and documents
+- **DXF** — CAD format for collaboration with CAD tools
+- **Multiple simultaneous projects** — Work with several files at once
+
+### Professional Printing
+
+- **Print preview** — See output before printing
+- **Selective export** — Print specific folios or all pages
+- **Scale control** — Fit to page or print at actual size
+- **Multi-page support** — Automatically split large diagrams
+- **Color & B&W options** — Control output appearance
+
+---
+
+## Project Organization & Collaboration
+
+### Multi-Page Projects
+
+- **Folios (pages)** — Create multiple diagrams in one project
+- **Types** — Single-line, multiline, control diagrams
+- **Organization** — Reorder, rename, delete folios easily
+- **Cross-references** — Link between pages automatically
+
+### Workspace Customization
+
+- **Customizable toolbars** — Arrange tools your way
+- **Dockable panels** — Move, hide, float as needed
+- **Saved workspaces** — Save and restore your layout
+- **Fullscreen mode** — Maximize working area
+
+### Team Collaboration
+
+- **Portable .qet files** — Email or share easily
+- **Version control integration** — Works with Git, SVN
+- **File sharing** — Network drives, cloud storage compatible
 - **Import/merge** — Combine work from multiple contributors
+- **Concurrent editing** — Multiple users on different folios
+
+---
+
+## Internationalization & Accessibility
+
+### Multi-Language Support
+
+- **25+ languages** — Interface translated for worldwide use
+- **Multilingual documentation** — Manuals in multiple languages
+- **International standards** — IEC 81346 compliance
+- **Regional variants** — European, US, and other conventions
+- **Community translations** — Volunteer translation efforts
+
+### User Interface Features
+
+- **Customizable display** — Font size, colors, themes
+- **Dark mode** — Easy on the eyes
+- **Keyboard navigation** — Full control without mouse
+- **Zoom support** — Magnify interface and diagrams
+- **Right-click context menus** — Quick access to commands
+
+---
+
+## Performance & Scalability
+
+### Handle Large Projects
+
+- **Efficient rendering** — Smooth performance with 100+ elements
+- **Responsive interface** — No lag during editing
+- **Fast zoom** — Instant magnification and fit-to-view
+- **Quick saves** — Fast file I/O even for large projects
+- **Memory efficient** — Optimized for modern computers
+
+### Stability & Reliability
+
+- **Robust error handling** — Graceful error messages
+- **Auto-save** — Periodic automatic backups
+- **Undo/redo safety** — Complete action history
+- **Crash recovery** — Recover from unexpected shutdowns
+- **Data validation** — Prevent corrupt projects
+
+---
+
+## Customization & Extension
+
+### Create Custom Elements
+
+- **Element editor** — Design symbols visually
+- **Terminal definition** — Specify connection points
+- **Graphics support** — Draw shapes, lines, text, circles
+- **Dynamic text** — Add variable fields to elements
+- **Package for sharing** — Distribute custom element libraries
+
+### Script & Automation
+
+- **Python scripting** — Automate repetitive tasks
+- **Batch operations** — Process multiple files
+- **Custom workflows** — Extend with plugins
+- **Integration** — Combine with other tools
+
+### Element Libraries
+
+- **Organize collections** — Group related symbols
+- **Community repository** — Access 8,200+ community elements
+- **Private libraries** — Create company-specific elements
+- **Import/export** — Share element sets with team
+
+---
+
+## Real-World Use Cases
+
+### Industrial & Manufacturing
+- CNC machine controls and automation
+- Manufacturing equipment wiring
+- Assembly line control systems
+- PLC automation and robotics
+- Process control diagrams
+
+### Automotive
+- Vehicle electrical systems
+- Wiring harness documentation
+- Control module integration
+- Power distribution schemes
+
+### Energy & Power
+- Photovoltaic (solar) systems
+- Solar thermal installations
+- Power distribution networks
+- Energy management systems
+- Grid integration
+
+### Building & Facilities
+- Home electrical panels
+- Smart home automation (domotics)
+- Building control systems
+- KNX home automation
+- RV/vehicle electrical systems
+
+### Professional Services
+- Engineering consulting
+- System design documentation
+- Installation planning
+- Maintenance documentation
+
+### Education
+- Student learning
+- Curriculum support
+- Laboratory documentation
+- Training materials
 
 ---
 
 ## Standards & Compliance
 
-### Electrical Standards
+### International Standards Support
 
-- **IEC 81346** — Support for international labeling standards
-- **DIN/European standards** — Compliance with European conventions
-- **Custom standards** — Extensible system for organization-specific standards
+- **IEC 81346** — International classification system
+- **European standards** — DIN, CENELEC compliance
+- **ISO compatibility** — Work with standards-based workflows
+- **Customizable** — Adapt to organization-specific standards
 
-### File Compatibility
+### File Format Standards
 
-- **Cross-platform** — Windows, macOS, Linux
-- **Format stability** — `.qet` and `.elmt` files remain compatible
-- **XML-based** — Human-readable and tool-friendly formats
-
----
-
-## Interface & Usability
-
-### User Interface
-
-- **Customizable toolbars** — Arrange tools to fit your workflow
-- **Dockable panels** — Elements, properties, navigator panels
-- **Keyboard shortcuts** — Fast access to common commands
-- **Right-click menus** — Context-sensitive commands
-
-### Internationalization
-
-- **Multiple languages** — Translated interface for many languages
-- **Localization** — Regional preferences and standards
-- **French origin** — Maintained by French electrical engineers
-
-### Accessibility
-
-- **Zoom support** — Enlarge interface and diagrams
-- **Dark mode** — Eye-friendly theme option
-- **Keyboard navigation** — Full keyboard control of interface
+- **XML-based** — Industry-standard data format
+- **Open format** — Not proprietary or encrypted
+- **Readable** — Human-readable and tool-friendly
+- **Stable** — Backward-compatible file format
+- **Future-proof** — Your files work forever
 
 ---
 
-## Performance & Reliability
+## Comparison: Why QET?
 
-### Large Projects
-
-- **Efficient rendering** — Handle diagrams with hundreds of elements
-- **Responsive interface** — Smooth interaction even with complex projects
-- **Quick saves** — Fast file I/O for large projects
-
-### Stability
-
-- **Robust error handling** — Graceful handling of edge cases
-- **Crash recovery** — Automatic backups and recovery
-- **Regular updates** — Bug fixes and improvements
-
----
-
-## Developer Features
-
-### Open Source
-
-- **Free software** — GPL license, free to use and modify
-- **Source code access** — Study and modify the code
-- **Community contribution** — Join development efforts
-
-### API & Extensibility
-
-- **Plugin system** — Extend with custom functionality
-- **XML formats** — Easy to read and write programmatically
-- **Scripting support** — Automate with Python
-
-### Documentation
-
-- **Source documentation** — Well-commented codebase
-- **API docs** — Doxygen-generated API reference
-- **Architecture guides** — Understanding the codebase
+| Feature | QET | Commercial CAD |
+|---------|-----|---|
+| **Cost** | Free | $500–$5000+ |
+| **Source Code** | Open | Proprietary |
+| **File Format** | Open XML | Proprietary |
+| **Symbols** | 8,200+ | Variable |
+| **Multi-platform** | Windows, Mac, Linux | Platform-dependent |
+| **Learning Curve** | Gentle | Steep |
+| **Community** | 3,700+ active users | Vendor support |
+| **Customization** | Full | Limited |
 
 ---
 
-## Coming Soon
+## Vision for the Future
 
-See **[Development Roadmap](development_roadmap)** for planned features and improvements.
+QElectroTech continues to evolve with:
+
+- **Qt6 modernization** — Updated framework for better performance
+- **Enhanced automation** — More scripting capabilities
+- **Better collaboration** — Improved multi-user workflows
+- **Performance** — Faster rendering and responsiveness
+- **Community features** — More element libraries and templates
+
+See **[Development Roadmap](development_roadmap)** for details.
 
 ---
 
-## Learn More
+## Get Started Today
 
-- **[Quick Start Guide](quick_start_guide)** — Get started today
-- **[User Manual](user_manual)** — Detailed feature documentation
-- **[Tips & Tricks](tips_and_tricks)** — Advanced workflows
+- **[Quick Start Guide](quick_start_guide)** — 10-minute tutorial
+- **[User Manual](user_manual)** — Complete reference
+- **[Download](https://qelectrotech.org/downloads/)** — Get QET now
+- **[Community](community)** — Meet other users
+
+Ready to create professional diagrams?
