@@ -44,8 +44,8 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 |------|---------|----------|---------|
 | Home | ✅ | ✅ | ✅ |
 | Quick Start Guide | ✅ | ✅ | ✅ |
-| Downloads | ✅ | ✅ | 🔄 |
-| FAQ | ✅ | ✅ | 🔄 |
+| Downloads | ✅ | ✅ | ✅ |
+| FAQ | ✅ | ✅ | ✅ |
 | User Manual | ✅ | 📋 | 📋 |
 | Features | ✅ | 📋 | 📋 |
 | Community | ✅ | 📋 | 📋 |
