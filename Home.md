@@ -8,8 +8,8 @@
 
 New to QElectroTech? Start here:
 
-- **[Quick Start Guide](quick_start_guide)** — Download, install, and create your first diagram (5 minutes)
-- **[Download QElectroTech](https://qelectrotech.org/downloads/)** — Official releases and nightly builds
+- **[Downloads](downloads)** — Get QElectroTech for your platform (Windows, macOS, Linux)
+- **[Quick Start Guide](quick_start_guide)** — Install and create your first diagram (10 minutes)
 
 ---
 

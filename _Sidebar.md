@@ -2,6 +2,8 @@
 
 **[Home](Home)**
 
+**[Downloads](downloads)** — Download & install for Windows, macOS, Linux
+
 **[Quick Start Guide](quick_start_guide)**
 
 **[User Manual](user_manual)**
