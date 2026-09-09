@@ -69,6 +69,8 @@
 
 **[API Reference](api_reference)** — Scripting & plugin development
 
+**[CLI Reference](cli_reference)** — Command line usage and automation
+
 **[Development Roadmap](development_roadmap)**
 
 **[Developer Tools](tools)**
