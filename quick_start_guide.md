@@ -1,72 +1,206 @@
 # Quick Start Guide
 
-Get QElectroTech running and create your first diagram in 5 minutes.
+Get QElectroTech running and create your first electrical diagram in 10 minutes.
 
 ## Step 1: Download & Install
 
 ### Windows
-1. Visit [qelectrotech.org/downloads](https://qelectrotech.org/downloads/)
-2. Download the Windows installer
-3. Run the installer and follow the prompts
-4. Launch QElectroTech from your Start menu
+
+1. Visit **[qelectrotech.org/downloads](https://qelectrotech.org/downloads/)**
+2. Download the Windows installer (.exe or .msi)
+3. Run the installer and follow the setup wizard
+4. Launch QElectroTech from your Start menu or desktop
 
 ### macOS
-1. Visit [qelectrotech.org/downloads](https://qelectrotech.org/downloads/)
-2. Download the macOS package
-3. Drag QElectroTech to Applications
-4. Launch from Applications folder
+
+1. Visit **[qelectrotech.org/downloads](https://qelectrotech.org/downloads/)**
+2. Download the macOS package (.dmg)
+3. Open the .dmg file
+4. Drag QElectroTech to the Applications folder
+5. Launch from Applications or Launchpad
 
 ### Linux
+
+**Ubuntu/Debian:**
 ```bash
-# Ubuntu/Debian
+sudo apt update
 sudo apt install qelectrotech
-
-# Fedora
-sudo dnf install qelectrotech
-
-# Or compile from source - see [Building QET](building)
 ```
 
-## Step 2: Create Your First Project
+**Fedora/RHEL:**
+```bash
+sudo dnf install qelectrotech
+```
 
-1. Open QElectroTech
+**Arch Linux:**
+```bash
+sudo pacman -S qelectrotech
+```
+
+**Or use AppImage/Flatpak:**
+- Download from [qelectrotech.org/downloads](https://qelectrotech.org/downloads/)
+
+---
+
+## Step 2: Launch & Create Your First Project
+
+1. **Open QElectroTech** — The application will launch with a welcome screen
 2. Click **File → New Project**
-3. Choose your diagram size (A4, A3, etc.)
-4. Click **OK**
+3. **Choose your project settings:**
+   - **Page Size:** A4 (or A3 for larger diagrams)
+   - **Orientation:** Portrait or Landscape
+   - Click **OK**
+4. QElectroTech opens with a blank diagram ready for work
 
-## Step 3: Draw Your First Diagram
+---
 
-### Add Elements
-1. Find the **Elements panel** on the right
-2. Search for "switch" or browse categories
-3. Drag an element onto your diagram
-4. Repeat to add more elements
+## Step 3: Get Familiar with the Interface
 
-### Connect with Wires
-1. Click the **Wire tool** in the toolbar
-2. Click on a terminal (connection point) on your first element
-3. Click on a terminal on your second element
-4. The wire is drawn automatically
+Your workspace has several key areas:
 
-### Add Labels & Text
-1. Double-click on a wire or element to add a label
-2. Type your text and press Enter
+- **Left side:** Drawing canvas (where you create diagrams)
+- **Right side:** **Elements panel** (symbols and components)
+- **Top:** **Toolbar** with tools (select, wire, text, etc.)
+- **Bottom:** Status bar showing cursor position and tool info
 
-## Step 4: Save Your Work
+### Key Toolbar Buttons
 
-1. Click **File → Save**
-2. Choose a location and enter a filename
-3. QElectroTech saves as `.qet` format
+- **Selection tool** (arrow) — Select and move elements
+- **Wire tool** (lightning bolt) — Draw connections
+- **Text tool** (A) — Add labels and text
+- **Zoom controls** — Enlarge/shrink view
 
-## Next Steps
+---
 
-- Explore the **[User Manual](user_manual)** for detailed features
-- Check out **[Tips & Tricks](tips_and_tricks)** for advanced workflows
-- Learn to **[Create Custom Elements](elements_XML)**
-- Join the **[Community](community)** for help
+## Step 4: Add Your First Element
+
+1. Look at the **Elements panel** on the right
+2. **Search for an element:**
+   - Type "switch" in the search box, or
+   - Browse categories like "03_Control" or "10_Electrical"
+3. **Drag the element** onto your canvas
+4. **Drag more elements** to build your circuit:
+   - Add a power source (battery or AC symbol)
+   - Add a switch
+   - Add a lamp or load
+   - Arrange them roughly in a line
+
+**Tip:** Right-click on an element to rotate it 90°, flip it, or access properties.
+
+---
+
+## Step 5: Draw Wires to Connect Elements
+
+1. Click the **Wire tool** in the toolbar (looks like a lightning bolt)
+2. **Click on a terminal** (the small circle/dot at connection points on elements)
+3. **Move the mouse** to the next element's terminal
+4. **Click again** to complete the wire connection
+5. The wire is drawn automatically between the two points
+
+**Connection Tips:**
+- Wires connect at terminal points only (small dots on elements)
+- You can create multi-segment wires by clicking multiple times
+- Press **Escape** to cancel wire drawing
+
+---
+
+## Step 6: Add Labels & Text
+
+### Label a Wire (e.g., signal name, voltage)
+
+1. **Double-click on the wire**
+2. Type your label (e.g., "L1", "GND", "Signal_A")
+3. Press **Enter**
+
+### Label an Element (e.g., reference number)
+
+1. **Double-click on an element**
+2. Type a reference number (e.g., "S1", "R1", "U1")
+3. Press **Enter**
+
+### Add Free Text
+
+1. Click the **Text tool** in the toolbar
+2. Click on the canvas where you want text
+3. Type your text
+4. Click elsewhere to finish
+
+---
+
+## Step 7: Save Your Work
+
+1. Click **File → Save** (or press Ctrl+S)
+2. **Choose a location** on your computer
+3. **Enter a filename** (e.g., "my_first_circuit")
+4. QElectroTech saves your project as a `.qet` file
+5. Your file is saved and can be reopened anytime
+
+---
+
+## Your First Circuit Complete! 🎉
+
+You now have a basic electrical diagram showing:
+- ✅ Elements (components)
+- ✅ Wires (connections)
+- ✅ Labels (identification)
+
+### Next Steps
+
+**Learn More:**
+- Explore the **[User Manual](user_manual)** for all features
+- See **[Tips & Tricks](tips_and_tricks)** for advanced techniques
+- Browse **[Features](features)** to see what else QET can do
+
+**Create More:**
+- Add more folios (pages) to your project via **Project → New Folio**
+- Create multi-page electrical schematics
+- Export to PDF, PNG, or SVG
+
+**Customize:**
+- Change wire colors and styles (right-click wire → properties)
+- Adjust element properties
+- Use the grid and snap features for alignment
+
+**Share & Collaborate:**
+- Export diagrams as PDF or PNG to share
+- Save .qet files to share with colleagues
+- Use version control (Git) for team projects
+
+---
+
+## Common First-Time Tasks
+
+### "How do I undo a mistake?"
+Press **Ctrl+Z** (or Cmd+Z on Mac) to undo. Repeat to undo multiple steps.
+
+### "How do I zoom in/out?"
+- **Zoom in:** Scroll wheel up, or press **+**
+- **Zoom out:** Scroll wheel down, or press **-**
+- **Fit to page:** Press **Ctrl+0** (or Cmd+0 on Mac)
+
+### "How do I rotate an element?"
+Right-click the element and choose **Rotate 90°**, or select it and press **R**.
+
+### "How do I delete something?"
+Select it and press **Delete**, or right-click and choose **Delete**.
+
+### "How do I find a specific component?"
+Use the **Search box** in the Elements panel on the right. Type the component name or number.
+
+---
 
 ## Getting Help
 
-- **[FAQ](faq)** — Common questions
-- **[Forum](https://forum.qelectrotech.org/)** — Ask the community
-- **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report problems
+- **[FAQ](faq)** — Quick answers to common questions
+- **[User Manual](user_manual)** — Complete feature documentation
+- **[Forum](https://forum.qelectrotech.org/)** — Ask the community (very responsive!)
+- **[GitHub Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report bugs
+
+---
+
+## Ready to Learn More?
+
+You've learned the basics! Now explore:
+- **[User Manual](user_manual)** — Deep dive into features
+- **[Tips & Tricks](tips_and_tricks)** — Power-user workflows
+- **[Creating Custom Elements](elements_XML)** — Build your own symbols

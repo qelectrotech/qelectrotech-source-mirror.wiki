@@ -1,112 +1,388 @@
 # Frequently Asked Questions
 
-Quick answers to common questions about QElectroTech.
+Quick answers to common questions about QElectroTech. Can't find your answer? See **[Getting Help](#getting-help)** below.
 
 ## Installation & Setup
 
 ### Q: Where do I download QElectroTech?
-A: Visit [qelectrotech.org/downloads](https://qelectrotech.org/downloads/) for official releases, or see [Building QET](building) to compile from source.
+
+**A:** Visit **[qelectrotech.org/downloads](https://qelectrotech.org/downloads/)** for:
+- Windows installer (.exe, .msi)
+- macOS package (.dmg)
+- Linux AppImage, Flatpak, Snap packages
+- Source code for building from source
+
+**Or install via package manager:**
+- **Ubuntu/Debian:** `sudo apt install qelectrotech`
+- **Fedora:** `sudo dnf install qelectrotech`
+- **Arch:** `sudo pacman -S qelectrotech`
 
 ### Q: What are the system requirements?
-A: *System requirements for Windows, macOS, and Linux*
+
+**A:** Minimum requirements:
+- **Windows:** Windows 7 or later (32-bit or 64-bit)
+- **macOS:** macOS 10.12 or later
+- **Linux:** Qt5-compatible distribution (Ubuntu 18.04+, Fedora 25+, etc.)
+- **RAM:** 512 MB (1 GB recommended)
+- **Disk:** 100 MB for installation
+
+**Note:** Exact requirements vary by version. Check releases page for details.
 
 ### Q: How do I uninstall QElectroTech?
-A: *Uninstall instructions for each operating system*
+
+**A:**
+- **Windows:** Control Panel → Programs → Uninstall (or Windows Installer if portable)
+- **macOS:** Drag QElectroTech from Applications to Trash, empty Trash
+- **Linux (apt):** `sudo apt remove qelectrotech`
+- **Linux (Flatpak):** `flatpak uninstall org.qelectrotech.QElectroTech`
+- **AppImage:** Delete the downloaded .AppImage file
 
 ### Q: Is QElectroTech free?
-A: Yes! QElectroTech is free and open-source under the GNU GPL license.
+
+**A:** Yes! Completely free and open-source:
+- **License:** GNU GPL v3 (free software license)
+- **Source code:** Publicly available on GitHub
+- **No cost:** No licensing fees, subscription, or restrictions
+- **Legal:** Can be used for personal, educational, and commercial projects
+
+See **[License](license)** for details.
 
 ---
 
 ## Getting Started
 
 ### Q: I just installed QET. How do I create my first diagram?
-A: See the **[Quick Start Guide](quick_start_guide)** for a 5-minute tutorial.
+
+**A:** Follow the **[Quick Start Guide](quick_start_guide)** for a step-by-step tutorial. You'll:
+1. Create a new project
+2. Add elements from the library
+3. Connect them with wires
+4. Add labels
+5. Save your work
+
+Takes about 10 minutes!
 
 ### Q: How do I add elements to my diagram?
-A: Use the Elements panel on the right side. Search for what you need or browse by category, then drag elements onto your canvas.
+
+**A:**
+1. Find the **Elements panel** on the right side
+2. **Search:** Type in the search box (e.g., "switch", "relay")
+3. **Browse:** Expand categories (Control, Electrical, etc.)
+4. **Drag:** Click and drag element onto canvas
+5. **Place:** Release to place; drag again for another copy
+
+**Tips:**
+- Browse by category if you don't know the name
+- Double-click category name to expand it
+- Right-click element for rotation/flip options
 
 ### Q: How do I connect elements with wires?
-A: Use the Wire tool from the toolbar, then click on connection terminals on each element.
+
+**A:**
+1. Click the **Wire tool** in the toolbar (lightning bolt icon)
+2. **Click on a terminal** (small dot/circle on element edge)
+3. Move your mouse to the next element's terminal
+4. **Click again** to complete the connection
+5. Wire is drawn automatically
+
+**Important:** Only click on terminals (connection points). Wires won't connect to random points.
 
 ### Q: How do I add labels to wires and elements?
-A: Double-click on a wire or element to add text.
+
+**A:**
+1. **Double-click** on the wire or element
+2. **Type your label:**
+   - Wire: "L1", "Signal_A", "24V"
+   - Element: "S1", "R1", "M1"
+3. Press **Enter**
+
+Label now appears on the object.
+
+### Q: Can I undo mistakes?
+
+**A:** Yes! 
+- **Ctrl+Z** (Windows/Linux) or **Cmd+Z** (macOS) — undo
+- **Ctrl+Y** or **Ctrl+Shift+Z** (macOS) — redo
+- You can undo many steps by pressing multiple times
 
 ---
 
-## Creating Diagrams
+## Creating & Saving Diagrams
 
 ### Q: What file format does QElectroTech use?
-A: QElectroTech projects are saved as `.qet` files (XML format), and elements as `.elmt` files.
+
+**A:** 
+- **Projects:** `.qet` files (XML-based, human-readable)
+- **Elements:** `.elmt` files (XML format for custom symbols)
+- Both are text files, viewable in any text editor
+
+See **[Project XML Structure](project_XML)** and **[Elements XML Structure](elements_XML)** for technical details.
 
 ### Q: Can I open QET files in other software?
-A: `.qet` and `.elmt` are XML formats, so you can view and edit them in any text editor. See **[Project XML Structure](project_XML)** and **[Elements XML Structure](elements_XML)** for format details.
+
+**A:** Partially:
+- `.qet` and `.elmt` are XML, so text editors can view/edit them
+- For electrical design software: Export to DXF or SVG for compatibility
+- For documentation: Export to PDF or PNG
+
+See **[User Manual → Export & Printing](user_manual#export--printing)** for export options.
 
 ### Q: How do I export my diagram?
-A: Use **File → Export** to save as PNG, SVG, PDF, and other formats.
+
+**A:**
+1. **File → Export** (or right-click project/folio)
+2. Choose format:
+   - **PDF** — Best for sharing/printing
+   - **PNG** — Image format for web/documents
+   - **SVG** — Vector format, editable
+   - **DXF** — CAD format
+3. Choose location and filename
+4. Click Export
 
 ### Q: How do I print my diagram?
-A: Use **File → Print** or set up multi-page printing for large diagrams.
 
-### Q: Can I create custom elements?
-A: Yes! See **[Creating Elements](elements_XML)** for instructions.
+**A:**
+1. **File → Print** (Ctrl+P)
+2. **Configure:**
+   - Color or black & white
+   - Page size and orientation
+   - Scaling (fit to page, actual size, etc.)
+3. Print to printer or PDF
+4. For multi-page: Set up folio (page) layout first
+
+### Q: How do I save my project?
+
+**A:**
+- **File → Save** (Ctrl+S) — Save current changes
+- **File → Save As** — Save with new name
+- **Auto-save:** Enabled by default (every few minutes)
+- Projects save as `.qet` format
 
 ---
 
 ## Projects & Organization
 
 ### Q: How do I create multiple diagrams in one project?
-A: *Instructions for managing multiple diagrams*
+
+**A:**
+1. **Right-click in Project panel** (left side)
+2. **New Folio** (a folio = one page/diagram)
+3. Choose folio type (Single-line, Multiline, etc.)
+4. Enter title
+5. New diagram ready to edit
+
+**Organize:**
+- Drag folios to reorder them
+- Right-click folio for rename/properties
 
 ### Q: How do I organize a large project?
-A: See **[Tips & Tricks](tips_and_tricks)** for organization strategies.
+
+**A:** Best practices:
+- **Group by function:** Power, Control, Safety, etc.
+- **Name clearly:** "Main Power", "Control Logic", "Outputs", etc.
+- **Use multiple folios:** One per major section
+- **Consistent labeling:** Use reference designators (S1, R1, etc.)
+
+See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 
 ### Q: Can I share projects with other QET users?
-A: Yes, `.qet` files are portable. You can email them or use version control (Git). See **[Tips & Tricks](tips_and_tricks)** for collaboration workflows.
+
+**A:** Yes!
+- **Email .qet files** — Portable, self-contained
+- **Cloud storage:** Dropbox, Google Drive, etc.
+- **Version control:** Push to Git repo, collaborate
+- **Network drive:** Share on company network
+
+**Note:** Both users need QET installed to edit. Others can view via PDF export.
 
 ---
 
-## Troubleshooting
+## Elements & Libraries
 
-### Q: QET won't start / crashes on startup
-A: *Common startup issues and solutions*
+### Q: Where are all the available elements?
+
+**A:** In the **Elements panel** (right side):
+- **Built-in library:** 8,000+ symbols included
+- **Search:** Type component name or number
+- **Browse:** Expand categories for different types
+- **Community:** Additional elements on [qelectrotech.org/elements](https://qelectrotech.org/)
+
+### Q: Can I create custom elements?
+
+**A:** Yes! See **[Creating Elements](elements_XML)** for detailed instructions to:
+- Design element graphics
+- Define connection terminals
+- Create metadata
+- Package for sharing
+
+---
+
+## Wires & Connections
 
 ### Q: My wires aren't connecting properly
-A: *Tips for debugging wire connection problems*
+
+**A:** Common issues:
+1. **Not clicking on terminal** — Click directly on the small dot (terminal), not near it
+2. **Broken connection** — Delete wire, reconnect to correct terminal
+3. **Crossing wires without connecting** — Crossing wires don't join; must connect at terminal
+4. **Element has no terminals** — Check element type; not all symbols can connect
+
+**Solution:**
+- Select wire with Selection tool
+- Right-click → Delete
+- Redraw, clicking precisely on terminals
+
+### Q: Can I edit wire paths?
+
+**A:** Yes!
+1. **Select wire** (click on it)
+2. **Drag waypoints** to adjust routing
+3. **Right-click waypoint** to remove it
+4. **Add waypoint** by clicking on wire with Wire tool
+
+### Q: What does a crossed wire mean in QET?
+
+**A:** By default, crossing wires **do NOT connect**. They're just visual crosses for complex diagrams. Explicit terminal connections are required.
+
+---
+
+## Performance & Issues
 
 ### Q: QET is running slowly with my large project
-A: See the **[User Manual](user_manual)** Performance section.
 
-### Q: I accidentally deleted something. How do I undo?
-A: Press Ctrl+Z (or Cmd+Z on macOS) to undo. You can undo multiple steps.
+**A:** Tips to improve performance:
+1. **Reduce zoom level** if viewing entire diagram
+2. **Disable grid display** (View → Grid)
+3. **Close unused panels** (View → Panels)
+4. **Split into multiple folios** if diagram is very large (100+ elements)
+5. **Turn off selection handles** when not editing
 
-### Q: My file won't open in a newer/older version of QET
-A: *Compatibility issues and migration instructions*
+For very large projects (1000+ elements), performance may be limited.
 
-### Q: Where are project files stored?
-A: QET files are saved wherever you choose. Look in your Documents folder or the last location you used.
+### Q: My file won't open
+
+**A:** Try:
+1. **Check file location** — Ensure .qet file exists and is readable
+2. **Verify permissions** — File should be readable/writable
+3. **Version compatibility** — Try opening in different QET version
+4. **Repair corrupted file** — Open in text editor, check for XML errors
+5. **Restore backup** — If file is corrupted
+
+See **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** for bug reports.
+
+### Q: QET won't start
+
+**A:** Try:
+1. **Reinstall:** Remove and reinstall QElectroTech
+2. **Check logs:** Look for error messages on startup
+3. **Disable plugins:** If crash on startup, plugins may be issue
+4. **Clear cache:** Remove ~/.qelectrotech/ (Linux) or AppData (Windows)
+5. **Update Qt:** Ensure Qt libraries are current
+
+---
+
+## File Compatibility
+
+### Q: Can I open QET files from older versions?
+
+**A:** Yes! QET maintains backward compatibility:
+- Older .qet files open in newer versions
+- Some formatting may change with UI updates
+- Features added in newer versions won't be present in older files
+
+**Best practice:** Keep files in current QET format.
+
+### Q: What about files from different QET versions?
+
+**A:** Generally compatible, but:
+- Files made in v0.100 should open in v0.100+
+- Files from v0.9 work in v0.100
+- Very old files (v0.6 and earlier) may have compatibility issues
+
+If having trouble, see **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)**.
 
 ---
 
 ## Advanced Topics
 
-### Q: How do I write scripts for QElectroTech?
-A: *Introduction to QET scripting (when available)*
+### Q: How do I create element libraries?
 
-### Q: Can I use QElectroTech in an automated/headless workflow?
-A: *Information about automation and command-line usage*
+**A:** 
+1. Create custom elements (see **[Creating Elements](elements_XML)**)
+2. Organize in folders
+3. Distribute `.elmt` files to users
+4. Users copy to element collection directory
+
+Or publish on **[Community Elements](https://github.com/qelectrotech/qelectrotech-elements)** repository.
+
+### Q: Can I use QET in scripts or automation?
+
+**A:** Limited support:
+- Python terminal block generator available
+- Some command-line support in development
+- See **[Contributing](contributing)** for scripting roadmap
 
 ### Q: How do I contribute to QElectroTech?
-A: See **[Contributing](contributing)** for guidelines.
 
-### Q: Where can I get help with advanced topics?
-A: Visit the **[Forum](https://forum.qelectrotech.org/)** or check the **[Community](community)** resources.
+**A:** Multiple ways:
+1. **Report bugs** — [GitHub Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)
+2. **Create elements** — Share symbols and components
+3. **Translate** — Help internationalization efforts
+4. **Write code** — See **[Contributing](contributing)** for guidelines
+
+### Q: Where can I find example projects?
+
+**A:** Examples available:
+- **PDF schemas:** [qelectrotech.org/schemas_pdf](https://download.qelectrotech.org/qet/schemas_pdf)
+- **Forum gallery:** [qelectrotech.org/forum](https://qelectrotech.org/forum/)
+- **Your own projects:** Once experienced, create reference diagrams
+
+---
+
+## Platform-Specific Questions
+
+### Q: How do I launch QET on Linux?
+
+**A:** 
+- **Application menu** — Search for QElectroTech
+- **Command line:** `qelectrotech`
+- **Desktop shortcut:** Create launcher for quick access
+
+### Q: How do I launch QET on macOS?
+
+**A:**
+- **Applications folder** → Double-click QElectroTech
+- **Launchpad** → Click QElectroTech
+- **Dock** → Drag application to Dock for quick access
+
+### Q: How do I launch QET on Windows?
+
+**A:**
+- **Start menu** → Search "QElectroTech" and click
+- **Desktop shortcut** → Double-click (if created during install)
+- **Command line:** `qelectrotech` (if in PATH)
 
 ---
 
 ## Didn't Find Your Answer?
 
-- **[User Manual](user_manual)** — Detailed feature documentation
+**Resources:**
+- **[Quick Start Guide](quick_start_guide)** — Get started in 10 minutes
+- **[User Manual](user_manual)** — Complete feature documentation  
 - **[Tips & Tricks](tips_and_tricks)** — Advanced workflows
-- **[Forum](https://forum.qelectrotech.org/)** — Ask the community
-- **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report bugs or request features
+- **[Forum](https://forum.qelectrotech.org/)** — Ask the community (very responsive!)
+- **[GitHub Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report bugs and request features
+- **[Community](community)** — Find help and connect with users
+
+---
+
+## Still Stuck?
+
+Post on the **[QElectroTech Forum](https://forum.qelectrotech.org/)** with:
+1. Description of your problem
+2. QET version you're using
+3. Steps to reproduce
+4. Screenshots if helpful
+5. Your operating system
+
+Community members are very helpful and responsive!
