@@ -50,10 +50,10 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Features | ✅ | ✅ | ✅ |
 | Community | ✅ | ✅ | ✅ |
 | Tips & Tricks | ✅ | ✅ | ✅ |
+| Contributing | ✅ | ✅ | ✅ |
+| Building | ✅ | ✅ | ✅ |
 | History | ✅ | 📋 | 📋 |
 | License | ✅ | 📋 | 📋 |
-| Contributing | ✅ | 📋 | 📋 |
-| Building | ✅ | 📋 | 📋 |
 | API Reference | ✅ | 📋 | 📋 |
 | CLI Reference | ✅ | 📋 | 📋 |
 | Development Roadmap | ✅ | 📋 | 📋 |
