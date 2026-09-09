@@ -1,6 +1,12 @@
 # Contributing to QElectroTech
 
-Thank you for your interest in contributing to QElectroTech! This guide explains how to get involved.
+Thank you for your interest in contributing to QElectroTech! This guide explains how to get involved, from reporting bugs to writing code.
+
+**Quick links:**
+- **[Issues to work on](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — 30+ issues need help
+- **[Source repository](https://github.com/qelectrotech/qelectrotech-source-mirror)** — GitHub home
+- **[Forum](https://forum.qelectrotech.org/)** — Community discussion
+- **[CONTRIBUTING.md](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/main/CONTRIBUTING.md)** — Official guidelines (in repository)
 
 ## Ways to Contribute
 
@@ -52,79 +58,199 @@ Ready to code? Follow these steps:
 
 ### Prerequisites
 
-- Familiarity with C++ and Qt5
-- Basic Git knowledge
-- Ability to **[build QET from source](building)**
-- Understanding of the **[codebase structure](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html)**
+You'll need:
+
+**Programming Skills:**
+- **C++** — QET is written in modern C++ (C++11 and later)
+- **Qt Framework** — Qt 5.x (current stable), Qt 6.x (in active development)
+- **Git** — Version control; essential for collaboration
+
+**Tools & Knowledge:**
+- **[Build QET from source](building)** — Able to compile the project
+- **CMake** — Build system used by QET
+- **Understanding of:**
+  - Qt Framework fundamentals (signals/slots, widgets, models)
+  - XML processing (QET uses XML for files)
+  - The **[codebase structure](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html)**
+
+**Recommended:**
+- Some familiarity with electrical schematics (helps understand the domain)
+- Experience with open-source contribution workflow
+
+### Key Technologies
+
+| Component | Technology | Use |
+|-----------|-----------|-----|
+| **GUI Framework** | Qt 5.x / Qt 6.x | User interface, cross-platform |
+| **Language** | C++ | Core application logic |
+| **Build System** | CMake | Build configuration and compilation |
+| **Testing** | Catch2, googletest | Unit testing framework |
+| **Documentation** | Doxygen | API documentation generation |
+| **Translations** | Qt Linguist | Internationalization (i18n) |
+| **File Formats** | XML | Projects (.qet), elements (.elmt), titleblocks |
+| **VCS** | Git | Version control (GitHub) |
 
 ### Setup Your Development Environment
 
-1. **Fork** the repository on GitHub
-2. **Clone** your fork:
+1. **Fork** the repository on GitHub:
+   - Visit [https://github.com/qelectrotech/qelectrotech-source-mirror](https://github.com/qelectrotech/qelectrotech-source-mirror)
+   - Click "Fork" button
+   - Creates your own copy
+
+2. **Clone** your fork locally (with submodules):
    ```bash
-   git clone https://github.com/YOUR_USERNAME/qelectrotech-source-mirror.git
+   git clone --recursive https://github.com/YOUR_USERNAME/qelectrotech-source-mirror.git
    cd qelectrotech-source-mirror
    ```
-3. **Create a feature branch**:
+
+3. **Add upstream remote** to track main repository:
+   ```bash
+   git remote add upstream https://github.com/qelectrotech/qelectrotech-source-mirror.git
+   ```
+
+4. **Create a feature branch** for your work:
    ```bash
    git checkout -b fix/issue-123
    # or
    git checkout -b feature/my-feature
+   # Branch naming: fix/*, feature/*, docs/*, refactor/*, etc.
    ```
-4. **Set up your Git user** (if not done already):
+
+5. **Configure Git user** (if not done already):
    ```bash
    git config user.name "Your Name"
    git config user.email "your.email@example.com"
    ```
 
+6. **[Build from source](building)** to ensure environment works:
+   ```bash
+   mkdir build && cd build
+   cmake ..
+   cmake --build . --config Release
+   ```
+
 ### Making Changes
 
-1. **Write clean, well-commented code**
-   - Follow the project's coding style
-   - One logical change per commit
-   - Write meaningful commit messages
+1. **Understand the issue/feature:**
+   - Read the [GitHub issue](https://github.com/qelectrotech/qelectrotech-source-mirror/issues) thoroughly
+   - Post a comment if unclear ("I'd like to work on this")
+   - Discuss approach with maintainers for major changes
 
-2. **Test your changes**
-   - Build the project: `cmake --build .`
-   - Run existing tests: `ctest`
-   - Add tests for new functionality
+2. **Write clean, maintainable code:**
+   - Follow **code formatting:** Use `clang-format` (configuration included)
+   - **One logical change per commit** — don't mix unrelated fixes
+   - **Meaningful commit messages** — explain WHY, not just WHAT
+   - **Comment sparingly:** Only complex logic needs comments
+   - Keep functions focused and small
 
-3. **Keep your branch updated**
+3. **Code style guidelines:**
+   - **Naming:** camelCase for variables/functions, PascalCase for classes
+   - **Formatting:** Configured via `.clang-format` file (run before committing)
+   - **Qt conventions:** Follow Qt/KDE coding standards
+   - **Modern C++:** Use C++11/14/17 features appropriately
+
+4. **Add tests for new functionality:**
+   - Test framework: **Catch2** or **googletest**
+   - Write unit tests that verify your changes
+   - Ensure existing tests still pass: `ctest`
+   - Run: `cmake --build . && ctest`
+
+5. **Build locally & test:**
+   ```bash
+   cd build
+   cmake --build . --config Release
+   ctest  # Run tests
+   ./qelectrotech  # Test the app manually
+   ```
+
+6. **Keep your branch updated with upstream:**
    ```bash
    git fetch upstream
    git rebase upstream/main
+   # or merge if you prefer: git merge upstream/main
    ```
 
 ### Submitting Your Contribution
 
-1. **Push** your changes to your fork
-2. **Create a Pull Request** on GitHub with:
-   - Clear title describing the change
-   - Detailed description of what you changed and why
-   - Reference to any related issues (`Fixes #123`)
-   - Screenshots for UI changes
-3. **Respond to feedback** from reviewers
-4. **Keep the PR updated** if the main branch changes
+1. **Push** your branch to your fork:
+   ```bash
+   git push origin fix/issue-123
+   ```
+
+2. **Create a Pull Request (PR)** on GitHub:
+   - Go to your fork → "Create Pull Request" button
+   - **Title:** Short, descriptive (e.g., "Fix NaN coordinate handling in element loading")
+   - **Description:** Include:
+     - What problem does this solve?
+     - How does your solution work?
+     - Screenshots for UI changes
+     - Tests added
+     - Related issues: "Fixes #781" or "Closes #782"
+   - **Base:** Set to `main` branch
+   - **Draft PR:** Mark as Draft if still work-in-progress
+
+3. **Respond to feedback:**
+   - Maintainers will review your code
+   - Address comments and suggestions
+   - Push additional commits to same branch (updates PR automatically)
+   - Be patient and collaborative
+
+4. **Keep PR updated** if main branch changes:
+   ```bash
+   git fetch upstream
+   git rebase upstream/main
+   git push --force-with-lease origin fix/issue-123
+   ```
+
+5. **Celebrate!** 🎉 Once approved and merged, your contribution is part of QET
 
 ---
 
-## Code Guidelines
+## Code Quality & Standards
 
-### Coding Standards
+### Code Formatting
 
-*C++ coding style and conventions used in QET*
+QET uses **clang-format** for consistent code style:
 
-### Commit Messages
+```bash
+# Format your files before committing
+clang-format -i src/my_file.cpp
+# or format all changed files
+git diff --name-only | xargs clang-format -i
+```
 
-*Guidelines for clear, descriptive commit messages*
+### Documentation
 
-### Comments & Documentation
-
-*When and how to add comments; docstring conventions*
+- **Inline comments:** Only for non-obvious logic
+- **Function documentation:** Use Doxygen style for public APIs
+- **Commit messages:** Clear, descriptive, explain why not just what
 
 ### Testing
 
-*How to write tests for your changes*
+- **Unit tests:** Write tests for new functionality
+- **Run existing tests:** Ensure you don't break anything
+- **Test coverage:** More tests = better confidence
+
+### Commit Message Guidelines
+
+Good commit message structure:
+
+```
+Brief one-line summary (50 chars or less)
+
+Longer explanation of the change. Explain the problem,
+your solution, and any trade-offs or considerations.
+Keep to 72 character line width.
+
+Fixes #123
+```
+
+Examples:
+- ✅ "Fix NaN coordinate validation on element load"
+- ✅ "Add terminal strip generator feature with tests"
+- ✅ "Refactor QAction management into ActionPool"
+- ❌ "Fixed stuff"
+- ❌ "Work in progress"
 
 ---
 
