@@ -52,11 +52,11 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Tips & Tricks | ✅ | ✅ | ✅ |
 | Contributing | ✅ | ✅ | ✅ |
 | Building | ✅ | ✅ | ✅ |
+| API Reference | ✅ | ✅ | ✅ |
+| CLI Reference | ✅ | ✅ | ✅ |
+| Development Roadmap | ✅ | ✅ | ✅ |
 | History | ✅ | 📋 | 📋 |
 | License | ✅ | 📋 | 📋 |
-| API Reference | ✅ | 📋 | 📋 |
-| CLI Reference | ✅ | 📋 | 📋 |
-| Development Roadmap | ✅ | 📋 | 📋 |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 
