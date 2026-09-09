@@ -30,12 +30,11 @@ Commencez par la version française de ce wiki :
 
 Beginnen Sie mit der deutschen Version dieses Wikis:
 
-*(Traductions à venir - Coming soon)*
+- **[Startseite](Home-DE)** — Hauptseite auf Deutsch
+- **[Schnellstartanleitung](quick_start_guide-DE)** — Erste Schritte auf Deutsch
+- **[Alle Seiten](Home-DE)** — Zur vollständigen Dokumentation
 
-- **[Startseite](Home)** — Hauptseite (Englisch)
-- **[Schnellstartanleitung](quick_start_guide)** — Erste Schritte (Englisch)
-
-**Hinweis:** Deutsche Übersetzungen folgen bald. Schreiben Sie uns, wenn Sie bei der Übersetzung helfen möchten!
+**Hinweis:** Wir haben derzeit die Hauptseiten übersetzt. Weitere Seiten sind auf Englisch verfügbar. Wir arbeiten an der Erweiterung der deutschen Übersetzungen!
 
 ---
 
@@ -43,8 +42,8 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 
 | Page | English | Français | Deutsch |
 |------|---------|----------|---------|
-| Home | ✅ | ✅ | 📋 |
-| Quick Start Guide | ✅ | ✅ | 📋 |
+| Home | ✅ | ✅ | ✅ |
+| Quick Start Guide | ✅ | ✅ | ✅ |
 | Downloads | ✅ | 📋 | 📋 |
 | User Manual | ✅ | 📋 | 📋 |
 | FAQ | ✅ | 📋 | 📋 |
