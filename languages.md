@@ -55,8 +55,8 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | API Reference | ✅ | ✅ | ✅ |
 | CLI Reference | ✅ | ✅ | ✅ |
 | Development Roadmap | ✅ | ✅ | ✅ |
-| History | ✅ | 📋 | 📋 |
-| License | ✅ | 📋 | 📋 |
+| History | ✅ | ✅ | ✅ |
+| License | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 
