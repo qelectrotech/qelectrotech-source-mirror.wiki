@@ -2,6 +2,8 @@
 
 **[Home](Home)**
 
+**[🌐 Languages / Langues / Sprachen](languages)** — English · Français · Deutsch
+
 **[Downloads](downloads)** — Download & install for Windows, macOS, Linux
 
 **[Quick Start Guide](quick_start_guide)**

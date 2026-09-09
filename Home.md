@@ -2,6 +2,8 @@
 
 **QElectroTech** is a free, open-source application for creating electrical diagrams and schematics. This wiki serves users, contributors, and developers.
 
+**[🌐 Languages: English · Français · Deutsch](languages)**
+
 ---
 
 ## 🚀 Getting Started
