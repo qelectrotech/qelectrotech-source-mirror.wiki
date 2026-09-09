@@ -1,4 +1,16 @@
+## Getting Started
+
 **[Home](Home)**
+
+**[Quick Start Guide](quick_start_guide)**
+
+**[User Manual](user_manual)**
+
+**[FAQ](faq)**
+
+**[Tips & Tricks](tips_and_tricks)**
+
+## Reference
 
 **[Elements XML](elements_XML)**
  * [attribute](elements_definition_attribute)
@@ -47,6 +59,26 @@
  * [collection](project_child_collection)
    * [category](project_collection_child_category)
 
-**[Developer tools](tools)**
+## Development
 
-**[Contributing to this wiki](contributor_to_wiki_guidelines)**
+**[Building from Source](building)**
+
+**[Contributing Code](contributing)**
+
+**[Development Roadmap](development_roadmap)**
+
+**[Developer Tools](tools)**
+
+## About
+
+**[Features](features)**
+
+**[History](history)**
+
+**[Community](community)**
+
+**[License](license)**
+
+## Help Us
+
+**[Contributing to this Wiki](contributor_to_wiki_guidelines)**
