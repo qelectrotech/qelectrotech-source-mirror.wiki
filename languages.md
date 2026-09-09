@@ -22,7 +22,7 @@ Commencez par la version française de ce wiki :
 - **[Guide de Démarrage Rapide](quick_start_guide-FR)** — Commencez en 10 minutes
 - **[Toutes les Pages](Home-FR)** — Voir toute la documentation
 
-**Remarque:** Nous avons actuellement traduit les pages principales. Les autres pages sont disponibles en anglais. Nous travaillons à l'expansion des traductions françaises !
+**Remarque:** Nous avons traduit les pages principales d'onboarding. Les autres pages sont disponibles en anglais. Nous travaillons à l'expansion des traductions françaises !
 
 ---
 
@@ -34,7 +34,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 - **[Schnellstartanleitung](quick_start_guide-DE)** — Erste Schritte auf Deutsch
 - **[Alle Seiten](Home-DE)** — Zur vollständigen Dokumentation
 
-**Hinweis:** Wir haben derzeit die Hauptseiten übersetzt. Weitere Seiten sind auf Englisch verfügbar. Wir arbeiten an der Erweiterung der deutschen Übersetzungen!
+**Hinweis:** Wir haben die Hauptseiten zum Onboarding übersetzt. Weitere Seiten sind auf Englisch verfügbar. Wir arbeiten an der Erweiterung der deutschen Übersetzungen!
 
 ---
 
@@ -46,7 +46,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Quick Start Guide | ✅ | ✅ | ✅ |
 | Downloads | ✅ | ✅ | ✅ |
 | FAQ | ✅ | ✅ | ✅ |
-| User Manual | ✅ | 📋 | 📋 |
+| User Manual | ✅ | ✅ | ✅ |
 | Features | ✅ | 📋 | 📋 |
 | Community | ✅ | 📋 | 📋 |
 | Tips & Tricks | ✅ | 📋 | 📋 |
