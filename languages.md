@@ -47,9 +47,9 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Downloads | ✅ | ✅ | ✅ |
 | FAQ | ✅ | ✅ | ✅ |
 | User Manual | ✅ | ✅ | ✅ |
-| Features | ✅ | 📋 | 📋 |
-| Community | ✅ | 📋 | 📋 |
-| Tips & Tricks | ✅ | 📋 | 📋 |
+| Features | ✅ | ✅ | 📋 |
+| Community | ✅ | ✅ | 📋 |
+| Tips & Tricks | ✅ | ✅ | 📋 |
 | History | ✅ | 📋 | 📋 |
 | License | ✅ | 📋 | 📋 |
 | Contributing | ✅ | 📋 | 📋 |
