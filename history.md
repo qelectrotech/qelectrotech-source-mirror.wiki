@@ -157,6 +157,34 @@ From basic diagram drawing to:
 - Custom element creation
 - Multi-diagram projects
 
+### QET 2.0 Refactoring Initiative
+
+As QElectroTech matured, accumulated technical debt from the original architecture needed addressing. In **2012**, after the original creator's departure, Joshua and subsequent developers recognized the need for a comprehensive refactoring:
+
+**The Challenge:** Spaghetti code, poor modularity, and band-aid solutions had accumulated over years of development.
+
+**The Solution:** QET 2.0 — A major architectural redesign addressing:
+
+- **Code modularity** — Decouple into distinct, well-separated modules
+- **Action management** — Centralize scattered QActions with an ActionPool singleton
+- **File formats** — Modernize from flat XML to structured, efficient formats
+- **Persistence layer** — Abstract serialization from domain logic
+- **Conductor system** — Introduce electrical potential as a first-class concept
+
+**File Format Evolution:**
+- **Elements:** `.elmt` → `.selmt` (with proper SVG namespace, direct SVG import)
+- **Projects:** `.qet` → Zipped structure with SQLite database for metadata
+- **Structure:** Separate folders for images, elements, title blocks with UUID-based cross-referencing
+
+**Additional Improvements:**
+- Element prefix system standardization
+- Intelligent auto-numbering with formula support
+- Enhanced cross-reference (xref) system
+- Text rendering modernization (points → pixels)
+- Simplified independent text handling
+
+This refactoring represents the project's commitment to long-term maintainability and enabling external contributors to work effectively with the codebase.
+
 ---
 
 ## Future Direction

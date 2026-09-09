@@ -76,3 +76,45 @@ Gathered from: qelectrotech.org, qelectrotech.org/wiki_new/, qelectrotech.org/fo
 - License: GNU/GPL
 - Actively maintained with regular features and translations
 - Version 0.100.1 or 0.200.0 planned with newer Qt6 framework
+
+## From QET Code Refactoring Wiki (refonte_du_code_de_qelectrotech)
+
+### QET 2.0 Refactoring Initiative
+
+This is a major architectural redesign effort to address accumulated technical debt and modernize the codebase.
+
+#### Historical Context
+- **2006** — QET started as a student project with architectural limitations
+- **2012** — Original creator left, Joshua inherited the project
+- **Problem:** "Spaghetti code" and poor modularity accumulated over time
+- **Solution:** Comprehensive refactoring (QET 2.0)
+
+#### Refactoring Goals
+1. Decouple code into distinct, well-separated modules
+2. Remove band-aid solutions
+3. Improve code clarity
+4. Restructure for modern functionality
+5. Enhance maintainability for external contributors
+
+#### Major Technical Changes
+
+**File Format Redesign:**
+- `.elmt` → `.selmt` (with proper SVG namespace)
+- Direct SVG import capability in element editor
+- Separate graphical from non-graphical data (dynamic text, terminals, info)
+
+- `.qet` → **zipped structure with SQLite database**
+  - Simplified .qet file with folio lists and element coordinates
+  - SQLite database for comprehensive metadata
+  - Separate folders for images, elements, title blocks
+  - UUID-based cross-referencing
+
+**Architectural Improvements:**
+- **ActionPool singleton** — Centralize QActions from QetDiagramEditor
+- **Persistence layer abstraction** — Separate serialization from domain logic
+- **Conductor system redesign** — Electrical potential as first-class concept with inheritance
+- **Element prefix standardization** — Unified system
+- **Auto-numbering simplification** — Intelligent formula support
+- **Xref flexibility** — Enhanced cross-reference system
+- **Text rendering** — Switch from points to pixels
+- **Independent text handling** — Simplified structure
