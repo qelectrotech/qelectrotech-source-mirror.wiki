@@ -2,7 +2,21 @@
 
 **QElectroTech** is a free, open-source application for creating electrical diagrams and schematics. This wiki serves users, contributors, and developers.
 
-**[🌐 Languages: English · Français · Deutsch](languages)**
+---
+
+## 🌐 Choose Your Language
+
+**Select your language below to get started:**
+
+| 🇬🇧 English | 🇫🇷 Français | 🇩🇪 Deutsch |
+|---|---|---|
+| You are here! | [Accueil](Home-FR) | [Startseite](Home-DE) |
+| [Downloads](downloads) | [Téléchargements](downloads-FR) | [Downloads](downloads-DE) |
+| [Quick Start](quick_start_guide) | [Guide Rapide](quick_start_guide-FR) | [Schnellstart](quick_start_guide-DE) |
+| [User Manual](user_manual) | [Manuel](user_manual-FR) | [Handbuch](user_manual-DE) |
+| [FAQ](faq) | [Questions](faq-FR) | [Häufig gefragt](faq-DE) |
+
+**[View All Available Languages & Translations →](languages)**
 
 ---
 

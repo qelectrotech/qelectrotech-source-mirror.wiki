@@ -4,6 +4,22 @@
 
 ---
 
+## 🌐 Choisissez Votre Langue
+
+**Sélectionnez votre langue ci-dessous pour commencer :**
+
+| 🇬🇧 English | 🇫🇷 Français | 🇩🇪 Deutsch |
+|---|---|---|
+| [Home](Home) | Vous êtes ici ! | [Startseite](Home-DE) |
+| [Downloads](downloads) | [Téléchargements](downloads-FR) | [Downloads](downloads-DE) |
+| [Quick Start](quick_start_guide) | [Guide Rapide](quick_start_guide-FR) | [Schnellstart](quick_start_guide-DE) |
+| [User Manual](user_manual) | [Manuel](user_manual-FR) | [Handbuch](user_manual-DE) |
+| [FAQ](faq) | [Questions](faq-FR) | [Häufig gefragt](faq-DE) |
+
+**[Voir Toutes les Langues Disponibles →](languages)**
+
+---
+
 ## 🚀 Bien Commencer
 
 Nouveau avec QElectroTech ? Commencez ici :
