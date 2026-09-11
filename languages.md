@@ -61,6 +61,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Project database | ✅ | ✅ | ✅ |
 | Variables & formulas | ✅ | ✅ | ✅ |
 | Terminal strips | ✅ | ✅ | ✅ |
+| Auto-numbering | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

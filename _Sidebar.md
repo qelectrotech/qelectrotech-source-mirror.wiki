@@ -24,6 +24,8 @@
 
 **[Terminal strips](terminal_strips)** — strips, levels, bridges
 
+**[Auto-numbering](autonumbering)** — schemes, sequences, freezing
+
 **[Elements XML](elements_XML)**
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)
