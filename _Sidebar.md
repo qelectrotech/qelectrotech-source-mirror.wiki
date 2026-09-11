@@ -20,6 +20,8 @@
 
 **[The project database](project_database)** — the in-memory SQLite cache
 
+**[Variables & formulas](variables)** — `%f`, `%{label}`, sequences
+
 **[Elements XML](elements_XML)**
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)

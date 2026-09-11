@@ -59,6 +59,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | License | ✅ | ✅ | ✅ |
 | Linking elements | ✅ | ✅ | ✅ |
 | Project database | ✅ | ✅ | ✅ |
+| Variables & formulas | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 
