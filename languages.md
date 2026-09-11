@@ -64,6 +64,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Auto-numbering | ✅ | ✅ | ✅ |
 | Title block templates | ✅ | ✅ | ✅ |
 | Linking wires across pages | ✅ | ✅ | ✅ |
+| Importing EPLAN parts (.edz) | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

@@ -32,6 +32,8 @@
 
 **[Title block templates](title_blocks)** — the .titleblock format
 
+**[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
+
 **[The project database](project_database)** — the in-memory SQLite cache
 
 </details>
