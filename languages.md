@@ -57,6 +57,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Development Roadmap | ✅ | ✅ | ✅ |
 | History | ✅ | ✅ | ✅ |
 | License | ✅ | ✅ | ✅ |
+| Linking elements | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

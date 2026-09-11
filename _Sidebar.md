@@ -16,6 +16,8 @@
 
 ## Reference
 
+**[Linking elements](element_linking)** — master, slave, terminal
+
 **[Elements XML](elements_XML)**
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)
