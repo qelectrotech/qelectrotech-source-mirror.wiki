@@ -18,6 +18,8 @@
 
 **[Linking elements](element_linking)** — master, slave, terminal
 
+**[The project database](project_database)** — the in-memory SQLite cache
+
 **[Elements XML](elements_XML)**
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)

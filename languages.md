@@ -58,6 +58,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | History | ✅ | ✅ | ✅ |
 | License | ✅ | ✅ | ✅ |
 | Linking elements | ✅ | ✅ | ✅ |
+| Project database | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 
