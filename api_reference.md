@@ -1,599 +1,281 @@
-# API Reference
+# Automating QElectroTech
 
-Extend and automate QElectroTech through scripting, plugins, and XML manipulation.
+How to drive QET from other programs, and what the XML files look like.
 
----
+> **Correction, September 2026.** Earlier versions of this page stated that
+> QElectroTech supports Python scripting and a plugin system, and told readers
+> to install plugins into `~/.local/share/QElectroTech/plugins/` and
+> equivalents. **None of that exists.** There is no embedded interpreter, no
+> plugin interface, and no plugin directory — QET never reads those paths. The
+> page below describes what is actually there, which is a good deal, just not
+> that.
 
-## Overview
+**What QET actually offers:**
 
-QElectroTech provides multiple ways to extend functionality and automate workflows:
+| | |
+|---|---|
+| **A headless command line** | 13 verbs that open a project and export, inspect or rewrite it without a GUI. The real automation surface. |
+| **XML files** | `.qet` and `.elmt` are plain XML you can read and write with any tool. |
+| **An external companion program** | `qet_tb_generator`, launched from a menu entry. |
+| **C++ source** | For anyone building QET itself, or a fork. |
 
-1. **Scripting** — Python scripts for automation
-2. **Plugins** — Extend with custom functionality (Python, etc.)
-3. **XML Manipulation** — Direct file editing for custom tools
-4. **Doxygen API** — C++ API for developers building extensions
-
----
-
-## Getting Started
-
-### Who This Guide Is For
-
-- **Developers** wanting to extend QET
-- **Power users** automating workflows
-- **Tool builders** creating custom utilities
-- **Researchers** processing QET files programmatically
-
-### Prerequisites
-
-- Basic programming knowledge (Python recommended)
-- Understanding of QET file formats (XML)
-- Familiarity with QET's UI and terminology
+**What it does not offer:** embedded scripting of any language, a plugin API, a
+loadable-module directory, or an IPC/automation interface into a running
+instance.
 
 ---
 
-## Scripting
+## 1. The command line
 
-### Python Scripting
-
-QElectroTech supports **Python scripting** for automation tasks.
-
-#### Available Use Cases
-
-- **Terminal block generation** — Automatically create terminal strips
-- **Auto-numbering** — Programmatically number elements and conductors
-- **Batch operations** — Process multiple diagrams
-- **Data export** — Extract information from projects
-- **Custom reports** — Generate specialized documentation
-
-#### Terminal Block Generator (Example)
-
-The **Terminal Block Generator** is a community-contributed Python plugin that automates terminal strip creation.
-
-**Features:**
-- Generate terminal blocks from conductor lists
-- Customize terminal numbering
-- Export terminal documentation
-
-**Community:**
-- 55 topics, 895 posts in forum
-- Active development and support
-- Available on GitHub
-
-**Getting Started:**
-- Forum: https://qelectrotech.org/forum/viewforum.php?id=14
-- Python plugin example for QET
-
-### Writing Your Own Scripts
-
-#### Script Structure
-
-QET scripts typically:
-
-1. **Read** project/element files (XML)
-2. **Process** the data (Python logic)
-3. **Write** back to file or generate output
-
-#### Example Workflow
-
-```python
-# Pseudo-code example
-import xml.etree.ElementTree as ET
-
-# Read QET project
-project = ET.parse('myproject.qet')
-root = project.getroot()
-
-# Find all elements
-for element in root.findall('.//element'):
-    # Process element
-    ref = element.get('id')
-    print(f"Processing element: {ref}")
-
-# Write back
-project.write('myproject_modified.qet')
-```
-
-#### Common Tasks
-
-**Reading Element Data:**
-- Parse `.elmt` XML files
-- Extract terminals, graphics, properties
-- Access element libraries
-
-**Modifying Projects:**
-- Add/remove elements
-- Change conductor properties
-- Update numbering
-
-**Generating Reports:**
-- Extract element lists
-- Generate nomenclature
-- Create wiring diagrams
-
-### Python Libraries Needed
+This is the part most automation should use. A recognised export flag is
+detected before the GUI starts, so the process runs headless, does the work and
+exits — it does not open a window and does not hand off to an already-running
+instance.
 
 ```bash
-# XML processing (built-in Python)
-import xml.etree.ElementTree as ET
-
-# For advanced tasks
-pip install lxml  # Better XML support
+qelectrotech --export-pdf myproject.qet out.pdf
 ```
 
-### Forum Discussion
+**Arguments are positional, not `--flag=value`.** The shape is always
+`qelectrotech <flag> <project.qet> <output>`, with two exceptions noted below.
 
-**Scripts Forum:** https://qelectrotech.org/forum/viewforum.php?id=14
+### The verbs
 
-Topics include:
-- Auto-numbering scripts
-- Cabinet layout generators
-- Data extraction tools
-- Batch processing examples
+| Flag | Output | Notes |
+|---|---|---|
+| `--export-pdf` | one PDF | all folios, one page each |
+| `--export-png` | a directory | one `NN_Title.png` per folio |
+| `--export-svg` | a directory | one `NN_Title.svg` per folio |
+| `--export-bom` | CSV | bill of materials, from the project database — same source as the GUI export |
+| `--export-wiring` | CSV | from-to wiring list, one row per conductor |
+| `--export-cables` | CSV | the same logical list, built from the document XML instead |
+| `--export-wires` | CSV | conductor numbers |
+| `--export-nets` | CSV | electrical nets — terminals grouped into potentials |
+| `--export-links` | CSV | cross-references, flagging masters and slaves with no link |
+| `--info` | JSON | structural dump: per-folio element and conductor counts, unconnected terminals. Writes to **stdout** if no output path is given |
+| `--resave` | `.qet` | loads and writes the XML back out |
+| `--set-titleblock` | `.qet` | stamps title-block fields, then saves |
+| `--check-elements` | report | validates `.elmt` files — takes **a file or directory**, not a project |
+
+Two extra switches:
+
+- `--show-terminals` — paint terminal markers and names into PDF/PNG/SVG
+  output. Off by default, which matches the GUI export dialog. Useful for
+  visually debugging an unconnected pin.
+- `--set-titleblock` takes trailing `key=value` assignments after the output
+  path: `date=today` or an ISO `YYYY-MM-DD` date, standard title-block keys, or
+  any other key, which is stored as a custom field. Bad assignments fail before
+  anything is written.
+
+### Exit codes
+
+`0` success · `1` the work failed (project would not open, nothing to export,
+file not writable) · `2` you called it wrong (missing argument, bad assignment).
+That makes it safe to use in a CI pipeline directly.
+
+### Worth knowing
+
+- **`--export-cables` and `--export-wiring` are meant to agree.** One is built
+  from the document XML, the other from the project database. Running both and
+  diffing them is a direct check that the database still describes the project
+  — something otherwise only observable through the GUI.
+- **Always pass a timeout in scripts.** A project saved by an older QET raises a
+  version warning on load; CLI mode answers message boxes instead of showing
+  them, but an unexpected modal is the classic way to hang a headless run
+  forever.
+- Crash-recovery backups are disabled in CLI mode on purpose — the background
+  backup write races process exit.
+- `QT_QPA_PLATFORM=offscreen` is enough for these verbs. No Xvfb is required.
+
+### Example: a revision pipeline
+
+```bash
+set -e
+qelectrotech --set-titleblock in.qet stamped.qet indexrev=C date=today
+qelectrotech --export-pdf stamped.qet "release/rev-C.pdf"
+qelectrotech --export-bom stamped.qet "release/rev-C-bom.csv"
+```
+
+See also the **[CLI Reference](cli_reference)**.
 
 ---
 
-## Plugins
+## 2. Reading and writing the files directly
 
-### Plugin System
+`.qet` and `.elmt` are XML. Anything that can parse XML can process them —
+Python's `xml.etree`, `lxml`, `xmlstarlet`, XSLT, whatever you like. This is
+what people mean when they say they "script QET": the script is an ordinary
+program of your own that reads and writes the files, run alongside QET rather
+than inside it.
 
-QElectroTech supports **plugins** for deep integration.
+### A real `.qet` skeleton
 
-#### Available Plugins
-
-**Terminal Block Generator**
-- Type: Python plugin
-- Purpose: Automate terminal strip creation
-- Community support: Yes
-- Forum: Terminal block generator forum (55 topics)
-
-#### Plugin Development
-
-**Creating a Plugin:**
-
-1. **Understand the plugin interface** — How QET calls your code
-2. **Write plugin code** — Python or C++ depending on integration
-3. **Package the plugin** — Place in QET plugins directory
-4. **Test thoroughly** — Ensure stability
-5. **Share with community** — Contribute to forum
-
-**Plugin Directories:**
-
-**Linux:**
-```
-~/.local/share/QElectroTech/plugins/
-```
-
-**Windows:**
-```
-%APPDATA%\QElectroTech\plugins\
-```
-
-**macOS:**
-```
-~/Library/Application Support/QElectroTech/plugins/
-```
-
-#### Plugin Examples
-
-**Terminal Block Generator:**
-- Generates terminal strips programmatically
-- Processes conductor lists
-- Creates nomenclature
-
-**Potential Plugin Ideas:**
-- Custom element library managers
-- Report generators
-- Import/export translators
-- Design rule checkers
-- Bill of materials tools
-
-### Forum Discussions
-
-**Code/Programming Forum:** https://qelectrotech.org/forum/viewforum.php?id=17 (91 topics, 1,231 posts)
-
-**Scripts Forum:** https://qelectrotech.org/forum/viewforum.php?id=14 (33 topics, 374 posts)
-
----
-
-## XML Manipulation
-
-### File Formats
-
-QElectroTech uses **XML-based formats** for extensibility:
-
-#### Project Files (.qet)
-
-Structure:
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<project>
-  <properties>
-    <!-- Project metadata -->
-  </properties>
-  <diagrams>
-    <diagram>
-      <elements>
-        <element id="..." type="..." x="..." y="...">
-          <!-- Element properties -->
-        </element>
-      </elements>
-      <conductors>
-        <!-- Wire/conductor definitions -->
-      </conductors>
+<project title="ArduinoLCD" version="0.80">
+    <properties>
+        <property show="1" name="saveddate">17/04/2021</property>
+    </properties>
+    <newdiagrams>
+        <border rows="8" cols="17" rowsize="80" colsize="60" .../>
+        <inset folio="%id/%total" author="" title="" .../>
+        <conductors type="multi" .../>
+        <report label="%f-%l%c"/>
+        <xrefs>
+            <xref type="coil" master_label="%f-%l%c" slave_label="(%f-%l%c)" .../>
+        </xrefs>
+    </newdiagrams>
+    <diagram title="LCD 4 DATA" order="1" folio="%id/%total" cols="11" rows="7" ...>
+        <elements>
+            <element x="390" y="570" z="10" orientation="0"
+                     type="embed://import/oznaczenia/tekst_08.elmt"
+                     uuid="{52d4b9e8-05c3-49a2-8455-a42ff651200a}"
+                     prefix="" freezeLabel="false">
+                ...
+            </element>
+        </elements>
+        <conductors> ... </conductors>
     </diagram>
-  </diagrams>
+    <collection> ... </collection>
 </project>
 ```
 
-See: **[Project XML Structure](project_XML)**
+Points that trip people up:
 
-#### Element Files (.elmt)
+- **There is no `<diagrams>` wrapper.** `<diagram>` elements are direct
+  children of `<project>`, one per folio, ordered by their `order` attribute.
+- **`<element>` has no `id`.** It is identified by `uuid`, and its `type`
+  attribute is a *location*, usually `embed://…` for an element copied into the
+  project's own collection.
+- **`<newdiagrams>` holds the defaults for new folios**, not the folios
+  themselves.
+- Project-wide element definitions live under `<collection>`, so a project is
+  usually self-contained.
 
-Structure:
+Full reference: **[Project XML](project_XML)**.
+
+### A real `.elmt` skeleton
+
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<definition>
-  <uuid>...</uuid>
-  <names>
-    <name>...</name>
-  </names>
-  <description>
-    <!-- Graphics -->
-  </description>
-  <!-- Terminals, information -->
+<definition version="0.90" type="element" link_type="master"
+            width="200" height="70" hotspot_x="100" hotspot_y="35">
+    <uuid uuid="{2cbd2b72-1d04-f03d-758f-ce3a14dbb3c5}"/>
+    <names>
+        <name lang="en">UPS</name>
+        <name lang="fr">UPS</name>
+    </names>
+    <kindInformations>
+        <kindInformation name="type">coil</kindInformation>
+    </kindInformations>
+    <informations>Author: RDS for QElectroTech</informations>
+    <description>
+        <rect x="0" y="0" width="460" height="590" style="..."/>
+        <terminal uuid="{73279019-…}" name="" x="-90" y="10" orientation="w" type="Generic"/>
+    </description>
 </definition>
 ```
 
-See: **[Elements XML Structure](elements_XML)**
+Points that trip people up:
 
-### Direct XML Processing
+- `width`, `height`, `hotspot_x`, `hotspot_y` are **required attributes of
+  `<definition>`**, and width/height must be multiples of 10 — QET rounds them
+  up otherwise.
+- The uuid is an **attribute** (`<uuid uuid="{…}"/>`), not element text.
+- `<name>` entries are per-language and need a `lang` attribute.
+- `link_type` is what makes an element a master, slave or terminal — see
+  **[Linking elements](element_linking)**.
 
-You can manipulate `.qet` and `.elmt` files directly:
+Full reference: **[Elements XML](elements_XML)**.
 
-**Reading:** Parse XML, extract data
-**Modifying:** Change XML elements, save
-**Creating:** Build XML from scratch
+### Validate what you generate
 
-**Python Example:**
-
-```python
-import xml.etree.ElementTree as ET
-
-# Read element file
-tree = ET.parse('my_element.elmt')
-root = tree.getroot()
-
-# Find terminals
-for terminal in root.findall('.//terminal'):
-    x = terminal.get('x')
-    y = terminal.get('y')
-    print(f"Terminal at ({x}, {y})")
-
-# Save modified file
-tree.write('my_element_modified.elmt')
-```
-
-### Advantages
-
-✅ Direct control over file contents  
-✅ No API limitations  
-✅ Work offline  
-✅ Version control friendly  
-✅ Tool-agnostic
-
-### Limitations
-
-⚠️ Must understand XML schema  
-⚠️ No validation (can create invalid files)  
-⚠️ Must close QET before modifying  
-⚠️ Manual property handling
-
----
-
-## C++ API
-
-### Doxygen Documentation
-
-For C++ developers building QET extensions or forks:
-
-**[QElectroTech Doxygen API Docs](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html)**
-
-Includes:
-- Class definitions and hierarchies
-- Method signatures
-- Property documentation
-- Architecture overview
-- Internal data structures
-
-### Architecture Overview
-
-**[QET Architecture Guide](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html)**
-
-Key components:
-- **QetDiagramEditor** — Main diagram editing class
-- **Element** — Represents diagram elements
-- **Conductor** — Electrical connections
-- **Project** — Manages diagrams
-- **ElementsLocation** — Element collection management
-
-### Building Extensions
-
-**For C++ developers:**
-
-1. **[Build QET from source](building)** — Get development environment
-2. **Study architecture** — Understand class hierarchy
-3. **Write extension** — Subclass or integrate
-4. **Test thoroughly** — Verify functionality
-5. **[Contribute](contributing)** — Consider merging upstream
-
-### Development Resources
-
-- **Source code:** https://github.com/qelectrotech/qelectrotech-source-mirror
-- **Build guide:** **[Building QET](building)**
-- **Contributing:** **[How to Contribute](contributing)**
-- **API docs:** Doxygen (above)
-
----
-
-## Common API Tasks
-
-### Task: Extract All Element Data
-
-**Goal:** List all elements in a project with properties
-
-**Approach:** Parse `.qet` XML
-
-```python
-import xml.etree.ElementTree as ET
-
-def extract_elements(qet_file):
-    tree = ET.parse(qet_file)
-    root = tree.getroot()
-    
-    elements = []
-    for elem in root.findall('.//element'):
-        elements.append({
-            'id': elem.get('id'),
-            'type': elem.get('type'),
-            'x': elem.get('x'),
-            'y': elem.get('y'),
-        })
-    return elements
-
-# Usage
-all_elements = extract_elements('myproject.qet')
-for elem in all_elements:
-    print(f"{elem['id']}: {elem['type']}")
-```
-
-### Task: Generate Bill of Materials
-
-**Goal:** Create parts list from project
-
-**Approach:**
-1. Extract all elements
-2. Count by type
-3. Export to CSV
-
-### Task: Auto-Number Elements
-
-**Goal:** Automatically assign reference designators (S1, R1, etc.)
-
-**Approach:**
-1. Parse project
-2. Identify element types
-3. Assign sequential numbers
-4. Write back to file
-
-### Task: Batch Convert Projects
-
-**Goal:** Process multiple `.qet` files
-
-**Approach:**
-1. Find all `.qet` files
-2. Process each
-3. Write output (PDF, CSV, etc.)
-
-### Task: Create Custom Elements Programmatically
-
-**Goal:** Generate element files from data
-
-**Approach:**
-1. Build XML structure
-2. Define graphics/terminals
-3. Write `.elmt` file
-4. Import into QET
-
----
-
-## Best Practices
-
-### Script Development
-
-✅ **Do:**
-- Start with small test projects
-- Test thoroughly before production use
-- Version control your scripts
-- Document what your script does
-- Handle errors gracefully
-- Back up project files before modifications
-
-⚠️ **Don't:**
-- Modify projects while QET is open
-- Assume file format stability
-- Skip error handling
-- Distribute without testing
-- Ignore XML schema
-- Forget to commit/backup
-
-### Performance
-
-**For large projects:**
-- Use streaming XML parsing if available
-- Process incrementally
-- Monitor memory usage
-- Test with realistic data sizes
-
-### Compatibility
-
-**File format changes:**
-- QET evolves; XML schema may change
-- Test scripts with multiple QET versions
-- Document version requirements
-- Plan for migrations
-
----
-
-## Community Resources
-
-### Forums
-
-**[Scripts Forum](https://qelectrotech.org/forum/viewforum.php?id=14)**
-- 33 topics, 374 posts
-- Share scripts and examples
-- Get help with automation
-
-**[Code/Programming Forum](https://qelectrotech.org/forum/viewforum.php?id=17)**
-- 91 topics, 1,231 posts
-- Discuss implementation
-- Ask technical questions
-
-**[Terminal Block Generator](https://qelectrotech.org/forum/viewforum.php?id=?)** (if available)
-- Python plugin discussions
-- Terminal automation examples
-
-### Documentation
-
-- **[Project XML Structure](project_XML)** — `.qet` file format
-- **[Elements XML Structure](elements_XML)** — `.elmt` file format
-- **[Doxygen API Docs](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html)** — C++ reference
-- **[Building QET](building)** — Development setup
-- **[Contributing](contributing)** — Upstream contribution
-
-### Repositories
-
-- **[Main Repository](https://github.com/qelectrotech/qelectrotech-source-mirror)** — Source code
-- **[Elements Repository](https://github.com/qelectrotech/qelectrotech-elements)** — Element libraries
-
----
-
-## Getting Help
-
-### Troubleshooting Scripts
-
-1. **Check XML validity** — Use XML validator
-2. **Test with sample file** — Start small
-3. **Read error messages** — They're usually helpful
-4. **Print debug info** — Add logging
-5. **Ask on forum** — Share code and error
-
-### Asking for Help
-
-When posting on forums:
-1. Describe what you're trying to do
-2. Share relevant code (in code blocks)
-3. Show error messages/output
-4. Mention QET version
-5. Attach small test file (if relevant)
-
-### Example Forum Post
-
-> **Title:** "Script to extract conductor properties"
->
-> **Body:** I'm writing a Python script to extract all conductor information from my QET project and export to CSV. I'm getting an XML parsing error. Here's my code: [code block]
->
-> **Error message:** [error output]
->
-> QET version: 0.100
->
-> Any help appreciated!
-
----
-
-## Future API Development
-
-### Planned Improvements
-
-QET 2.0 refactoring will include:
-- Better scripting support
-- Plugin system improvements
-- Database-backed access (SQLite)
-- Programmatic file generation
-
-See: **[Development Roadmap](development_roadmap)**
-
-### Contributing to API
-
-Have API requests or ideas?
-- **[GitHub Discussions](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions)** — Suggest features
-- **[Forum](https://qelectrotech.org/forum/)** — Discuss ideas
-- **[Contribute code](contributing)** — Implement improvements
-
----
-
-## Quick Start
-
-### 1. Simple Python Script
-
-```python
-# Extract elements from project
-import xml.etree.ElementTree as ET
-
-project = ET.parse('myproject.qet')
-for elem in project.findall('.//element'):
-    print(elem.get('id'))
-```
-
-### 2. Explore XML Files
+Nothing checks a hand-written file until QET opens it, but the CLI will check
+element files for you:
 
 ```bash
-# Extract and view project structure
-unzip -c myproject.qet | head -50
+qelectrotech --check-elements my_elements/
 ```
 
-### 3. Use Existing Plugin
+It reports each file as OK, WARN (loads but suspicious — for instance zero
+terminals) or FAIL (unparseable, wrong root tag, missing bounding box), and
+exits non-zero on any failure. Put it in CI if you generate `.elmt` files.
 
-- Browse forum for scripts
-- Download Terminal Block Generator
-- Follow plugin installation instructions
-- Test with sample project
+### Rules of thumb
 
-### 4. Join Community
-
-- Visit **[Scripts Forum](https://qelectrotech.org/forum/viewforum.php?id=14)**
-- Ask questions
-- Share what you build
-
----
-
-## Resources Summary
-
-| Resource | Type | Purpose |
-|----------|------|---------|
-| **Doxygen Docs** | API Reference | C++ classes and methods |
-| **XML Structure** | Format Docs | Project/element file format |
-| **Scripts Forum** | Community | Share and discuss scripts |
-| **Code Forum** | Community | Programming questions |
-| **Source Code** | GitHub | Study implementation |
-| **Building Guide** | Tutorial | Setup dev environment |
-| **Contributing** | Guide | Submit code upstream |
+- **Close the project in QET before rewriting its file.** QET holds its own
+  in-memory model and will overwrite you on save.
+- `--resave` is a cheap normaliser: load and write back, then diff, to see what
+  QET silently rewrites before you build a tool on an assumption about the
+  markup.
+- Element and conductor identity is by UUID. Copying an element node without
+  giving it a fresh uuid produces two elements that QET considers the same one.
 
 ---
 
-## Next Steps
+## 3. `qet_tb_generator` — what "plugin" means in QET
 
-1. **Understand QET files** → Read **[Project XML](project_XML)** and **[Elements XML](elements_XML)**
-2. **Write a test script** → Parse a sample `.qet` file
-3. **Join the community** → **[Scripts Forum](https://qelectrotech.org/forum/viewforum.php?id=14)**
-4. **Build something useful** → Create your first automation
-5. **Share it** → Contribute to community
+There is one menu entry, *Launch the terminal block creation plugin*, and one
+program behind it. `qet_tb_generator` is a **separate third-party program**,
+distributed on PyPI, that reads and writes `.qet` files from the outside to
+build terminal strips.
+
+```bash
+python -m pip install --upgrade qet_tb_generator
+```
+
+QET launches it by searching a fixed list of locations — `QETApp::dataDir() +
+"/binary/"`, the current directory, `~/.qet/`, and then whatever `PATH`
+resolves — and starting it as an ordinary child process. That is the entire
+integration: no shared memory, no API, no callbacks. If the executable is not
+on one of those paths, the menu entry cannot find it.
+
+Community support lives on the forum:
+[Scripts](https://qelectrotech.org/forum/viewforum.php?id=14) ·
+[Code/Programming](https://qelectrotech.org/forum/viewforum.php?id=17)
+
+**Writing "a plugin" therefore means writing a standalone program** that
+manipulates the files, exactly as §2 describes. There is no interface to
+implement and no directory to install into.
 
 ---
 
-## Need Help?
+## 4. The C++ source
 
-- **[FAQ](faq)** — Common questions
-- **[Forum](https://qelectrotech.org/forum/)** — Ask community
-- **[GitHub Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report bugs
-- **[Contributing](contributing)** — Get involved
+For changing QET itself, or building a fork:
+
+- **Doxygen API documentation:**
+  https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html
+- **Source:** https://github.com/qelectrotech/qelectrotech-source-mirror
+- **[Building from source](building)** · **[Contributing](contributing)**
+
+Orientation points, all in `sources/`:
+
+| Class | File | Role |
+|---|---|---|
+| `QETProject` | `qetproject.cpp` | a project: folios, collection, load and save |
+| `Diagram` | `diagram.cpp` | one folio (a `QGraphicsScene`) |
+| `Element` | `qetgraphicsitem/element.cpp` | a placed symbol |
+| `Conductor` | `qetgraphicsitem/conductor.cpp` | a wire |
+| `Terminal` | `qetgraphicsitem/terminal.cpp` | a connection point |
+| `projectDataBase` | `dataBase/projectdatabase.cpp` | the query cache — see **[The project database](project_database)** |
+
+Note the vocabulary gap: the UI says *wire*, *page* and *symbol*; the code says
+*conductor*, *diagram* and *element*. Grepping for the UI word is the usual way
+to conclude wrongly that something is not implemented.
+
+---
+
+## 5. Things that do not exist
+
+Stated plainly, because this page previously claimed otherwise:
+
+| Claim | Reality |
+|---|---|
+| Embedded Python scripting | No interpreter is linked or loaded. Every Python reference in the source is the `qet_tb_generator` launcher. |
+| A plugin system / plugin interface | No `QPluginLoader`, no plugin ABI, nothing that loads external code. |
+| `~/.local/share/QElectroTech/plugins/` and platform equivalents | QET never reads these paths. Creating them does nothing. |
+| An automation API into a running instance | None. SingleApplication forwards *file arguments* to a running instance; that is all. |
+
+Whether QET should gain a scripting interface is an open question — see the
+[Vision](vision) page and the
+[Development Roadmap](development_roadmap). If it does, this page will say so
+when it is real, and not before.

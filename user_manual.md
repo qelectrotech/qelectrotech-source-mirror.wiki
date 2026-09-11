@@ -575,7 +575,14 @@ See **[Creating Elements](elements_XML)** for detailed instructions on:
 
 ### Scripting & Automation
 
-*Information on Python scripting support (when fully documented)*
+QET has **no embedded scripting language**. Automation is done from the outside:
+
+- the **headless command line** — `--export-pdf`, `--export-bom`,
+  `--export-wiring` and more, with real exit codes for use in scripts
+- **direct XML editing** — `.qet` and `.elmt` are plain XML
+
+See **[Automating QElectroTech](api_reference)** and the
+**[CLI Reference](cli_reference)**.
 
 ---
 

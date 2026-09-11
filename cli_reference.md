@@ -144,9 +144,19 @@ qelectrotech -h
 
 | Option | Usage | Description |
 |--------|-------|-------------|
-| `--help` or `-h` | `qelectrotech --help` | Show help message |
-| `--version` or `-v` | `qelectrotech --version` | Show version number |
-| `--open` or `-o` | `qelectrotech -o project.qet` | Open project file (same as positional) |
+| `--help` | `qelectrotech --help` | Show help message |
+| `--version`, `-v` | `qelectrotech -v` | Show version number |
+| `--license` | `qelectrotech --license` | Show the licence |
+| `--lang-dir=DIR` | `qelectrotech --lang-dir=/opt/qet/lang` | Directory holding the translation files |
+
+Depending on how the binary was compiled, these directory overrides may also be
+available: `--common-elements-dir=DIR`, `--common-tbt-dir=DIR`,
+`--config-dir=DIR`, `--data-dir=DIR`. Run `--help` to see which your build has.
+
+**Note the two different syntaxes.** These options take their value with an
+`=` sign. The export flags in the next section take theirs *positionally*.
+A project file is given as a plain positional argument — there is no `-o` or
+`--open` option.
 
 ### Project File
 
@@ -162,20 +172,41 @@ qelectrotech project1.qet project2.qet
 
 ## Export & Batch Operations
 
-**Note:** Current CLI export support is limited. For batch export, use:
-1. **GUI export** (File → Export)
-2. **Python scripting** via **[API Reference](api_reference)**
-3. **Script plugins** (Terminal Block Generator, custom scripts)
+QET has a **headless export mode**: pass one of the flags below and it opens the
+project, does the work and exits without showing a window.
 
-### Future CLI Features (QET 2.0)
+```bash
+qelectrotech --export-pdf myproject.qet out.pdf
+```
 
-Planned improvements include:
-- `--export` or `-e` — Export to format (PDF, PNG, SVG, DXF)
-- `--batch` — Process multiple files
-- `--output` — Specify output directory
-- Headless mode for automated workflows
+Arguments are **positional**, not `--flag=value`. The shape is always
+`qelectrotech <flag> <project.qet> <output>`.
 
-See **[Development Roadmap](development_roadmap)** for timeline.
+| Flag | Output |
+|---|---|
+| `--export-pdf` | one PDF, all folios |
+| `--export-png` / `--export-svg` | a directory, one image per folio |
+| `--export-bom` | CSV bill of materials |
+| `--export-wiring` | CSV from-to wiring list |
+| `--export-cables` | CSV wiring list, built from the document XML |
+| `--export-wires` | CSV conductor numbers |
+| `--export-nets` | CSV electrical nets |
+| `--export-links` | CSV cross-references |
+| `--info` | JSON structural dump (stdout if no output path) |
+| `--resave` | rewritten `.qet` |
+| `--set-titleblock` | `.qet` with title-block fields stamped |
+| `--check-elements` | validates `.elmt` files or a directory of them |
+
+Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG output.
+
+Exit codes: `0` success, `1` the work failed, `2` called wrongly — so these are
+safe to chain in a script with `set -e`.
+
+`QT_QPA_PLATFORM=offscreen` is enough; no Xvfb is needed. Always set a timeout
+in automated runs.
+
+Full detail, including the `--set-titleblock` assignment syntax:
+**[Automating QElectroTech](api_reference)**.
 
 ---
 
@@ -256,9 +287,14 @@ wait
 ### Advanced Automation
 
 For complex automation:
-1. Use **Python scripting** to manipulate XML files
-2. Use **plugins** for custom functionality
-3. See **[API Reference](api_reference)** for details
+1. Use the export flags above — they cover PDF, images, BOM, wiring lists,
+   nets, cross-references and title-block stamping
+2. For anything they do not cover, write a program of your own that reads and
+   writes the `.qet` / `.elmt` XML directly
+3. See **[Automating QElectroTech](api_reference)** for both
+
+QET has no embedded scripting language and no plugin system; automation is the
+command line plus your own tools.
 
 ---
 
@@ -424,43 +460,17 @@ wait  # Wait for all to finish
 
 ## Limitations & Workarounds
 
-### Current Limitations
-
 | Limitation | Workaround |
 |-----------|-----------|
-| No headless/batch export | Use Python scripting to process XML |
-| No PDF export via CLI | Use GUI export or scripting |
-| No diagram generation via CLI | Use XML manipulation or plugins |
-| Limited CLI options | Use API/scripting for complex tasks |
+| No CLI option to create or edit a diagram | Edit the `.qet` XML directly — see **[Automating QElectroTech](api_reference)** |
+| One project per invocation | Loop in the shell; each run is independent |
+| No DXF export from the CLI | Use GUI export (File → Export) |
+| No embedded scripting language | Write an external program against the XML |
 
-### Recommended Alternatives
-
-**For automation:** Use **[Python scripting](api_reference#scripting)** to:
-- Parse project XML
-- Extract data
-- Generate reports
-- Batch process files
-
-**For complex workflows:** Use **[Plugins](api_reference#plugins)**:
-- Terminal Block Generator (example)
-- Custom automation plugins
-- Integration with other tools
-
----
-
-## Future CLI Enhancements
-
-### Planned for QET 2.0
-
-Potential improvements:
-- `--export` — Batch export to various formats
-- `--headless` — Run without GUI
-- `--batch` — Process multiple files
-- `--script` — Run automation scripts
-- `--convert` — Convert between formats
-- Better exit codes and logging
-
-See **[Development Roadmap](development_roadmap)** for details.
+> **Corrected September 2026.** This section previously claimed QET had no
+> headless export and no CLI PDF export, and pointed readers at Python
+> scripting and plugins that do not exist. Headless export has shipped for some
+> time — see the export flags above.
 
 ---
 

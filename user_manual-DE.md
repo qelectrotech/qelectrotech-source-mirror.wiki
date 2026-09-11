@@ -575,7 +575,14 @@ Siehe **[Elemente erstellen](elements_XML)** für detaillierte Anweisungen zu:
 
 ### Scripting und Automatisierung
 
-*Informationen zu Python-Scripting-Unterstützung (wenn vollständig dokumentiert)*
+QET hat **keine eingebettete Skriptsprache**. Automatisiert wird von außen:
+
+- die **Kommandozeile ohne Oberfläche** — `--export-pdf`, `--export-bom`,
+  `--export-wiring` und weitere, mit echten Rückgabewerten
+- **direktes Bearbeiten des XML** — `.qet` und `.elmt` sind gewöhnliches XML
+
+Siehe **[QElectroTech automatisieren](api_reference-DE)** und die
+**[Kommandozeilen-Referenz](cli_reference-DE)**.
 
 ---
 

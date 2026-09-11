@@ -1,168 +1,110 @@
-# Référence Interface de Ligne de Commande
+# Référence de la ligne de commande
 
-Guide complet des options et fonctionnalités de l'interface CLI de QElectroTech.
+Guide des options en ligne de commande de QElectroTech.
 
-## Options de Base
+> **Corrigé en septembre 2026.** Cette page décrivait auparavant une option
+> `--dpi` et des variables d'environnement `QET_PLUGIN_PATH` /
+> `QET_ELEMENT_PATH` qui n'existent pas, et plaçait les arguments dans un ordre
+> que l'analyseur ne comprend pas. Tout ce qui suit a été vérifié sur le code
+> source.
 
-### Affichage de l'Aide
+## Options générales
+
+Ces options prennent leur valeur avec un signe `=`.
+
+| Option | Effet |
+|---|---|
+| `--help` | Afficher l'aide sur les options |
+| `-v`, `--version` | Afficher la version |
+| `--license` | Afficher la licence |
+| `--lang-dir=DOSSIER` | Dossier contenant les fichiers de langue |
+
+Selon la façon dont le binaire a été compilé, ces redéfinitions de dossiers
+peuvent aussi être disponibles : `--common-elements-dir=DOSSIER`,
+`--common-tbt-dir=DOSSIER`, `--config-dir=DOSSIER`, `--data-dir=DOSSIER`.
+Lancez `--help` pour voir celles dont dispose votre version.
+
+## Ouvrir des fichiers
+
+Un fichier projet se donne comme simple argument positionnel. Il n'existe pas
+d'option `-o` ni `--open`.
 
 ```bash
-qelectrotech --help
-qelectrotech -h
+qelectrotech monprojet.qet
+qelectrotech projet1.qet projet2.qet
 ```
 
-Affiche toutes les options disponibles.
+QET n'autorise qu'une seule instance : lancer la commande alors que QET tourne
+déjà transmet les fichiers à la fenêtre existante.
 
-### Version
+## Export sans interface
+
+Passez l'un des indicateurs ci-dessous et QET ouvre le projet, fait le travail
+et se termine, sans jamais afficher de fenêtre.
+
+**Les arguments sont positionnels**, contrairement aux options générales. La
+forme est toujours :
 
 ```bash
-qelectrotech --version
-qelectrotech -v
+qelectrotech <indicateur> <projet.qet> <sortie>
 ```
 
-Affiche la version de QElectroTech.
+L'indicateur vient **avant** le projet. L'ordre inverse ne fonctionne pas.
 
-## Ouvrir des Fichiers
+| Indicateur | Sortie |
+|---|---|
+| `--export-pdf` | un PDF, tous les folios |
+| `--export-png` / `--export-svg` | un **dossier**, une image par folio |
+| `--export-bom` | CSV, nomenclature |
+| `--export-wiring` | CSV, liste de câblage de-à |
+| `--export-cables` | CSV, liste de câblage issue du XML du document |
+| `--export-wires` | CSV, numéros de conducteurs |
+| `--export-nets` | CSV, réseaux électriques |
+| `--export-links` | CSV, renvois de folio |
+| `--info` | JSON structurel (sur stdout si aucun chemin n'est donné) |
+| `--resave` | `.qet` réécrit |
+| `--set-titleblock` | `.qet` avec champs de cartouche renseignés |
+| `--check-elements` | valide des fichiers `.elmt` ou un dossier |
 
-### Ouvrir un Projet
+Plus `--show-terminals`, qui dessine les marqueurs de bornes dans les sorties
+PDF/PNG/SVG.
 
 ```bash
-qelectrotech myproject.qet
-qelectrotech /chemin/vers/project.qet
+qelectrotech --export-pdf monprojet.qet sortie.pdf
+qelectrotech --export-png monprojet.qet images/
+qelectrotech --export-bom monprojet.qet nomenclature.csv
+qelectrotech --check-elements mes_elements/
 ```
 
-Ouvre le fichier de projet spécifié.
+Il n'y a pas d'option de résolution : `--export-png` rend chaque folio à la
+taille de sa zone imprimable.
 
-### Ouvrir Plusieurs Projets
+### Codes de retour
 
-```bash
-qelectrotech project1.qet project2.qet project3.qet
-```
+`0` succès · `1` le travail a échoué · `2` erreur d'appel. Utilisables
+directement avec `set -e`.
 
-Ouvre plusieurs fichiers.
-
-## Export Headless
-
-### Exporter en PDF
+### Dans un script
 
 ```bash
-qelectrotech project.qet --export-pdf output.pdf
-```
-
-Exporte le projet en PDF.
-
-### Exporter en PNG
-
-```bash
-qelectrotech project.qet --export-png output.png --dpi 300
-```
-
-Exporte en PNG avec résolution spécifiée.
-
-### Exporter en SVG
-
-```bash
-qelectrotech project.qet --export-svg output.svg
-```
-
-Exporte en format vectoriel SVG.
-
-## Options de Contrôle
-
-### Mode Headless
-
-```bash
-qelectrotech --headless project.qet --export-pdf output.pdf
-```
-
-Exécute sans interface graphique.
-
-### Répertoire de Travail
-
-```bash
-qelectrotech --wd /chemin/vers/workdir project.qet
-```
-
-Définit le répertoire de travail.
-
-### Fichier de Log
-
-```bash
-qelectrotech --log-file output.log project.qet
-```
-
-Écrit les logs dans un fichier.
-
-## Automatisation et Scripting
-
-### Scripting Batch
-
-```bash
-# Convertir 100 fichiers
-for f in *.qet; do
-  qelectrotech "$f" --export-pdf "${f%.qet}.pdf"
+set -e
+for f in projets/*.qet; do
+    timeout 120 qelectrotech --export-pdf "$f" "pdf/$(basename "${f%.qet}").pdf"
 done
 ```
 
-### Résultats d'Export
+`QT_QPA_PLATFORM=offscreen` suffit ; Xvfb n'est pas nécessaire. Prévoyez
+toujours un délai d'expiration : un projet enregistré par une version
+antérieure peut faire apparaître une fenêtre modale.
 
-Les exports créent des fichiers dans le répertoire spécifié. Exemple :
+## Variables d'environnement
 
-```bash
-qelectrotech schematic.qet --export-pdf output/ --dpi 150
-```
+QET ne définit pas de variable d'environnement propre pour les greffons ou les
+éléments. Utilisez les options `--common-elements-dir=` et compagnie ci-dessus
+lorsque votre version les propose.
 
-Crée `output/schematic.pdf` avec résolution 150 DPI.
+## Pour aller plus loin
 
-## Variables d'Environnement
-
-```bash
-# Définir le répertoire des plugins
-export QET_PLUGIN_PATH=/chemin/vers/plugins
-
-# Définir le répertoire des éléments
-export QET_ELEMENT_PATH=/chemin/vers/elements
-
-# Lancer QET
-qelectrotech project.qet
-```
-
-## Exemples Courants
-
-### Conversion par Lot
-
-```bash
-#!/bin/bash
-for qet in *.qet; do
-  qelectrotech "$qet" --headless --export-pdf "${qet%.qet}.pdf"
-  echo "Converti: $qet"
-done
-```
-
-### Exporter avec Dossier
-
-```bash
-qelectrotech project.qet \
-  --headless \
-  --export-pdf ./exports/diagram.pdf \
-  --dpi 300
-```
-
-### Traitement Automatisé
-
-```bash
-# Traiter, exporter et archiver
-qelectrotech data/circuit.qet \
-  --headless \
-  --export-svg output/circuit.svg
-```
-
-## Ressources
-
-- **[Contribuer](contributing-FR)** — Guide de contribution
-- **[Référence API](api_reference-FR)** — Scripting et plugins Python
-- **[Forum](https://forum.qelectrotech.org/)** — Support communautaire
-
----
-
-**[🌐 Choisir la Langue](languages)** — English · Français · Deutsch
+- **[Automatiser QElectroTech](api_reference-FR)** — la ligne de commande en
+  détail, le format XML des fichiers, et ce qui n'existe pas
+- **[Construire depuis les sources](building-FR)**

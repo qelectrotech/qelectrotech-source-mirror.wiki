@@ -229,10 +229,15 @@ Beyond electrical diagrams, QET handles:
 
 ### Script & Automation
 
-- **Python scripting** — Automate repetitive tasks
-- **Batch operations** — Process multiple files
-- **Custom workflows** — Extend with plugins
+- **Headless command line** — Export PDF, images, BOM, wiring lists, nets and
+  cross-references without opening a window
+- **Batch operations** — Loop the CLI over many projects, with real exit codes
+- **Open XML formats** — `.qet` and `.elmt` are plain XML, so external tools can
+  read and write them
 - **Integration** — Combine with other tools
+
+QET has no embedded scripting language and no plugin system; see
+**[Automating QElectroTech](api_reference)**.
 
 ### Element Libraries
 

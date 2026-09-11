@@ -275,7 +275,7 @@ See **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues
 **A:** Try:
 1. **Reinstall:** Remove and reinstall QElectroTech
 2. **Check logs:** Look for error messages on startup
-3. **Disable plugins:** If crash on startup, plugins may be issue
+3. **Try a clean profile:** Start from a fresh configuration to rule out a bad setting
 4. **Clear cache:** Remove ~/.qelectrotech/ (Linux) or AppData (Windows)
 5. **Update Qt:** Ensure Qt libraries are current
 

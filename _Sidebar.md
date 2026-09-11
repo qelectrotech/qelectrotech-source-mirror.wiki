@@ -73,7 +73,7 @@
 
 **[Contributing Code](contributing)**
 
-**[API Reference](api_reference)** — Scripting & plugin development
+**[Automating QET](api_reference)** — CLI, XML formats, external tools
 
 **[CLI Reference](cli_reference)** — Command line usage and automation
 

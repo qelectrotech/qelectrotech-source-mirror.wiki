@@ -1,168 +1,109 @@
-# Befehlszeilen-Referenz
+# Kommandozeilen-Referenz
 
-Vollständiger Leitfaden der CLI-Optionen und -Funktionen von QElectroTech.
+Überblick über die Kommandozeilenoptionen von QElectroTech.
 
-## Grundoptionen
+> **Korrigiert im September 2026.** Diese Seite beschrieb zuvor eine Option
+> `--dpi` sowie Umgebungsvariablen `QET_PLUGIN_PATH` / `QET_ELEMENT_PATH`, die
+> es nicht gibt, und stellte die Argumente in eine Reihenfolge, die der Parser
+> nicht versteht. Alles Folgende wurde am Quellcode geprüft.
 
-### Hilfe Anzeigen
+## Allgemeine Optionen
 
-```bash
-qelectrotech --help
-qelectrotech -h
-```
+Diese Optionen nehmen ihren Wert mit einem `=`-Zeichen entgegen.
 
-Zeigt alle verfügbaren Optionen an.
+| Option | Wirkung |
+|---|---|
+| `--help` | Hilfe zu den Optionen anzeigen |
+| `-v`, `--version` | Version anzeigen |
+| `--license` | Lizenz anzeigen |
+| `--lang-dir=VERZ` | Verzeichnis mit den Sprachdateien |
 
-### Version
+Je nachdem, wie das Programm übersetzt wurde, stehen eventuell auch diese
+Verzeichnis-Überschreibungen zur Verfügung: `--common-elements-dir=VERZ`,
+`--common-tbt-dir=VERZ`, `--config-dir=VERZ`, `--data-dir=VERZ`. `--help` zeigt,
+welche Ihre Fassung hat.
 
-```bash
-qelectrotech --version
-qelectrotech -v
-```
+## Dateien öffnen
 
-Zeigt die QElectroTech-Version an.
-
-## Dateien Öffnen
-
-### Projekt Öffnen
+Eine Projektdatei wird als einfaches Positionsargument übergeben. Eine Option
+`-o` oder `--open` gibt es nicht.
 
 ```bash
 qelectrotech meinprojekt.qet
-qelectrotech /pfad/zum/project.qet
+qelectrotech projekt1.qet projekt2.qet
 ```
 
-Öffnet die angegebene Projektdatei.
+QET erlaubt nur eine Instanz: Ein Aufruf bei bereits laufendem QET reicht die
+Dateien an das vorhandene Fenster weiter.
 
-### Mehrere Projekte Öffnen
+## Export ohne Oberfläche
+
+Übergeben Sie eines der folgenden Flags, und QET öffnet das Projekt, erledigt
+die Arbeit und endet — ohne je ein Fenster zu zeigen.
+
+**Die Argumente sind positionsgebunden**, anders als bei den allgemeinen
+Optionen. Die Form lautet stets:
 
 ```bash
-qelectrotech projekt1.qet projekt2.qet projekt3.qet
+qelectrotech <flag> <projekt.qet> <ausgabe>
 ```
 
-Öffnet mehrere Dateien.
+Das Flag steht **vor** dem Projekt. Die umgekehrte Reihenfolge funktioniert
+nicht.
 
-## Headless Export
+| Flag | Ausgabe |
+|---|---|
+| `--export-pdf` | ein PDF, alle Folios |
+| `--export-png` / `--export-svg` | ein **Verzeichnis**, ein Bild je Folio |
+| `--export-bom` | CSV, Stückliste |
+| `--export-wiring` | CSV, Von-Nach-Verdrahtungsliste |
+| `--export-cables` | CSV, Verdrahtungsliste aus dem Dokument-XML |
+| `--export-wires` | CSV, Leiternummern |
+| `--export-nets` | CSV, elektrische Netze |
+| `--export-links` | CSV, Querverweise |
+| `--info` | strukturelles JSON (nach stdout, wenn kein Pfad angegeben ist) |
+| `--resave` | neu geschriebenes `.qet` |
+| `--set-titleblock` | `.qet` mit eingetragenen Schriftfeldern |
+| `--check-elements` | prüft `.elmt`-Dateien oder ein Verzeichnis |
 
-### In PDF Exportieren
+Dazu `--show-terminals`, das Klemmenmarken in PDF-/PNG-/SVG-Ausgaben zeichnet.
 
 ```bash
-qelectrotech projekt.qet --export-pdf ausgabe.pdf
+qelectrotech --export-pdf meinprojekt.qet ausgabe.pdf
+qelectrotech --export-png meinprojekt.qet bilder/
+qelectrotech --export-bom meinprojekt.qet stueckliste.csv
+qelectrotech --check-elements meine_elemente/
 ```
 
-Exportiert das Projekt als PDF.
+Eine Auflösungsoption gibt es nicht: `--export-png` zeichnet jedes Folio in der
+Größe seines druckbaren Bereichs.
 
-### In PNG Exportieren
+### Rückgabewerte
 
-```bash
-qelectrotech projekt.qet --export-png ausgabe.png --dpi 300
-```
+`0` Erfolg · `1` die Arbeit schlug fehl · `2` falsch aufgerufen. Direkt mit
+`set -e` verwendbar.
 
-Exportiert mit angegebener Auflösung in PNG.
-
-### In SVG Exportieren
+### Im Skript
 
 ```bash
-qelectrotech projekt.qet --export-svg ausgabe.svg
-```
-
-Exportiert in Vektorformat SVG.
-
-## Steueroptionen
-
-### Headless-Modus
-
-```bash
-qelectrotech --headless projekt.qet --export-pdf ausgabe.pdf
-```
-
-Führt ohne grafische Benutzeroberfläche aus.
-
-### Arbeitsverzeichnis
-
-```bash
-qelectrotech --wd /pfad/zum/workdir projekt.qet
-```
-
-Legt das Arbeitsverzeichnis fest.
-
-### Protokolldatei
-
-```bash
-qelectrotech --log-file ausgabe.log projekt.qet
-```
-
-Schreibt Logs in eine Datei.
-
-## Automatisierung und Scripting
-
-### Batch-Scripting
-
-```bash
-# Konvertieren Sie 100 Dateien
-for f in *.qet; do
-  qelectrotech "$f" --export-pdf "${f%.qet}.pdf"
+set -e
+for f in projekte/*.qet; do
+    timeout 120 qelectrotech --export-pdf "$f" "pdf/$(basename "${f%.qet}").pdf"
 done
 ```
 
-### Exportergebnisse
-
-Exporte erstellen Dateien im angegebenen Verzeichnis. Beispiel:
-
-```bash
-qelectrotech schematica.qet --export-pdf output/ --dpi 150
-```
-
-Erstellt `output/schematica.pdf` mit 150 DPI Auflösung.
+`QT_QPA_PLATFORM=offscreen` genügt; Xvfb wird nicht benötigt. Setzen Sie immer
+eine Zeitgrenze: Ein mit einer älteren Version gespeichertes Projekt kann einen
+modalen Dialog auslösen.
 
 ## Umgebungsvariablen
 
-```bash
-# Plugin-Verzeichnis festlegen
-export QET_PLUGIN_PATH=/pfad/zu/plugins
+QET definiert keine eigenen Umgebungsvariablen für Plugins oder Elemente.
+Verwenden Sie die Optionen `--common-elements-dir=` und Verwandte oben, sofern
+Ihre Fassung sie anbietet.
 
-# Element-Verzeichnis festlegen
-export QET_ELEMENT_PATH=/pfad/zu/elements
+## Weiterführend
 
-# QET starten
-qelectrotech projekt.qet
-```
-
-## Häufige Beispiele
-
-### Batch-Konvertierung
-
-```bash
-#!/bin/bash
-for qet in *.qet; do
-  qelectrotech "$qet" --headless --export-pdf "${qet%.qet}.pdf"
-  echo "Konvertiert: $qet"
-done
-```
-
-### Mit Ordner Exportieren
-
-```bash
-qelectrotech projekt.qet \
-  --headless \
-  --export-pdf ./exports/diagramm.pdf \
-  --dpi 300
-```
-
-### Automatisierte Verarbeitung
-
-```bash
-# Verarbeiten, exportieren und archivieren
-qelectrotech data/schaltung.qet \
-  --headless \
-  --export-svg output/schaltung.svg
-```
-
-## Ressourcen
-
-- **[Beitragen](contributing-DE)** — Beitragsanleitung
-- **[API-Referenz](api_reference-DE)** — Python-Scripting und Plugins
-- **[Forum](https://forum.qelectrotech.org/)** — Gemeinschafts-Support
-
----
-
-**[🌐 Sprache wählen](languages)** — English · Français · Deutsch
+- **[QElectroTech automatisieren](api_reference-DE)** — die Kommandozeile im
+  Detail, das XML-Format der Dateien, und was es nicht gibt
+- **[Aus Quellcode bauen](building-DE)**

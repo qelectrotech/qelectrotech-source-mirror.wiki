@@ -1,296 +1,290 @@
-# Référence API
+# Automatiser QElectroTech
 
-Étendez et automatisez QElectroTech grâce au scripting, aux plugins et à la manipulation XML.
+Comment piloter QET depuis d'autres programmes, et à quoi ressemblent les
+fichiers XML.
 
----
+> **Correction, septembre 2026.** Les versions précédentes de cette page
+> affirmaient que QElectroTech prend en charge les scripts Python et un système
+> de greffons, et indiquaient aux lecteurs d'installer des greffons dans
+> `~/.local/share/QElectroTech/plugins/` et équivalents. **Rien de tout cela
+> n'existe.** Il n'y a ni interpréteur embarqué, ni interface de greffon, ni
+> répertoire de greffons — QET ne lit jamais ces chemins. La page ci-dessous
+> décrit ce qui existe réellement, et ce n'est pas rien ; ce n'est simplement
+> pas cela.
 
-## Aperçu
+**Ce que QET offre réellement :**
 
-QElectroTech fournit plusieurs façons d'étendre les fonctionnalités et d'automatiser les workflows :
+| | |
+|---|---|
+| **Une ligne de commande sans interface** | 13 verbes qui ouvrent un projet et l'exportent, l'inspectent ou le réécrivent sans interface graphique. La véritable surface d'automatisation. |
+| **Des fichiers XML** | `.qet` et `.elmt` sont du XML ordinaire, lisible et modifiable par n'importe quel outil. |
+| **Un programme compagnon externe** | `qet_tb_generator`, lancé depuis une entrée de menu. |
+| **Le code source C++** | Pour qui construit QET lui-même, ou un fork. |
 
-1. **Scripting** — Scripts Python pour automatisation
-2. **Plugins** — Étendre avec des fonctionnalités personnalisées (Python, etc.)
-3. **Manipulation XML** — Édition directe de fichiers pour outils personnalisés
-4. **Doxygen API** — API C++ pour développeurs construisant des extensions
-
----
-
-## Commencer
-
-### Pour Qui Ce Guide
-
-- **Développeurs** voulant étendre QET
-- **Utilisateurs avancés** automatisant des workflows
-- **Constructeurs d'outils** créant des utilitaires personnalisés
-- **Chercheurs** traitant les fichiers QET programmatiquement
-
-### Prérequis
-
-- Connaissances de programmation de base (Python recommandé)
-- Compréhension des formats de fichier QET (XML)
-- Familiarité avec l'interface et la terminologie de QET
+**Ce qu'il n'offre pas :** des scripts embarqués dans quelque langage que ce
+soit, une API de greffons, un répertoire de modules chargeables, ou une
+interface d'automatisation vers une instance en cours d'exécution.
 
 ---
 
-## Scripting
+## 1. La ligne de commande
 
-### Scripting Python
-
-QElectroTech supporte le **scripting Python** pour les tâches d'automatisation.
-
-#### Cas d'Utilisation Disponibles
-
-- **Génération de blocs terminaux** — Créer automatiquement les bandes terminales
-- **Auto-numérotation** — Numéroter programmatiquement les éléments et conducteurs
-- **Opérations par lot** — Traiter plusieurs diagrammes
-- **Export de données** — Extraire les informations des projets
-- **Rapports personnalisés** — Générer une documentation spécialisée
-
-#### Générateur de Bloc Terminal (Exemple)
-
-Le **Générateur de Bloc Terminal** est un plugin Python contribué par la communauté qui automatise la création de bandes terminales.
-
-**Fonctionnalités :**
-- Générer des blocs terminaux à partir des listes de conducteurs
-- Personnaliser la numérotation des bornes
-- Exporter la documentation terminale
-
-**Communauté :**
-- 55 sujets, 895 messages au forum
-- Développement et support actif
-- Disponible sur GitHub
-
-**Débuter :**
-- Forum : https://qelectrotech.org/forum/viewforum.php?id=14
-- Exemple de plugin Python pour QET
-
-### Écrire Vos Propres Scripts
-
-#### Structure des Scripts
-
-Les scripts QET généralement :
-
-1. **Lisent** les fichiers projet/élément (XML)
-2. **Traitent** les données (logique Python)
-3. **Écrivent** vers un fichier ou génèrent une sortie
-
-#### Exemple de Workflow
-
-```python
-# Pseudo-code exemple
-import xml.etree.ElementTree as ET
-
-# Lire projet QET
-project = ET.parse('monprojet.qet')
-root = project.getroot()
-
-# Trouver tous les éléments
-for element in root.findall('.//element'):
-    # Traiter l'élément
-    ref = element.get('id')
-    print(f"Traitement l'élément : {ref}")
-
-# Écrire
-project.write('monprojet_modifie.qet')
-```
-
-#### Tâches Courantes
-
-**Lecture des Données d'Élément :**
-- Analyser les fichiers XML `.elmt`
-- Extraire les bornes, graphiques, propriétés
-- Accéder aux bibliothèques d'éléments
-
-**Modification des Projets :**
-- Ajouter/supprimer des éléments
-- Modifier les propriétés des conducteurs
-- Mettre à jour la numérotation
-
-**Génération de Rapports :**
-- Extraire les listes d'éléments
-- Générer la nomenclature
-- Créer des diagrammes de câblage
-
-### Bibliothèques Python Nécessaires
+C'est ce que la plupart des automatisations devraient utiliser. Un indicateur
+d'export reconnu est détecté avant le démarrage de l'interface : le processus
+s'exécute sans affichage, fait le travail et se termine — il n'ouvre pas de
+fenêtre et ne transmet rien à une instance déjà lancée.
 
 ```bash
-# Traitement XML (Python intégré)
-import xml.etree.ElementTree as ET
-
-# Pour les tâches avancées
-pip install lxml  # Meilleur support XML
+qelectrotech --export-pdf monprojet.qet sortie.pdf
 ```
 
-### Discussion du Forum
+**Les arguments sont positionnels, pas `--option=valeur`.** La forme est
+toujours `qelectrotech <indicateur> <projet.qet> <sortie>`, avec les deux
+exceptions signalées plus bas.
 
-**Forum des Scripts :** https://qelectrotech.org/forum/viewforum.php?id=14
+### Les verbes
 
-Les sujets incluent :
-- Scripts d'auto-numérotation
-- Générateurs de mise en page armoire
-- Outils d'extraction de données
-- Exemples de traitement par lot
+| Indicateur | Sortie | Remarques |
+|---|---|---|
+| `--export-pdf` | un PDF | tous les folios, une page chacun |
+| `--export-png` | un répertoire | un `NN_Titre.png` par folio |
+| `--export-svg` | un répertoire | un `NN_Titre.svg` par folio |
+| `--export-bom` | CSV | nomenclature, depuis la base de données du projet — la même source que l'export de l'interface |
+| `--export-wiring` | CSV | liste de câblage de-à, une ligne par conducteur |
+| `--export-cables` | CSV | la même liste logique, construite depuis le XML du document |
+| `--export-wires` | CSV | numéros de conducteurs |
+| `--export-nets` | CSV | réseaux électriques — bornes groupées en potentiels |
+| `--export-links` | CSV | renvois de folio, signalant maîtres et esclaves sans lien |
+| `--info` | JSON | relevé structurel : comptes d'éléments et de conducteurs par folio, bornes non connectées. Écrit sur **stdout** si aucun chemin n'est donné |
+| `--resave` | `.qet` | charge le projet et réécrit son XML |
+| `--set-titleblock` | `.qet` | renseigne des champs de cartouche, puis enregistre |
+| `--check-elements` | rapport | valide des fichiers `.elmt` — prend **un fichier ou un répertoire**, pas un projet |
+
+Deux commutateurs supplémentaires :
+
+- `--show-terminals` — dessine les marqueurs et noms de bornes dans les sorties
+  PDF/PNG/SVG. Désactivé par défaut, conformément au dialogue d'export de
+  l'interface. Utile pour repérer visuellement une broche non connectée.
+- `--set-titleblock` accepte des affectations `clé=valeur` après le chemin de
+  sortie : `date=today` ou une date ISO `AAAA-MM-JJ`, les clés standard de
+  cartouche, ou toute autre clé, enregistrée comme champ personnalisé. Une
+  affectation incorrecte échoue avant toute écriture.
+
+### Codes de retour
+
+`0` succès · `1` le travail a échoué (projet illisible, rien à exporter,
+fichier non inscriptible) · `2` erreur d'appel (argument manquant, affectation
+incorrecte). Cela rend l'outil directement utilisable dans une chaîne
+d'intégration continue.
+
+### Bon à savoir
+
+- **`--export-cables` et `--export-wiring` doivent concorder.** L'un est
+  construit depuis le XML du document, l'autre depuis la base de données du
+  projet. Lancer les deux et les comparer vérifie directement que la base
+  décrit toujours le projet — ce qui n'est autrement observable que via
+  l'interface.
+- **Prévoyez toujours un délai d'expiration dans vos scripts.** Un projet
+  enregistré par une version antérieure déclenche un avertissement au
+  chargement ; en mode ligne de commande les boîtes de dialogue sont répondues
+  automatiquement, mais une fenêtre modale imprévue reste la façon classique de
+  bloquer indéfiniment une exécution sans interface.
+- Les sauvegardes de récupération après plantage sont volontairement désactivées
+  en mode ligne de commande : leur écriture en arrière-plan entre en
+  concurrence avec la fin du processus.
+- `QT_QPA_PLATFORM=offscreen` suffit pour ces verbes. Xvfb n'est pas nécessaire.
+
+### Exemple : une chaîne de révision
+
+```bash
+set -e
+qelectrotech --set-titleblock in.qet estampille.qet indexrev=C date=today
+qelectrotech --export-pdf estampille.qet "release/rev-C.pdf"
+qelectrotech --export-bom estampille.qet "release/rev-C-bom.csv"
+```
+
+Voir aussi la **[Référence ligne de commande](cli_reference)**.
 
 ---
 
-## Plugins
+## 2. Lire et écrire les fichiers directement
 
-### Système de Plugins
+`.qet` et `.elmt` sont du XML. Tout ce qui sait analyser du XML peut les
+traiter — `xml.etree` de Python, `lxml`, `xmlstarlet`, XSLT, à votre
+convenance. C'est ce que les gens veulent dire lorsqu'ils parlent de « scripter
+QET » : le script est un programme à vous, qui lit et écrit les fichiers, et
+qui s'exécute à côté de QET, non à l'intérieur.
 
-QElectroTech supporte les **plugins** pour une intégration profonde.
-
-#### Plugins Disponibles
-
-**Générateur de Bloc Terminal**
-- Type : Plugin Python
-- Objectif : Automatiser la création de bandes terminales
-- Support communautaire : Oui
-- Forum : Forum du générateur de bloc terminal (55 sujets)
-
-#### Développement de Plugin
-
-**Créer un Plugin :**
-
-1. **Comprendre l'interface du plugin** — Comment QET appelle votre code
-2. **Écrire le code du plugin** — Python ou C++ en fonction de l'intégration
-3. **Empaqueter le plugin** — Placer dans le répertoire des plugins QET
-4. **Tester complètement** — Assurer la stabilité
-5. **Partager avec la communauté** — Contribuer au forum
-
-**Répertoires de Plugin :**
-
-**Linux :**
-```
-~/.local/share/QElectroTech/plugins/
-```
-
-**Windows :**
-```
-%APPDATA%\QElectroTech\plugins\
-```
-
-**macOS :**
-```
-~/Library/Application Support/QElectroTech/plugins/
-```
-
-#### Exemples de Plugin
-
-**Générateur de Bloc Terminal :**
-- Génère les bandes terminales programmatiquement
-- Traite les listes de conducteurs
-- Crée la nomenclature
-
-**Idées de Plugin Potentielles :**
-- Gestionnaires de bibliothèque d'éléments personnalisés
-- Générateurs de rapports
-- Traducteurs import/export
-- Vérificateurs de règles de conception
-- Outils de nomenclature
-
-### Discussions du Forum
-
-**Forum Code/Programmation :** https://qelectrotech.org/forum/viewforum.php?id=17 (91 sujets, 1.231 messages)
-
-**Forum Scripts :** https://qelectrotech.org/forum/viewforum.php?id=14 (33 sujets, 374 messages)
-
----
-
-## Manipulation XML
-
-### Format de Fichier Projet (.qet)
-
-Les projets QET sont stockés au format XML. Structure de base :
+### Un vrai squelette `.qet`
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<project>
-  <properties>
-    <author>Nom</author>
-    <date>2026-01-01</date>
-    <title>Mon Projet</title>
-  </properties>
-  <diagrams>
-    <diagram name="Schema 1">
-      <elements>
-        <element name="S1" type="..." x="10" y="20">
-          <!-- données d'élément -->
-        </element>
-      </elements>
-      <conductors>
-        <conductor num="1">
-          <!-- données de conducteur -->
-        </conductor>
-      </conductors>
+<project title="ArduinoLCD" version="0.80">
+    <properties>
+        <property show="1" name="saveddate">17/04/2021</property>
+    </properties>
+    <newdiagrams>
+        <border rows="8" cols="17" rowsize="80" colsize="60" .../>
+        <inset folio="%id/%total" author="" title="" .../>
+        <conductors type="multi" .../>
+        <report label="%f-%l%c"/>
+        <xrefs>
+            <xref type="coil" master_label="%f-%l%c" slave_label="(%f-%l%c)" .../>
+        </xrefs>
+    </newdiagrams>
+    <diagram title="LCD 4 DATA" order="1" folio="%id/%total" cols="11" rows="7" ...>
+        <elements>
+            <element x="390" y="570" z="10" orientation="0"
+                     type="embed://import/oznaczenia/tekst_08.elmt"
+                     uuid="{52d4b9e8-05c3-49a2-8455-a42ff651200a}"
+                     prefix="" freezeLabel="false">
+                ...
+            </element>
+        </elements>
+        <conductors> ... </conductors>
     </diagram>
-  </diagrams>
+    <collection> ... </collection>
 </project>
 ```
 
-### Format de Fichier Élément (.elmt)
+Les points qui font trébucher :
 
-Les éléments personnalisés utilisent le format XML :
+- **Il n'y a pas d'enveloppe `<diagrams>`.** Les `<diagram>` sont des enfants
+  directs de `<project>`, un par folio, ordonnés par leur attribut `order`.
+- **`<element>` n'a pas d'`id`.** Il est identifié par `uuid`, et son attribut
+  `type` est un *emplacement*, généralement `embed://…` pour un élément copié
+  dans la collection propre au projet.
+- **`<newdiagrams>` contient les valeurs par défaut des nouveaux folios**, pas
+  les folios eux-mêmes.
+- Les définitions d'éléments du projet vivent sous `<collection>` : un projet
+  est donc généralement autonome.
+
+Référence complète : **[Project XML](project_XML)**.
+
+### Un vrai squelette `.elmt`
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<definition version="0.100">
-  <uuid uuid="..."/>
-  <names>
-    <name lang="en">Mon Élément</name>
-    <name lang="fr">Mon Élément</name>
-  </names>
-  <informations>...</informations>
-  <description>Description de l'élément</description>
-  <kindInformations>
-    <kindInformation name="type">switch</kindInformation>
-  </kindInformations>
-  <graphic>
-    <!-- Éléments graphiques -->
-  </graphic>
-  <terminals>
-    <!-- Définitions de bornes -->
-  </terminals>
+<definition version="0.90" type="element" link_type="master"
+            width="200" height="70" hotspot_x="100" hotspot_y="35">
+    <uuid uuid="{2cbd2b72-1d04-f03d-758f-ce3a14dbb3c5}"/>
+    <names>
+        <name lang="en">UPS</name>
+        <name lang="fr">UPS</name>
+    </names>
+    <kindInformations>
+        <kindInformation name="type">coil</kindInformation>
+    </kindInformations>
+    <informations>Author: RDS for QelectroTech</informations>
+    <description>
+        <rect x="0" y="0" width="460" height="590" style="..."/>
+        <terminal uuid="{73279019-…}" name="" x="-90" y="10" orientation="w" type="Generic"/>
+    </description>
 </definition>
 ```
 
-### Édition de Fichiers
+Les points qui font trébucher :
 
-Vous pouvez directement modifier les fichiers XML :
+- `width`, `height`, `hotspot_x`, `hotspot_y` sont des **attributs obligatoires
+  de `<definition>`**, et largeur/hauteur doivent être des multiples de 10 —
+  sans quoi QET arrondit à la dizaine supérieure.
+- L'uuid est un **attribut** (`<uuid uuid="{…}"/>`), pas le texte de l'élément.
+- Les `<name>` sont par langue et exigent un attribut `lang`.
+- `link_type` est ce qui fait d'un élément un maître, un esclave ou un bornier —
+  voir **[Lier des éléments](element_linking)**.
 
-1. **Extraire** le fichier `.qet` (renommer en `.zip`)
-2. **Éditer** les fichiers XML à l'intérieur
-3. **Compresser** et renommer en `.qet`
-4. **Ouvrir** dans QET
+Référence complète : **[Elements XML](elements_XML)**.
 
-### Parsing XML en Python
+### Validez ce que vous produisez
 
-```python
-import xml.etree.ElementTree as ET
+Rien ne contrôle un fichier écrit à la main avant que QET ne l'ouvre, mais la
+ligne de commande vérifie les fichiers d'éléments pour vous :
 
-# Charger projet
-tree = ET.parse('myproject.qet')
-root = tree.getroot()
-
-# Parcourir les éléments
-for elem in root.findall('.//element'):
-    name = elem.get('name')
-    elem_type = elem.get('type')
-    print(f"Élément : {name}, Type : {elem_type}")
-
-# Sauvegarder les modifications
-tree.write('myproject_modified.qet', encoding='UTF-8')
+```bash
+qelectrotech --check-elements mes_elements/
 ```
 
+Chaque fichier est signalé OK, WARN (se charge mais suspect — par exemple zéro
+borne) ou FAIL (illisible, racine incorrecte, boîte englobante manquante), et
+le code de retour est non nul en cas d'échec. À mettre en intégration continue
+si vous générez des `.elmt`.
+
+### Règles empiriques
+
+- **Fermez le projet dans QET avant de réécrire son fichier.** QET détient son
+  propre modèle en mémoire et vous écrasera à l'enregistrement.
+- `--resave` est un normaliseur bon marché : chargez, réécrivez, puis comparez,
+  pour voir ce que QET réécrit silencieusement avant de fonder un outil sur une
+  hypothèse de balisage.
+- L'identité des éléments et des conducteurs passe par l'UUID. Copier un nœud
+  d'élément sans lui donner un nouvel uuid produit deux éléments que QET
+  considère comme un seul.
+
 ---
 
-## Ressources Supplémentaires
+## 3. `qet_tb_generator` — ce que « greffon » veut dire dans QET
 
-- **[Construire QET](building-FR)** — Compiler à partir de la source
-- **[Contribuer à QET](contributing-FR)** — Guide de contribution de code
-- **[API Doxygen](https://download.qelectrotech.org/qet/doxygen/html/)** — Référence API C++
-- **[Forum Scripts](https://qelectrotech.org/forum/viewforum.php?id=14)** — Discuter et partager
-- **[Forum Code](https://qelectrotech.org/forum/viewforum.php?id=17)** — Questions de développement
+Il existe une entrée de menu, *Lancer le plugin de création de borniers*, et un
+programme derrière elle. `qet_tb_generator` est un **programme tiers distinct**,
+distribué sur PyPI, qui lit et écrit des fichiers `.qet` depuis l'extérieur
+pour construire des borniers.
+
+```bash
+python -m pip install --upgrade qet_tb_generator
+```
+
+QET le lance en parcourant une liste fixe d'emplacements — `QETApp::dataDir() +
+"/binary/"`, le répertoire courant, `~/.qet/`, puis ce que résout le `PATH` — et
+en le démarrant comme un processus fils ordinaire. C'est là toute
+l'intégration : pas de mémoire partagée, pas d'API, pas de rappels. Si
+l'exécutable ne se trouve sur aucun de ces chemins, l'entrée de menu ne peut
+pas le trouver.
+
+Le support communautaire se trouve sur le forum :
+[Scripts](https://qelectrotech.org/forum/viewforum.php?id=14) ·
+[Code/Programmation](https://qelectrotech.org/forum/viewforum.php?id=17)
+
+**Écrire « un greffon » revient donc à écrire un programme autonome** qui
+manipule les fichiers, exactement comme au §2. Il n'y a aucune interface à
+implémenter ni aucun répertoire où s'installer.
 
 ---
 
-**[🌐 Choisir la Langue](languages)** — English · Français · Deutsch
+## 4. Le code source C++
+
+Pour modifier QET lui-même, ou construire un fork :
+
+- **Documentation Doxygen de l'API :**
+  https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html
+- **Sources :** https://github.com/qelectrotech/qelectrotech-source-mirror
+- **[Construire depuis les sources](building)** · **[Contribuer](contributing)**
+
+Repères, tous dans `sources/` :
+
+| Classe | Fichier | Rôle |
+|---|---|---|
+| `QETProject` | `qetproject.cpp` | un projet : folios, collection, chargement et enregistrement |
+| `Diagram` | `diagram.cpp` | un folio (une `QGraphicsScene`) |
+| `Element` | `qetgraphicsitem/element.cpp` | un symbole placé |
+| `Conductor` | `qetgraphicsitem/conductor.cpp` | un conducteur |
+| `Terminal` | `qetgraphicsitem/terminal.cpp` | un point de connexion |
+| `projectDataBase` | `dataBase/projectdatabase.cpp` | le cache de requêtes — voir **[La base de données du projet](project_database)** |
+
+Attention à l'écart de vocabulaire : l'interface dit *fil*, *page* et *symbole* ;
+le code dit *conductor*, *diagram* et *element*. Chercher le mot de l'interface
+est la façon habituelle de conclure à tort qu'une chose n'est pas implémentée.
+
+---
+
+## 5. Ce qui n'existe pas
+
+Dit clairement, puisque cette page affirmait le contraire :
+
+| Affirmation | Réalité |
+|---|---|
+| Scripts Python embarqués | Aucun interpréteur n'est lié ni chargé. Toute mention de Python dans le code est le lanceur de `qet_tb_generator`. |
+| Un système / une interface de greffons | Aucun `QPluginLoader`, aucune ABI de greffon, rien qui charge du code externe. |
+| `~/.local/share/QElectroTech/plugins/` et équivalents | QET ne lit jamais ces chemins. Les créer ne fait rien. |
+| Une API d'automatisation vers une instance en cours | Aucune. SingleApplication transmet des *arguments de fichiers* à une instance lancée, c'est tout. |
+
+Savoir si QET doit se doter d'une interface de script est une question ouverte —
+voir les pages [Vision](vision) et [Feuille de route](development_roadmap). Si
+cela arrive, cette page le dira quand ce sera réel, et pas avant.

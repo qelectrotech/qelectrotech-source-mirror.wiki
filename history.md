@@ -117,7 +117,7 @@ QElectroTech now serves:
 - User-contributed elements and libraries
 - Shared projects and tutorials
 - DXF import capabilities
-- Python scripting and plugin development
+- External tooling built on the open XML formats (e.g. `qet_tb_generator`)
 
 ---
 
@@ -153,7 +153,7 @@ From basic diagram drawing to:
 - Element libraries (8,000+ symbols)
 - DXF import/export
 - Terminal strip management
-- Python scripting support
+- A headless command line for export and batch work
 - Custom element creation
 - Multi-diagram projects
 
