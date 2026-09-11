@@ -475,12 +475,14 @@ manual scale setting — a folio is fit to the page automatically.
 print feature.** They print or export as part of the folio like any other
 item — there's no toggle to include or exclude them specifically (unlike
 terminal markers, which do have one — see
-**[Preferences reference](preferences)** §3), and QET has no built-in
-generator for a sheet of physical wire-marker/ferrule labels. If you need
-that, the wiring list itself is exportable as data — see
-**[Linking wires across pages](folio_links)** and
-**[Automating QElectroTech](api_reference)** (`--export-wiring`) — and can
-feed a label-printer's own mail-merge or template tool.
+**[Preferences reference](preferences)** §3).
+
+**QET has no built-in physical wire-marker/ferrule label printer.** For
+that, export the wiring list as CSV (*Project* menu, or `--export-wiring`)
+and feed it into a label printer's own software — see
+**[Automating QElectroTech](api_reference)**, which covers the real-world
+workflow (Brady, WAGO, Phoenix Contact) and a known limitation with
+duplicate rows on large jobs.
 
 ### Exporting Diagrams
 

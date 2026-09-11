@@ -486,14 +486,15 @@ Maßstabseinstellung — ein Folio wird automatisch an die Seite angepasst.
 eigene Druckfunktion.** Sie werden wie jedes andere Element mit dem Folio
 gedruckt oder exportiert — es gibt keinen eigenen Schalter, um sie ein-
 oder auszublenden (anders als bei Klemmenmarkierungen, die einen solchen
-haben — siehe **[Einstellungsreferenz](preferences-DE)** §3), und QET hat
-keinen eingebauten Generator für einen Bogen physischer
-Drahtmarkierungs-/Aderendhülsen-Etiketten. Wer das braucht: Die
-Verdrahtungsliste selbst lässt sich als Daten exportieren — siehe
-**[Drähte über Seiten hinweg verknüpfen](folio_links-DE)** und
-**[QElectroTech automatisieren](api_reference-DE)** (`--export-wiring`) —
-und kann den Seriendruck oder das Vorlagen-Werkzeug eines
-Etikettendruckers speisen.
+haben — siehe **[Einstellungsreferenz](preferences-DE)** §3).
+
+**QET hat keinen eingebauten Drucker für physische
+Drahtmarkierungs-/Aderendhülsen-Etiketten.** Dafür exportieren Sie die
+Verdrahtungsliste als CSV (Menü *Projekt*, oder `--export-wiring`) und
+speisen sie in die eigene Software eines Etikettendruckers ein — siehe
+**[QElectroTech automatisieren](api_reference-DE)**, das den real
+genutzten Arbeitsablauf (Brady, WAGO, Phoenix Contact) und eine bekannte
+Einschränkung mit doppelten Zeilen bei größeren Aufträgen behandelt.
 
 ### Diagramme exportieren
 

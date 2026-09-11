@@ -50,9 +50,9 @@ exceptions signalées plus bas.
 | `--export-png` | un répertoire | un `NN_Titre.png` par folio |
 | `--export-svg` | un répertoire | un `NN_Titre.svg` par folio |
 | `--export-bom` | CSV | nomenclature, depuis la base de données du projet — la même source que l'export de l'interface |
-| `--export-wiring` | CSV | liste de câblage de-à, une ligne par conducteur |
+| `--export-wiring` | CSV | liste de câblage de-à, une ligne par conducteur — équivaut au menu *Projet → Liste de câblage (base de données)* / *Exporter le plan de câblage* |
 | `--export-cables` | CSV | la même liste logique, construite depuis le XML du document |
-| `--export-wires` | CSV | numéros de conducteurs |
+| `--export-wires` | CSV | numéros de conducteurs — équivaut au menu *Projet → Exporter la liste des noms de conducteurs* |
 | `--export-nets` | CSV | réseaux électriques — bornes groupées en potentiels |
 | `--export-links` | CSV | renvois de folio, signalant maîtres et esclaves sans lien |
 | `--info` | JSON | relevé structurel : comptes d'éléments et de conducteurs par folio, bornes non connectées. Écrit sur **stdout** si aucun chemin n'est donné |
@@ -93,6 +93,21 @@ d'intégration continue.
   en mode ligne de commande : leur écriture en arrière-plan entre en
   concurrence avec la fin du processus.
 - `QT_QPA_PLATFORM=offscreen` suffit pour ces verbes. Xvfb n'est pas nécessaire.
+- **C'est aussi la vraie réponse de QET à « imprimer des étiquettes de
+  fils ».** QET n'a pas d'imprimante intégrée de repères de fils/manchons
+  (voir la section Impression des diagrammes du manuel utilisateur pour ce
+  que l'impression couvre réellement). Le flux documenté sur le forum
+  consiste à exporter ce CSV et à l'introduire dans le logiciel propre
+  d'une imprimante d'étiquettes — Brady, WAGO Smart-Printer et les outils
+  Phoenix Contact acceptent tous le CSV directement. Une limite connue,
+  signalée par un tableautier sur le forum : l'export sort une ligne par
+  conducteur sans consolidation de quantité, donc N étiquettes identiques
+  sortent comme N lignes dupliquées plutôt qu'une ligne avec une colonne
+  quantité — prévoyez de dédoublonner dans un tableur avant d'imprimer un
+  grand lot. Les imprimantes de type Cembre nécessitant un fichier `.FNR`
+  ou une colonne de code support ne sont pas produites par cet export du
+  tout ; cette correspondance doit être construite à la main depuis le
+  CSV.
 
 ### Exemple : une chaîne de révision
 

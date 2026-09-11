@@ -49,9 +49,9 @@ Ausnahmen.
 | `--export-png` | ein Verzeichnis | je ein `NN_Titel.png` pro Folio |
 | `--export-svg` | ein Verzeichnis | je ein `NN_Titel.svg` pro Folio |
 | `--export-bom` | CSV | Stückliste, aus der Projektdatenbank — dieselbe Quelle wie der GUI-Export |
-| `--export-wiring` | CSV | Von-Nach-Verdrahtungsliste, eine Zeile je Leiter |
+| `--export-wiring` | CSV | Von-Nach-Verdrahtungsliste, eine Zeile je Leiter — entspricht dem Menü *Projekt → Verdrahtungsliste (Datenbank)* / *Verdrahtungsplan exportieren* |
 | `--export-cables` | CSV | dieselbe logische Liste, aber aus dem Dokument-XML gebildet |
-| `--export-wires` | CSV | Leiternummern |
+| `--export-wires` | CSV | Leiternummern — entspricht dem Menü *Projekt → Liste der Leiternamen exportieren* |
 | `--export-nets` | CSV | elektrische Netze — zu Potentialen gruppierte Klemmen |
 | `--export-links` | CSV | Querverweise, mit Kennzeichnung unverknüpfter Master und Slaves |
 | `--info` | JSON | struktureller Abzug: Element- und Leiterzahlen je Folio, unverbundene Klemmen. Schreibt nach **stdout**, wenn kein Pfad angegeben ist |
@@ -91,6 +91,21 @@ CI-Kette verwenden.
 - Absturzsicherungen sind im Kommandozeilenmodus bewusst abgeschaltet: Ihr
   Schreibvorgang im Hintergrund konkurriert mit dem Prozessende.
 - `QT_QPA_PLATFORM=offscreen` genügt für diese Verben. Xvfb wird nicht benötigt.
+- **Das ist auch QETs echte Antwort auf „Drahtbeschriftungen drucken".**
+  QET hat keinen eingebauten Drucker für Drahtmarkierungen/Aderendhülsen
+  (siehe den Abschnitt Diagramme drucken im Benutzerhandbuch für das, was
+  Drucken tatsächlich abdeckt). Der im Forum dokumentierte Arbeitsablauf
+  besteht darin, dieses CSV zu exportieren und in die eigene Software eines
+  Etikettendruckers einzuspeisen — Brady, WAGO Smart-Printer und die
+  Phoenix-Contact-Werkzeuge nehmen allesamt CSV direkt entgegen. Eine
+  bekannte Einschränkung, von einem Schaltschrankbauer im Forum gemeldet:
+  Der Export liefert eine Zeile je Leiter ohne Mengenzusammenfassung, N
+  identische Etiketten erscheinen also als N doppelte Zeilen statt einer
+  Zeile mit Mengenspalte — vor dem Druck einer größeren Charge in einer
+  Tabellenkalkulation entdoppeln. Cembre-artige Drucker, die eine
+  `.FNR`-Datei oder eine Support-Code-Spalte brauchen, werden von diesem
+  Export gar nicht erst erzeugt; diese Zuordnung muss von Hand aus dem CSV
+  gebaut werden.
 
 ### Beispiel: eine Revisionskette
 

@@ -488,13 +488,15 @@ pas une fonction d'impression séparée.** Elles s'impriment ou s'exportent
 avec le folio comme tout autre élément — il n'y a pas de bascule pour les
 inclure ou les exclure spécifiquement (contrairement aux marqueurs de
 bornes, qui en ont une — voir
-**[Référence des préférences](preferences-FR)** §3), et QET n'a aucun
-générateur intégré de planche d'étiquettes physiques de repérage de fil.
-Si vous en avez besoin, la liste de câblage elle-même s'exporte comme
-donnée — voir **[Lier des fils d'une page à l'autre](folio_links-FR)** et
-**[Automatiser QElectroTech](api_reference-FR)** (`--export-wiring`) — et
-peut alimenter le publipostage ou l'outil de modèles de votre imprimante
-d'étiquettes.
+**[Référence des préférences](preferences-FR)** §3).
+
+**QET n'a aucune imprimante intégrée d'étiquettes physiques de repérage de
+fil/manchon.** Pour cela, exportez la liste de câblage en CSV (menu
+*Projet*, ou `--export-wiring`) et introduisez-la dans le logiciel propre
+d'une imprimante d'étiquettes — voir
+**[Automatiser QElectroTech](api_reference-FR)**, qui couvre le flux réel
+utilisé (Brady, WAGO, Phoenix Contact) et une limite connue avec des lignes
+dupliquées sur de gros lots.
 
 ### Exporter les Diagrammes
 

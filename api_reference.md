@@ -47,9 +47,9 @@ qelectrotech --export-pdf myproject.qet out.pdf
 | `--export-png` | a directory | one `NN_Title.png` per folio |
 | `--export-svg` | a directory | one `NN_Title.svg` per folio |
 | `--export-bom` | CSV | bill of materials, from the project database — same source as the GUI export |
-| `--export-wiring` | CSV | from-to wiring list, one row per conductor |
+| `--export-wiring` | CSV | from-to wiring list, one row per conductor — same as menu *Project → Wiring list (database)* / *Export the wiring plan* |
 | `--export-cables` | CSV | the same logical list, built from the document XML instead |
-| `--export-wires` | CSV | conductor numbers |
+| `--export-wires` | CSV | conductor numbers — same as menu *Project → Export the list of conductor names* |
 | `--export-nets` | CSV | electrical nets — terminals grouped into potentials |
 | `--export-links` | CSV | cross-references, flagging masters and slaves with no link |
 | `--info` | JSON | structural dump: per-folio element and conductor counts, unconnected terminals. Writes to **stdout** if no output path is given |
@@ -86,6 +86,18 @@ That makes it safe to use in a CI pipeline directly.
 - Crash-recovery backups are disabled in CLI mode on purpose — the background
   backup write races process exit.
 - `QT_QPA_PLATFORM=offscreen` is enough for these verbs. No Xvfb is required.
+- **This is also QET's real answer to "print wire labels."** There is no
+  built-in wire-marker/ferrule label printer in QET (see the User Manual's
+  Printing Diagrams section for what printing *does* cover). The documented forum workflow is to export this CSV
+  and feed it into a label printer's own software — Brady, WAGO
+  Smart-Printer and Phoenix Contact's tools all accept CSV directly. A
+  known limitation, reported by a panel builder on the forum: the export
+  is one row per conductor with no quantity consolidation, so N identical
+  labels come out as N duplicate rows rather than one row with a quantity
+  column — expect to de-duplicate in a spreadsheet before printing a large
+  batch. Cembre-style printers that need a `.FNR` file or support-code
+  column aren't produced by this export at all; that mapping has to be
+  built by hand from the CSV.
 
 ### Example: a revision pipeline
 
