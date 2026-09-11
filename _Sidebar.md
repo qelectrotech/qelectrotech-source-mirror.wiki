@@ -1,10 +1,11 @@
-## Getting Started
+<details open>
+<summary><b>Getting Started</b></summary>
 
 **[Home](Home)**
 
-**[🌐 Languages / Langues / Sprachen](languages)** — English · Français · Deutsch
+**[🌐 Languages](languages)** — English · Français · Deutsch
 
-**[Downloads](downloads)** — Download & install for Windows, macOS, Linux
+**[Downloads](downloads)**
 
 **[Quick Start Guide](quick_start_guide)**
 
@@ -14,23 +15,33 @@
 
 **[Tips & Tricks](tips_and_tricks)**
 
-## Reference
+</details>
+
+<details open>
+<summary><b>Guides</b></summary>
 
 **[Linking elements](element_linking)** — master, slave, terminal
 
 **[Linking wires across pages](folio_links)** — folio reports
 
-**[The project database](project_database)** — the in-memory SQLite cache
-
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences
-
-**[Terminal strips](terminal_strips)** — strips, levels, bridges
 
 **[Auto-numbering](autonumbering)** — schemes, sequences, freezing
 
+**[Terminal strips](terminal_strips)** — strips, levels, bridges
+
 **[Title block templates](title_blocks)** — the .titleblock format
 
-**[Elements XML](elements_XML)**
+**[The project database](project_database)** — the in-memory SQLite cache
+
+</details>
+
+<details>
+<summary><b>File formats</b></summary>
+
+<details>
+<summary><a href="elements_XML">Elements XML</a></summary>
+
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)
  * [names](elements_child_names)
@@ -48,7 +59,11 @@
  * [kindInformations](elements_child_kindInformations)
  * [elementInformations](elements_child_elementInformations)
 
-**[Project XML](project_XML)**
+</details>
+
+<details>
+<summary><a href="project_XML">Project XML</a></summary>
+
  * [properties](project_child_properties)
    * [property](project_properties_child_property)
  * [newdiagrams](project_child_newdiagrams)
@@ -77,7 +92,12 @@
  * [collection](project_child_collection)
    * [category](project_collection_child_category)
 
-## Development
+</details>
+
+</details>
+
+<details open>
+<summary><b>Development</b></summary>
 
 **[Building from Source](building)**
 
@@ -85,14 +105,18 @@
 
 **[Automating QET](api_reference)** — CLI, XML formats, external tools
 
-**[CLI Reference](cli_reference)** — Command line usage and automation
+**[CLI Reference](cli_reference)** — command line usage
 
 **[Development Roadmap](development_roadmap)**
+
 **[Vision](vision)** — _proposal, under discussion_
 
 **[Developer Tools](tools)**
 
-## About
+</details>
+
+<details>
+<summary><b>About</b></summary>
 
 **[Features](features)**
 
@@ -102,6 +126,6 @@
 
 **[License](license)**
 
-## Help Us
-
 **[Contributing to this Wiki](contributor_to_wiki_guidelines)**
+
+</details>
