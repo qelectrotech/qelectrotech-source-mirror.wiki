@@ -67,6 +67,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Importing EPLAN parts (.edz) | ✅ | ✅ | ✅ |
 | DXF import & export | ✅ | ✅ | ✅ |
 | Using the element editor | ✅ | ✅ | ✅ |
+| Preferences reference | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

@@ -24,6 +24,8 @@
 
 **[Using the element editor](element_editor)** — drawing tools, saving, checks
 
+**[Preferences reference](preferences)** — what each settings page does
+
 **[Linking wires across pages](folio_links)** — folio reports
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences

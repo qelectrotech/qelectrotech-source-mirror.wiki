@@ -107,28 +107,24 @@ Guide de référence complet pour utiliser QElectroTech afin de créer des sché
 
 ### Créer un Nouveau Projet
 
-1. **Fichier → Nouveau Projet**
-2. **Paramètres du Projet :**
-   - **Taille de Page :** Choisissez A4, A3, Lettre, Légal ou Personnalisé
-   - **Orientation :** Portrait ou Paysage
-   - **Paramètres de Marge** (si nécessaire)
-3. Cliquez sur **OK**
-4. Votre projet vierge est prêt
+**Fichier → Nouveau projet** crée un projet vierge immédiatement — il n'y a
+ni assistant ni dialogue de réglages à cette étape. Le nouveau projet
+démarre avec un folio vide, en reprenant les valeurs par défaut de bordure,
+de conducteur et de cartouche héritées (voir
+**[Propriétés du projet](project_XML)** pour changer ensuite la taille de
+page, les marges et les autres réglages par défaut).
 
 ### Comprendre les Folios
 
-Un **folio** est une seule page/un seul diagramme dans votre projet.
+Un **folio** est une seule page/un seul diagramme dans votre projet. QET n'a
+pas de « type de folio » à choisir à la création : un folio est un folio,
+et ce qu'il finit par montrer (unifilaire, multifilaire, logique de
+commande…) tient uniquement à ce que vous y dessinez.
 
-**Types de Folios :**
-
-- **Diagramme unifilaire** — Représentation simplifiée (plus courant)
-- **Diagramme multifilaire** — Détails de connexion détaillés
-- **Diagramme de Contrôle** — Circuits logiques et de contrôle
-
-Pour créer un nouveau folio :
-- Clic droit dans le Panneau Projet → **Nouveau Folio**
-- Choisissez le type de folio
-- Définissez le titre et les propriétés
+Pour créer un nouveau folio, clic droit dans le Panneau Projet →
+**Ajouter un folio**. Il est ajouté immédiatement, avec les réglages par
+défaut de bordure, de conducteur et de cartouche du projet — là encore,
+sans dialogue ni choix de type.
 
 ### Organiser Votre Projet
 
@@ -136,9 +132,9 @@ Pour créer un nouveau folio :
 - **Réorganiser les folios :** Faites glisser et déposez dans le Panneau Projet
 - **Supprimer les folios :** Clic droit → **Supprimer** (confirmer)
 - **Propriétés du folio :** Clic droit → **Propriétés**
-  - Informations sur les blocs de titre
-  - Paramètres d'échelle et d'impression
-  - Auteur et date
+  - Informations de cartouche — voir
+    **[Modèles de cartouche](title_blocks-FR)**
+  - Auteur, date et autres champs de cartouche
 
 ### Ouvrir et Enregistrer les Projets
 
@@ -150,7 +146,10 @@ Pour créer un nouveau folio :
 **Enregistrement :**
 - **Fichier → Enregistrer** — Enregistrer le projet actuel (Ctrl+S)
 - **Fichier → Enregistrer Sous** — Enregistrer avec un nouveau nom
-- **Auto-sauvegarde** — Configurer dans Préférences
+- QET écrit périodiquement une **sauvegarde de secours** en arrière-plan
+  (pas une « sauvegarde automatique » réglable — il n'y a aucun paramètre
+  pour son intervalle). Si QET se ferme de façon inattendue, il propose de
+  restaurer cette sauvegarde à la prochaine ouverture du projet.
 
 **Format de Fichier :**
 - Les projets QElectroTech sont enregistrés en tant que fichiers `.qet`
@@ -173,11 +172,11 @@ Pour créer un nouveau folio :
 2. Catégories organisées par type électrique (interrupteurs, relais, etc.)
 3. Sous-catégories pour les familles de composants spécifiques
 
-**Catégories Courantes :**
-- 01_Misc — Symboles divers
-- 03_Control — Dispositifs de contrôle et logique
-- 04_Energy — Génération et distribution d'énergie
-- 10_Electrical — Composants électriques standard
+Les catégories de premier niveau de la collection livrée portent des noms
+inspirés de la numérotation IEC — `10_allpole`, `20_logic`, `30_hydraulic`,
+`50_pneumatic`, `60_energy` — chacune avec plusieurs niveaux de
+sous-catégories. Il n'y a pas de courte liste fixe à retenir : parcourez
+l'arborescence ou utilisez la recherche.
 
 ### Placer les Éléments
 
@@ -191,10 +190,9 @@ Pour créer un nouveau folio :
 - Ne relâchez pas dans le Panneau Éléments, cliquez simplement plusieurs fois sur le canevas
 - Pratique pour ajouter de nombreux éléments identiques
 
-**Rotation Intelligente :**
-- Placer l'élément à un angle approximatif
-- Clic droit → **Rotation 90°** pour ajuster
-- Ou sélectionnez l'élément et appuyez sur **R**
+**Faire pivoter après placement :**
+- Sélectionnez l'élément et appuyez sur **Espace** pour pivoter de 90° à
+  chaque fois
 
 ### Sélectionner les Éléments
 
@@ -238,27 +236,17 @@ Pour créer un nouveau folio :
 2. **Édition → Dupliquer**
 3. La nouvelle copie apparaît à proximité
 
-### Rotation et Retournement
+### Rotation
 
-**Rotation :**
-- Sélectionnez l'élément
-- Clic droit → **Rotation 90°**
-- Ou appuyez sur **R** et cliquez pour tourner
+Sélectionnez le ou les éléments et appuyez sur **Espace** pour pivoter de
+90°, ou clic droit → **Pivoter**. **Maj+Espace** fait pivoter une sélection
+groupée en bloc plutôt qu'élément par élément ; **Ctrl+Espace** ne fait
+pivoter que les étiquettes/textes, pas le graphisme.
 
-**Retournement :**
-- Clic droit → **Retournement Horizontal** ou **Retournement Vertical**
-- Ou utilisez les raccourcis **H** ou **V**
-
-### Grouper et Verrouiller
-
-**Verrouiller Position :**
-- Sélectionnez l'élément
-- Clic droit → **Verrouiller la position** (empêche les mouvements accidentels)
-- Déverrouillez de la même manière pour permettre le mouvement
-
-**Verrouiller l'Apparence :**
-- Verrouiller le texte, le style ou les connexions
-- Clic droit → **Propriétés** pour les options de verrouillage
+Il n'existe pas d'action de retournement/miroir pour les éléments placés sur
+un folio — retourner un symbole se fait une fois pour toutes, dans
+l'**[éditeur d'élément](element_editor-FR)**, en redessinant ou en
+retournant le symbole lui-même.
 
 ### Supprimer les Éléments
 
@@ -310,13 +298,9 @@ Un **conducteur** est une connexion électrique entre les éléments (les fils/l
 - Sélectionnez le fil
 - Appuyez sur **Supprimer**
 
-**Diviser le Fil :**
-- Cliquez sur le fil avec l'outil Fil pour ajouter un point de connexion
-- Placez l'élément sur le fil pour le diviser automatiquement
-
-**Rejoindre les Fils :**
-- Les fils se rejoignant à la borne se connectent automatiquement
-- Aucune jonction manuelle nécessaire
+**Les fils ne se connectent qu'aux bornes** — deux fils qui se croisent sur
+le canevas ne se rejoignent pas, sauf s'ils se rencontrent réellement à une
+borne.
 
 ### Propriétés du Fil
 
@@ -380,16 +364,14 @@ Pour ajouter une étiquette d'élément :
 
 ### Champs de Texte Dynamiques
 
-Utilisez des variables qui se remplissent automatiquement :
-
-- **%id** — ID d'élément/numéro de référence
-- **%label** — Étiquette d'élément
-- **%comment** — Texte de commentaire
-- **%author** — Auteur du projet
-- **%date** — Date actuelle
-- **%filename** — Nom du fichier projet
-
-Exemple : Ajoutez le texte "%date" et il affiche automatiquement la date d'aujourd'hui.
+Un champ de texte dynamique peut afficher une valeur vivante plutôt qu'un
+texte fixe — l'étiquette d'un élément, un numéro de folio, une référence
+fabricant, et bien plus. C'est tout un langage de variables à part entière,
+et les variables valides diffèrent selon l'endroit (une étiquette d'élément
+n'a pas le même jeu qu'un champ de folio). Voir
+**[Variables et formules](variables-FR)** pour la référence complète — mieux
+vaut la consulter avant de deviner un nom de variable, car une variable non
+reconnue reste silencieusement affichée comme texte littéral, sans erreur.
 
 ### Formatage du Texte
 
@@ -435,7 +417,8 @@ Exemple : Ajoutez le texte "%date" et il affiche automatiquement la date d'aujou
 
 **Paramètres de la Grille :**
 - **Affichage → Accrochage à la Grille** — Basculer l'accrochage on/off
-- **Préférences → Grille** — Ajuster la taille de la grille
+- La taille de grille par défaut se règle dans la page de préférences
+  **Général** — voir **[Référence des préférences](preferences-FR)**
 - Grille plus petite = positionnement plus fin ; plus grande = placement plus rapide
 
 **Conseils d'Alignement :**
@@ -474,18 +457,13 @@ Exemple : Ajoutez le texte "%date" et il affiche automatiquement la date d'aujou
 
 ### Générer des Rapports
 
-Les rapports créent automatiquement une documentation à partir de votre schéma :
-
-**Rapports Disponibles :**
-1. **Nomenclature** — Liste de tous les éléments avec des numéros de référence
-2. **Liste de Conducteurs** — Tous les fils avec les connexions et les propriétés
-3. **Documentation E/S** — Résumé des entrées et sorties
-
-**Créer un Rapport :**
-1. **Projet → Rapports**
-2. Sélectionnez le type de rapport
-3. **Configurer les options** (ce qu'il faut inclure)
-4. Générer (exporte vers le fichier)
+Il n'y a pas de menu « Rapports » séparé : une nomenclature (liste des
+composants) ou une liste de câblage se produit via **Fichier → Exporter**,
+ou sans interface via la ligne de commande (`--export-bom`,
+`--export-wiring`, `--export-nets`, `--export-links`). Voir
+**[Automatiser QElectroTech](api_reference-FR)** pour la liste complète et
+**[La base de données du projet](project_database-FR)** pour ce que chacun
+interroge réellement.
 
 ---
 
@@ -525,29 +503,12 @@ Les rapports créent automatiquement une documentation à partir de votre schém
 
 ## Préférences et Paramètres
 
-### Affichage et Apparence
-
-**Préférences → Affichage :**
-- Sélection de langue
-- Thème (clair/sombre)
-- Taille de police et rendu
-- Schéma de couleurs
-
-### Paramètres du Projet
-
-**Préférences → Projets :**
-- Taille de page par défaut
-- Paramètres de marge
-- Conducteurs par défaut
-- Règles de numérotation automatique
-
-### Grille et Accrochage
-
-**Préférences → Grille :**
-- Taille de la grille
-- Afficher/masquer la grille
-- Distance d'accrochage
-- Style de ligne de grille
+*Édition → Préférences* ouvre **cinq** pages : **Général**,
+**Nouveau projet**, **Export**, **Impression** et **Raccourcis**. Il n'y a
+pas de catégorie distincte « Affichage » ou « Grille » — les deux vivent
+dans Général. Voir la
+**[référence des préférences](preferences-FR)** pour ce que chaque page
+contrôle réellement.
 
 ---
 
@@ -564,17 +525,31 @@ résultant, pour qui génère des `.elmt` sans passer par l'éditeur.
 
 ### Collections d'Éléments et Bibliothèques
 
-- Organiser les éléments personnalisés
-- Créer des bibliothèques privées
-- Partager avec l'équipe ou la communauté
-- Accéder au référentiel d'éléments communautaires
+QET distingue trois collections : la collection **commune** livrée avec le
+logiciel, une collection **personnelle** qui est la vôtre, et une collection
+**entreprise** pour les éléments partagés d'une organisation. Il n'existe
+pas de navigateur intégré vers un dépôt public d'éléments en ligne :
+partager un élément avec quelqu'un revient à lui donner directement le
+fichier `.elmt` (ou tout le dossier de collection personnelle/entreprise).
 
 ### Workflows Multi-Utilisateurs
 
-- Enregistrer les fichiers .qet sur un stockage partagé (lecteur réseau)
-- Utiliser le contrôle de version (Git) pour les diagrammes
-- Collaborer avec les membres de l'équipe
-- Fusionner les modifications lors du travail en parallèle
+QET n'a aucune fonction de travail partagé ou d'édition multi-utilisateur
+intégrée — un fichier `.qet` est édité par une seule instance à la fois,
+comme n'importe quel autre document (voir
+**[La base de données du projet](project_database-FR)** : même le cache de
+requêtes en mémoire est propre à chaque processus, pas partagé). Deux
+options pratiques si plusieurs personnes doivent travailler sur le même
+projet :
+
+- **Répartir par folio.** Puisqu'un projet est un ensemble de folios dans un
+  seul fichier, convenir de qui possède quel folio évite toute collision.
+- **Le contrôle de version (Git ou équivalent) sur le fichier `.qet`.** Cela
+  fonctionne pour travailler chacun son tour, mais un véritable **conflit de
+  fusion est un conflit dans du XML brut**, pas une fusion structurée de
+  schéma — le résoudre signifie éditer le XML à la main ou choisir un côté
+  en bloc. Prévoyez « une personne à la fois », pas une édition
+  simultanée.
 
 ### Scripting et Automatisation
 
@@ -631,10 +606,11 @@ Voir **[Automatiser QElectroTech](api_reference-FR)** et la
 | Copier | Ctrl+C | Cmd+C |
 | Coller | Ctrl+V | Cmd+V |
 | Supprimer | Suppr | Suppr |
-| Rotation | R | R |
-| Zoom Avant | + | + |
-| Zoom Arrière | - | - |
-| Ajuster à la Page | Ctrl+0 | Cmd+0 |
+| Rotation de la sélection | Espace | Espace |
+| Rotation groupée en bloc | Maj+Espace | Maj+Espace |
+| Zoom Avant | Ctrl++ | Cmd++ |
+| Zoom Arrière | Ctrl+- | Cmd+- |
+| Ajuster à la Page | Ctrl+9 | Cmd+9 |
 
 ---
 

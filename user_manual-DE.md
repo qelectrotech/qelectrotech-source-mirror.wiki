@@ -105,28 +105,25 @@ Komplette Referenzbeschreibung für die Verwendung von QElectroTech zum Erstelle
 
 ### Neues Projekt erstellen
 
-1. **Datei → Neues Projekt**
-2. **Projekteinstellungen:**
-   - **Seitengröße:** Wählen Sie A4, A3, Letter, Legal oder Benutzer definiert
-   - **Ausrichtung:** Hochformat oder Querformat
-   - **Randeinstellungen** (falls nötig)
-3. Klicken Sie auf **OK**
-4. Ihr leeres Projekt ist bereit
+**Datei → Neues Projekt** erstellt sofort ein leeres Projekt — es gibt bei
+diesem Schritt keinen Assistenten und keinen Einstellungsdialog. Das neue
+Projekt beginnt mit einem leeren Folio, unter Verwendung der geerbten
+Standard-Rahmen-, Leiter- und Schriftfeldeinstellungen (siehe
+**[Projekteigenschaften](project_XML)**, um Seitengröße, Ränder und weitere
+Vorgaben anschließend zu ändern).
 
 ### Folios verstehen
 
-Ein **Folio** ist eine einzelne Seite/ein Diagramm in Ihrem Projekt.
+Ein **Folio** ist eine einzelne Seite/ein Diagramm in Ihrem Projekt. QET
+kennt keinen „Folio-Typ", den man beim Anlegen wählt — ein Folio ist ein
+Folio, und was am Ende darauf zu sehen ist (Übersichtsschaltplan,
+Stromlaufplan, Steuerlogik …), ergibt sich einzig aus dem, was Sie darauf
+zeichnen.
 
-**Folio-Typen:**
-
-- **Einschaltliniendarstellung** — Vereinfachte Darstellung (am häufigsten)
-- **Mehrschaltliniendarstellung** — Detaillierte Verbindungsdetails
-- **Steuerdiagramm** — Logik- und Steuerschaltungen
-
-Neues Folio erstellen:
-- Rechtsklick im Projektpanel → **Neues Folio**
-- Wählen Sie Folio-Typ
-- Legen Sie Titel und Eigenschaften fest
+Ein neues Folio legen Sie per Rechtsklick im Projektpanel →
+**Folio hinzufügen** an. Es entsteht sofort, mit den im Projekt
+hinterlegten Standardeinstellungen für Rahmen, Leiter und Schriftfeld —
+auch hier ohne Dialog oder Typauswahl.
 
 ### Ihr Projekt organisieren
 
@@ -134,9 +131,9 @@ Neues Folio erstellen:
 - **Folios neu ordnen:** Ziehen und ablegen im Projektpanel
 - **Folios löschen:** Rechtsklick → **Löschen** (bestätigen)
 - **Folio-Eigenschaften:** Rechtsklick → **Eigenschaften**
-  - Titelblöcke-Informationen
-  - Maßstab und Druckeinstellungen
-  - Autor und Datum
+  - Schriftfeldinformationen — siehe
+    **[Schriftfeldvorlagen](title_blocks-DE)**
+  - Autor, Datum und weitere Schriftfeldfelder
 
 ### Projekte öffnen und speichern
 
@@ -148,7 +145,10 @@ Neues Folio erstellen:
 **Speichern:**
 - **Datei → Speichern** — Aktuelles Projekt speichern (Strg+S)
 - **Datei → Speichern unter** — Mit neuem Namen speichern
-- **Automatisches Speichern** — In Einstellungen konfigurieren
+- QET schreibt im Hintergrund regelmäßig eine **Absicherungskopie** (kein
+  einstellbares „automatisches Speichern" — es gibt keine Einstellung für
+  dessen Intervall). Beendet sich QET unerwartet, bietet es beim nächsten
+  Öffnen des Projekts an, diese Kopie wiederherzustellen.
 
 **Dateiformat:**
 - QElectroTech-Projekte werden als `.qet`-Dateien gespeichert
@@ -171,11 +171,11 @@ Neues Folio erstellen:
 2. Kategorien organisiert nach Typ (Schalter, Relais, etc.)
 3. Unterkategorien für spezifische Komponentenfamilien
 
-**Häufige Kategorien:**
-- 01_Misc — Verschiedene Symbole
-- 03_Control — Steuergeräte und Logik
-- 04_Energy — Stromerzeugung und -verteilung
-- 10_Electrical — Standardelektrische Komponenten
+Die obersten Kategorien der mitgelieferten Sammlung tragen Namen nach der
+IEC-artigen Nummerierung — `10_allpole`, `20_logic`, `30_hydraulic`,
+`50_pneumatic`, `60_energy` — jede mit mehreren Ebenen von
+Unterkategorien. Es gibt keine feste kurze Liste, die man sich merken
+müsste — durchsuchen Sie den Baum oder nutzen Sie das Suchfeld.
 
 ### Elemente platzieren
 
@@ -189,10 +189,8 @@ Neues Folio erstellen:
 - Nicht im Elementenpanel loslassen, einfach mehrfach auf die Leinwand klicken
 - Bequem zum Hinzufügen vieler gleicher Elemente
 
-**Intelligente Drehung:**
-- Element in ungefährer Winkelung platzieren
-- Rechtsklick → **90° drehen** zum Anpassen
-- Oder wählen Sie Element und drücken Sie **R**
+**Nach dem Platzieren drehen:**
+- Element auswählen und **Leertaste** drücken, um jeweils um 90° zu drehen
 
 ### Elemente auswählen
 
@@ -221,7 +219,9 @@ Neues Folio erstellen:
 **An Raster einrasten:**
 - Elemente rasten standardmäßig an Raster ein
 - Rastereinrasten umschalten: **Ansicht → An Raster einrasten**
-- Rastergröße anpassen: **Einstellungen → Raster**
+- Die Standard-Rastergröße wird auf der Einstellungsseite
+  **Allgemein** festgelegt — siehe
+  **[Einstellungsreferenz](preferences-DE)**
 
 ### Elemente duplizieren
 
@@ -236,27 +236,16 @@ Neues Folio erstellen:
 2. **Bearbeitung → Duplizieren**
 3. Neue Kopie erscheint in der Nähe
 
-### Drehen und Spiegeln
+### Drehen
 
-**Drehen:**
-- Wählen Sie Element aus
-- Rechtsklick → **90° drehen**
-- Oder drücken Sie **R** und klicken zum Drehen
+Wählen Sie das oder die Elemente aus und drücken Sie **Leertaste**, um um
+90° zu drehen, oder Rechtsklick → **Drehen**. **Umschalt+Leertaste** dreht
+eine Gruppenauswahl als Ganzes statt element­weise; **Strg+Leertaste** dreht
+nur die Beschriftungen/Texte, nicht die Grafik.
 
-**Spiegeln:**
-- Rechtsklick → **Horizontal spiegeln** oder **Vertikal spiegeln**
-- Oder verwenden Sie **H** oder **V** Tastaturkürzel
-
-### Gruppieren und Sperren
-
-**Position sperren:**
-- Wählen Sie Element aus
-- Rechtsklick → **Position sperren** (verhindert versehentliches Verschieben)
-- Entsperren auf gleiche Weise zum Zulassen von Bewegung
-
-**Erscheinungsbild sperren:**
-- Text, Stil oder Verbindungen sperren
-- Rechtsklick → **Eigenschaften** für Sperroptionen
+Für auf einem Folio platzierte Elemente gibt es keine Spiegel-Funktion —
+ein Symbol spiegelt man einmalig im **[Element-Editor](element_editor-DE)**,
+indem man das Symbol selbst neu zeichnet oder spiegelt.
 
 ### Elemente löschen
 
@@ -308,13 +297,9 @@ Ein **Leiter** ist eine elektrische Verbindung zwischen Elementen (Drähte/Leitu
 - Wählen Sie Draht aus
 - Drücken Sie **Entfernen**
 
-**Draht teilen:**
-- Klicken Sie mit Draht-Werkzeug auf Draht um Verbindungspunkt hinzuzufügen
-- Platzieren Sie Element auf Draht um ihn automatisch zu teilen
-
-**Drähte verbinden:**
-- Drähte, die sich am Anschluss verbinden, verbinden sich automatisch
-- Keine manuelle Verbindung nötig
+**Drähte verbinden sich nur an Anschlüssen** — zwei Drähte, die sich auf der
+Zeichenfläche kreuzen, verbinden sich nicht, es sei denn, sie treffen sich
+tatsächlich an einem Anschluss.
 
 ### Draht-Eigenschaften
 
@@ -378,16 +363,16 @@ Element beschriften:
 
 ### Dynamische Textfelder
 
-Verwenden Sie Variablen, die automatisch gefüllt werden:
-
-- **%id** — Element-ID/Referenznummer
-- **%label** — Element-Beschriftung
-- **%comment** — Kommentar-Text
-- **%author** — Projektautor
-- **%date** — Aktuelles Datum
-- **%filename** — Projektdateiname
-
-Beispiel: Fügen Sie Text "%date" hinzu und es wird automatisch das heutige Datum angezeigt.
+Ein dynamisches Textfeld kann einen lebenden Wert statt festen Textes
+zeigen — die Beschriftung eines Elements, eine Folionummer, eine
+Herstellerreferenz und mehr. Das ist eine eigene, vollständige
+Variablensprache, und an verschiedenen Stellen gelten verschiedene
+Variablen (eine Elementbeschriftung hat nicht denselben Satz wie ein
+Foliofeld). Die vollständige Referenz steht unter
+**[Variablen und Formeln](variables-DE)** — es lohnt sich, dort
+nachzuschlagen, bevor man einen Variablennamen rät: Eine nicht erkannte
+Variable bleibt stillschweigend als wörtlicher Text stehen, statt als
+Fehler gemeldet zu werden.
 
 ### Textformatierung
 
@@ -472,18 +457,12 @@ Beispiel: Fügen Sie Text "%date" hinzu und es wird automatisch das heutige Datu
 
 ### Berichte generieren
 
-Berichte erstellen automatisch Dokumentation aus Ihrem Schema:
-
-**Verfügbare Berichte:**
-1. **Nomenklatur** — Liste aller Elemente mit Referenznummern
-2. **Leiter-Liste** — Alle Drähte mit Verbindungen und Eigenschaften
-3. **Ein-/Ausgabe-Dokumentation** — Zusammenfassung von Ein- und Ausgängen
-
-**Bericht erstellen:**
-1. **Projekt → Berichte**
-2. Wählen Sie Berichtstyp
-3. **Konfigurieren Sie Optionen** (was einzubeziehen ist)
-4. Generieren (exportiert in Datei)
+Ein eigenes „Berichte"-Menü gibt es nicht: Eine Stückliste oder eine
+Verdrahtungsliste entsteht über **Datei → Export**, oder ohne Oberfläche
+über die Kommandozeile (`--export-bom`, `--export-wiring`,
+`--export-nets`, `--export-links`). Die vollständige Liste steht unter
+**[QElectroTech automatisieren](api_reference-DE)**, was jede davon
+tatsächlich abfragt, unter **[Die Projektdatenbank](project_database-DE)**.
 
 ---
 
@@ -523,29 +502,11 @@ Berichte erstellen automatisch Dokumentation aus Ihrem Schema:
 
 ## Einstellungen und Voreinstellungen
 
-### Anzeige und Erscheinungsbild
-
-**Einstellungen → Anzeige:**
-- Sprachauswahl
-- Design (hell/dunkel)
-- Schriftgröße und Rendering
-- Farbschema
-
-### Projekteinstellungen
-
-**Einstellungen → Projekte:**
-- Standardseitengröße
-- Randeinstellungen
-- Standardleiter
-- Auto-Nummerierungsregeln
-
-### Raster und Einrasten
-
-**Einstellungen → Raster:**
-- Rastergröße
-- Raster anzeigen/verbergen
-- Einrast-Abstand
-- Rasterlinienstil
+*Bearbeiten → Einstellungen* öffnet **fünf** Seiten: **Allgemein**,
+**Neues Projekt**, **Export**, **Drucken** und **Tastenkürzel**. Es gibt
+keine eigene Kategorie „Anzeige" oder „Raster" — beide liegen unter
+Allgemein. Was jede Seite tatsächlich steuert, steht unter
+**[Einstellungsreferenz](preferences-DE)**.
 
 ---
 
@@ -562,17 +523,31 @@ Dateiformat, für alle, die `.elmt`-Dateien ohne den Editor erzeugen.
 
 ### Element-Sammlungen und Bibliotheken
 
-- Benutzerdefinierte Elemente organisieren
-- Private Bibliotheken erstellen
-- Mit Team oder Gemeinschaft teilen
-- Zugriff auf Community-Element-Repository
+QET unterscheidet drei Sammlungen: die mitgelieferte **gemeinsame**
+Sammlung, eine **eigene** Sammlung, die Ihnen gehört, und eine
+**Firmen**-Sammlung für die gemeinsamen Elemente einer Organisation. Einen
+integrierten Browser für ein öffentliches Online-Element-Repository gibt es
+nicht — ein Element mit jemandem zu teilen heißt, die `.elmt`-Datei (oder
+den ganzen Ordner der eigenen/Firmen-Sammlung) direkt weiterzugeben.
 
 ### Multi-Benutzer-Workflows
 
-- .qet-Dateien auf gemeinsamen Speicher speichern (Netzwerk-Laufwerk)
-- Versionskontrolle (Git) für Diagramme verwenden
-- Mit Team-Mitgliedern zusammenarbeiten
-- Änderungen zusammenführen bei paralleler Arbeit
+QET hat keine eingebaute Funktion für gemeinsames oder mehrbenutzerfähiges
+Bearbeiten — eine `.qet`-Datei wird immer von einer Instanz zur Zeit
+bearbeitet, wie jedes andere Dokument auch (siehe
+**[Die Projektdatenbank](project_database-DE)**: Selbst der Abfrage-Cache im
+Speicher ist je Prozess, nicht gemeinsam genutzt). Zwei praktische
+Möglichkeiten, wenn mehrere Personen am selben Projekt arbeiten müssen:
+
+- **Nach Folio aufteilen.** Da ein Projekt aus Folios in einer Datei
+  besteht, vermeidet die Absprache, wer welches Folio betreut,
+  Kollisionen von vornherein.
+- **Versionskontrolle (Git o. Ä.) auf der `.qet`-Datei.** Das funktioniert,
+  wenn man sich abwechselt, doch ein echter **Merge-Konflikt ist ein
+  Konflikt in rohem XML**, keine strukturierte Zusammenführung von
+  Schaltplänen — ihn zu lösen heißt, das XML von Hand zu bearbeiten oder
+  eine Seite komplett zu übernehmen. Planen Sie mit „eine Person nach der
+  anderen", nicht mit gleichzeitigem Bearbeiten.
 
 ### Scripting und Automatisierung
 
@@ -628,10 +603,11 @@ Siehe **[QElectroTech automatisieren](api_reference-DE)** und die
 | Kopieren | Strg+C | Cmd+C |
 | Einfügen | Strg+V | Cmd+V |
 | Löschen | Entfernen | Entfernen |
-| Drehen | R | R |
-| Vergrößern | + | + |
-| Verkleinern | - | - |
-| An Seite anpassen | Strg+0 | Cmd+0 |
+| Auswahl drehen | Leertaste | Leertaste |
+| Gruppe als Ganzes drehen | Umschalt+Leertaste | Umschalt+Leertaste |
+| Vergrößern | Strg++ | Cmd++ |
+| Verkleinern | Strg+- | Cmd+- |
+| An Seite anpassen | Strg+9 | Cmd+9 |
 
 ---
 

@@ -105,28 +105,22 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 
 ### Creating a New Project
 
-1. **File → New Project**
-2. **Project Settings:**
-   - **Page Size:** Choose A4, A3, Letter, Legal, or custom
-   - **Orientation:** Portrait or Landscape
-   - **Margin settings** (if needed)
-3. Click **OK**
-4. Your blank project is ready
+**File → New Project** creates a blank project immediately — there is no
+wizard or settings dialog at this step. The new project starts with one
+empty folio, using whatever border, conductor and title-block defaults the
+project inherited (see **[Project properties](project_XML)** to change page
+size, margins and other defaults afterward).
 
 ### Understanding Folios
 
-A **folio** is a single page/diagram within your project.
+A **folio** is a single page/diagram within your project. QET does not have
+a "folio type" you choose when creating one — a folio is a folio, and what
+it ends up showing (single-line, multiline, control logic…) is purely a
+matter of what you draw on it.
 
-**Folio Types:**
-
-- **Single-line diagram** — Simplified representation (most common)
-- **Multiline diagram** — Detailed connection details
-- **Control diagram** — Logic and control circuits
-
-To create a new folio:
-- Right-click in Project panel → **New Folio**
-- Choose folio type
-- Set title and properties
+To create a new folio, right-click in the Project panel → **Add a folio**.
+It's added immediately, using the project's stored default border,
+conductor and title-block settings — again, no dialog or type choice.
 
 ### Organizing Your Project
 
@@ -134,9 +128,8 @@ To create a new folio:
 - **Reorder folios:** Drag & drop in Project panel
 - **Delete folios:** Right-click → **Delete** (confirm)
 - **Folio properties:** Right-click → **Properties**
-  - Title block information
-  - Scale and print settings
-  - Author and date
+  - Title block information — see **[Title block templates](title_blocks)**
+  - Author, date and other title-block fields
 
 ### Opening & Saving Projects
 
@@ -148,7 +141,10 @@ To create a new folio:
 **Saving:**
 - **File → Save** — Save current project (Ctrl+S)
 - **File → Save As** — Save with new name
-- **Auto-save** — Configure in Preferences
+- QET periodically writes a **crash-recovery backup** in the background (not
+  a user-configurable "auto-save" — there's no setting for its interval). If
+  QET closes unexpectedly, it offers to restore from that backup the next
+  time you open the project.
 
 **File Format:**
 - QElectroTech projects are saved as `.qet` files
@@ -171,11 +167,11 @@ To create a new folio:
 2. Categories organized by electrical type (switches, relays, etc.)
 3. Sub-categories for specific component families
 
-**Common Categories:**
-- 01_Misc — Miscellaneous symbols
-- 03_Control — Control devices and logic
-- 04_Energy — Power generation and distribution
-- 10_Electrical — Standard electrical components
+The shipped collection's top-level categories are named after their
+IEC-style numbering — `10_allpole`, `20_logic`, `30_hydraulic`,
+`50_pneumatic`, `60_energy` — each holding several levels of
+sub-categories. There isn't a fixed short list worth memorizing; browse the
+tree or use the search box.
 
 ### Placing Elements
 
@@ -189,10 +185,8 @@ To create a new folio:
 - Don't release from Elements panel, just click canvas multiple times
 - Convenient for adding many of the same element
 
-**Smart Rotation:**
-- Place element at rough angle
-- Right-click → **Rotate 90°** to adjust
-- Or select element and press **R**
+**Rotating after placement:**
+- Select the element and press **Space** to rotate 90° at a time
 
 ### Selecting Elements
 
@@ -236,27 +230,16 @@ To create a new folio:
 2. **Edit → Duplicate**
 3. New copy appears nearby
 
-### Rotating & Flipping
+### Rotating
 
-**Rotate:**
-- Select element
-- Right-click → **Rotate 90°**
-- Or press **R** and click to rotate
+Select the element(s) and press **Space** to rotate 90°, or right-click →
+**Rotate**. **Shift+Space** rotates a group selection together rather than
+each element individually; **Ctrl+Space** rotates just the labels/text, not
+the graphics.
 
-**Flip:**
-- Right-click → **Flip Horizontally** or **Flip Vertically**
-- Or use **H** or **V** shortcuts
-
-### Grouping & Locking
-
-**Lock Position:**
-- Select element
-- Right-click → **Lock position** (prevents accidental moves)
-- Unlock same way to allow movement
-
-**Lock Appearance:**
-- Lock text, style, or connections
-- Right-click → **Properties** for locking options
+There is no flip/mirror action for elements placed on a folio — flipping a
+symbol is done once, in the **[element editor](element_editor)**, by
+redrawing or mirroring the symbol itself.
 
 ### Deleting Elements
 
@@ -308,13 +291,8 @@ A **conductor** is an electrical connection between elements (the wires/lines).
 - Select wire
 - Press **Delete**
 
-**Split Wire:**
-- Click wire with Wire tool to add connection point
-- Place element on wire to split automatically
-
-**Join Wires:**
-- Wires joining at terminal automatically connect
-- No manual joining needed
+**Wires only connect at terminals** — two wires crossing on the canvas
+don't join unless they actually meet at a terminal.
 
 ### Wire Properties
 
@@ -378,16 +356,13 @@ To add element label:
 
 ### Dynamic Text Fields
 
-Use variables that auto-populate:
-
-- **%id** — Element ID/reference number
-- **%label** — Element label
-- **%comment** — Comment text
-- **%author** — Project author
-- **%date** — Current date
-- **%filename** — Project filename
-
-Example: Add text "%date" and it displays today's date automatically.
+A dynamic text field can show a live value instead of fixed text — an
+element's label, a folio number, a manufacturer reference, and more. This
+is a whole variable language of its own, with different variables valid in
+different places (an element label isn't the same set as a folio field).
+See **[Variables & formulas](variables)** for the full reference — it's
+worth reading before guessing at a variable name, since an unrecognized one
+is silently left as literal text rather than flagged as an error.
 
 ### Text Formatting
 
@@ -433,7 +408,8 @@ Example: Add text "%date" and it displays today's date automatically.
 
 **Grid Settings:**
 - **View → Snap to Grid** — Toggle snapping on/off
-- **Preferences → Grid** — Adjust grid size
+- Default grid size is set on the **General** preferences page — see
+  **[Preferences reference](preferences)**
 - Smaller grid = finer positioning; larger = faster placement
 
 **Alignment Tips:**
@@ -472,18 +448,12 @@ Example: Add text "%date" and it displays today's date automatically.
 
 ### Generating Reports
 
-Reports automatically create documentation from your schema:
-
-**Available Reports:**
-1. **Nomenclature** — List of all elements with reference numbers
-2. **Conductor List** — All wires with connections and properties
-3. **I/O Documentation** — Inputs and outputs summary
-
-**Creating a Report:**
-1. **Project → Reports**
-2. Select report type
-3. **Configure options** (what to include)
-4. Generate (exports to file)
+There is no separate "Reports" menu — a nomenclature (bill of materials) or
+wiring list is produced through **File → Export**, or headlessly via the
+command line (`--export-bom`, `--export-wiring`, `--export-nets`,
+`--export-links`). See **[Automating QElectroTech](api_reference)** for the
+full list and **[The project database](project_database)** for what each
+one actually queries.
 
 ---
 
@@ -523,29 +493,10 @@ Reports automatically create documentation from your schema:
 
 ## Preferences & Settings
 
-### Display & Appearance
-
-**Preferences → Display:**
-- Language selection
-- Theme (light/dark)
-- Font size and rendering
-- Color scheme
-
-### Project Settings
-
-**Preferences → Projects:**
-- Default page size
-- Margin settings
-- Default conductors
-- Auto-numbering rules
-
-### Grid & Snap
-
-**Preferences → Grid:**
-- Grid size
-- Show/hide grid
-- Snap distance
-- Grid line style
+*Edit → Preferences* opens **five** pages: **General**, **New project**,
+**Export**, **Print** and **Shortcuts**. There is no separate "Display" or
+"Grid" category — both live inside General. See **[Preferences reference](preferences)** for what each
+page actually controls.
 
 ---
 
@@ -561,17 +512,27 @@ format directly, for anyone generating `.elmt` files without the editor.
 
 ### Element Collections & Libraries
 
-- Organize custom elements
-- Create private libraries
-- Share with team or community
-- Access community element repository
+QET distinguishes three collections: the **common** one it ships with, a
+**custom** one that's yours, and a **company** one for an organisation's
+shared elements. There is no in-app browser for a public online element
+repository — sharing an element with someone else means giving them the
+`.elmt` file (or the whole custom/company collection folder) directly.
 
 ### Multi-User Workflows
 
-- Save .qet files to shared storage (network drive)
-- Use version control (Git) for diagrams
-- Collaborate with team members
-- Merge changes when working in parallel
+QET has no built-in multi-user or shared-editing feature — a `.qet` file is
+edited by one instance at a time, the same way any other document is (see
+**[The project database](project_database)** for why: even the in-memory
+query cache is per-process, not shared). Two practical options if several
+people need to work on the same project:
+
+- **Split by folio.** Since a project is folios inside one file, agreeing
+  who owns which folio avoids collisions entirely.
+- **Version control (Git or similar) on the `.qet` file.** This works for
+  taking turns, but a genuine **merge conflict is a conflict in raw XML**,
+  not a structured diagram merge — resolving one means editing the XML by
+  hand or picking one side wholesale. Plan for "one person at a time," not
+  simultaneous editing.
 
 ### Scripting & Automation
 
@@ -627,10 +588,11 @@ See **[Automating QElectroTech](api_reference)** and the
 | Copy | Ctrl+C | Cmd+C |
 | Paste | Ctrl+V | Cmd+V |
 | Delete | Delete | Delete |
-| Rotate | R | R |
-| Zoom In | + | + |
-| Zoom Out | - | - |
-| Fit to Page | Ctrl+0 | Cmd+0 |
+| Rotate selection | Space | Space |
+| Rotate group as one | Shift+Space | Shift+Space |
+| Zoom In | Ctrl++ | Cmd++ |
+| Zoom Out | Ctrl+- | Cmd+- |
+| Fit to Page | Ctrl+9 | Cmd+9 |
 
 ---
 
