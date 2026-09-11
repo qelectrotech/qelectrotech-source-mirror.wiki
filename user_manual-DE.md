@@ -523,12 +523,9 @@ Dateiformat, für alle, die `.elmt`-Dateien ohne den Editor erzeugen.
 
 ### Element-Sammlungen und Bibliotheken
 
-QET unterscheidet drei Sammlungen: die mitgelieferte **gemeinsame**
-Sammlung, eine **eigene** Sammlung, die Ihnen gehört, und eine
-**Firmen**-Sammlung für die gemeinsamen Elemente einer Organisation. Einen
-integrierten Browser für ein öffentliches Online-Element-Repository gibt es
-nicht — ein Element mit jemandem zu teilen heißt, die `.elmt`-Datei (oder
-den ganzen Ordner der eigenen/Firmen-Sammlung) direkt weiterzugeben.
+**[Sammlungen verwalten](collection_browser-DE)** behandelt das Organisieren
+von Ordnern, das Verschieben und Löschen von Elementen, und welche der drei
+Sammlungen (gemeinsam/eigen/Firma) sich tatsächlich bearbeiten lässt.
 
 ### Multi-Benutzer-Workflows
 

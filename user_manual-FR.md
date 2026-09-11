@@ -525,12 +525,10 @@ résultant, pour qui génère des `.elmt` sans passer par l'éditeur.
 
 ### Collections d'Éléments et Bibliothèques
 
-QET distingue trois collections : la collection **commune** livrée avec le
-logiciel, une collection **personnelle** qui est la vôtre, et une collection
-**entreprise** pour les éléments partagés d'une organisation. Il n'existe
-pas de navigateur intégré vers un dépôt public d'éléments en ligne :
-partager un élément avec quelqu'un revient à lui donner directement le
-fichier `.elmt` (ou tout le dossier de collection personnelle/entreprise).
+**[Gérer les collections](collection_browser-FR)** couvre l'organisation des
+dossiers, le déplacement et la suppression d'éléments, et laquelle des trois
+collections (commune/personnelle/entreprise) vous pouvez réellement
+modifier.
 
 ### Workflows Multi-Utilisateurs
 

@@ -26,6 +26,8 @@
 
 **[Preferences reference](preferences)** — what each settings page does
 
+**[Managing collections](collection_browser)** — folders, writability
+
 **[Linking wires across pages](folio_links)** — folio reports
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences

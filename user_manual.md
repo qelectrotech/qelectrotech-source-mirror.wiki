@@ -512,11 +512,9 @@ format directly, for anyone generating `.elmt` files without the editor.
 
 ### Element Collections & Libraries
 
-QET distinguishes three collections: the **common** one it ships with, a
-**custom** one that's yours, and a **company** one for an organisation's
-shared elements. There is no in-app browser for a public online element
-repository — sharing an element with someone else means giving them the
-`.elmt` file (or the whole custom/company collection folder) directly.
+**[Managing collections](collection_browser)** covers organizing folders,
+moving and deleting elements, and which of the three collections
+(common/custom/company) you can actually write to.
 
 ### Multi-User Workflows
 

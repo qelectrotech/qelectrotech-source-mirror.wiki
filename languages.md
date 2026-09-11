@@ -68,6 +68,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | DXF import & export | ✅ | ✅ | ✅ |
 | Using the element editor | ✅ | ✅ | ✅ |
 | Preferences reference | ✅ | ✅ | ✅ |
+| Managing collections | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 
