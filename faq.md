@@ -135,7 +135,7 @@ See **[User Manual → Export & Printing](user_manual#export--printing)** for ex
    - **PDF** — Best for sharing/printing
    - **PNG** — Image format for web/documents
    - **SVG** — Vector format, editable
-   - **DXF** — CAD format
+   - **[DXF](dxf)** — CAD format (see the page for fidelity limits)
 3. Choose location and filename
 4. Click Export
 

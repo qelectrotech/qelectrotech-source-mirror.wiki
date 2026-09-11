@@ -138,7 +138,7 @@ Beyond electrical diagrams, QET handles:
 - **PDF** — Professional documents for sharing, archiving, printing
 - **SVG** — Vector format, editable in other design tools
 - **PNG/JPG/BMP** — Raster formats for web and documents
-- **DXF** — CAD format for collaboration with CAD tools
+- **[DXF](dxf)** — CAD format for collaboration with CAD tools (export, and separate DXF-to-symbol import)
 - **Multiple simultaneous projects** — Work with several files at once
 
 ### Professional Printing

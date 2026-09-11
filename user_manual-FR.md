@@ -512,7 +512,7 @@ Les rapports créent automatiquement une documentation à partir de votre schém
 - **PDF** — Documents professionnels, meilleur pour le partage
 - **PNG** — Image raster, bonne pour le web
 - **SVG** — Format vectoriel, éditable dans d'autres logiciels
-- **DXF** — Format CAO pour la collaboration
+- **[DXF](dxf-FR)** — Format CAO pour la collaboration (contours et texte uniquement, voir les limites)
 
 **Processus d'Exportation :**
 1. Sélectionnez le ou les folios à exporter

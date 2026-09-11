@@ -65,6 +65,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Title block templates | ✅ | ✅ | ✅ |
 | Linking wires across pages | ✅ | ✅ | ✅ |
 | Importing EPLAN parts (.edz) | ✅ | ✅ | ✅ |
+| DXF import & export | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

@@ -510,7 +510,7 @@ Reports automatically create documentation from your schema:
 - **PDF** — Professional documents, best for sharing
 - **PNG** — Raster image, good for web
 - **SVG** — Vector format, editable in other software
-- **DXF** — CAD format for collaboration
+- **[DXF](dxf)** — CAD format for collaboration (outlines and text only, see limitations)
 
 **Export Process:**
 1. Select folio(s) to export

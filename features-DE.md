@@ -138,7 +138,7 @@ Alles, was Sie mit QElectroTech tun können — ein leistungsstarkes, kostenlose
 - **PDF** — Professionelle Dokumente zum Teilen, Archivieren, Drucken
 - **SVG** — Vektorformat, in anderen Designwerkzeugen editierbar
 - **PNG/JPG/BMP** — Rasterformate für Web und Dokumente
-- **DXF** — CAD-Format für Zusammenarbeit mit CAD-Tools
+- **[DXF](dxf-DE)** — CAD-Format für Zusammenarbeit mit CAD-Tools (Export, und separater DXF-zu-Symbol-Import)
 - **Mehrere gleichzeitige Projekte** — Mit mehreren Dateien gleichzeitig arbeiten
 
 ### Professioneller Druck

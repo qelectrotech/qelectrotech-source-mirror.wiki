@@ -510,7 +510,7 @@ Berichte erstellen automatisch Dokumentation aus Ihrem Schema:
 - **PDF** — Professionelle Dokumente, beste zum Teilen
 - **PNG** — Rasterbild, gut für Web
 - **SVG** — Vektorformat, editierbar in anderer Software
-- **DXF** — CAD-Format für Zusammenarbeit
+- **[DXF](dxf-DE)** — CAD-Format für Zusammenarbeit (nur Umrisse und Text, siehe Grenzen)
 
 **Export-Prozess:**
 1. Wählen Sie Folio(s) zum Exportieren

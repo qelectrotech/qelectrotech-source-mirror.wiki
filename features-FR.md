@@ -138,7 +138,7 @@ Au-delà des schémas électriques, QET gère :
 - **PDF** — Documents professionnels pour partager, archiver, imprimer
 - **SVG** — Format vectoriel, éditable dans d'autres outils de conception
 - **PNG/JPG/BMP** — Formats raster pour le web et les documents
-- **DXF** — Format CAO pour la collaboration avec les outils CAO
+- **[DXF](dxf-FR)** — Format CAO pour la collaboration avec les outils CAO (export, et import DXF vers symbole séparé)
 - **Projets multiples simultanés** — Travailler avec plusieurs fichiers à la fois
 
 ### Impression Professionnelle

@@ -34,6 +34,8 @@
 
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
 
+**[DXF import & export](dxf)** — two unrelated features, one format
+
 **[The project database](project_database)** — the in-memory SQLite cache
 
 </details>
