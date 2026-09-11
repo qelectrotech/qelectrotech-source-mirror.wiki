@@ -74,6 +74,7 @@
 **[CLI Reference](cli_reference)** — Command line usage and automation
 
 **[Development Roadmap](development_roadmap)**
+**[Vision](vision)** — _proposal, under discussion_
 
 **[Developer Tools](tools)**
 
