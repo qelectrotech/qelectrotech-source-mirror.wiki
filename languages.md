@@ -62,6 +62,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Variables & formulas | ✅ | ✅ | ✅ |
 | Terminal strips | ✅ | ✅ | ✅ |
 | Auto-numbering | ✅ | ✅ | ✅ |
+| Title block templates | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

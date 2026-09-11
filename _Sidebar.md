@@ -26,6 +26,8 @@
 
 **[Auto-numbering](autonumbering)** — schemes, sequences, freezing
 
+**[Title block templates](title_blocks)** — the .titleblock format
+
 **[Elements XML](elements_XML)**
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)
