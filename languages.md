@@ -63,6 +63,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Terminal strips | ✅ | ✅ | ✅ |
 | Auto-numbering | ✅ | ✅ | ✅ |
 | Title block templates | ✅ | ✅ | ✅ |
+| Linking wires across pages | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

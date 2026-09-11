@@ -18,6 +18,8 @@
 
 **[Linking elements](element_linking)** — master, slave, terminal
 
+**[Linking wires across pages](folio_links)** — folio reports
+
 **[The project database](project_database)** — the in-memory SQLite cache
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences
