@@ -6,31 +6,62 @@ Instructions pour construire QElectroTech à partir du code source.
 
 Avant de construire, assurez-vous d'avoir les bons outils et bibliothèques installés.
 
+> **Qt6 est la version par défaut.** Depuis `a1c090781` (septembre 2026),
+> `CMakeLists.txt` définit `QT_VERSION_MAJOR` à 6 lorsque rien n'est spécifié,
+> et la branche Qt5 a été abandonnée. Qt 5.15 a atteint sa fin de vie en 2025.
+> Ne construisez avec Qt5 que si vous avez une raison précise, en passant
+> `-DQT_VERSION_MAJOR=5`.
+
 ### Linux
 
-**Ubuntu/Debian (20.04+) :**
+**Ubuntu/Debian :**
 ```bash
 sudo apt update
-sudo apt install build-essential cmake git
-sudo apt install qtbase5-dev qt5-qmake libqt5svg5-dev
-sudo apt install qt5-image-formats-plugins  # Optionnel, pour support d'images
+sudo apt install build-essential cmake ninja-build git pkg-config
+
+# Qt6
+sudo apt install qt6-base-dev qt6-base-private-dev libqt6svg6-dev \
+                 libqt6sql6-sqlite qt6-tools-dev qt6-tools-dev-tools \
+                 qt6-l10n-tools libqt6pdf6 qt6-pdf-dev
+
+# SQLite, et CUPS — voir la note ci-dessous
+sudo apt install libsqlite3-dev libcups2-dev
 ```
 
-**Fedora/RHEL (25+) :**
+Sur Ubuntu 22.04, `libgl1-mesa-dev` et `libegl1-mesa-dev` peuvent également
+être nécessaires.
+
+**Fedora/RHEL :**
 ```bash
 sudo dnf groupinstall "Development Tools"
-sudo dnf install cmake git qt5-qtbase-devel qt5-qmake qt5-qtsvg-devel
+sudo dnf install cmake ninja-build git qt6-qtbase-devel qt6-qtsvg-devel \
+                 qt6-qttools-devel sqlite-devel cups-devel
 ```
 
 **Arch Linux :**
 ```bash
-sudo pacman -S base-devel cmake git qt5-base qt5-svg qt5-tools
+sudo pacman -S base-devel cmake ninja git qt6-base qt6-svg qt6-tools \
+               sqlite libcups
 ```
 
-**Autres distributions :**
-- Installer : `build-essential` (ou équivalent), `cmake`, `git`
-- Installer paquets Qt5 dev : `qtbase5-dev`, `qt5-qmake`, `libqt5svg5-dev`
-- Ou utiliser équivalents Qt6
+#### Pourquoi CUPS est nécessaire
+
+QElectroTech n'utilise pas CUPS lui-même. Par défaut, la construction compile
+également deux bibliothèques KDE Frameworks (`KF6CoreAddons`,
+`KF6WidgetsAddons`) à partir des sources, et celles-ci nécessitent CUPS pour la
+prise en charge des boîtes de dialogue d'impression. Sans les en-têtes de
+développement, la configuration échoue avant même la moindre compilation :
+
+```
+-- Could NOT find Cups (missing: CUPS_LIBRARIES CUPS_INCLUDE_DIR)
+CMake Error at .../FeatureSummary.cmake:869 (message):
+  feature_summary() Error: REQUIRED package(s) are missing, aborting CMake
+```
+
+Deux solutions : installer le paquet de développement CUPS comme ci-dessus, ou
+installer les paquets KDE Frameworks fournis par votre distribution et
+configurer avec `-DBUILD_KF=NO` afin que la construction les utilise au lieu de
+compiler les siens.
 
 ### macOS
 
@@ -41,14 +72,14 @@ sudo pacman -S base-devel cmake git qt5-base qt5-svg qt5-tools
 
 2. **Installer dépendances via Homebrew :**
    ```bash
-   brew install cmake git qt@5
+   brew install cmake ninja git qt
    # ou pour Qt6 :
    brew install cmake git qt
    ```
 
 3. **Définir chemin Qt** (si nécessaire) :
    ```bash
-   export Qt5_DIR=$(brew --prefix qt@5)/lib/cmake/Qt5
+   export Qt6_DIR=$(brew --prefix qt)/lib/cmake/Qt6
    # ou pour Qt6 :
    export Qt_DIR=$(brew --prefix qt)/lib/cmake/Qt6
    ```
@@ -172,19 +203,54 @@ ctest --verbose
 
 ## Dépannage
 
+### Problème : `Could NOT find Cups`
+
+```
+-- Could NOT find Cups (missing: CUPS_LIBRARIES CUPS_INCLUDE_DIR)
+CMake Error at .../FeatureSummary.cmake:869 (message):
+  feature_summary() Error: REQUIRED package(s) are missing, aborting CMake
+```
+
+**Solution :** la construction compile par défaut deux bibliothèques KDE
+Frameworks à partir des sources, et elles nécessitent CUPS. Installez le paquet
+de développement (`libcups2-dev`, `cups-devel` ou `libcups` selon la
+distribution), ou configurez avec `-DBUILD_KF=NO` pour utiliser les paquets KDE
+Frameworks de votre distribution.
+
+### Problème : `The following REQUIRED packages have not been found: Qt6`
+
+Il s'agit généralement d'un cache de dépendances obsolète plutôt que d'un paquet
+manquant — cela survient le plus souvent après le passage à Qt6 par défaut, sur
+une arborescence précédemment configurée pour Qt5.
+
+**Solution :** les dépendances téléchargées sont mises en cache en dehors du
+répertoire de construction, dans `~/.cache/qet-deps`. Supprimer uniquement le
+répertoire de construction ne vide pas ce cache : les Extra CMake Modules en
+cache restent configurés pour l'ancienne version de Qt et échouent en réclamant
+la nouvelle.
+
+```bash
+rm -rf ~/.cache/qet-deps build/
+cmake -S . -B build -G Ninja
+```
+
 ### Problème : CMake ne trouve pas Qt
 
 **Solution :**
 ```bash
-# Définir Qt5_DIR ou Qt_DIR manuellement
-cmake -DQt5_DIR=/chemin/vers/qt5/lib/cmake/Qt5 ..
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/chemin/vers/Qt/6.x.x/gcc_64
 ```
 
-### Problème : Erreur de compilation "qt5/..."
+Sur macOS avec Homebrew : `export Qt6_DIR=$(brew --prefix qt)/lib/cmake/Qt6`.
 
-**Solution :**
-- Vérifiez que les paquets Qt5 dev sont installés
-- Sur Linux : `sudo apt install qt5-qmake libqt5-dev`
+### Problème : mélange de versions de Qt
+
+`INTERFACE_QT_MAJOR_VERSION of "Qt5::Core" does not agree with
+QT_MAJOR_VERSION` signifie qu'une partie de la construction a trouvé Qt5 et
+une autre Qt6.
+
+**Solution :** configurez depuis un répertoire de construction vierge et passez
+`-DQT_VERSION_MAJOR` pour que le choix soit explicite.
 
 ### Problème : "Permission denied" sur Linux
 
