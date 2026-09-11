@@ -461,18 +461,26 @@ one actually queries.
 
 ### Printing Diagrams
 
-**Print Preview:**
-1. **File → Print Preview**
-2. See how diagram will print
-3. Adjust settings if needed
+**File → Print (Ctrl+P)** first opens your OS's native print dialog to pick
+a printer (paper size, duplex, colour vs. grayscale — whatever your driver
+offers; these are not QET settings). Confirming there opens a **print
+window with a live preview** — the same window used for File → Export to
+PDF, which skips the OS dialog and goes straight here. That window lets you
+choose which folios to include, whether to keep conductor colours, and set
+up the page via a separate **Page setup** button (disabled on Windows when
+exporting to PDF). There is no separate "Print Preview" menu item and no
+manual scale setting — a folio is fit to the page automatically.
 
-**Print Settings:**
-1. **File → Print**
-2. **Configure:**
-   - Page size and orientation
-   - Color or black & white
-   - Scale (fit to page, actual size, etc.)
-3. Print to printer or PDF
+**Wire (conductor) labels are ordinary diagram content, not a separate
+print feature.** They print or export as part of the folio like any other
+item — there's no toggle to include or exclude them specifically (unlike
+terminal markers, which do have one — see
+**[Preferences reference](preferences)** §3), and QET has no built-in
+generator for a sheet of physical wire-marker/ferrule labels. If you need
+that, the wiring list itself is exportable as data — see
+**[Linking wires across pages](folio_links)** and
+**[Automating QElectroTech](api_reference)** (`--export-wiring`) — and can
+feed a label-printer's own mail-merge or template tool.
 
 ### Exporting Diagrams
 

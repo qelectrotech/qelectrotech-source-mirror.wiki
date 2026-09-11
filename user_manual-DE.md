@@ -470,18 +470,30 @@ tatsächlich abfragt, unter **[Die Projektdatenbank](project_database-DE)**.
 
 ### Diagramme drucken
 
-**Druckvorschau:**
-1. **Datei → Druckvorschau**
-2. Sehen Sie wie Diagramm gedruckt wird
-3. Passen Sie Einstellungen an falls nötig
+**Datei → Drucken (Strg+P)** öffnet zuerst den systemeigenen Druckdialog,
+um einen Drucker zu wählen (Papiergröße, Duplex, Farbe oder Graustufen —
+was auch immer der Treiber bietet; das sind keine QET-Einstellungen). Die
+Bestätigung dort öffnet ein **Druckfenster mit Live-Vorschau** — dasselbe
+Fenster wie bei Datei → Als PDF exportieren, das den Systemdialog
+überspringt und direkt hierher führt. In diesem Fenster wählen Sie, welche
+Folios einbezogen werden, ob Leiterfarben erhalten bleiben, und richten
+die Seite über eine eigene Schaltfläche **Seite einrichten** ein (unter
+Windows beim PDF-Export deaktiviert). Einen eigenen Menüpunkt
+„Druckvorschau" gibt es nicht, ebenso wenig eine manuelle
+Maßstabseinstellung — ein Folio wird automatisch an die Seite angepasst.
 
-**Druckeinstellungen:**
-1. **Datei → Drucken**
-2. **Konfigurieren Sie:**
-   - Seitengröße und Ausrichtung
-   - Farbe oder Schwarzweiß
-   - Maßstab (an Seite anpassen, tatsächliche Größe, etc.)
-3. Drucken Sie auf Drucker oder PDF
+**Drahtbeschriftungen (Leiter) sind gewöhnlicher Folio-Inhalt, keine
+eigene Druckfunktion.** Sie werden wie jedes andere Element mit dem Folio
+gedruckt oder exportiert — es gibt keinen eigenen Schalter, um sie ein-
+oder auszublenden (anders als bei Klemmenmarkierungen, die einen solchen
+haben — siehe **[Einstellungsreferenz](preferences-DE)** §3), und QET hat
+keinen eingebauten Generator für einen Bogen physischer
+Drahtmarkierungs-/Aderendhülsen-Etiketten. Wer das braucht: Die
+Verdrahtungsliste selbst lässt sich als Daten exportieren — siehe
+**[Drähte über Seiten hinweg verknüpfen](folio_links-DE)** und
+**[QElectroTech automatisieren](api_reference-DE)** (`--export-wiring`) —
+und kann den Seriendruck oder das Vorlagen-Werkzeug eines
+Etikettendruckers speisen.
 
 ### Diagramme exportieren
 

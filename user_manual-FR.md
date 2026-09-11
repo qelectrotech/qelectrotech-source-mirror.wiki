@@ -471,18 +471,30 @@ interroge réellement.
 
 ### Imprimer les Diagrammes
 
-**Aperçu Avant Impression :**
-1. **Fichier → Aperçu Avant Impression**
-2. Voir comment le diagramme s'imprimera
-3. Ajuster les paramètres si nécessaire
+**Fichier → Imprimer (Ctrl+P)** ouvre d'abord le dialogue d'impression
+natif de votre système pour choisir une imprimante (taille de papier,
+recto-verso, couleur ou niveaux de gris — ce que propose votre pilote ; ce
+ne sont pas des réglages de QET). Valider là ouvre une **fenêtre
+d'impression avec aperçu en direct** — la même fenêtre que pour Fichier →
+Exporter en PDF, qui saute le dialogue du système et va directement ici.
+Cette fenêtre permet de choisir les folios à inclure, de conserver ou non
+les couleurs des conducteurs, et de régler la page via un bouton séparé
+**Mise en page** (désactivé sous Windows lors d'un export PDF). Il n'y a
+pas d'élément de menu « Aperçu avant impression » séparé, ni de réglage
+d'échelle manuel — un folio s'ajuste automatiquement à la page.
 
-**Paramètres d'Impression :**
-1. **Fichier → Imprimer**
-2. **Configurez :**
-   - Taille et orientation de la page
-   - Couleur ou noir et blanc
-   - Mise à l'échelle (ajuster à la page, taille réelle, etc.)
-3. Imprimer sur une imprimante ou un PDF
+**Les étiquettes de fil (conducteur) sont un contenu de folio ordinaire,
+pas une fonction d'impression séparée.** Elles s'impriment ou s'exportent
+avec le folio comme tout autre élément — il n'y a pas de bascule pour les
+inclure ou les exclure spécifiquement (contrairement aux marqueurs de
+bornes, qui en ont une — voir
+**[Référence des préférences](preferences-FR)** §3), et QET n'a aucun
+générateur intégré de planche d'étiquettes physiques de repérage de fil.
+Si vous en avez besoin, la liste de câblage elle-même s'exporte comme
+donnée — voir **[Lier des fils d'une page à l'autre](folio_links-FR)** et
+**[Automatiser QElectroTech](api_reference-FR)** (`--export-wiring`) — et
+peut alimenter le publipostage ou l'outil de modèles de votre imprimante
+d'étiquettes.
 
 ### Exporter les Diagrammes
 
