@@ -553,11 +553,11 @@ Reports automatically create documentation from your schema:
 
 ### Creating Custom Elements
 
-See **[Creating Elements](elements_XML)** for detailed instructions on:
-- Designing element graphics
-- Defining connection terminals
-- Creating element metadata
-- Packaging for distribution
+**[Using the element editor](element_editor)** covers drawing an element in
+QET's built-in editor — tools, terminal placement, and the save-time checks.
+**[Linking elements](element_linking)** covers making it a master, slave or
+terminal. **[Elements XML](elements_XML)** documents the resulting file
+format directly, for anyone generating `.elmt` files without the editor.
 
 ### Element Collections & Libraries
 

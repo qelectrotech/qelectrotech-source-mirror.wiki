@@ -66,6 +66,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Linking wires across pages | ✅ | ✅ | ✅ |
 | Importing EPLAN parts (.edz) | ✅ | ✅ | ✅ |
 | DXF import & export | ✅ | ✅ | ✅ |
+| Using the element editor | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

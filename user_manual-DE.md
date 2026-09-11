@@ -553,11 +553,12 @@ Berichte erstellen automatisch Dokumentation aus Ihrem Schema:
 
 ### Benutzerdefinierte Elemente erstellen
 
-Siehe **[Elemente erstellen](elements_XML)** für detaillierte Anweisungen zu:
-- Entwerfen von Element-Grafiken
-- Definieren von Verbindungsanschlüssen
-- Erstellen von Element-Metadaten
-- Verpacken zur Verteilung
+**[Den Element-Editor benutzen](element_editor-DE)** behandelt das Zeichnen
+eines Elements im eingebauten Editor von QET — Werkzeuge, Klemmenplatzierung
+und die Prüfungen beim Speichern. **[Elemente verknüpfen](element_linking-DE)**
+behandelt, wie man daraus einen Master, Slave oder eine Klemme macht.
+**[Elements XML](elements_XML)** dokumentiert direkt das resultierende
+Dateiformat, für alle, die `.elmt`-Dateien ohne den Editor erzeugen.
 
 ### Element-Sammlungen und Bibliotheken
 

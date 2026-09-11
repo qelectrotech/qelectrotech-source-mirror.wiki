@@ -555,11 +555,12 @@ Les rapports créent automatiquement une documentation à partir de votre schém
 
 ### Créer des Éléments Personnalisés
 
-Voir **[Créer des Éléments](elements_XML)** pour les instructions détaillées sur :
-- Concevoir des graphiques d'élément
-- Définir les bornes de connexion
-- Créer des métadonnées d'élément
-- Empaqueter pour la distribution
+**[Utiliser l'éditeur d'élément](element_editor-FR)** couvre le dessin d'un
+élément dans l'éditeur intégré de QET — outils, placement des bornes et
+vérifications à l'enregistrement. **[Lier des éléments](element_linking-FR)**
+couvre la manière d'en faire un maître, un esclave ou une borne.
+**[Elements XML](elements_XML)** documente directement le format de fichier
+résultant, pour qui génère des `.elmt` sans passer par l'éditeur.
 
 ### Collections d'Éléments et Bibliothèques
 

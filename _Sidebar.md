@@ -22,6 +22,8 @@
 
 **[Linking elements](element_linking)** — master, slave, terminal
 
+**[Using the element editor](element_editor)** — drawing tools, saving, checks
+
 **[Linking wires across pages](folio_links)** — folio reports
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences
