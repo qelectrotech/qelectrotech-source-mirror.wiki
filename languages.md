@@ -60,6 +60,7 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Linking elements | ✅ | ✅ | ✅ |
 | Project database | ✅ | ✅ | ✅ |
 | Variables & formulas | ✅ | ✅ | ✅ |
+| Terminal strips | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

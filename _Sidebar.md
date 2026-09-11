@@ -22,6 +22,8 @@
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences
 
+**[Terminal strips](terminal_strips)** — strips, levels, bridges
+
 **[Elements XML](elements_XML)**
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)
