@@ -69,6 +69,8 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Using the element editor | ✅ | ✅ | ✅ |
 | Preferences reference | ✅ | ✅ | ✅ |
 | Managing collections | ✅ | ✅ | ✅ |
+| Search & Replace | ✅ | ✅ | ✅ |
+| Building a nomenclature query | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 

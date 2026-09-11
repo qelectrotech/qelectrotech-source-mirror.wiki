@@ -106,7 +106,7 @@ Alles, was Sie mit QElectroTech tun können — ein leistungsstarkes, kostenlose
 - **Nomenclatur-Tabellen** — Konfigurierbare Ausgabeformate
 - **Leiter-Nummerierung** — Für Verdrahtungslisten-Drucker exportieren
 - **SQLite-Datenbank** — Backend für Projekt-Metadaten
-- **Suchen und Ersetzen** — In gesamten Projekten suchen und ändern
+- **[Suchen und Ersetzen](search_and_replace-DE)** — Eigenschaften projektweit in großem Umfang setzen (kein Text-Suchen-und-Ersetzen)
 - **Auto-Nummerierung** — Intelligente Leiter- und Element-Nummerierung
 
 ---

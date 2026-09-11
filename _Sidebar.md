@@ -28,6 +28,10 @@
 
 **[Managing collections](collection_browser)** — folders, writability
 
+**[Search & Replace](search_and_replace)** — bulk property changes
+
+**[Building a nomenclature query](nomenclature_query)** — the BOM/summary table builder
+
 **[Linking wires across pages](folio_links)** — folio reports
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences

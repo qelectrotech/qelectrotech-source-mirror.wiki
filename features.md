@@ -106,7 +106,7 @@ Beyond electrical diagrams, QET handles:
 - **Nomenclature tables** — Configurable output formats
 - **Conductor numbering** — Export for wiring list printers
 - **SQLite database** — Backend for project metadata
-- **Search & replace** — Find and modify across entire projects
+- **[Search & Replace](search_and_replace)** — bulk-set properties across a project (not text find/replace)
 - **Auto-numbering** — Intelligent conductor and element numbering
 
 ---

@@ -106,7 +106,7 @@ Au-delà des schémas électriques, QET gère :
 - **Tableaux de nomenclature** — Formats de sortie configurables
 - **Numérotation des conducteurs** — Exporter pour les imprimantes de liste de câblage
 - **Base de données SQLite** — Backend pour les métadonnées du projet
-- **Rechercher et remplacer** — Trouver et modifier dans l'ensemble des projets
+- **[Rechercher et remplacer](search_and_replace-FR)** — fixer des propriétés en masse dans un projet (pas un rechercher-remplacer de texte)
 - **Numérotation automatique** — Numérotation intelligente des conducteurs et des éléments
 
 ---
