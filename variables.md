@@ -124,25 +124,33 @@ Also available: `%{auxiliary1}` … `%{auxiliary4}` and their
 ### The list is hard-coded, and four fields are missing from it
 
 `%{…}` substitution is a fixed list in `AssignVariables::replaceVariable()`, not
-a lookup over every information field. An element carries **57** information
-keys; **59** braced variables are recognised, and they do not fully overlap.
+a lookup over every information field. `QETInformation::elementInfoKeys()` lists
+**61** information keys; **59** braced variables are recognised, and they do not
+fully overlap.
 
-Three keys are absent by design — `formula` (it *is* the formula), `xref`, and
-`exclude_from_bom` (a flag, not text). But four more are absent with no apparent
-reason:
+Two keys are absent by design: `formula` (it *is* the formula) and `xref`.
+Nine more have no braced variable at all:
 
 ```
 %{machine_manufacturer_reference_auxiliary1}
 %{machine_manufacturer_reference_auxiliary2}
 %{machine_manufacturer_reference_auxiliary3}
 %{machine_manufacturer_reference_auxiliary4}
+%{category}  %{model}  %{notes}  %{voltage_rating}  %{current_rating}
 ```
 
-You can fill these fields in on an element, and the plain
-`%{machine_manufacturer_reference}` resolves normally — but the four auxiliary
-variants are not in the substitution list, so they stay on the drawing as
-literal text. If you need a machine manufacturer reference for an accessory,
-put it in another field until this is fixed.
+You can fill any of these in on an element, and the plain
+`%{machine_manufacturer_reference}` resolves normally — but none of the nine is
+in the substitution list, so they stay on the drawing as literal text. Put the
+value in another field until this is fixed.
+
+The last five arrived with the smart-device metadata fields and were never added
+to `replaceVariable()`; the four auxiliary variants have been missing for
+longer.
+
+Measured against master `3cbb93075`. Earlier revisions of this page said 57
+keys, three absent by design and four unexplained — that was correct when
+written, and the drift is why counting from the source matters.
 
 ---
 

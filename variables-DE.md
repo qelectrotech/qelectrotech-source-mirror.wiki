@@ -129,26 +129,34 @@ Ebenfalls verfügbar: `%{auxiliary1}` … `%{auxiliary4}` samt ihren Varianten
 
 Die `%{…}`-Ersetzung ist eine feste Liste in
 `AssignVariables::replaceVariable()`, kein Nachschlagen über alle
-Informationsfelder. Ein Element trägt **57** Informationsschlüssel; **59**
-geschweifte Variablen werden erkannt, und beide Mengen decken sich nicht
-vollständig.
+Informationsfelder. `QETInformation::elementInfoKeys()` führt **61**
+Informationsschlüssel; **59** geschweifte Variablen werden erkannt, und beide
+Mengen decken sich nicht vollständig.
 
-Drei Schlüssel fehlen absichtlich — `formula` (das *ist* die Formel), `xref`
-und `exclude_from_bom` (ein Schalter, kein Text). Vier weitere fehlen jedoch
-ohne erkennbaren Grund:
+Zwei Schlüssel fehlen absichtlich: `formula` (das *ist* die Formel) und `xref`.
+Neun weitere haben überhaupt keine geschweifte Variable:
 
 ```
 %{machine_manufacturer_reference_auxiliary1}
 %{machine_manufacturer_reference_auxiliary2}
 %{machine_manufacturer_reference_auxiliary3}
 %{machine_manufacturer_reference_auxiliary4}
+%{category}  %{model}  %{notes}  %{voltage_rating}  %{current_rating}
 ```
 
-Sie können diese Felder an einem Element ausfüllen, und das einfache
-`%{machine_manufacturer_reference}` löst normal auf — die vier
-Zusatz-Varianten stehen aber nicht in der Ersetzungsliste und bleiben daher als
-wörtlicher Text auf der Zeichnung. Wer eine Maschinen-Herstellerreferenz für
-ein Zubehörteil braucht, nutzt bis zur Behebung ein anderes Feld.
+Sie können jedes dieser Felder an einem Element ausfüllen, und das einfache
+`%{machine_manufacturer_reference}` löst normal auf — keine der neun steht aber
+in der Ersetzungsliste, sie bleiben daher als wörtlicher Text auf der Zeichnung.
+Nutzen Sie bis zur Behebung ein anderes Feld.
+
+Die letzten fünf kamen mit den Smart-Device-Metadatenfeldern hinzu und wurden nie
+in `replaceVariable()` eingetragen; die vier Zusatz-Varianten fehlen schon
+länger.
+
+Gemessen an master `3cbb93075`. Frühere Fassungen dieser Seite nannten 57
+Schlüssel, drei absichtlich fehlend und vier unerklärt — das stimmte damals, und
+genau diese Abweichung ist der Grund, aus dem man im Quelltext nachzählen
+sollte.
 
 ---
 

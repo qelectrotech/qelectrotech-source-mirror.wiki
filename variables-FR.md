@@ -130,27 +130,35 @@ Les plus courantes : `%{label}`, `%{plant}`, `%{location}`, `%{function}`,
 
 La substitution `%{…}` est une liste fixe dans
 `AssignVariables::replaceVariable()`, non une recherche parmi tous les champs
-d'information. Un élément porte **57** clés d'information ; **59** variables
-entre accolades sont reconnues, et les deux ensembles ne se recouvrent pas
-entièrement.
+d'information. `QETInformation::elementInfoKeys()` recense **61** clés
+d'information ; **59** variables entre accolades sont reconnues, et les deux
+ensembles ne se recouvrent pas entièrement.
 
-Trois clés sont absentes à dessein — `formula` (c'est *elle*, la formule),
-`xref` et `exclude_from_bom` (un indicateur, pas du texte). Mais quatre autres
-sont absentes sans raison apparente :
+Deux clés sont absentes à dessein : `formula` (c'est *elle*, la formule) et
+`xref`. Neuf autres n'ont aucune variable entre accolades :
 
 ```
 %{machine_manufacturer_reference_auxiliary1}
 %{machine_manufacturer_reference_auxiliary2}
 %{machine_manufacturer_reference_auxiliary3}
 %{machine_manufacturer_reference_auxiliary4}
+%{category}  %{model}  %{notes}  %{voltage_rating}  %{current_rating}
 ```
 
-Vous pouvez renseigner ces champs sur un élément, et le
-`%{machine_manufacturer_reference}` simple se résout normalement — mais les
-quatre variantes auxiliaires ne figurent pas dans la liste de substitution et
-restent donc sur le dessin sous forme de texte littéral. Si vous avez besoin
-d'une référence constructeur machine pour un accessoire, utilisez un autre champ
-en attendant la correction.
+Vous pouvez renseigner n'importe lequel de ces champs sur un élément, et le
+`%{machine_manufacturer_reference}` simple se résout normalement — mais aucune
+des neuf ne figure dans la liste de substitution et elles restent donc sur le
+dessin sous forme de texte littéral. Utilisez un autre champ en attendant la
+correction.
+
+Les cinq dernières sont arrivées avec les champs de métadonnées « smart device »
+et n'ont jamais été ajoutées à `replaceVariable()` ; les quatre variantes
+auxiliaires manquent depuis plus longtemps.
+
+Mesuré sur master `3cbb93075`. Les révisions précédentes de cette page
+indiquaient 57 clés, trois absentes à dessein et quatre inexpliquées : c'était
+exact au moment de la rédaction, et cette dérive est la raison pour laquelle il
+faut compter depuis le code source.
 
 ---
 
