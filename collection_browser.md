@@ -1,9 +1,11 @@
 # Managing collections
 
 This page covers the **Elements panel** itself — organizing folders, moving
-and deleting elements, and what "writable" actually means day to day.
-Separate pages cover the file format (**[Elements XML](elements_XML)**) and
-drawing one element (**[Using the element editor](element_editor)**).
+and deleting elements, what "writable" actually means day to day, and how
+to build yourself a shortcut to the devices you actually reach for instead
+of hunting through the shared collection every time (§4). Separate pages
+cover the file format (**[Elements XML](elements_XML)**) and drawing one
+element (**[Using the element editor](element_editor)**).
 
 Source: `sources/ElementsCollection/` — `elementscollectionwidget.cpp` (the
 panel), `elementstreeview.cpp` / `elementscollectionmodel.cpp` (the tree),
@@ -65,17 +67,61 @@ Right-click in the tree for:
 | **Show only this folder / Show all folders** | a "solo" filter, to focus the tree on one branch |
 | **Folder properties** | filesystem path, plus a count of elements and sub-folders it holds |
 
-**Drag and drop moves elements and folders** between locations in the tree,
-subject to the same writability rule — you can drag *out of* the common
-collection (copying, since you can't remove the source) but not rearrange
-*within* it.
+**Drag and drop always copies, never moves.** Checked directly:
+`ElementCollectionHandler` has a `copy()` method and no `move()` at all, and
+the model's `dropMimeData()` ignores the drop action it's given and calls
+`copy()` unconditionally. Drag an element from the common collection, your
+own custom folder, or anywhere else onto a writable folder, and the
+original stays exactly where it was — you get a second copy, not a
+relocation. You can't drop *onto* the common collection at all (it refuses
+any write, per §2). If the destination already has a file or folder with
+the same name, you're asked — erase the existing one, or give the new copy
+a different name — rather than either side losing data silently.
 
 Deletion is real deletion, not a QET-level undo/trash. If a folder or
-element might still be needed, move it rather than delete it.
+element might still be needed, keep a copy elsewhere rather than delete it
+— there's no "move" to rely on for that, only copy-then-manually-delete.
 
 ---
 
-## 4. Elements embedded in a project
+## 4. Building a personal shortlist of the elements you actually use
+
+The shipped common collection is organized by device *category* across the
+whole trade — thousands of elements, deep folders, and no way to mark one as
+a favourite. If you keep reaching for the same twenty or thirty devices
+across every project, the tools above already combine into a real solution,
+without waiting on a "favourites" feature that doesn't exist yet:
+
+1. **Right-click "Collection utilisateur" (your custom collection) → New
+   folder.** Build whatever structure actually matches how *you* think about
+   your own work — by project type, by panel, alphabetically by name,
+   flat with no subfolders at all. It's yours; the common collection's
+   structure has no say in it.
+2. **Find each device once**, however you normally would — browsing, or the
+   search box (§1; it matches display names, not filenames).
+3. **Drag it onto your new folder.** This copies it in, per §3 above — the
+   original in the common collection is untouched, so you're never at risk
+   of breaking the shared library while building your own shortcut to it.
+4. Repeat for every device you reach for often. From then on, they're one
+   level deep under **Collection utilisateur**, in an order you chose.
+
+**"Show only this folder"** (§3) is the other half of this: once your
+shortlist folder exists, right-click it and solo it to hide the entire
+common collection tree while you work, then "Show all folders" when you
+need to find something new. That combination — a small hand-picked folder,
+solo-filtered — is the closest thing QET currently has to a favourites list,
+built entirely from the copy-and-organize primitives above rather than a
+dedicated feature.
+
+**This is a snapshot, not a live link.** A copied element doesn't track its
+common-collection original — if the shipped version of a device is later
+fixed or improved, your copy doesn't pick that up automatically. Redo the
+copy if you want the update. That trade-off is the same one embedded
+elements make (§5), just deliberate here instead of automatic.
+
+---
+
+## 5. Elements embedded in a project
 
 A project can carry its own copy of elements it uses, independent of any
 collection on disk — that's the **Embedded** row above. This is what makes a
@@ -89,3 +135,8 @@ See also: **[Elements XML](elements_XML)** ·
 **[Using the element editor](element_editor)** ·
 **[Preferences reference](preferences)** ·
 **[Importing EPLAN parts (.edz)](edz_import)**
+
+Looking for how to select *items already placed on a diagram* (Tab-cycling,
+select all, invert selection) rather than finding one to place? That's
+**[Keyboard-only control](keyboard_control)**, a different meaning of
+"select" from everything on this page.

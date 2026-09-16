@@ -30,7 +30,7 @@
 
 **[Keyboard-only control](keyboard_control)** — mouseless QET, and the one real gap
 
-**[Managing collections](collection_browser)** — folders, writability
+**[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
 **[Search & Replace](search_and_replace)** — bulk property changes
 
