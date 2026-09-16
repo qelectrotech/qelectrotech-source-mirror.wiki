@@ -121,6 +121,8 @@
 
 **[CLI Reference](cli_reference)** — command line usage
 
+**[JavaScript Scripting](scripting)** — `--run`, geometry editing, undo
+
 **[Development Roadmap](development_roadmap)**
 
 **[Vision](vision)** — _proposal, under discussion_

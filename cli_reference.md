@@ -196,6 +196,7 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--resave` | rewritten `.qet` |
 | `--set-titleblock` | `.qet` with title-block fields stamped |
 | `--check-elements` | validates `.elmt` files or a directory of them |
+| `--run` | run a JavaScript macro against a project — see **[JavaScript Scripting](scripting)** |
 
 Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG output.
 
@@ -289,12 +290,15 @@ wait
 For complex automation:
 1. Use the export flags above — they cover PDF, images, BOM, wiring lists,
    nets, cross-references and title-block stamping
-2. For anything they do not cover, write a program of your own that reads and
-   writes the `.qet` / `.elmt` XML directly
-3. See **[Automating QElectroTech](api_reference)** for both
+2. For loops, conditionals, or reading the model to decide what to export,
+   use JavaScript scripting: `--run script.js project.qet`, or "Run
+   Script..." in the GUI. See **[JavaScript Scripting](scripting)**.
+3. For anything neither covers, write a program of your own that reads and
+   writes the `.qet` / `.elmt` XML directly — see
+   **[Automating QElectroTech](api_reference)**
 
-QET has no embedded scripting language and no plugin system; automation is the
-command line plus your own tools.
+QET still has no plugin system: nothing runs automatically, and no project
+file can carry or trigger a script. Every script run is explicit.
 
 ---
 
@@ -462,10 +466,9 @@ wait  # Wait for all to finish
 
 | Limitation | Workaround |
 |-----------|-----------|
-| No CLI option to create or edit a diagram | Edit the `.qet` XML directly — see **[Automating QElectroTech](api_reference)** |
+| No CLI option to create or edit a diagram *from a flag* | Use JavaScript scripting (`--run`) for edits with real undo, or the `.qet` XML directly for anything scripting doesn't cover — see **[JavaScript Scripting](scripting)** and **[Automating QElectroTech](api_reference)** |
 | One project per invocation | Loop in the shell; each run is independent |
 | No DXF export from the CLI | Use GUI export (File → Export) |
-| No embedded scripting language | Write an external program against the XML |
 
 > **Corrected September 2026.** This section previously claimed QET had no
 > headless export and no CLI PDF export, and pointed readers at Python

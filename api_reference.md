@@ -14,14 +14,16 @@ How to drive QET from other programs, and what the XML files look like.
 
 | | |
 |---|---|
-| **A headless command line** | 13 verbs that open a project and export, inspect or rewrite it without a GUI. The real automation surface. |
+| **A headless command line** | 13 verbs that open a project and export, inspect or rewrite it without a GUI. |
+| **JavaScript scripting** | `--run script.js project.qet`, or "Run Script..." in the GUI — read the model, export, edit geometry with real undo. See **[JavaScript Scripting](scripting)**. |
 | **XML files** | `.qet` and `.elmt` are plain XML you can read and write with any tool. |
 | **An external companion program** | `qet_tb_generator`, launched from a menu entry. |
 | **C++ source** | For anyone building QET itself, or a fork. |
 
-**What it does not offer:** embedded scripting of any language, a plugin API, a
-loadable-module directory, or an IPC/automation interface into a running
-instance.
+**What it still does not offer:** a plugin API, a loadable-module directory,
+or an IPC/automation interface into an already-running instance. The
+JavaScript engine above is explicit, one-shot script execution, not a plugin
+system — nothing runs unless you tell it to.
 
 ---
 
@@ -282,12 +284,14 @@ Stated plainly, because this page previously claimed otherwise:
 
 | Claim | Reality |
 |---|---|
-| Embedded Python scripting | No interpreter is linked or loaded. Every Python reference in the source is the `qet_tb_generator` launcher. |
-| A plugin system / plugin interface | No `QPluginLoader`, no plugin ABI, nothing that loads external code. |
-| `~/.local/share/QElectroTech/plugins/` and platform equivalents | QET never reads these paths. Creating them does nothing. |
-| An automation API into a running instance | None. SingleApplication forwards *file arguments* to a running instance; that is all. |
+| Embedded Python scripting | Still no Python interpreter. Every Python reference in the source is the `qet_tb_generator` launcher. |
+| A plugin system / plugin interface | Still no `QPluginLoader`, no plugin ABI, nothing that loads external code, and no directory a project or a third party can drop code into. |
+| An automation API into a running instance | Still none. SingleApplication forwards *file arguments* to a running instance; that is all. |
 
-Whether QET should gain a scripting interface is an open question — see the
-[Vision](vision) page and the
-[Development Roadmap](development_roadmap). If it does, this page will say so
-when it is real, and not before.
+**One thing that changed:** QET now has an embedded **JavaScript** engine
+(QJSEngine, not Python) for explicit, one-shot script runs — `--run script.js
+project.qet`, or "Run Script..." in the GUI. Not a plugin system: nothing
+runs automatically, no project file can carry or trigger a script, and it
+only reads/exports/edits through a narrow, named API, not arbitrary code
+against QET's internals. See **[JavaScript Scripting](scripting)** for what
+it actually does.
