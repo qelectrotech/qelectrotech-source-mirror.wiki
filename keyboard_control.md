@@ -10,17 +10,24 @@ vary by OS/desktop rather than just the Ctrl→Cmd swap; those are called out
 individually instead of guessed. Every shortcut here is also rebindable,
 see [Changing a shortcut](#changing-a-shortcut) below.
 
-## The one real gap: placing a new element still needs a mouse
+## The one real gap: placing a *new* element still needs a mouse
 
 Read this first, because it's the thing most people asking about mouseless
-control actually want, and it isn't there yet. **Dragging an element from
-the Collections panel onto a diagram is the only way to place it — there is
-no keyboard or double-click equivalent.** Checked directly: double-clicking
-an element in the Collections panel opens it in the **Element Editor**, not
-onto your diagram, and neither Enter nor a context-menu action inserts it
-either.
+control actually want, and it isn't fully there yet. **Dragging an element
+from the Collections panel onto a diagram is the only way to place one
+you've never used in this project before — there is no keyboard or
+double-click equivalent.** Checked directly: double-clicking an element in
+the Collections panel opens it in the **Element Editor**, not onto your
+diagram, and neither Enter nor a context-menu action inserts it either.
 
-Once an element is already on a diagram, though, everything below applies —
+That's narrower than it used to be, though: if the element you want is
+**already somewhere in the project**, copying and pasting it is now fully
+keyboard-driven — see [Duplicating an existing
+element](#duplicating-an-existing-element-without-a-mouse) below. The gap
+that remains is specifically *the first instance of a catalog element in a
+project*.
+
+Once an element is already on a diagram, everything below applies —
 selecting, moving, rotating, editing, wiring and deleting existing elements
 is fully keyboard-driven.
 
@@ -42,6 +49,13 @@ you press **Alt**):
 Once a menu is open: **↓/↑** moves between items, **→** opens a submenu,
 **←** or **Esc** closes one level, **Enter** activates the highlighted item.
 Typing a letter jumps to the next item starting with it.
+
+**F10 also opens the menu bar** — the key most people reach for out of
+habit on Windows. It's a convenience on top of `Alt`, not a separate
+mechanism: both end up focusing the same menu bar, and everything above
+about arrow keys and mnemonics applies either way. Covers the diagram
+editor and the title block editor; the element editor doesn't have this
+shortcut, since it doesn't build its window the same way.
 
 This works even in a completely fresh session with nothing configured —
 verified by driving a real headless build through exactly this sequence
@@ -83,6 +97,53 @@ limitation.
 Text-alignment inside a selected text group is also keyboard-driven:
 **Ctrl+Left/Up/Right** sets left/center/right alignment when exactly one
 text group is selected.
+
+**The keyboard-raised context menu (the Menu key, or Shift+F10) now shows
+the real, per-selection menu** — the same one a right-click gives, aimed at
+the selection rather than the middle of nowhere. It used to fall back to a
+generic, mostly-greyed-out Undo/Redo/Cut/Copy/Paste/Delete/Select-All menu
+regardless of what was selected, which made most of this page's own
+per-item actions unreachable without a mouse. Fixed at the source: a
+keyboard-raised event now builds the folio's own menu directly instead of
+asking whichever item has focus for its default one.
+
+## Adding shapes and text to a diagram
+
+**Édition → Ajouter** is a submenu holding every drawing tool that used to
+be toolbar-only: text field, image, PDF (where compiled in), line,
+rectangle, ellipse, polyline, curve, and terminal strip. Reach it with
+`Alt+E` then `→` to open the submenu, arrow keys to pick a tool, `Enter` to
+activate it. The automatic-conductor-break toggle sits in **Projet**,
+beside the automatic-conductor setting it pairs with.
+
+**This gets you to the tool, not through it.** Activating "Ajouter une
+ligne" arms the tool the same way clicking its toolbar button would — but
+drawing the actual line still means clicking points on the canvas. Nothing
+here adds coordinate entry; it closes the "I can't even start this tool
+without a mouse" gap, not the "draw entirely by keyboard" one. See [What
+still needs a mouse](#what-still-needs-a-mouse) below.
+
+## Duplicating an existing element without a mouse
+
+If the element you want is already on a diagram somewhere, this is a real,
+full keyboard path to a second copy — distinct from the Collections-panel
+gap above, which is specifically about an element's *first* appearance in a
+project:
+
+1. Select it (Tab-cycle to it, or however you'd normally select it) and
+   **Ctrl+C**.
+2. **Ctrl+V.** The pasted copy appears under the *cursor position* and
+   follows it — this is the one place on this page where the mouse still
+   matters for positioning, but not for triggering the action.
+3. **Enter or a left click drops it** where it currently sits; **Escape or
+   a right click cancels**, leaving nothing behind — not even an undo step.
+
+If you don't move the mouse between steps 2 and 3, the copy simply drops
+wherever it happened to appear, which is enough to duplicate something
+without ever touching the mouse for anything but its ordinary role in
+step 1's selection. This is the same commit/cancel pair as every other
+placement tool in QET (right-click-to-cancel is the older convention;
+Escape works too here).
 
 ## File and window management
 
@@ -158,9 +219,13 @@ list to conflicts only.
 
 Stated plainly rather than left for you to discover:
 
-- **Placing a new element** from the Collections panel onto a diagram.
-- **Drawing** a line, rectangle, polygon or terminal — in a diagram
-  directly, or inside the Element Editor's own symbol canvas.
+- **Placing a *new* catalog element** — one not already used somewhere in
+  the project — from the Collections panel onto a diagram. (Duplicating an
+  *existing* one is keyboard-driven — see above.)
+- **Drawing** a line, rectangle, polygon or terminal — reaching the tool is
+  keyboard-driven (**Édition → Ajouter**, above), but placing its points on
+  the canvas isn't, in a diagram or inside the Element Editor's own symbol
+  canvas.
 - **Resizing** a shape via its handles, in either editor.
 - **Drag-to-connect** a conductor between two terminals (routing an
   *existing* conductor's path, once drawn, is keyboard-driven — see the
