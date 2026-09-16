@@ -184,6 +184,10 @@ visibility, names and order, header and cell fonts, and a `<plcIOs>` list of
 
 No element in the shipped `10_electric` collection is a `plc` master.
 
+For the workflow this data format supports — building the I/O table,
+linking a slave to a specific entry, and what the linking UI actually
+shows — see **[PLC modules](plc_modules)**.
+
 ---
 
 ## 6. Element information flags

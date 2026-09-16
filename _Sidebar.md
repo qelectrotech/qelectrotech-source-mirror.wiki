@@ -22,6 +22,8 @@
 
 **[Linking elements](element_linking)** — master, slave, terminal
 
+**[PLC modules](plc_modules)** — I/O tables and linking a wire to a specific point
+
 **[Using the element editor](element_editor)** — drawing tools, saving, checks
 
 **[Preferences reference](preferences)** — what each settings page does
