@@ -365,6 +365,10 @@ For **Wires:**
 
 ### Keyboard Shortcut Mastery
 
+For the full picture — every registered shortcut checked directly against
+the source, plus how far you can actually get without a mouse at all — see
+**[Keyboard-only control](keyboard_control)**.
+
 **Essential Shortcuts:**
 | Action | Shortcut |
 |--------|----------|
