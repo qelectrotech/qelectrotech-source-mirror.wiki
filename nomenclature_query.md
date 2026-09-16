@@ -1,12 +1,15 @@
 # Building a custom nomenclature or summary table
 
-Nomenclature (BOM) and folio-summary tables placed on a folio aren't fixed
-layouts — each one is backed by a query you build interactively, over the
-same views **[The project database](project_database)** documents.
+Nomenclature (BOM) and folio-summary tables aren't fixed layouts — each one
+is backed by a query you build interactively, over the same views
+**[The project database](project_database)** documents. The same builder
+also drives **Projet → Exporter au format CSV**, for a report you want as a
+file rather than a table on a folio.
 
 Source: `sources/dataBase/ui/elementquerywidget.{cpp,h}` (nomenclature),
-`sources/dataBase/ui/summaryquerywidget.{cpp,h}` (folio summary), wired into
-a table's properties via `projectdbmodelpropertieswidget.cpp`.
+`sources/dataBase/ui/summaryquerywidget.{cpp,h}` (folio summary) — wired
+into a table's properties via `projectdbmodelpropertieswidget.cpp`, and
+into the CSV export dialog via `ui/bomexportdialog.{cpp,h}`.
 
 ---
 
@@ -58,6 +61,10 @@ The first two need no value and disable the text box; the rest take one.
   directly for hand-editing. This is the escape hatch for anything the
   column/filter builder can't express; once you've edited it by hand, the
   widget is just showing you raw SQL, not trying to keep the two in sync.
+  Once you're editing raw SQL, nothing restricts the `FROM` clause to the
+  view the builder normally targets — you can query any table the project
+  database exposes. What *is* restricted, and checked whether you got here
+  by hand-editing or by typing a query from scratch, is covered next.
 
 ---
 
@@ -69,12 +76,75 @@ BOM layout you use across many projects.
 
 ---
 
-## 6. What this is not
+## 6. Read-only enforcement
 
-- **Not a general SQL client.** It only ever queries the one view it's
-  bound to (`element_nomenclature_view` or `project_summary_view`) — you
-  can't join in arbitrary tables, even with "Edit SQL query" turned on;
-  you're editing the `SELECT`/`WHERE` shape, not the `FROM`.
+> **Status: pending.** This section describes
+> [PR #896](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/896),
+> not yet merged. This page will drop this notice once it does.
+
+Whatever you type into "Edit SQL query" has to be a single `SELECT` or
+`WITH ... SELECT` statement. This is checked twice:
+
+- **As you type**, the field's border turns red and a message appears
+  underneath explaining why — before you've tried to run or save anything.
+- **Whenever the query actually runs** — Preview, CSV export, or inserting
+  the table onto a folio — as a second, independent check. A query that
+  reached this widget some other way (loaded from a saved report, or from
+  a table already placed on a folio) is checked here too, not just the
+  live typing feedback.
+
+A query is rejected if it isn't a single statement (a trailing `;` is fine,
+a second one after it is not) or doesn't start with `SELECT`/`WITH`. This
+is a plain prefix/statement-count check, not a full SQL parser — it exists
+to catch an accidental or obvious attempt to modify the project database
+from this box, not to be a hard security boundary.
+
+---
+
+## 7. Live preview
+
+> **Status: pending.** This section describes
+> [PR #896](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/896),
+> not yet merged. This page will drop this notice once it does.
+
+**Projet → Exporter au format CSV** opens this same column/filter/SQL
+builder inside a dedicated export dialog, with a **Preview** button below
+it: run the current query and see the actual result in a table before
+deciding to save it as a CSV file. This is the export path specifically —
+inserting a table onto a folio (**Projet → Ajouter une nomenclature** /
+**Ajouter un sommaire**) uses the same builder widget but doesn't have a
+separate preview step, since the table itself *is* the live result once
+placed.
+
+---
+
+## 8. Sharing a report between users or installs
+
+> **Status: pending.** This section describes
+> [PR #896](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/896),
+> not yet merged. This page will drop this notice once it does.
+
+Saved reports (§5 above) live in `nomenclature.json`, in this install's own
+config directory — there's no built-in way for someone else to see a report
+you've saved, until now:
+
+- **Exporter...** writes every saved report to a `.json` file you choose.
+- **Importer...** reads one of those files back in, merging its reports
+  into your own `nomenclature.json`. A name that already exists locally
+  isn't overwritten silently — you're asked, per report, whether to
+  replace it.
+
+Both buttons sit next to the existing save/load controls in §5.
+
+---
+
+## 9. What this is not
+
+- **Not a general SQL client**, once you leave "Edit SQL query" mode: the
+  column/filter builder only ever targets the one view it's bound to
+  (`element_nomenclature_view` or `project_summary_view`). "Edit SQL
+  query" itself *can* target any table — see §4 — but every query, built
+  or hand-written, still has to be read-only (§6).
 - **Not live outside the app.** Like the rest of the project database, this
   queries the in-memory cache — see
   **[The project database](project_database)** for what that means and
