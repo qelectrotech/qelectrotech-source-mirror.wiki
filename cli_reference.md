@@ -320,14 +320,15 @@ $env:QET_PATH = "C:\Program Files\QElectroTech\qelectrotech.exe"
 
 ### Custom Configuration
 
-QET reads configuration from:
-- **Linux/macOS:** `~/.config/qelectrotech/`
-- **Windows:** `%APPDATA%\QElectroTech\`
+QET's organisation and application name are both literally `"QElectroTech"`
+(checked in `main.cpp`), which is what Qt's `QSettings` uses to build the
+path — so on Linux/macOS that's `~/.config/QElectroTech/QElectroTech.conf`,
+capitalised, not a lowercase `qelectrotech/` folder.
 
-Environment variables for configuration (if supported):
-```bash
-QET_CONFIG_DIR=/custom/config qelectrotech
-```
+**There is no `QET_CONFIG_DIR` environment variable** — checked directly,
+`main.cpp`/`qetapp.cpp` never read any QET-specific environment variable for
+this. The real override is the `--config-dir=DIR` CLI flag from the table
+above.
 
 ---
 
@@ -411,10 +412,10 @@ qelectrotech myproject.qet
 
 **Problem:** Qt libraries not installed
 
-**Solutions:**
-- **Ubuntu/Debian:** `sudo apt install libqt5gui5 libqt5svg5`
-- **Fedora:** `sudo dnf install qt5-qtbase qt5-qtsvg`
-- **macOS:** `brew install qt5`
+**Solutions** (Qt 6 — current QET builds against Qt 6, not Qt 5):
+- **Ubuntu/Debian:** `sudo apt install libqt6gui6 libqt6svg6`
+- **Fedora:** `sudo dnf install qt6-qtbase qt6-qtsvg`
+- **macOS:** `brew install qt6`
 
 ---
 

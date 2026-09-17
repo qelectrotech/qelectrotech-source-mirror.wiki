@@ -325,10 +325,12 @@ don't join unless they actually meet at a terminal.
 4. Click elsewhere to finish
 
 **Quick Labels on Elements/Wires:**
-1. Double-click element or wire
-2. Type text (e.g., "S1" for switch 1)
-3. Press **Enter**
-4. Label appears on object
+1. Double-click the element or wire — checked directly against source
+   (`QetGraphicsItem::mouseDoubleClickEvent()` / `Conductor::mouseDoubleClickEvent()`,
+   both call `editProperty()`), this opens its **Properties dialog**, not
+   an inline text box
+2. Find the label field in that dialog and type your text (e.g., "S1")
+3. Confirm the dialog
 
 ### Labeling Wires
 
@@ -338,9 +340,10 @@ Common wire labels:
 - **Function:** "Enable", "Reset", "Alarm"
 
 To add wire label:
-1. Double-click wire
-2. Type label text
-3. Press **Enter**
+1. Double-click the wire to open its Properties dialog (not an inline edit —
+   see the note above)
+2. Find and set the label field
+3. Confirm the dialog
 
 ### Labeling Elements
 
@@ -350,9 +353,10 @@ Common element labels:
 - **Description:** "Power Switch", "Start Button"
 
 To add element label:
-1. Double-click element
-2. Type reference (e.g., "Q1")
-3. Press **Enter**
+1. Double-click the element to open its Properties dialog (not an inline
+   edit — see the note above)
+2. Set the reference (e.g., "Q1") in the label field
+3. Confirm the dialog
 
 ### Dynamic Text Fields
 

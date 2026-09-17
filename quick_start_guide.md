@@ -108,15 +108,18 @@ Your workspace has several key areas:
 
 ### Label a Wire (e.g., signal name, voltage)
 
-1. **Double-click on the wire**
-2. Type your label (e.g., "L1", "GND", "Signal_A")
-3. Press **Enter**
+1. **Double-click on the wire** — this opens its **Properties dialog**
+   (checked directly: double-click calls `editProperty()`, the same dialog
+   a right-click → Properties gives you, not an inline text box)
+2. Find the label/formula field in that dialog and type your label
+3. Confirm the dialog
 
 ### Label an Element (e.g., reference number)
 
-1. **Double-click on an element**
-2. Type a reference number (e.g., "S1", "R1", "U1")
-3. Press **Enter**
+1. **Double-click on an element** — same as above, this opens its
+   Properties dialog, not an inline edit
+2. Set the reference in the dialog's label field
+3. Confirm the dialog
 
 ### Add Free Text
 
@@ -174,12 +177,14 @@ You now have a basic electrical diagram showing:
 Press **Ctrl+Z** (or Cmd+Z on Mac) to undo. Repeat to undo multiple steps.
 
 ### "How do I zoom in/out?"
-- **Zoom in:** Scroll wheel up, or press **+**
-- **Zoom out:** Scroll wheel down, or press **-**
-- **Fit to page:** Press **Ctrl+0** (or Cmd+0 on Mac)
+- **Zoom in/out:** Scroll wheel, or your platform's standard zoom keys
+  (usually Ctrl+Plus/Ctrl+Minus — **not** the bare +/- keys)
+- **Reset zoom:** Press **Ctrl+0** (or Cmd+0 on Mac)
 
 ### "How do I rotate an element?"
-Right-click the element and choose **Rotate 90°**, or select it and press **R**.
+Right-click the element and choose **Rotate**, or select it and press
+**Space** — **R** isn't bound to anything in the diagram editor, checked
+directly against the shortcut registry.
 
 ### "How do I delete something?"
 Select it and press **Delete**, or right-click and choose **Delete**.

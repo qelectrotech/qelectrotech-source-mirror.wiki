@@ -43,10 +43,11 @@ Advanced workflows, techniques, and best practices to master QElectroTech and cr
 - Grid snap makes neat layouts automatic
 
 **Quick Rotation:**
-- Place element
-- Press **R** to toggle rotation mode
-- Click to rotate 90°
-- Or right-click → Rotate 90°
+- Select the element and press **Space** to rotate it — this is the actual
+  registered shortcut (`diagrameditor.rotate_selection`); **R** is not bound
+  to anything in the diagram editor
+- **Shift+Space** rotates a multi-element selection as one group
+- Or right-click → Rotate
 
 ### Selection Techniques
 
@@ -54,7 +55,12 @@ Advanced workflows, techniques, and best practices to master QElectroTech and cr
 - **Ctrl+click** elements one by one to add to selection
 - Drag selection box to select all within box
 - **Edit → Select All** (Ctrl+A) for entire diagram
-- **Edit → Select** → by type (select all switches, all motors, etc.)
+- **Edit → Select all conductors** / **Select all text fields** — these two
+  exist as real actions; there's no "select by device type" (switches,
+  motors, etc.) feature to reach for instead
+- **Tab / Shift+Tab** cycles the selection through every item on the
+  diagram, one at a time, wrapping at either end — see
+  **[Keyboard-only control](keyboard_control)**
 
 **Smart Copying:**
 1. Select element(s)
@@ -100,9 +106,11 @@ For **Wires:**
 ### Navigate Like a Pro
 
 **Zoom Shortcuts:**
-- **+ key:** Zoom in
-- **- key:** Zoom out
-- **Ctrl+0** (Cmd+0 Mac): Fit to page
+- Your platform's standard zoom-in/out keys (`QKeySequence::ZoomIn`/`ZoomOut`
+  — usually Ctrl+Plus/Ctrl+Minus, **not** the bare +/- keys)
+- **Ctrl+8:** Zoom on content
+- **Ctrl+9:** Fit zoom (adapted to the folio)
+- **Ctrl+0** (Cmd+0 Mac): Reset zoom
 - **Mouse wheel:** Fine zoom control
 - **Ctrl+Scroll:** Precise zoom
 
@@ -113,8 +121,11 @@ For **Wires:**
 
 **Quick Navigation:**
 - **Project panel** (left): Click folio to jump to it
-- **Tab key:** Cycle through folios (if available)
-- **View → Go To** (if available): Jump to specific folio
+- **Tab key** doesn't cycle folios — it cycles the *selection* through every
+  item on the current folio instead (Shift+Tab goes backward). See
+  **[Keyboard-only control](keyboard_control)** for the full keyboard
+  picture, including what actually is and isn't reachable without a mouse.
+- **Ctrl+G:** Jump to a specific element (finds it in the Collections panel)
 
 ### Color Coding for Clarity
 
@@ -163,13 +174,16 @@ For **Wires:**
 ### Generate Documentation Automatically
 
 **Auto-Numbered Reports:**
-1. **Project → Reports** → Nomenclature
+1. **Projet → Exporter au format CSV** (there's no "Reports" submenu —
+   this is the actual menu entry, and it opens a query builder with a
+   configurable column set; see **[Building a custom nomenclature or
+   summary table](nomenclature_query)**)
 2. Creates element list with counts
 3. Useful for bills of materials
-4. Export to file or print
+4. Export to file, or preview on screen first
 
 **Conductor Documentation:**
-1. **Project → Reports** → Conductor List
+1. **Projet → Exporter la liste des noms de conducteurs**
 2. Lists all connections
 3. Export for manufacturing
 4. Useful for wiring technicians
@@ -335,7 +349,7 @@ For **Wires:**
 ### Bills of Materials & Parts Lists
 
 **Generate Automatically:**
-1. **Project → Reports → Nomenclature**
+1. **Projet → Exporter au format CSV**
 2. Creates element count and reference list
 3. Export to **CSV** for spreadsheet
 4. Use for purchasing, inventory
@@ -369,7 +383,10 @@ For the full picture — every registered shortcut checked directly against
 the source, plus how far you can actually get without a mouse at all — see
 **[Keyboard-only control](keyboard_control)**.
 
-**Essential Shortcuts:**
+**Essential Shortcuts** (checked against `ShortcutManager`'s registry —
+see **[Keyboard-only control](keyboard_control)** for the complete,
+verified list):
+
 | Action | Shortcut |
 |--------|----------|
 | New | Ctrl+N |
@@ -377,15 +394,14 @@ the source, plus how far you can actually get without a mouse at all — see
 | Save | Ctrl+S |
 | Print | Ctrl+P |
 | Undo | Ctrl+Z |
-| Redo | Ctrl+Y |
+| Redo | your platform's standard "redo" key (varies — Ctrl+Y on Windows, Ctrl+Shift+Z on most Linux desktops) |
 | Select All | Ctrl+A |
 | Copy | Ctrl+C |
 | Paste | Ctrl+V |
 | Delete | Delete |
-| Rotate | R |
-| Zoom In | + |
-| Zoom Out | - |
-| Fit to Page | Ctrl+0 |
+| Rotate | **Space**, not R — R isn't bound to anything here |
+| Zoom In / Out | your platform's standard zoom keys, **not** bare +/- |
+| Reset zoom | Ctrl+0 |
 
 **Power-User Series:**
 - Learn 5 shortcuts at a time
