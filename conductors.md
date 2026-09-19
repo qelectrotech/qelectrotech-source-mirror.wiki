@@ -239,3 +239,4 @@ Both are per project, and both are toggles you can leave off.
 - **[Search & Replace](search_and_replace)** — changing many conductors at once
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest
+- **[Wire & cable catalogue](cable_catalogue)** — cable types, and what assigning one writes here

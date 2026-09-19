@@ -22,6 +22,8 @@
 
 **[Conductors](conductors)** — wire properties, what feeds which export, and cables
 
+**[Wire & cable catalogue](cable_catalogue)** — cable types, IEC 60757 core colours, assigning a core to a conductor
+
 **[Printing and exporting](printing_and_export)** — paper, PDF, images, and what each path does differently
 
 **[Linking elements](element_linking)** — master, slave, terminal
