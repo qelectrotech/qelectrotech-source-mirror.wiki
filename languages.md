@@ -71,6 +71,10 @@ Beginnen Sie mit der deutschen Version dieses Wikis:
 | Managing collections | ✅ | ✅ | ✅ |
 | Search & Replace | ✅ | ✅ | ✅ |
 | Building a nomenclature query | ✅ | ✅ | ✅ |
+| Conductors | ✅ | ✅ | ❌ |
+| Printing and exporting | ✅ | ❌ | ❌ |
+| Mouse modifiers | ✅ | ❌ | ❌ |
+| Templates | ✅ | ❌ | ❌ |
 
 **Legend:** ✅ Translated | 📋 Planned | ❌ Not yet started
 
