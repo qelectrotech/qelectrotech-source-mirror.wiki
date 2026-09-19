@@ -1,0 +1,125 @@
+# Printing and exporting
+
+Getting a drawing out of QElectroTech goes down one of three paths, and they
+are not the same code with different buttons — they have different options and
+different defaults.
+
+| You want | Use | What it is |
+|---|---|---|
+| Paper, or a PDF | **File → Print**, or **File → Export to PDF** | the same window, with the output format switched |
+| PNG, JPEG, BMP, SVG or DXF | **File → Export to images** | a per-folio dialog with its own size controls |
+| The same thing from a script | `qelectrotech --export-pdf` / `--export-png` / `--export-svg` | see **[CLI reference](cli_reference)** |
+
+---
+
+## 1. Print and PDF are one window
+
+**File → Export to PDF** opens the print window with the output format set to
+PDF. Everything below applies to both.
+
+You get a folio list with **check all** / **uncheck all**, a live preview, and
+these options:
+
+| Option | Default | Effect |
+|---|---|---|
+| **Fit in page** | on | scale each folio to the paper. Turn it off to print at true size, which may span several sheets |
+| **Use full page** | off | ignore the printer's unprintable margin and use the whole sheet. Only do this if the printer really can |
+| **Draw border** | on | the frame with row and column headers |
+| **Draw title block** | on | the title block |
+| **Keep conductor colours** | on | print wires in their colours rather than black |
+| **Draw terminals** | off | the small terminal marks on elements |
+| **Draw terminal names** | off | their labels |
+| **Component information** | off | **PDF only** — see below |
+
+There is deliberately **no grid option here**: the editor grid is never printed.
+
+Settings are remembered under `print/default/…`, separately from the image
+export's — changing one does not change the other.
+
+### Two things a QElectroTech PDF does that people do not expect
+
+- **Cross-references become clickable.** Cross-references and folio reports are
+  turned into internal hyperlinks, so clicking a reference in the PDF jumps to
+  the folio it points at. This happens automatically, on both the GUI and the
+  command-line path — nothing to switch on.
+- **Component information can be attached as pop-up annotations.** Tick
+  **Component information** (only shown when the output is a PDF) and each
+  element's information fields are attached to it as a PDF annotation a reader
+  can open. Folio reports and slave elements are skipped.
+
+---
+
+## 2. Exporting images
+
+**File → Export to images** is a different dialog: one row per folio, each with
+its own file name, **width × height**, a **keep ratio** toggle, a **reset
+size** button, a **preview**, and a **copy to clipboard** button. Plus select
+all / deselect all.
+
+Formats:
+
+| Format | Notes |
+|---|---|
+| **PNG** | lossless raster, the usual choice |
+| **JPEG** | lossy; poor for line drawings |
+| **Bitmap** | uncompressed raster |
+| **SVG** | vector — scales without loss, and can have a transparent background |
+| **DXF** | vector for CAD exchange — see **[DXF import & export](dxf)** |
+
+### The shared rendering options
+
+These apply to image export, and their out-of-the-box values are:
+
+| Option | Default | Notes |
+|---|---|---|
+| **Exported area** | border | the folio **with** its border and title block. The alternative is elements only — the drawing cropped to its content |
+| **Draw grid** | off | |
+| **Draw guides** | off | |
+| **Draw border** | on | |
+| **Draw title block** | on | |
+| **Draw terminals** | off | |
+| **Draw terminal names** | off | |
+| **Transparent background** | off | SVG only |
+| **Coloured conductors** | on | off renders wires in black |
+
+Remembered under `export/default/…`. The destination folder defaults to your
+documents folder, and falls back to it if the saved folder no longer exists.
+
+---
+
+## 3. Which path to use
+
+| Situation | Path |
+|---|---|
+| Sending a schematic to someone | PDF — it keeps the clickable cross-references |
+| Putting a folio in a document or an email | PNG at a chosen size |
+| Handing a drawing to another CAD tool | SVG or DXF |
+| A folio for the web, over a coloured background | SVG with a transparent background |
+| The same export every week | the command line — see **[CLI reference](cli_reference)** |
+
+---
+
+## 4. Things worth knowing
+
+- **The editor grid is never in the output.** Grid and guides are off by
+  default for image export and are not offered at all when printing.
+- **"Fit in page" is on by default**, so a printed folio is scaled to the
+  paper. If you need true scale, turn it off and expect more sheets.
+- **Elements-only area crops to the drawing**, which is usually what you want
+  for a figure in a document and never what you want for a drawing someone has
+  to read on its own.
+- **Print settings and image-export settings are separate.** Setting up one
+  does not set up the other.
+- **SVG transparency only applies to SVG.** Ticking it for a PNG does nothing.
+
+---
+
+## See also
+
+- **[CLI reference](cli_reference)** — the same exports from a script, plus the
+  CSV ones (parts list, wiring list, nets)
+- **[DXF import & export](dxf)** — two unrelated features sharing a format
+- **[Building a nomenclature query](nomenclature_query)** — parts lists and
+  summaries, which are built as tables rather than exported as pictures
+- **[Conductors](conductors)** — the colour options the exports honour
+- **[User manual](user_manual)** — the walkthrough

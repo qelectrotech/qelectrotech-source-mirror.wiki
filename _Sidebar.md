@@ -22,6 +22,8 @@
 
 **[Conductors](conductors)** — wire properties, what feeds which export, and cables
 
+**[Printing and exporting](printing_and_export)** — paper, PDF, images, and what each path does differently
+
 **[Linking elements](element_linking)** — master, slave, terminal
 
 **[PLC modules](plc_modules)** — I/O tables and linking a wire to a specific point
