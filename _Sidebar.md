@@ -32,6 +32,8 @@
 
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
+**[Templates](templates)** — reusable multi-element blocks, and why clicking one does nothing
+
 **[Search & Replace](search_and_replace)** — bulk property changes
 
 **[Building a nomenclature query](nomenclature_query)** — the BOM/summary table builder

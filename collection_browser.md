@@ -20,12 +20,14 @@ The Elements panel has two tabs:
 | Tab | Shows |
 |---|---|
 | **Collections** | the element tree — common, custom, company, and anything embedded in the current project |
-| **Templates** | reusable diagram fragments ("macros") you can drop onto a folio, separate from single elements |
+| **Templates** | reusable diagram fragments ("macros") you drag onto a folio, separate from single elements — see **[Templates](templates)** |
 
 A macro is a saved chunk of diagram content — elements, conductors, whatever
-was selected — dropped back in as a group at a click. It is a distinct
-mechanism from an element and isn't covered further here; the browsing and
-folder-management rules on this page apply equally to both tabs.
+was selected — dropped back in as a group. It is placed by **dragging it onto
+the folio**: clicking or double-clicking its name does nothing, which catches
+people out. It is a distinct mechanism from an element and is covered on its
+own page, **[Templates](templates)**; the browsing and folder-management rules
+on this page apply equally to both tabs.
 
 The **search box** at the top filters the current tab as you type.
 
