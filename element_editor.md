@@ -120,7 +120,56 @@ you it can't be wired to anything, which is sometimes exactly what you want
 
 ---
 
-## 6. Beyond the basics
+## 6. The panels around the canvas
+
+| Panel | What it gives you |
+|---|---|
+| **Parties** | every primitive in the element, as a list. Selecting in the list selects on the canvas and the other way round — the reliable way to reach a primitive buried under another one |
+| **Profondeur** | the stacking order. A filled shape drawn last hides what is under it; this is where you push it back |
+| Status bar | a live **X / Y readout** of the pointer, in the element's own coordinates |
+
+> **The parts list gives up past 200 primitives.** Above that it shows
+> *"Trop de primitives, liste non générée"* with the count instead of the list,
+> because building it for a very complex element is slow. The element is fine
+> and still editable — only the list is withheld. The ceiling is the setting
+> `elementeditor/max-parts-element-editor-list`, so it can be raised if you
+> routinely draw elements that big.
+
+---
+
+## 7. Getting drawings in and out
+
+| Action | What it does |
+|---|---|
+| **Importer un élément à redimensionner** | opens another `.elmt` and brings it in so you can scale it — the way to build a variant of an existing symbol rather than redrawing it |
+| **Importer un fichier dxf** | brings DXF geometry in as primitives — see **[DXF import & export](dxf)** |
+| **Exporter en SVG** | writes the element out as an SVG image, for documentation rather than for QElectroTech |
+| **Recharger l'élément** | re-reads the element from disk. If you have unsaved changes it warns first, and says plainly that reloading loses them |
+
+An element opened from a collection you cannot write to opens **read-only**:
+the title bar says so, and saving is refused. Use **Save as** to put a copy
+somewhere writable — see **[Managing collections](collection_browser)** for
+which collections are writable.
+
+---
+
+## 8. Reshaping a primitive
+
+Select a primitive and drag its handles. The modifiers are the same ones the
+diagram editor uses, and they are worth knowing here because the element editor
+is where you use them most:
+
+| Hold | While dragging |
+|---|---|
+| **Ctrl** | ignore the grid — fine positioning |
+| **Shift** | keep proportions when resizing; snap to 15° when rotating or skewing |
+| **Alt** on a corner | turn a rectangle or an ellipse into a polygon, so each corner moves on its own |
+
+The full list is on **[Mouse modifiers](mouse_modifiers)**.
+
+---
+
+## 9. Beyond the basics
 
 - **PLC master tables.** Setting a master element's type to PLC replaces the
   usual contact-budget controls with an interactive I/O table — see
@@ -134,4 +183,5 @@ you it can't be wired to anything, which is sometimes exactly what you want
 
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)** · **[DXF import & export](dxf)** ·
-**[Variables & formulas](variables)**
+**[Variables & formulas](variables)** · **[Mouse modifiers](mouse_modifiers)** ·
+**[Managing collections](collection_browser)**

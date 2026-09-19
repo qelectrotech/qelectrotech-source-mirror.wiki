@@ -61,12 +61,20 @@ Matches `SearchAndReplaceWorker`'s four target types:
 |---|---|
 | Folio | title, author, indexrev, and other title-block fields |
 | Element | label and the standard element-information fields |
-| Conductor | text, function, tension/protocol, colour, section, alignment |
+| Conductor | wire number, formula, function, tension/protocol, wire colour, wire section, drawn colour and second colour, two-colour on/off, dash size, line style, thickness, show-text, text size, text rotation on horizontal and vertical runs, both alignments, and the single-line symbols |
 | Independent text | the text content itself |
 
 An **Advanced** mode combines several of these into one operation across
 mixed selections, rather than working through folios/elements/conductors
 one dialog at a time.
+
+> **Two conductor fields are missing: Cable and Bus.** They are the only
+> conductor properties Search & Replace does not touch, in either the simple or
+> the advanced path — which is awkward, because a cable name repeated across
+> forty wires is exactly what you would want to rename in one go. Adding them is
+> the first item of
+> [discussion #934](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/934).
+> Until then, renaming a cable means editing each conductor by hand.
 
 ---
 
