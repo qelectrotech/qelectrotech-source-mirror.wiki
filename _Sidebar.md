@@ -30,6 +30,8 @@
 
 **[Keyboard-only control](keyboard_control)** — mouseless QET, and the one real gap
 
+**[Mouse modifiers](mouse_modifiers)** — what Shift, Ctrl and Alt change while you drag
+
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
 **[Templates](templates)** — reusable multi-element blocks, and why clicking one does nothing
