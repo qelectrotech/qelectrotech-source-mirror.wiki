@@ -33,6 +33,21 @@ these options:
 
 There is deliberately **no grid option here**: the editor grid is never printed.
 
+### Picking folios by date
+
+Above the folio list is a date filter — **Toutes les dates**, **À partir de la
+date du**, **À la date du**. It does not filter the printout; it **ticks and
+unticks the folio list for you**, using each folio's title-block date:
+
+| Choice | Ticks |
+|---|---|
+| All dates | every folio |
+| From the date | folios dated on or after the date you pick |
+| On the date | folios dated exactly that date |
+
+That makes "print everything revised since the 3rd" one click rather than
+forty. You can still tick and untick by hand afterwards.
+
 Settings are remembered under `print/default/…`, separately from the image
 export's — changing one does not change the other.
 
@@ -74,7 +89,6 @@ These apply to image export, and their out-of-the-box values are:
 |---|---|---|
 | **Exported area** | border | the folio **with** its border and title block. The alternative is elements only — the drawing cropped to its content |
 | **Draw grid** | off | |
-| **Draw guides** | off | |
 | **Draw border** | on | |
 | **Draw title block** | on | |
 | **Draw terminals** | off | |
@@ -84,6 +98,10 @@ These apply to image export, and their out-of-the-box values are:
 
 Remembered under `export/default/…`. The destination folder defaults to your
 documents folder, and falls back to it if the saved folder no longer exists.
+
+> **Guides are not an option.** `draw_guides` exists as a stored property and
+> is written to your settings, but no dialog offers it and the print path forces
+> it off. Guides never reach an export.
 
 ---
 
