@@ -134,6 +134,34 @@ See **[CLI reference](cli_reference)** for the commands, and
 **[Building a nomenclature query](nomenclature_query)** for the BOM/summary
 builder.
 
+### Seeing the list without exporting it
+
+**Project → Liste de câblage (base de données)** shows the same from-to list in
+a window, one row per conductor:
+
+| Column | |
+|---|---|
+| **Fil** | the wire number |
+| **Composant 1 / Borne 1** | the element and terminal at one end |
+| **Composant 2 / Borne 2** | the element and terminal at the other end |
+| **Folio** | where the conductor is |
+
+Rows are ordered by folio, then by wire number — numeric wire numbers first in
+numeric order, so `9` comes before `10`, then anything non-numeric as text.
+
+Two things this window tells you that the CSV does not:
+
+- It **refreshes the database before querying**, so a wire number you changed
+  earlier in the session is already in the list.
+- It **counts what it left out**. A conductor whose end is not attached to any
+  element cannot appear in a from-to list, and the window says how many were
+  excluded rather than presenting a short list as if it were complete. If that
+  number is not zero, something on a folio is not connected to what you think.
+
+Being database-backed, it carries the same limitation as `--export-wiring`: no
+tension, wire colour, section or function columns, because the database does
+not store them.
+
 ---
 
 ## 5. A note on cables

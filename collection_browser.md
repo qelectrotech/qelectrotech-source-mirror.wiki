@@ -142,3 +142,36 @@ Looking for how to select *items already placed on a diagram* (Tab-cycling,
 select all, invert selection) rather than finding one to place? That's
 **[Keyboard-only control](keyboard_control)**, a different meaning of
 "select" from everything on this page.
+
+---
+
+## 6. Cleaning a project's embedded collection
+
+A project accumulates embedded copies: every element you place is stored inside
+the `.qet` file, and deleting the element from a folio does not remove the
+stored definition. Over a long project that adds up.
+
+**Project → Nettoyer le projet** offers three checkboxes, **all ticked by
+default**:
+
+| Option | Removes |
+|---|---|
+| Unused title block templates | embedded title block templates no folio uses |
+| Unused elements | embedded element definitions that no folio places |
+| Empty categories | embedded folders left with nothing in them |
+
+"Unused" is decided by looking at what the folios actually place, so an element
+you deleted from the drawing yesterday counts as unused today.
+
+> **This cannot be undone.** Cleaning does not go through the undo stack — there
+> is no undo command to reverse, and Ctrl+Z will not bring the definitions back.
+> The only way out is to close the project **without saving**. Save first if you
+> are not certain.
+
+It only touches the collection **embedded in the project**. Your own element
+library on disk is not affected, and neither is the common collection. The
+practical consequence is the reverse of what people fear: cleaning does not
+lose you an element you still have installed — but it does mean a project
+carried to a machine that lacks that element in its library no longer brings
+its own copy.
+
