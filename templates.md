@@ -33,9 +33,9 @@ symbol; a template is an arrangement of them.
 The `.qetmak` extension is added for you, and is hidden again when the
 template is listed in the panel.
 
-> The template collection is labelled **"Makros"** in the tree — a German
-> string that shows up untranslated in the French and English interfaces. It
-> is the user templates folder described below.
+> The tab is called **Modèles** but the collection inside it is called
+> **Macros** — the two names mean the same thing. It is the user templates
+> folder described below.
 
 ---
 
@@ -148,12 +148,13 @@ folio, and save a new template over the old name.
 ## 6. Limitations
 
 - **Drag-and-drop is the only way to place one.** There is no menu item, no
-  keyboard route and no double-click shortcut.
+  keyboard route and no double-click shortcut —
+  [issue #931](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/931).
 - **Templates cannot be edited in place.** Re-create them from a corrected
   selection.
 - **No preview thumbnail in the panel** — templates are listed by name only,
-  so the names you choose are the only clue to what they contain.
-- **The collection is labelled "Makros"** regardless of interface language.
+  so the names you choose are the only clue to what they contain —
+  [issue #932](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/932).
 - If you are running a development build from before **13 September 2026**,
   dragging a template onto a folio does nothing on Qt 6 builds; that was
   fixed in
