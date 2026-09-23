@@ -83,6 +83,7 @@ canvas focused (click into it once, or Tab to it from another widget):
 | Edit selected item's properties | Ctrl+E |
 | Reset selected conductors' paths | Ctrl+K |
 | Cut / Copy / Paste | Ctrl+X / Ctrl+C / Ctrl+V |
+| Duplicate selection, offset by a configured spacing/direction | Ctrl+D |
 | Undo | Ctrl+Z |
 | Redo | your platform's standard "redo" key (`QKeySequence::Redo` — Ctrl+Y on Windows, Ctrl+Shift+Z on most Linux desktops) |
 | Find / Search & Replace | Ctrl+F |
@@ -125,15 +126,18 @@ still needs a mouse](#what-still-needs-a-mouse) below.
 
 ## Duplicating an existing element without a mouse
 
-If the element you want is already on a diagram somewhere, this is a real,
-full keyboard path to a second copy — distinct from the Collections-panel
-gap above, which is specifically about an element's *first* appearance in a
-project:
+If the element you want is already on a diagram somewhere, there are two
+keyboard paths to a second copy — distinct from the Collections-panel gap
+above, which is specifically about an element's *first* appearance in a
+project. Which one to reach for depends on whether you're placing one copy
+somewhere specific, or stamping out a row of identical ones.
 
-1. Select it (Tab-cycle to it, or however you'd normally select it) and
-   **Ctrl+C**.
+**Ctrl+V — one copy, positioned by eye:**
+
+1. Select the source (Tab-cycle to it, or however you'd normally select it)
+   and **Ctrl+C**.
 2. **Ctrl+V.** The pasted copy appears under the *cursor position* and
-   follows it — this is the one place on this page where the mouse still
+   follows it — this is the one place in this path where the mouse still
    matters for positioning, but not for triggering the action.
 3. **Enter or a left click drops it** where it currently sits; **Escape or
    a right click cancels**, leaving nothing behind — not even an undo step.
@@ -144,6 +148,28 @@ without ever touching the mouse for anything but its ordinary role in
 step 1's selection. This is the same commit/cancel pair as every other
 placement tool in QET (right-click-to-cancel is the older convention;
 Escape works too here).
+
+**Ctrl+D — a row of copies, no mouse at all:**
+
+1. Select the source and press **Ctrl+D**.
+2. **The first time**, a small dialog asks for a spacing (in grid steps)
+   and a direction — up, down, left or right. Confirm it, and the copy
+   lands immediately at that offset — no follow-the-cursor step, unlike
+   Ctrl+V.
+3. **Every later Ctrl+D** reuses that spacing and direction silently, no
+   dialog, and continues from the copy you just placed rather than the
+   original — hold Ctrl and tap D a few times to lay out an evenly-spaced
+   row or column.
+
+To change the spacing or direction later, **Édition → Configurer la
+duplication...** reopens the same dialog without duplicating anything
+itself. There's no shortcut bound to it by default, so reach it through
+the menu (`Alt+E`, then arrow down to it) or bind one yourself on the
+Shortcuts page.
+
+The offset is always exact — a plain multiple of the grid step in one
+axis, never a value that drifts off-grid regardless of where the original
+sits.
 
 ## File and window management
 

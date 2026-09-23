@@ -65,15 +65,24 @@ Advanced workflows, techniques, and best practices to master QElectroTech and cr
 **Smart Copying:**
 1. Select element(s)
 2. **Ctrl+C** to copy
-3. **Ctrl+V** to paste (appears offset)
-4. **Drag to position** (offset helps avoid overlap)
-5. Repeat Ctrl+V for multiple copies
+3. **Ctrl+V** to paste — the copy follows the cursor until you click, Enter,
+   or Escape to cancel
+4. Click to drop it wherever you want
+
+For a *row* of copies rather than one placed by eye, **Ctrl+D** is the
+faster tool — see the Duplicate Trick below.
 
 **Duplicate Trick:**
-- Select element
-- **Edit → Duplicate** (or use menu)
-- New copy placed nearby
-- Quick way to avoid manual positioning
+- Select element(s), press **Ctrl+D**
+- First time: a small dialog asks for a spacing (grid steps) and a
+  direction — up, down, left or right. Confirm it and the copy lands at
+  that offset immediately, no dragging into place
+- Every later Ctrl+D reuses that spacing/direction silently and continues
+  from the copy just placed — hold Ctrl, tap D a few times to lay out an
+  evenly-spaced row
+- Change the spacing/direction later from **Édition → Configurer la
+  duplication...**
+- See **[Keyboard-only control](keyboard_control)** for the full mechanics
 
 ---
 
@@ -398,6 +407,7 @@ verified list):
 | Select All | Ctrl+A |
 | Copy | Ctrl+C |
 | Paste | Ctrl+V |
+| Duplicate (offset by a configured spacing/direction) | Ctrl+D |
 | Delete | Delete |
 | Rotate | **Space**, not R — R isn't bound to anything here |
 | Zoom In / Out | your platform's standard zoom keys, **not** bare +/- |
