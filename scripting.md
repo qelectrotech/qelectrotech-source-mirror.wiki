@@ -1,11 +1,5 @@
 # JavaScript Scripting
 
-> **Status: pending.** Everything on this page describes
-> [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This page will drop this notice
-> once it does.
-
 Read a project's model, export it, and edit its geometry from a script —
 headless for CI, or interactively against the diagram you have open.
 
@@ -275,5 +269,6 @@ change of mind shows up in one obvious place:
 - **[CLI Reference](cli_reference)** — the export flags this feature wraps
 - **[Automating QElectroTech](api_reference)** — the file-format and headless
   export ground this builds on
+- **[MCP server](mcp_server)** — an AI assistant driving this engine through `qet_edit`/`qet_query`
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion

@@ -137,6 +137,8 @@
 
 **[JavaScript Scripting](scripting)** — `--run`, geometry editing, undo
 
+**[MCP server](mcp_server)** — let an AI assistant read, verify and edit projects
+
 **[Development Roadmap](development_roadmap)**
 
 **[Vision](vision)** — _proposal, under discussion_
