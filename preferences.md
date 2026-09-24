@@ -144,4 +144,5 @@ action already uses a key you're about to reassign.
 ---
 
 See also: **[Project XML](project_XML)** · **[Linking elements](element_linking)** ·
-**[Linking wires across pages](folio_links)** · **[DXF import & export](dxf)**
+**[Linking wires across pages](folio_links)** · **[DXF import & export](dxf)** ·
+**[Grid size and element size](grid_and_element_size)**

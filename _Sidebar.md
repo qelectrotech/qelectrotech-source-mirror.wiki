@@ -32,6 +32,8 @@
 
 **[Using the element editor](element_editor)** — drawing tools, saving, checks
 
+**[Grid size and element size](grid_and_element_size)** — why symbols aren't all the same scale
+
 **[Preferences reference](preferences)** — what each settings page does
 
 **[Keyboard-only control](keyboard_control)** — mouseless QET, and the one real gap

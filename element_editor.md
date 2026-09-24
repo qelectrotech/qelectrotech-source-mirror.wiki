@@ -184,4 +184,5 @@ The full list is on **[Mouse modifiers](mouse_modifiers)**.
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)** · **[DXF import & export](dxf)** ·
 **[Variables & formulas](variables)** · **[Mouse modifiers](mouse_modifiers)** ·
-**[Managing collections](collection_browser)**
+**[Managing collections](collection_browser)** ·
+**[Grid size and element size](grid_and_element_size)**
