@@ -40,6 +40,8 @@
 
 **[Mouse modifiers](mouse_modifiers)** — what Shift, Ctrl and Alt change while you drag
 
+**[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight *(pending)*
+
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
 **[Templates](templates)** — reusable multi-element blocks, and why clicking one does nothing

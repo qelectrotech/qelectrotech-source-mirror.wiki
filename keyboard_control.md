@@ -87,7 +87,7 @@ canvas focused (click into it once, or Tab to it from another widget):
 | Undo | Ctrl+Z |
 | Redo | your platform's standard "redo" key (`QKeySequence::Redo` — Ctrl+Y on Windows, Ctrl+Shift+Z on most Linux desktops) |
 | Find / Search & Replace | Ctrl+F |
-| Jump to an element (finds it in the Collections panel) | Ctrl+G |
+| Jump to an element on the current folio: type part of its label or information, Enter selects it and scrolls to it. Going to a cell such as `B13` or `4-B7` from the same popup is pending ([PR #1036](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1036)) — see **[Finding your place on a folio](navigating_folios)** | Ctrl+G |
 
 **Grid step size is configurable** — *Configuration → Configurer
 QElectroTech → Général* has both the normal arrow-key step and the
