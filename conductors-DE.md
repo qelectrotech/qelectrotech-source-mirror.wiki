@@ -227,4 +227,3 @@ Beide gelten je Projekt und dürfen ausgeschaltet bleiben.
 - **[Klemmleisten](terminal_strips)** — wo Leiter auf echte Klemmen treffen
 - **[Suchen & Ersetzen](search_and_replace)** — viele Leiter auf einmal ändern
 - **[Kommandozeilenreferenz](cli_reference)** — die obigen Exporte
-- **[Leitungs- und Kabelkatalog](cable_catalogue-DE)** — Kabeltypen, und was eine Zuweisung hier einträgt

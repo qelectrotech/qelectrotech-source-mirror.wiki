@@ -240,4 +240,3 @@ Les deux sont propres au projet, et les deux peuvent rester désactivés.
 - **[Chercher & remplacer](search_and_replace)** — modifier beaucoup de
   conducteurs d'un coup
 - **[Référence de la ligne de commande](cli_reference)** — les exports ci-dessus
-- **[Catalogue de fils et câbles](cable_catalogue-FR)** — types de câbles, et ce qu'une affectation écrit ici
