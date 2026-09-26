@@ -78,10 +78,6 @@ BOM layout you use across many projects.
 
 ## 6. Read-only enforcement
 
-> **Status: pending.** This section describes
-> [PR #896](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/896),
-> not yet merged. This page will drop this notice once it does.
-
 Whatever you type into "Edit SQL query" has to be a single `SELECT` or
 `WITH ... SELECT` statement. This is checked twice:
 
@@ -103,10 +99,6 @@ from this box, not to be a hard security boundary.
 
 ## 7. Live preview
 
-> **Status: pending.** This section describes
-> [PR #896](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/896),
-> not yet merged. This page will drop this notice once it does.
-
 **Projet → Exporter au format CSV** opens this same column/filter/SQL
 builder inside a dedicated export dialog, with a **Preview** button below
 it: run the current query and see the actual result in a table before
@@ -119,10 +111,6 @@ placed.
 ---
 
 ## 8. Sharing a report between users or installs
-
-> **Status: pending.** This section describes
-> [PR #896](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/896),
-> not yet merged. This page will drop this notice once it does.
 
 Saved reports (§5 above) live in `nomenclature.json`, in this install's own
 config directory — there's no built-in way for someone else to see a report

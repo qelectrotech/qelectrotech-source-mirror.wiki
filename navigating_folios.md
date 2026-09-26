@@ -104,11 +104,6 @@ you are looking at.
 
 ### Only when you need them
 
-> **Status: pending.** This subsection describes
-> [PR #1047](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1047),
-> not yet merged. Until it lands, the bars show whenever the option is on,
-> even when the folio's own headers are on screen too.
-
 Each bar hides itself while the folio's **own** column (or row) header is
 fully on screen, and appears once zooming or scrolling pushes that header out
 of sight. Zoomed out on a whole folio you therefore see only the folio's
@@ -130,9 +125,9 @@ or uncovers the edge of the view.
 | Beyond the folio | The bars are blank past the edge of the border |
 | Folios with a header hidden | If a folio's properties hide its row or column header (*Afficher les en-têtes* under *Lignes* or *Colonnes*), the matching bar is hidden on that folio too |
 | Dark colour scheme | The bars use the application's colours, so they follow a dark scheme |
-| Turning it on or off | The drawing area shrinks or grows by the bars' thickness; the same part of the folio stays in the middle of the view |
-| Windows 11 style | A shadow of the old labels could be left behind when zooming with the wheel. Fixed by [PR #1047](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1047) (pending) |
-| Folio with its row letters hidden | The top bar was one header width out of line with the columns. Fixed by [PR #1047](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1047) (pending) |
+| Turning it on or off | The drawing area shrinks or grows by the bars' thickness; the drawing keeps its place on screen |
+| Windows 11 style | A shadow of the old labels could be left behind when zooming with the wheel. Fixed by [PR #1047](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1047) |
+| Folio with its row letters hidden | The top bar was one header width out of line with the columns. Fixed by [PR #1047](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1047) |
 
 ### What they are not
 
@@ -151,12 +146,6 @@ the folio's own border, exactly as before.
 ---
 
 ## 3. Showing the cell limits across the drawing
-
-> **Status: pending.** This section describes
-> [PR #1048](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1048),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 The headers tell you *which* cell you are in; zoomed into the middle of a
 folio they don't show *where it ends*. Turn on **Affichage → Afficher les

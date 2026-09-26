@@ -89,8 +89,7 @@ column 7 reads `4-B7`. Change that one setting and every report in the project
 changes with it. The variables are the ordinary label variables — see
 **[Variables & formulas](variables)**.
 
-*Pending, [PR #1036](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1036),
-not yet merged:* typing a report's label such as `4-B7` into **Ctrl+G** jumps
+Typing a report's label such as `4-B7` into **Ctrl+G** jumps
 to that page and zooms onto the cell — see
 **[Finding your place on a folio](navigating_folios)**.
 

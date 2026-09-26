@@ -15,8 +15,8 @@ and
 [discussion #1033](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1033),
 and are built as a series of small pull requests, one per feature.
 
-> **Status: mostly pending.** Only the right-click menu restructure (§2) is
-> merged. Every other section carries its own notice naming the pull request
+> **Status: mostly pending.** The right-click menu restructure (§2) and
+> command search (§9) are merged. Every other section carries its own notice naming the pull request
 > it describes; nothing in such a section works in your build until that PR
 > lands. Check the PR before trying it. Each notice is removed once its PR
 > merges.
@@ -31,7 +31,7 @@ and are built as a series of small pull requests, one per feature.
 | 6 | [Customising the shortcut bar in place](#6-customising-the-shortcut-bar) | "…" on the bar | [#1054](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1054) |
 | 7 | [Commands beside the selection](#7-commands-beside-the-selection) | Click something | [#1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
 | 8 | [Repeat the last command](#8-enter-repeats-the-last-command) | **Enter** on the folio | [#1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
-| 9 | [Command search](#9-command-search-ctrlshiftm) | **Ctrl+Shift+M** | [#1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
+| 9 | [Command search](#9-command-search-ctrlshiftm) | **Ctrl+Shift+M** | [#1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) (merged) |
 | 10 | [Mouse gestures](#10-mouse-gestures-right-drag) | Right-drag | [#1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
 
 The pull requests build on each other in the order of the table (except
@@ -301,12 +301,6 @@ you can give it one in the Shortcuts preferences.
 
 ## 9. Command search (Ctrl+Shift+M)
 
-> **Status: pending.** This section describes
-> [PR #1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
-
 Press **Ctrl+Shift+M** (*Édition → Rechercher une commande…*), type part of
 any command's name, and press **Enter** to run it — like SolidWorks' *Search
 Commands* or the command palette of many editors. Useful for the command you
@@ -327,7 +321,7 @@ know exists but can't find in the menus.
   a way to learn the keys.
 
 The drawing tools (*Ajouter un rectangle*, *Ajouter une ellipse*…) are
-found too; this PR gives them shortcut entries for the purpose, with no key
+found too; they were given shortcut entries for the purpose, with no key
 assigned — which also means you can now give them keys in the Shortcuts
 preferences.
 

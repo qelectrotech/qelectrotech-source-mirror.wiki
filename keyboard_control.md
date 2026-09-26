@@ -241,11 +241,11 @@ your platform's standard "redo" key), plus template-specific actions —
 logos, **Ctrl+Y** edits cell info, zoom on Ctrl+9/Ctrl+0 and your
 platform's standard zoom-in/out keys.
 
-## Commands at the cursor (pending)
+## Commands at the cursor (mostly pending)
 
-> **Status: pending.** Everything in this section describes open pull
-> requests, not yet merged; each row names its own. Nothing here works
-> until they land. The full description is on **[Drawing faster](drawing_faster)**.
+> **Status: pending**, except command search (Ctrl+Shift+M), which is
+> merged. Each other row names its open pull request; nothing in those rows
+> works until it lands. The full description is on **[Drawing faster](drawing_faster)**.
 
 | Action | Key | Pull request |
 |---|---|---|
@@ -253,7 +253,7 @@ platform's standard zoom-in/out keys.
 | Element picker at the cursor: type a name, Enter places it | Insert | [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052) |
 | Shortcut bar: commands for the selection, plus the picker | S | [PR #1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053) |
 | Repeat the last drawing or placing command | Enter (on the folio) | [PR #1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
-| Search every command by name and run it | Ctrl+Shift+M | [PR #1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
+| Search every command by name and run it | Ctrl+Shift+M | merged ([PR #1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049)) |
 
 Command search makes every command reachable without knowing its menu, and
 lists each command's own key next to it.
