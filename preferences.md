@@ -39,6 +39,15 @@ title-block templates, custom title-block templates, and custom macros.
   round up at .75, or no rounding) — matters on fractional-scale displays
 - Language
 
+Three more options in this group are **pending** — each is in an open pull
+request, not in current builds (see **[Drawing faster](drawing_faster)**):
+
+| Option | Default | Pull request |
+|---|---|---|
+| *Double-cliquer dans la collection ouvre l'éditeur d'élément au lieu de l'insérer* — double-click in Collections opens the editor instead of placing the symbol | off (double-click places) | [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
+| *Afficher les commandes près de la sélection* — a small command bar beside what you just clicked | **on** | [PR #1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
+| *Gestes de la souris avec le bouton droit* — right-drag runs a command from a ring | **on** | [PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
+
 ### Startup state
 
 - Show the grid by default (takes effect on the *next* launch, not
@@ -114,6 +123,21 @@ New project/New folio has to a brand-new project.
 
 For the DXF format's own fidelity limits (what does and doesn't survive
 export), see **[DXF import & export](dxf)**.
+
+---
+
+## 3b. Barre de raccourcis (shortcut bar) — pending
+
+> **Status: pending.** This page is added by [PR #1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053), not yet merged.
+
+Chooses the commands the **S** shortcut bar shows (and, with later pull
+requests, the command bar beside a selection and the gesture ring). Pick the
+situation under *Contexte* — nothing selected, only wires, or anything else —
+then move commands between *Commandes disponibles* and *Dans la barre, dans
+l'ordre* with **Ajouter →** / **← Retirer**, and order them with **Monter** /
+**Descendre** or by dragging. **Valeurs par défaut** restores the defaults
+for that situation. Stored in your settings, never in a project. See
+**[Drawing faster](drawing_faster)**.
 
 ---
 

@@ -12,6 +12,13 @@ see [Changing a shortcut](#changing-a-shortcut) below.
 
 ## The one real gap: placing a *new* element still needs a mouse
 
+> **Status: pending fix.** [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042), not yet merged, closes this gap:
+> double-click or **Enter** on a symbol in the Collections panel attaches it
+> to the cursor, and **A** places the last one again. With [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052),
+> **Insert** opens a picker at the cursor where you type a name and press
+> Enter. Until they land, the paragraphs below describe current builds. See
+> **[Drawing faster](drawing_faster)**.
+
 Read this first, because it's the thing most people asking about mouseless
 control actually want, and it isn't fully there yet. **Dragging an element
 from the Collections panel onto a diagram is the only way to place one
@@ -87,7 +94,7 @@ canvas focused (click into it once, or Tab to it from another widget):
 | Undo | Ctrl+Z |
 | Redo | your platform's standard "redo" key (`QKeySequence::Redo` — Ctrl+Y on Windows, Ctrl+Shift+Z on most Linux desktops) |
 | Find / Search & Replace | Ctrl+F |
-| Jump to an element on the current folio: type part of its label or information, Enter selects it and scrolls to it. Going to a cell such as `B13` or `4-B7` from the same popup is pending ([PR #1036](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1036)) — see **[Finding your place on a folio](navigating_folios)** | Ctrl+G |
+| Jump to an element on the current folio: type part of its label or information, Enter selects it and scrolls to it. The same popup also goes to a cell such as `B13` or `4-B7` — see **[Finding your place on a folio](navigating_folios)** | Ctrl+G |
 
 **Grid step size is configurable** — *Configuration → Configurer
 QElectroTech → Général* has both the normal arrow-key step and the
@@ -195,6 +202,10 @@ elements' *display names*, not their filenames (searching `bobine3` won't
 find "Coil", searching `coil` will). Arrow keys move through the filtered
 tree once it has focus.
 
+> **Status: pending.** With [PR #1051](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1051) the search gives one flat list, best
+> match first, and with [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) Enter on a result places it — see
+> **[Drawing faster](drawing_faster)**. Neither is merged yet.
+
 That's as far as the keyboard takes you here — see the gap noted at the top
 of this page. Placing the element you've found still means dragging it onto
 a diagram.
@@ -229,6 +240,23 @@ your platform's standard "redo" key), plus template-specific actions —
 **Ctrl+K** splits a cell, **Ctrl+J** merges selected cells, **Ctrl+T** edits
 logos, **Ctrl+Y** edits cell info, zoom on Ctrl+9/Ctrl+0 and your
 platform's standard zoom-in/out keys.
+
+## Commands at the cursor (pending)
+
+> **Status: pending.** Everything in this section describes open pull
+> requests, not yet merged; each row names its own. Nothing here works
+> until they land. The full description is on **[Drawing faster](drawing_faster)**.
+
+| Action | Key | Pull request |
+|---|---|---|
+| Place the last symbol again | A | [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
+| Element picker at the cursor: type a name, Enter places it | Insert | [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052) |
+| Shortcut bar: commands for the selection, plus the picker | S | [PR #1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053) |
+| Repeat the last drawing or placing command | Enter (on the folio) | [PR #1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
+| Search every command by name and run it | Ctrl+Shift+M | [PR #1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
+
+Command search makes every command reachable without knowing its menu, and
+lists each command's own key next to it.
 
 ## Changing a shortcut
 

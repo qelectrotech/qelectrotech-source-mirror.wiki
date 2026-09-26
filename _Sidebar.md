@@ -38,7 +38,9 @@
 
 **[Mouse modifiers](mouse_modifiers)** — what Shift, Ctrl and Alt change while you drag
 
-**[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight *(pending)*
+**[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits *(partly pending)*
+
+**[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures *(mostly pending)*
 
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 

@@ -31,6 +31,13 @@ on this page apply equally to both tabs.
 
 The **search box** at the top filters the current tab as you type.
 
+> **Status: pending.** Two changes to this panel are in open pull requests,
+> not yet merged: with [PR #1051](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1051) a search shows one flat list, best match
+> first, instead of the filtered tree; and with [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) **double-clicking**
+> a symbol (or pressing **Enter** on it) places it on the folio instead of
+> opening the element editor — a preference restores the old behaviour. See
+> **[Drawing faster](drawing_faster)**.
+
 ---
 
 ## 2. The three collections, and which ones you can actually edit
@@ -106,6 +113,10 @@ without waiting on a "favourites" feature that doesn't exist yet:
    of breaking the shared library while building your own shortcut to it.
 4. Repeat for every device you reach for often. From then on, they're one
    level deep under **Collection utilisateur**, in an order you chose.
+
+> **Pending:** with [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052), this user collection is also the palette of
+> the **Insert** element picker, which shows it as a grid at the cursor —
+> see **[Drawing faster](drawing_faster)**.
 
 **"Show only this folder"** (§3) is the other half of this: once your
 shortlist folder exists, right-click it and solo it to hide the entire
