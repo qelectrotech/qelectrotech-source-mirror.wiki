@@ -13,7 +13,7 @@ you're looking for "import a DXF drawing as a folio", that isn't what either
 of these does — see §3.
 
 Source: `sources/createdxf.{cpp,h}`, `sources/dxfpaintdevice.{cpp,h}`,
-`sources/dxfexport.{cpp,h}` (with PR #1078),
+`sources/dxfexport.{cpp,h}`,
 `sources/dxf/dxftoelmt.{cpp,h}`.
 
 ---
@@ -23,17 +23,9 @@ Source: `sources/createdxf.{cpp,h}`, `sources/dxfpaintdevice.{cpp,h}`,
 *File → Export*, same dialog as PDF/PNG/SVG, one `.dxf` file per folio. The
 border, title block and every diagram item on that folio are included.
 
-In current builds DXF export is GUI-only: `--export-pdf`, `--export-png` and
-`--export-svg` exist, but there is no DXF equivalent. The next section adds
-one.
+It also runs from the command line, like the PDF, PNG and SVG exports.
 
 ### From the command line: `--export-dxf`
-
-> **Status: pending.** This section describes
-> [PR #1078](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1078),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 ```bash
 qelectrotech --export-dxf myproject.qet out/
@@ -60,22 +52,16 @@ Exit codes are the same as the other exports: `0` success, `1` the export
 failed (for example, the output folder cannot be written), `2` called wrongly.
 
 **Two exports of the same folio give identical files**, so a DXF can be
-compared with an earlier one to see what changed. That needs
+compared with an earlier one to see what changed. (Before
 [PR #1075](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1075),
-which ships with this one: before it, every export wrote its entities in a
-different order.
+every export wrote its entities in a different order.)
 
 ### Layers
 
-> **Status: pending.** This section describes
-> [PR #1079](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1079),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
-
-Until now everything in an exported DXF sat on **layer 0**, so a CAD program
-could not tell the border from the wires. With this change each kind of
-content goes on its own layer:
+Each kind of content goes on its own layer, so a CAD program can tell the
+border from the wires. (Before
+[PR #1079](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1079),
+everything sat on **layer 0**.)
 
 | Layer | What is on it |
 |---|---|
@@ -195,9 +181,8 @@ project, not with QET.
   even setting aside that import and export use entirely different code.
 - **Not a general CAD interchange path**, in the sense of preserving blocks
   or DXF metadata beyond raw geometry — both directions work at the level of
-  individual drawing primitives. Export puts content on named layers once
-  [PR #1079](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1079)
-  lands (§1, *Layers*).
+  individual drawing primitives. Export does put content on named layers
+  (§1, *Layers*).
 
 ---
 

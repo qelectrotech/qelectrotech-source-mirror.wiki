@@ -17,9 +17,7 @@ and were built as a series of small pull requests, one per feature.
 
 > **Status: merged.** Every feature on this page is in QElectroTech's
 > master branch (the last pull requests merged on 27 September 2026), so it is
-> in current development builds. One later change is still pending: the
-> longer button tooltips and the text angle dialog in §5 and §7
-> ([PR #1084](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1084)).
+> in current development builds.
 
 | § | Feature | How you reach it | Pull request |
 |---|---|---|---|
@@ -171,11 +169,6 @@ without doing anything.
 
 ### What a button does
 
-> **Status: pending.** This part describes
-> [PR #1084](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1084),
-> not yet merged. Until it lands, a tooltip shows only the command's name
-> (and its shortcut, on this bar). This notice will be removed once it does.
-
 Hover a button for its tooltip: the command's name, its keyboard shortcut if
 it has one, and on a second line what it does — the same sentence the status
 bar shows for that command in the menus.
@@ -195,11 +188,6 @@ The first two buttons for a selection are easy to confuse:
 selected: selecting a symbol does not select its texts. Click the text itself
 (Ctrl+click to add more), then press the button. A dialog asks for the angle:
 type it, or click one of the eight handles around the circle, then **OK**.
-
-> **Status: pending.** This part describes
-> [PR #1084](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1084),
-> not yet merged. Until it lands, the dialog always opens at 0°. This notice
-> will be removed once it does.
 
 The dialog opens at the angle the selected texts already have, so turning a
 vertical text by a few degrees means changing 90 to, say, 85 — not typing the
@@ -307,9 +295,7 @@ customising one customises the other.
 
 ![A step selected, with rotate, orient texts, edit, copy, cut and delete buttons beside it](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-context-toolbar.png)
 
-Hover a button for what it does, as on the shortcut bar (§5)
-([PR #1084](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1084),
-pending; until then the tooltip is only the command's name).
+Hover a button for what it does, as on the shortcut bar (§5).
 
 It fades as the mouse moves away and disappears beyond about 200 pixels, or
 at the next key press. It does **not** appear after dragging something, while

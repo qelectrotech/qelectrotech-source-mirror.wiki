@@ -1,4 +1,4 @@
-# Aligning items: putting symbols back on the grid
+# Aligning items: the grid, and lining items up
 
 Wires in QElectroTech run straight when the terminals at both ends line up,
 and terminals line up when their symbols sit on the grid. A symbol that is
@@ -28,7 +28,13 @@ translations are updated, with an English gloss in italics.
 | Command | What it does | Pull request |
 |---|---|---|
 | [Snap to grid](#snap-to-grid) | puts the selected items back on the grid | [#1073](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1073) |
-| Align, distribute, straighten wires | line symbols up, space them evenly, straighten the wires between them | planned in discussion #1069, not built yet |
+| [Align](#align) left, centre, right, top, middle, bottom | lines the selected items up on one edge or one centre line | [#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087) (pending) |
+| Distribute, straighten wires | space items evenly, straighten the wires between them | planned in discussion #1069, not built yet |
+
+Snap to grid is merged. **Align is not merged yet**: its section below says
+so, and nothing in it works until
+[#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087)
+lands.
 
 ---
 
@@ -82,6 +88,85 @@ Items already on the grid stay exactly where they are.
 - **A symbol whose terminals are off the grid inside the symbol itself**
   still gives bent wires after snapping. That is a problem in the symbol, not
   its position; fix it in the **[element editor](element_editor)**.
+
+---
+
+## Align
+
+> **Status: pending.** This section describes
+> [PR #1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+### Using it
+
+1. Select **two or more** items: symbols, pictures, free texts or groups.
+2. Choose one of the six commands under **Édition ▸ Aligner** (*Edit ▸
+   Align*), the same submenu as Snap to grid. It is also in the right-click
+   menu of the selection, and in command search (**Ctrl+Shift+M**, type
+   "aligner" or "centrer").
+
+![The Aligner submenu: Aligner sur la grille, then Aligner à gauche, Centrer horizontalement, Aligner à droite, then Aligner en haut, Centrer verticalement, Aligner en bas](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-submenu.png)
+
+| Command | *English* | Lines the items up on |
+|---|---|---|
+| Aligner à gauche | *Align left* | the left-most left edge |
+| Centrer horizontalement | *Centre horizontally* | one vertical line, through the average of their centres |
+| Aligner à droite | *Align right* | the right-most right edge |
+| Aligner en haut | *Align top* | the top-most top edge |
+| Centrer verticalement | *Centre vertically* | one horizontal line, through the average of their centres |
+| Aligner en bas | *Align bottom* | the bottom-most bottom edge |
+
+With a single item selected the six commands are greyed out; only Snap to
+grid is available.
+
+![Left: the steps of a grafcet knocked out of line, with bent wires. Right: the same steps after Centrer horizontalement, in one straight column with straight wires](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-centre-before-after.png)
+
+The status bar says what happened:
+
+| Status bar | Meaning |
+|---|---|
+| *4 objet(s) aligné(s)* | 4 items moved |
+| *La sélection est déjà alignée, à la grille près* | nothing needed moving (see "The grid wins" below); no undo step is added |
+| *Sélectionnez au moins deux éléments, images, textes ou groupes non verrouillés* | fewer than two items could move, usually because the others are locked |
+| *(1 objet(s) verrouillé(s) laissé(s) en place)* | added when locked items were in the selection; they were not moved |
+
+**One undo step** (Ctrl+Z) puts every item back where it was.
+
+### What counts as an item's edges and centre
+
+| Item | Edges | Centre |
+|---|---|---|
+| Symbol | its outline, **without** its texts (label, reference, information fields) | its **origin point**: the point it snaps to the grid by, which is where its wires usually leave. Centring symbols of different sizes therefore puts their wires on one straight line, not the middles of their drawings |
+| Picture | the picture itself, without its caption | the middle of the picture |
+| Free text | the text's box | the middle of the box |
+| Group ([Grouping items](grouping_items)) | the box around all its members | the middle of that box |
+| Shapes (lines, rectangles, polygons) | not moved, unless they are part of a group, in which case they move with it | — |
+| Locked items | not moved | — |
+| Wires | follow their symbols, as they do when you drag | — |
+
+A **group moves as one piece**: every member moves by the same amount, so
+the group keeps its shape.
+
+### Things worth knowing
+
+- **Items only move across the line.** *Aligner à gauche* moves items left
+  or right, never up or down; *Aligner en haut* never moves anything
+  sideways.
+- **The grid wins.** Every item lands on the grid its drag would have used:
+  symbols and pictures on the folio grid, free texts on the text grid. So
+  aligning never takes a symbol off the grid. The price: two symbols whose
+  left edges are at different distances from their origin points cannot
+  both sit on the grid *and* on the same left edge, so one can end up as
+  much as half a grid step (5 px on the default grid) off the line.
+- **Half a step rounds up**, as with Snap to grid.
+- **Holding Ctrl makes no difference**, as with Snap to grid.
+- **No default shortcuts.** Assign your own under **Configurer
+  QElectroTech ▸ Raccourcis** (*Settings ▸ Shortcuts*), in the *Éditeur de
+  schémas* group.
+- **No automatic wiring.** Lining a symbol up with a free terminal does not
+  add a wire, unlike dropping it there with the mouse.
 
 ---
 

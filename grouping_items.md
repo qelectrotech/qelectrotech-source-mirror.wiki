@@ -15,12 +15,6 @@ and on the forum ([#2467](https://qelectrotech.org/forum/viewtopic.php?id=2467),
 Menu names are given in French, as QElectroTech shows them until the
 translations are updated, with an English gloss in italics.
 
-> **Status: pending.** Everything on this page describes
-> [PR #1074](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1074),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This page will drop this
-> notice once it does.
-
 ---
 
 ## 1. Making a group

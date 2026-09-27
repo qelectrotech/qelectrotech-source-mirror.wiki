@@ -40,11 +40,11 @@
 
 **[3D mouse](3d_mouse)** — SpaceMouse pan, zoom and buttons
 
-**[Aligning items](aligning_items)** — snap symbols back to the grid
+**[Aligning items](aligning_items)** — snap symbols back to the grid, or line them up
 
 **[Pictures on a folio](pictures)** — labels, crop, transparency, what they cost in the file
 
-**[Grouping items](grouping_items)** — select, move and copy several items as one *(pending)*
+**[Grouping items](grouping_items)** — select, move and copy several items as one
 
 **[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits
 
@@ -70,7 +70,7 @@
 
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
 
-**[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers *(pending)*
+**[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers
 
 **[The project database](project_database)** — the in-memory SQLite cache
 

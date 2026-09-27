@@ -200,7 +200,7 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 - **[Preferences reference](preferences)** — the grid and movement settings
 - **[Templates](templates)** — which are placed by dragging, and nothing else
 - **[Aligning items](aligning_items)** — snap a selection back to the grid
-- **[Grouping items](grouping_items)** — select and move several items as one *(pending)*
+- **[Grouping items](grouping_items)** — select and move several items as one
 - **[Pictures on a folio](pictures)** — the handles for resizing, rotating and skewing a picture
 - **[3D mouse](3d_mouse)** — panning and zooming with a SpaceMouse
 - **[Tips & Tricks](tips_and_tricks)** — faster drawing generally
