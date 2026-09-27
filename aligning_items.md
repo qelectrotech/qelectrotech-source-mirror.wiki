@@ -28,13 +28,11 @@ translations are updated, with an English gloss in italics.
 | Command | What it does | Pull request |
 |---|---|---|
 | [Snap to grid](#snap-to-grid) | puts the selected items back on the grid | [#1073](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1073) |
-| [Align](#align) left, centre, right, top, middle, bottom | lines the selected items up on one edge or one centre line | [#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087) (pending) |
+| [Align](#align) left, centre, right, top, middle, bottom | lines the selected items up on one edge or one centre line | [#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087) |
 | Distribute, straighten wires | space items evenly, straighten the wires between them | planned in discussion #1069, not built yet |
 
-Snap to grid is merged. **Align is not merged yet**: its section below says
-so, and nothing in it works until
-[#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087)
-lands.
+Snap to grid and Align are both merged. Distribute and straighten wires are
+still to come.
 
 ---
 
@@ -92,12 +90,6 @@ Items already on the grid stay exactly where they are.
 ---
 
 ## Align
-
-> **Status: pending.** This section describes
-> [PR #1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 ### Using it
 
