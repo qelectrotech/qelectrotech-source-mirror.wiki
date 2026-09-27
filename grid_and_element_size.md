@@ -120,4 +120,5 @@ against neighbouring symbols and resize by hand if it needs to match.
 - **[Preferences reference](preferences)** — where the grid settings live in the UI
 - **[Using the element editor](element_editor)** — drawing tools, saving, checks
 - **[Mouse modifiers](mouse_modifiers)** — Shift/Ctrl/Alt while dragging
+- **[Aligning items](aligning_items)** — putting symbols that left the grid back on it *(pending)*
 - **[Elements XML](elements_XML)** — the `<definition>` `width`/`height`/`hotspot` attributes

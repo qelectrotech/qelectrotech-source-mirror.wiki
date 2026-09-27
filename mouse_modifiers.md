@@ -119,6 +119,10 @@ With something selected and no text being edited:
 Both grids are configurable in **[Preferences → General](preferences)**,
 separately from the grid the mouse snaps to.
 
+A few **Alt**+arrow presses leave a symbol between grid points, which bends
+its wires. **[Aligning items](aligning_items)** describes the command that
+puts it back *(pending, PR #1073)*.
+
 ---
 
 ## 7. View and navigation
@@ -175,4 +179,6 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 - **[Keyboard-only control](keyboard_control)** — driving QET without a mouse
 - **[Preferences reference](preferences)** — the grid and movement settings
 - **[Templates](templates)** — which are placed by dragging, and nothing else
+- **[Aligning items](aligning_items)** — snap a selection back to the grid *(pending)*
+- **[Grouping items](grouping_items)** — select and move several items as one *(pending)*
 - **[Tips & Tricks](tips_and_tricks)** — faster drawing generally

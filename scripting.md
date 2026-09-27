@@ -83,6 +83,7 @@ script instead of a flag:
 qet.exportPdf(output, showTerminals = false)
 qet.exportPng(outDir, showTerminals = false)
 qet.exportSvg(outDir, showTerminals = false)
+qet.exportDxf(outDir, showTerminals = false)   // pending, PR #1078
 qet.exportCables(output)
 qet.exportWires(output)
 qet.exportBom(output)

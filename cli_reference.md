@@ -186,6 +186,7 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 |---|---|
 | `--export-pdf` | one PDF, all folios |
 | `--export-png` / `--export-svg` | a directory, one image per folio |
+| `--export-dxf` | a directory, one DXF per folio — *pending, [PR #1078](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1078)*; see **[DXF import & export](dxf)** |
 | `--export-bom` | CSV bill of materials |
 | `--export-wiring` | CSV from-to wiring list |
 | `--export-cables` | CSV wiring list, built from the document XML |
@@ -198,7 +199,8 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--check-elements` | validates `.elmt` files or a directory of them |
 | `--run` | run a JavaScript macro against a project — see **[JavaScript Scripting](scripting)** |
 
-Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG output.
+Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG output
+(and DXF, with PR #1078).
 
 Exit codes: `0` success, `1` the work failed, `2` called wrongly — so these are
 safe to chain in a script with `set -e`.
@@ -469,7 +471,7 @@ wait  # Wait for all to finish
 |-----------|-----------|
 | No CLI option to create or edit a diagram *from a flag* | Use JavaScript scripting (`--run`) for edits with real undo, or the `.qet` XML directly for anything scripting doesn't cover — see **[JavaScript Scripting](scripting)** and **[Automating QElectroTech](api_reference)** |
 | One project per invocation | Loop in the shell; each run is independent |
-| No DXF export from the CLI | Use GUI export (File → Export) |
+| No DXF export from the CLI | Use GUI export (File → Export). `--export-dxf` is pending in [PR #1078](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1078) |
 
 > **Corrected September 2026.** This section previously claimed QET had no
 > headless export and no CLI PDF export, and pointed readers at Python

@@ -34,13 +34,17 @@
 
 **[Preferences reference](preferences)** — what each settings page does
 
-**[Keyboard-only control](keyboard_control)** — mouseless QET, and the one real gap
+**[Keyboard-only control](keyboard_control)** — mouseless QET, and what still needs a mouse
 
 **[Mouse modifiers](mouse_modifiers)** — what Shift, Ctrl and Alt change while you drag
 
+**[Aligning items](aligning_items)** — snap symbols back to the grid *(pending)*
+
+**[Grouping items](grouping_items)** — select, move and copy several items as one *(pending)*
+
 **[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits
 
-**[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures *(mostly pending)*
+**[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures
 
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
@@ -62,7 +66,7 @@
 
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
 
-**[DXF import & export](dxf)** — two unrelated features, one format
+**[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers *(pending)*
 
 **[The project database](project_database)** — the in-memory SQLite cache
 

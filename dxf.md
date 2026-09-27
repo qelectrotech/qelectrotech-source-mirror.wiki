@@ -13,6 +13,7 @@ you're looking for "import a DXF drawing as a folio", that isn't what either
 of these does — see §3.
 
 Source: `sources/createdxf.{cpp,h}`, `sources/dxfpaintdevice.{cpp,h}`,
+`sources/dxfexport.{cpp,h}` (with PR #1078),
 `sources/dxf/dxftoelmt.{cpp,h}`.
 
 ---
@@ -22,8 +23,100 @@ Source: `sources/createdxf.{cpp,h}`, `sources/dxfpaintdevice.{cpp,h}`,
 *File → Export*, same dialog as PDF/PNG/SVG, one `.dxf` file per folio. The
 border, title block and every diagram item on that folio are included.
 
-**There is no CLI verb for it.** `--export-pdf`, `--export-png` and
-`--export-svg` exist; DXF export is GUI-only today.
+In current builds DXF export is GUI-only: `--export-pdf`, `--export-png` and
+`--export-svg` exist, but there is no DXF equivalent. The next section adds
+one.
+
+### From the command line: `--export-dxf`
+
+> **Status: pending.** This section describes
+> [PR #1078](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1078),
+> not yet merged. Nothing here works until that lands — check the PR before
+> trying any of this against your own build. This section will drop this
+> notice once it does.
+
+```bash
+qelectrotech --export-dxf myproject.qet out/
+qelectrotech --export-dxf myproject.qet out/ --show-terminals
+```
+
+- **One file per folio**, named like the PNG and SVG exports: the folio
+  number on two digits, then its title — `01_General.dxf`,
+  `02_Macro 3.dxf`. The output folder is created if it does not exist.
+- **The same file the Export dialog writes**, with the dialog's default
+  options, which come from the export settings in the preferences (border,
+  title block and so on). Given the same settings, the two are
+  byte-identical. The column numbers across the top border follow the
+  preference that starts them at 0 or 1, so a machine with a different
+  setting gives a different border.
+- **`--show-terminals`** draws the terminals, as the dialog's option does.
+- **Pictures** become outline boxes, as in the dialog (see below), and a
+  note is printed saying so.
+- **Scripts** run with `--run` get the same export as
+  `qet.exportDxf(outDir, showTerminals)` — see
+  **[JavaScript Scripting](scripting)**.
+
+Exit codes are the same as the other exports: `0` success, `1` the export
+failed (for example, the output folder cannot be written), `2` called wrongly.
+
+**Two exports of the same folio give identical files**, so a DXF can be
+compared with an earlier one to see what changed. That needs
+[PR #1075](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1075),
+which ships with this one: before it, every export wrote its entities in a
+different order.
+
+### Layers
+
+> **Status: pending.** This section describes
+> [PR #1079](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1079),
+> not yet merged. Nothing here works until that lands — check the PR before
+> trying any of this against your own build. This section will drop this
+> notice once it does.
+
+Until now everything in an exported DXF sat on **layer 0**, so a CAD program
+could not tell the border from the wires. With this change each kind of
+content goes on its own layer:
+
+| Layer | What is on it |
+|---|---|
+| `QET_BORDER` | the folio frame, with its column and row headers |
+| `QET_TITLEBLOCK` | the title block |
+| `QET_SYMBOLS` | the drawing of each symbol |
+| `QET_SYMBOL_TEXTS` | texts belonging to symbols: labels and the like |
+| `QET_TERMINALS` | terminal markers, only when terminals are drawn (`--show-terminals` or the dialog option) |
+| `QET_WIRES` | the wires |
+| `QET_WIRE_NUMBERS` | the texts on wires |
+| `QET_JUNCTIONS` | junction dots |
+| `QET_TEXTS` | free texts |
+| `QET_XREFS` | cross-references: contact tables beside a master, labels beside a slave |
+| `QET_SHAPES` | lines, rectangles, ellipses and polygons drawn on the folio |
+| `QET_TABLES` | tables such as the parts list |
+| `QET_IMAGES` | the outline boxes that stand in for pictures |
+
+The names are fixed and English, whatever language QElectroTech runs in, so
+a CAD user's layer filters and scripts keep working. The `QET_` prefix keeps
+them together in the layer list and apart from the receiving drawing's own
+layers.
+
+![Left: a folio as exported. Middle: the same file with the border, title block and tables layers switched off. Right: the wires layer recoloured red and the symbols layer blue](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/dxf-layers.png)
+
+*`2612_ats_singlephase.qet`, folio 1, exported with this change and rendered
+with ezdxf. Only layer settings in the viewer differ between the three.*
+
+**Colours.** Where QElectroTech sets no colour of its own, entities take
+their layer's colour (*BYLAYER*), so recolouring a layer in the CAD program
+recolours everything on it. The file still looks the same when opened, since
+every layer starts white on black, black on white. Wires keep the colour they
+have on the folio: until this change every wire was exported in the default
+colour, and 723 of the 3,190 wires in the example projects lost theirs. A
+two-colour wire gets its main colour.
+
+**What does not change:** the lines themselves, their positions and the DXF
+version. Only the layer each entity is on and its colour code differ from an
+older export.
+
+Not included yet: an option to put everything back on layer 0, symbols as
+DXF blocks, and dashed wires (they come out continuous).
 
 ### How it's rendered
 
@@ -100,11 +193,14 @@ project, not with QET.
 - **Not round-trip safe.** Export's outline-only, no-image limitations (§1)
   mean a `.dxf` written by QET is not a faithful source to import back,
   even setting aside that import and export use entirely different code.
-- **Not a general CAD interchange path**, in the sense of preserving layers,
-  blocks, or DXF metadata beyond raw geometry — both directions work at the
-  level of individual drawing primitives.
+- **Not a general CAD interchange path**, in the sense of preserving blocks
+  or DXF metadata beyond raw geometry — both directions work at the level of
+  individual drawing primitives. Export puts content on named layers once
+  [PR #1079](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1079)
+  lands (§1, *Layers*).
 
 ---
 
 See also: **[Automating QElectroTech](api_reference)** ·
+**[CLI Reference](cli_reference)** ·
 **[Linking elements](element_linking)**

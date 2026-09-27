@@ -191,5 +191,6 @@ path, or copy the `.qetmak` files into the default folder above.
 - **[Using the element editor](element_editor)** — for building the single
   symbols a template is assembled from
 - **[Preferences reference](preferences)** — where the templates folder is set
+- **[Grouping items](grouping_items)** — keeping items together on the folio, rather than saving them for reuse *(pending)*
 - **[Tips & Tricks](tips_and_tricks)** — other ways to speed up repeated
   drawing
