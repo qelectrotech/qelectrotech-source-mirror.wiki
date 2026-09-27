@@ -13,18 +13,16 @@ were proposed in
 [discussion #676](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/676)
 and
 [discussion #1033](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1033),
-and are built as a series of small pull requests, one per feature.
+and were built as a series of small pull requests, one per feature.
 
-> **Status: mostly pending.** The right-click menu restructure (§2) and
-> command search (§9) are merged. Every other section carries its own notice naming the pull request
-> it describes; nothing in such a section works in your build until that PR
-> lands. Check the PR before trying it. Each notice is removed once its PR
-> merges.
+> **Status: merged.** Every feature on this page is in QElectroTech's
+> master branch (the last pull requests merged on 27 September 2026), so it is
+> in current development builds.
 
 | § | Feature | How you reach it | Pull request |
 |---|---|---|---|
 | 1 | [Place a symbol without dragging](#1-placing-a-symbol-without-dragging), and place the last one again | Double-click or Enter in Collections; **A** | [#1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
-| 2 | [Placing from the right-click menu](#2-the-folios-right-click-menu) | Right-click an empty spot | [#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041) (merged), [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| 2 | [Placing from the right-click menu](#2-the-folios-right-click-menu) | Right-click an empty spot | [#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041), [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
 | 3 | [Ranked collection search](#3-searching-the-collection-best-match-first) | The Collections search box | [#1051](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1051) |
 | 4 | [Element picker at the cursor](#4-the-element-picker-insert) | **Insert** | [#1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052) |
 | 5 | [Shortcut bar](#5-the-shortcut-bar-s) | **S** | [#1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053) |
@@ -32,12 +30,8 @@ and are built as a series of small pull requests, one per feature.
 | 6 | [Your own symbols on the bar, and its width](#putting-your-own-symbols-on-the-bar) | *Éléments* in the edit window; the bar's corner grip | [#1060](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1060) |
 | 7 | [Commands beside the selection](#7-commands-beside-the-selection) | Click something | [#1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
 | 8 | [Repeat the last command](#8-enter-repeats-the-last-command) | **Enter** on the folio | [#1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
-| 9 | [Command search](#9-command-search-ctrlshiftm) | **Ctrl+Shift+M** | [#1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) (merged) |
+| 9 | [Command search](#9-command-search-ctrlshiftm) | **Ctrl+Shift+M** | [#1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
 | 10 | [Mouse gestures](#10-mouse-gestures-right-drag) | Right-drag | [#1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
-
-The pull requests build on each other in the order of the table (except
-§9, which stands alone), so they are expected to merge roughly in that
-order.
 
 Menu and option names below are given in French, as QElectroTech shows them
 until the translations are updated, with an English gloss in italics.
@@ -45,12 +39,6 @@ until the translations are updated, with an English gloss in italics.
 ---
 
 ## 1. Placing a symbol without dragging
-
-> **Status: pending.** This section describes
-> [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 In the **Collections** panel, **double-click** a symbol, or select it and
 press **Enter**. The symbol attaches to the cursor; click on the folio to put
@@ -85,17 +73,13 @@ Right-click an empty spot on a folio. The menu puts drawing first:
 
 | Entry | Does | Since |
 |---|---|---|
-| **Renvoi de folio ▸** (*folio reference*) | places a folio report arrow where you right-clicked | pending, [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
-| **Insérer le dernier élément** (*insert last element*) | starts placing the last symbol again, as **A** does; shown once something has been placed | pending, [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| **Renvoi de folio ▸** (*folio reference*) | places a folio report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| **Insérer le dernier élément** (*insert last element*) | starts placing the last symbol again, as **A** does; shown once something has been placed | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
 | **Ajouter ▸** (*add*) | text, image, PDF, line, rectangle, ellipse, polyline, curve, terminal strip | merged ([#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041)) |
 | **Propriétés du folio** (*folio properties*) | the folio's properties dialog | merged |
 | **Lignes et colonnes ▸** (*rows and columns*) | add or remove a row or a column | merged — moved one level down by #1041 |
 
 ![The folio's right-click menu with the Renvoi de folio submenu open: Coming arrow, Going arrow, Next folio](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-folio-menu.png)
-
-> **Status: pending** for the first two rows only:
-> [PR #1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050),
-> not yet merged. The rest of the menu is in current builds.
 
 ### Which arrows "Renvoi de folio" lists
 
@@ -115,12 +99,6 @@ For what a folio report does once placed, see
 ---
 
 ## 3. Searching the collection, best match first
-
-> **Status: pending.** This section describes
-> [PR #1051](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1051),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 Typing in the **Collections** search box now gives **one flat list, best
 match first**, instead of the folder tree filtered down to matching
@@ -144,12 +122,6 @@ symbols' **displayed names** in your language, not their file names.
 ---
 
 ## 4. The element picker (Insert)
-
-> **Status: pending.** This section describes
-> [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 Press **Insert** with the mouse over the folio (*Édition → Insérer un
 élément…*). A small window opens at the cursor:
@@ -177,12 +149,6 @@ same way as any collection, and there is nothing extra to back up.
 ---
 
 ## 5. The shortcut bar (S)
-
-> **Status: pending.** This section describes
-> [PR #1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 Press **S** with the mouse over the folio (*Édition → Barre de raccourcis*).
 The element picker opens at the cursor with **a row of command buttons on
@@ -217,12 +183,6 @@ and are not part of undo.
 
 ## 6. Customising the shortcut bar
 
-> **Status: pending.** This section describes
-> [PR #1054](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1054),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
-
 Click **…** at the right end of the bar's command row. An edit window opens
 in the bar's place:
 
@@ -243,12 +203,6 @@ user collection (§4) — but you can put symbols on the bar itself, next to the
 commands, as described next.
 
 ### Putting your own symbols on the bar
-
-> **Status: pending.** This section describes
-> [PR #1060](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1060),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 The symbols you use all day — a fuse, a coil, a contact, a lamp, a motor —
 can sit on the bar as icons beside the commands, so placing one is **S** and
@@ -303,12 +257,6 @@ that width from then on. Until you drag the grip, all icons stay on one row.
 
 ## 7. Commands beside the selection
 
-> **Status: pending.** This section describes
-> [PR #1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
-
 Click a symbol, text or wire and a small bar of commands appears just above
 and to the right of the cursor — SolidWorks' context toolbar. It holds the
 first eight commands of the shortcut bar's list for that selection (§5), so
@@ -327,12 +275,6 @@ QElectroTech → Général → Apparence →* **Afficher les commandes près de 
 ---
 
 ## 8. Enter repeats the last command
-
-> **Status: pending.** This section describes
-> [PR #1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 Press **Enter** on the folio to start the last drawing or placing command
 again. Draw a line, press Escape, press Enter — you are drawing another.
@@ -387,12 +329,6 @@ preferences.
 ---
 
 ## 10. Mouse gestures (right-drag)
-
-> **Status: pending.** This section describes
-> [PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
 
 Hold the **right** mouse button and drag in any direction: a ring of up to
 eight commands appears around the point where you pressed. Drag toward one —

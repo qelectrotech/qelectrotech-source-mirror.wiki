@@ -39,8 +39,8 @@ title-block templates, custom title-block templates, and custom macros.
   round up at .75, or no rounding) — matters on fractional-scale displays
 - Language
 
-Three more options in this group are **pending** — each is in an open pull
-request, not in current builds (see **[Drawing faster](drawing_faster)**):
+Three more options in this group come with the features on
+**[Drawing faster](drawing_faster)**:
 
 | Option | Default | Pull request |
 |---|---|---|
@@ -126,9 +126,7 @@ export), see **[DXF import & export](dxf)**.
 
 ---
 
-## 3b. Barre de raccourcis (shortcut bar) — pending
-
-> **Status: pending.** This page is added by [PR #1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053), not yet merged.
+## 3b. Barre de raccourcis (shortcut bar)
 
 Chooses the commands the **S** shortcut bar shows (and, with later pull
 requests, the command bar beside a selection and the gesture ring). Pick the

@@ -10,29 +10,25 @@ vary by OS/desktop rather than just the Ctrl→Cmd swap; those are called out
 individually instead of guessed. Every shortcut here is also rebindable,
 see [Changing a shortcut](#changing-a-shortcut) below.
 
-## The one real gap: placing a *new* element still needs a mouse
+## Placing a new element from the keyboard
 
-> **Status: pending fix.** [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042), not yet merged, closes this gap:
-> double-click or **Enter** on a symbol in the Collections panel attaches it
-> to the cursor, and **A** places the last one again. With [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052),
-> **Insert** opens a picker at the cursor where you type a name and press
-> Enter. Until they land, the paragraphs below describe current builds. See
-> **[Drawing faster](drawing_faster)**.
+Placing a symbol used to be the one thing that needed a mouse: the only way
+to put a catalog symbol on a folio was to drag it from the Collections panel.
+It no longer is:
 
-Read this first, because it's the thing most people asking about mouseless
-control actually want, and it isn't fully there yet. **Dragging an element
-from the Collections panel onto a diagram is the only way to place one
-you've never used in this project before — there is no keyboard or
-double-click equivalent.** Checked directly: double-clicking an element in
-the Collections panel opens it in the **Element Editor**, not onto your
-diagram, and neither Enter nor a context-menu action inserts it either.
+| To | Do |
+|---|---|
+| Place a symbol from the Collections panel | select it (Tab into the panel, arrow keys, or type in the search box) and press **Enter**: the symbol attaches to the cursor. Double-click does the same. |
+| Place the last symbol again | **A** |
+| Pick a symbol at the cursor by name | **Insert** opens a picker; type part of the name and press **Enter** |
 
-That's narrower than it used to be, though: if the element you want is
-**already somewhere in the project**, copying and pasting it is now fully
-keyboard-driven — see [Duplicating an existing
-element](#duplicating-an-existing-element-without-a-mouse) below. The gap
-that remains is specifically *the first instance of a catalog element in a
-project*.
+A preference makes double-click open the element editor again, as it used
+to (**[Preferences reference](preferences)**, §1, *Interface*). Full details, including where the attached
+symbol lands and how to cancel it, are on **[Drawing faster](drawing_faster)**.
+
+If the element is **already somewhere in the project**, copying and pasting
+it also works entirely from the keyboard — see [Duplicating an existing
+element](#duplicating-an-existing-element-without-a-mouse) below.
 
 Once an element is already on a diagram, everything below applies —
 selecting, moving, rotating, editing, wiring and deleting existing elements
@@ -202,13 +198,10 @@ elements' *display names*, not their filenames (searching `bobine3` won't
 find "Coil", searching `coil` will). Arrow keys move through the filtered
 tree once it has focus.
 
-> **Status: pending.** With [PR #1051](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1051) the search gives one flat list, best
-> match first, and with [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) Enter on a result places it — see
-> **[Drawing faster](drawing_faster)**. Neither is merged yet.
-
-That's as far as the keyboard takes you here — see the gap noted at the top
-of this page. Placing the element you've found still means dragging it onto
-a diagram.
+The search gives one flat list, best match first, and **Enter** on a result
+attaches it to the cursor for placing — see
+[Placing a new element from the keyboard](#placing-a-new-element-from-the-keyboard)
+above.
 
 ## Element Editor (editing a symbol's own drawing)
 
@@ -241,11 +234,9 @@ your platform's standard "redo" key), plus template-specific actions —
 logos, **Ctrl+Y** edits cell info, zoom on Ctrl+9/Ctrl+0 and your
 platform's standard zoom-in/out keys.
 
-## Commands at the cursor (mostly pending)
+## Commands at the cursor
 
-> **Status: pending**, except command search (Ctrl+Shift+M), which is
-> merged. Each other row names its open pull request; nothing in those rows
-> works until it lands. The full description is on **[Drawing faster](drawing_faster)**.
+The full description is on **[Drawing faster](drawing_faster)**.
 
 | Action | Key | Pull request |
 |---|---|---|
@@ -253,7 +244,7 @@ platform's standard zoom-in/out keys.
 | Element picker at the cursor: type a name, Enter places it | Insert | [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052) |
 | Shortcut bar: commands for the selection, plus the picker | S | [PR #1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053) |
 | Repeat the last drawing or placing command | Enter (on the folio) | [PR #1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
-| Search every command by name and run it | Ctrl+Shift+M | merged ([PR #1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049)) |
+| Search every command by name and run it | Ctrl+Shift+M | [PR #1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
 
 Command search makes every command reachable without knowing its menu, and
 lists each command's own key next to it.
@@ -273,9 +264,6 @@ list to conflicts only.
 
 Stated plainly rather than left for you to discover:
 
-- **Placing a *new* catalog element** — one not already used somewhere in
-  the project — from the Collections panel onto a diagram. (Duplicating an
-  *existing* one is keyboard-driven — see above.)
 - **Drawing** a line, rectangle, polygon or terminal — reaching the tool is
   keyboard-driven (**Édition → Ajouter**, above), but placing its points on
   the canvas isn't, in a diagram or inside the Element Editor's own symbol
