@@ -203,13 +203,33 @@ automatically. The drawing looks fine; the hand-routing is lost.
 
 ## 7. Colouring quickly
 
-Select exactly one conductor and press **F2** to open a colour picker for it.
-The shortcut does nothing with several conductors selected, or none.
+The **Couleur de conducteur** (*Conductor colour*) swatch on the **Schéma**
+toolbar colours every selected conductor in one click:
 
-> A toolbar colour button that applies to every selected conductor at once, and
-> sets the colour of the next conductor drawn, is proposed in
-> [PR #929](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/929).
-> Until it merges, F2 one at a time — or Search & Replace for bulk changes.
+1. Select the conductors: one, several, or **Ctrl+A** for the whole folio.
+2. Open the swatch and pick a colour.
+
+The menu lists the colours electricians name — Noir, Marron, Gris, Bleu,
+Vert, Rouge, Orange, Violet, Blanc (*black, brown, grey, blue, green, red,
+orange, violet, white*) — then the custom colours you picked this session under
+*Récemment utilisées*, then **Autre couleur…** for the full colour dialog.
+
+What it does:
+
+- **Whole wires, not segments.** A wire split into several segments by
+  junctions is recoloured along its whole electrical potential, as the
+  properties dialog does.
+- **One undo step** for the whole selection.
+- **The next wire too.** The picked colour becomes the colour of the next
+  conductor you draw. With nothing selected, picking a colour only does that.
+- **Nothing is saved as a setting.** The colour lives on the conductors it was
+  applied to; the recent list is forgotten when QET closes.
+
+The swatch is greyed out when no folio is open or the project is read-only.
+
+**F2** still opens the colour picker for exactly one selected conductor, and
+does nothing with several selected or none. For bulk changes across folios by
+some other criterion, use **[Search & Replace](search_and_replace)**.
 
 There are **no named conductor presets**. A project has a single default set of
 conductor properties, not a library of named ones; the request for that is

@@ -92,9 +92,11 @@ A master can describe the contacts it actually offers, typed and labelled:
 <kindInformations>
     <kindInformation name="type">coil</kindInformation>
     <slaveContactGroups>
-        <group type="NO" subtype="simple" contactCount="2" terminalCount="2">
+        <group type="NO" subtype="simple" contactCount="2" terminalCount="4">
             <label>13</label>
             <label>14</label>
+            <label>23</label>
+            <label>24</label>
         </group>
         <group type="NC" subtype="simple" contactCount="1" terminalCount="2">
             <label>21</label>
@@ -109,12 +111,45 @@ A master can describe the contacts it actually offers, typed and labelled:
 | `type` | `NO`, `NC`, `SW`, `Other` | Contact state. Defaults to `NO`. |
 | `subtype` | `simple`, `power`, `delayOn`, `delayOff`, `delayOnOff`, `plc` | Contact kind. Defaults to `simple`. |
 | `contactCount` | integer | How many contacts this group provides. Defaults to `1`. |
-| `terminalCount` | integer | Terminals per contact. Defaults to `1`. |
+| `terminalCount` | integer | Terminals in the whole group, shared out over its contacts in order. Defaults to `1`. |
 | `<label>` | text | One per terminal, in order (`13`, `14`, …). |
 
 The whole block is written only when the *Contact groups* checkbox is ticked in
 the editor; when it is present on load, that checkbox is ticked again. It is not
 available for `plc` masters.
+
+In the element editor, changing a group's contact count changes its terminal
+count with it, keeping the same number of terminals per contact (2 by default,
+3 for a changeover `SW`). A terminal count you type yourself stands until you
+change the contact count again.
+
+### Showing every declared contact in the comb
+
+By default a master's contact comb (the cross-reference drawn as contacts under
+a coil) shows only the slaves actually linked to it, in their order on the
+folios. When the master declares contact groups, it can show **all** of them
+instead, before any slave is placed, so you can see which contacts are still
+free.
+
+Turn it on in the **Cross-references** tab (*Références croisées*) of a
+project's properties, or of *Preferences ▸ New project* for future projects
+(see **[Preferences reference](preferences)** §2). Pick the element type, keep
+**Afficher en contacts** (*Show as contacts*) selected, and tick **Afficher tous
+les esclaves définis par le maître** (*Show all slaves defined by the master*).
+The checkbox is greyed out while *Afficher en croix* (*Show as cross*) is
+selected, and hidden for PLC masters, which always draw their I/O table.
+
+With it on:
+
+| Slot | Drawn as |
+|---|---|
+| Linked to a slave | as before: the slave's position, hover and double-click to jump to it |
+| Free | the contact symbol and the terminal numbers from the group, with no position and no hover or double-click |
+| A linked slave with no group assigned | added after the declared groups, in folio order |
+
+A master that declares no contact groups draws exactly as before, with or
+without the option. It is saved in the project as the `showallconfiguredslaves`
+attribute; a project without it has the option off.
 
 **Status: shipped but unused.** Of the 6 918 elements in the `10_electric`
 collection, **0** declare `slaveContactGroups` and **0** declare `max_slaves`.

@@ -73,6 +73,9 @@ everything else, respectively.
 - Grid spacing (1–30)
 - Keyboard-nudge step (1–30) — how far arrow keys move a selection
 - Keyboard-nudge step with **Alt** held (1–9) — the fine-movement modifier
+- *Grille des textes déplacés à la souris* (text grid for dragged texts): 1:1,
+  1:2, 1:5, 1:10 of the folio grid, or off — see
+  **[Mouse modifiers](mouse_modifiers)** §2
 
 ---
 
@@ -152,6 +155,14 @@ action already uses a key you're about to reassign.
 
 ---
 
+## 4b. Souris 3D (3D mouse)
+
+Only in builds with 3D mouse support: pan and zoom speed, zoom by push/pull or
+twist, dead zone, inverting each direction, and binding the device's buttons
+to commands. See **[3D mouse](3d_mouse)**.
+
+---
+
 ## 5. What's notably *not* here
 
 - **No per-diagram auto-save interval.** QET writes a periodic
@@ -162,9 +173,17 @@ action already uses a key you're about to reassign.
   layout.
 - **No dark-mode toggle distinct from "use system colours."** Theme follows
   the OS unless you opt out of that.
+- **The folio background colour is not on any page.** It is the **Couleur de
+  fond du folio** (*Folio background colour*) button on the **Affichage**
+  (*View*) toolbar: *Couleur système* (follow the system theme, dark on a dark
+  desktop), a list of fixed colours, recent choices, or *Autre couleur…*. It
+  applies to every open project and, since September 2026, is remembered
+  between runs, recent choices included. It is kept in your settings, not in
+  the project. See **[Printing and exporting](printing_and_export)** §4 for
+  what it does to output.
 
 ---
 
 See also: **[Project XML](project_XML)** · **[Linking elements](element_linking)** ·
 **[Linking wires across pages](folio_links)** · **[DXF import & export](dxf)** ·
-**[Grid size and element size](grid_and_element_size)**
+**[Grid size and element size](grid_and_element_size)** · **[3D mouse](3d_mouse)**

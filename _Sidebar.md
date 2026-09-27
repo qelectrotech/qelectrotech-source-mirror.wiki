@@ -38,7 +38,11 @@
 
 **[Mouse modifiers](mouse_modifiers)** — what Shift, Ctrl and Alt change while you drag
 
-**[Aligning items](aligning_items)** — snap symbols back to the grid *(pending)*
+**[3D mouse](3d_mouse)** — SpaceMouse pan, zoom and buttons
+
+**[Aligning items](aligning_items)** — snap symbols back to the grid
+
+**[Pictures on a folio](pictures)** — labels, crop, transparency, what they cost in the file
 
 **[Grouping items](grouping_items)** — select, move and copy several items as one *(pending)*
 

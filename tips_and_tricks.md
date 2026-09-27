@@ -357,6 +357,15 @@ For **Wires:**
 
 ### Bills of Materials & Parts Lists
 
+**Keep spellings consistent:** a parts list or query compares exact text, so
+"Schneider" and "Schneider Electric" end up as two suppliers. When you fill in
+an element's **Informations** tab (manufacturer, supplier, reference…), each
+field suggests the values other elements of the same project already use.
+Matching ignores case and works anywhere in the text — typing "ard" offers
+"Arduino" — so pick the existing spelling instead of typing a new one. The
+*Label* field has no suggestions, since a label names one element; nor do
+values from other projects.
+
 **Generate Automatically:**
 1. **Projet → Exporter au format CSV**
 2. Creates element count and reference list

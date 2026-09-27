@@ -8,6 +8,7 @@ attribute : none
 
 ## child elements
  * `<input>`, with attributes:
+   * uuid -- the text's permanent id
    * x, y -- position
    * text -- the string
    * font -- serialised `QFont`

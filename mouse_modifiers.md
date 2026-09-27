@@ -39,20 +39,40 @@ Two things follow that are easy to trip over:
 | You drag | Plain | With a modifier |
 |---|---|---|
 | An element, image or shape | snaps to the grid | **Ctrl** — fine positioning |
-| A free text field | snaps to the grid | **Ctrl** — fine positioning |
-| A conductor's text | snaps to the grid | **Ctrl** — fine positioning |
-| **An element's own text** (label, reference, information field) | moves **the whole element** | **Shift** — moves the text alone, leaving the element where it is |
-| A group of element texts | snaps to the grid | **Ctrl** — fine positioning |
+| A free text field | snaps to the text grid | **Ctrl** — fine positioning |
+| A conductor's text | snaps to the text grid | **Ctrl** — fine positioning |
+| **An element's own text** (label, reference, information field) | moves **the whole element** | **Shift** — moves the text alone, snapped to the text grid; release Shift and hold **Ctrl** for fine positioning |
+| A group of element texts | snaps to the text grid | **Ctrl** — fine positioning |
 
 The Shift row is the one people ask about. Clicking an element's label and
 dragging moves the element, because the label hands the event to its parent.
 Hold **Shift** as you press, and the label moves on its own.
 
-> **Note.** An element's text is the one thing on the folio that does not snap
-> to the grid when you drag it — it moves in single units instead. That is
-> being changed in
-> [PR #927](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/927);
-> until it is merged, expect labels to land off-grid.
+While you drag an element's text, the status bar names the text grid in use
+and repeats the hint: *release Shift, hold Ctrl to place freely*. Ctrl and
+Shift together are reserved by the folio view (§1).
+
+### The text grid
+
+Texts do not have to snap to the full folio grid. **Affichage ▸ Grille des
+textes** (*View ▸ Text grid*), the **Textes 1:1** button on the **Affichage**
+(*View*) toolbar, and *Preferences ▸ General ▸ Grille + Clavier* all set the same
+choice:
+
+| Choice | A dragged text snaps to |
+|---|---|
+| **1:1** (default) | the folio grid, as symbols do |
+| **1:2**, **1:5**, **1:10** | a half, a fifth or a tenth of a grid step |
+| **Désactivée** (*Off*) | the nearest unit, as with Ctrl |
+
+Every step divides the folio grid exactly, so texts on different symbols still
+line up with each other. The choice is a preference of your installation, not
+of the project: nothing in a saved file changes. The finer grid is not drawn on
+the folio.
+
+Before September 2026 an element's own text did not snap at all, so most labels
+in older projects sit off the grid. The first drag of such a label pulls it
+onto the text grid, by at most half a step.
 
 ---
 
@@ -121,7 +141,7 @@ separately from the grid the mouse snaps to.
 
 A few **Alt**+arrow presses leave a symbol between grid points, which bends
 its wires. **[Aligning items](aligning_items)** describes the command that
-puts it back *(pending, PR #1073)*.
+puts it back.
 
 ---
 
@@ -179,6 +199,8 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 - **[Keyboard-only control](keyboard_control)** — driving QET without a mouse
 - **[Preferences reference](preferences)** — the grid and movement settings
 - **[Templates](templates)** — which are placed by dragging, and nothing else
-- **[Aligning items](aligning_items)** — snap a selection back to the grid *(pending)*
+- **[Aligning items](aligning_items)** — snap a selection back to the grid
 - **[Grouping items](grouping_items)** — select and move several items as one *(pending)*
+- **[Pictures on a folio](pictures)** — the handles for resizing, rotating and skewing a picture
+- **[3D mouse](3d_mouse)** — panning and zooming with a SpaceMouse
 - **[Tips & Tricks](tips_and_tricks)** — faster drawing generally

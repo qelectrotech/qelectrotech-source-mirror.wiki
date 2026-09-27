@@ -31,6 +31,7 @@ queries, and uses it for the things that are naturally queries:
 | `--export-bom` (CLI) | `element_nomenclature_view` |
 | `--export-wires`, `--export-cables` (CLI) | `wiring_list_view` |
 | Folio summary tables | `project_summary_view` |
+| Scripting's `qet.query()` | any table or view |
 
 None of these are storage. Every one of them is a *report* about data that
 already exists in the XML.
@@ -43,14 +44,15 @@ already exists in the XML.
 QETProject constructed
     └── projectDataBase constructed  →  createDataBase()
                                          ├── open an anonymous SQLite connection
-                                         ├── CREATE TABLE × 6, CREATE VIEW × 3
+                                         ├── CREATE TABLE × 9, CREATE VIEW × 4
                                          └── updateDB()
 project XML read
     └── updateDB()   ← full repopulate, once, after everything is loaded
 user edits the diagram
     └── addElement / removeElement / elementInfoChanged
         addDiagram  / removeDiagram / diagramInfoChanged / diagramOrderChanged
-        addConductor/ removeConductor / updateConductor      ← incremental
+        addConductor/ removeConductor / updateConductor
+        drawingItemChanged / drawingItemDestroyed            ← incremental
 project closed
     └── database discarded
 ```
@@ -73,7 +75,7 @@ the console output rather than guessed at.
 
 ## 3. Schema
 
-Six tables:
+Nine tables:
 
 | Table | Key | Notes |
 |---|---|---|
@@ -83,9 +85,23 @@ Six tables:
 | `element_info` | `element_uuid` | one column per `QETInformation::elementInfoKeys()` — 57 today |
 | `terminal` | **(`uuid`, `element_uuid`)** | see §4 |
 | `conductor` | `uuid` | both endpoints as (terminal uuid, element uuid) pairs |
+| `shape` | `uuid` | lines, rectangles, ellipses, polygons: `type`, `color`, `fill` |
+| `independent_text` | `uuid` | free texts on a folio: `text`, `rotation` |
+| `image` | `uuid` | pictures: `pixel_width`, `pixel_height` of the source image |
 
-Three views: `element_nomenclature_view`, `project_summary_view`,
-`wiring_list_view`.
+The last three share their first columns: `uuid`, `diagram_uuid`, `pos` (the
+folio cell of the item's top-left corner, as for `element`), and `x`, `y`,
+`width`, `height`, the item's bounding box on the folio. They follow edits as
+they happen, like the element and conductor tables.
+
+Four views: `element_nomenclature_view`, `project_summary_view`,
+`wiring_list_view`, and `drawing_item_view`, which lists shapes, texts and
+pictures together with a `kind` column (`shape`, `text`, `image`) and the
+folio's position in the project as `folio`:
+
+```sql
+SELECT kind, folio, pos, description FROM drawing_item_view ORDER BY folio, pos;
+```
 
 Note what the column lists mean: **the schema is generated from
 `elementInfoKeys()` at runtime.** Adding an element information field adds a
@@ -107,12 +123,35 @@ instance — silently lost every conductor that ended on a relay contact. A
 nomenclature's opinion about what counts as a line item does not belong in the
 project's model of itself.
 
+### Queries are read-only
+
+The SQL box of a nomenclature table, queries saved in a project and
+scripting's `qet.query()` run with SQLite's `query_only` setting on, so a
+statement that would write (`INSERT`, `UPDATE`, `DROP`…) is refused.
+
+Development builds from 26–27 September 2026, between
+[PR #1046](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1046)
+and its fix in
+[PR #1066](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1066),
+had a side effect: a query whose rows came back unsorted — a `UNION ALL`
+without `ORDER BY`, as `drawing_item_view` is — returned only its **first
+row**, with no error. If such a build gives you one row where you expect many,
+add an `ORDER BY`.
+
 ---
 
 ## 4. Identity, and why terminals are hard
 
-Rows need stable keys. Elements and diagrams have real UUIDs, so they are fine.
-Terminals are not.
+Rows need stable keys. Elements, diagrams and conductors have real UUIDs, so
+they are fine. Since September 2026 so do shapes, free texts and pictures on a
+folio, and the parts drawn inside a symbol: each carries a `uuid` attribute in
+the saved file. An item from a file saved before then gets one worked out from
+its folio, its kind and its order in the file, so opening the same file twice
+gives the same ids. Paste and folio duplication give the copies new ids.
+Older versions of QElectroTech open such files and drop the attribute when they
+save.
+
+Terminals are not so lucky.
 
 `Terminal::uuid()` comes from the catalogue `.elmt` definition. It identifies
 *a terminal position in a symbol* — "the top terminal of a contactor" — and is

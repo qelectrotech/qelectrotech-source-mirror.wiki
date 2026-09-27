@@ -176,3 +176,4 @@ Like the bars, the lines are part of the view, not the drawing: they are
 - **[Keyboard-only control](keyboard_control)** — every other shortcut,
   including Ctrl+G for elements
 - **[Preferences reference](preferences)** — the other settings pages
+- **[3D mouse](3d_mouse)** — panning and zooming around a folio with a SpaceMouse

@@ -129,6 +129,10 @@ documents folder, and falls back to it if the saved folder no longer exists.
 - **Print settings and image-export settings are separate.** Setting up one
   does not set up the other.
 - **SVG transparency only applies to SVG.** Ticking it for a PNG does nothing.
+- **The folio background colour is screen-only for printing.** The background
+  chosen with the *Couleur de fond du folio* button on the *Affichage* toolbar
+  is used by **File → Export to images**, which exports what you see, but
+  printing and PDF always use white, and so do command-line exports.
 
 ---
 

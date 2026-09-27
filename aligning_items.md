@@ -34,12 +34,6 @@ translations are updated, with an English gloss in italics.
 
 ## Snap to grid
 
-> **Status: pending.** This section describes
-> [PR #1073](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1073),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This section will drop this
-> notice once it does.
-
 ### Using it
 
 1. Select the items to fix. **Ctrl+A** selects everything on the folio,

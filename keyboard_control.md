@@ -281,6 +281,8 @@ roadmap.
 - **[Mouse modifiers](mouse_modifiers)** — the other half: what Shift,
   Ctrl and Alt change while you drag with a mouse
 
+- **[3D mouse](3d_mouse)** — binding a SpaceMouse's buttons to these same
+  commands
 - **[Preferences reference](preferences)** — the Shortcuts page (§4) and
   the grid/keyboard-nudge settings (§1) referenced above.
 - **[Tips & Tricks](tips_and_tricks)** — general workflow tips, including

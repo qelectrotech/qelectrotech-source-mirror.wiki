@@ -19,7 +19,7 @@ Source: `sources/diagram.cpp`, `sources/diagram.h`, `sources/editor/elementscene
 
 The folio grid is a set of dots at regular intervals, purely for visual
 alignment and mouse-snap — it carries no unit of measurement (not mm, not
-inches). Six settings control it, all under `QSettings` key prefix
+inches). Seven settings control it, all under `QSettings` key prefix
 `diagrameditor/`:
 
 | Setting | QSettings key | Default | Controls |
@@ -30,8 +30,9 @@ inches). Six settings control it, all under `QSettings` key prefix
 | Y keyboard-nudge step | `key_Ygrid` | 10 | how far ↑ and ↓ move a selection |
 | X fine-nudge step | `key_fine_Xgrid` | 1 | → / ← step while the fine-movement modifier is held |
 | Y fine-nudge step | `key_fine_Ygrid` | 1 | ↑ / ↓ step while the fine-movement modifier is held |
+| Text grid | `text_grid_divisor` | 1 | dragged texts snap to the grid divided by this: 1, 2, 5 or 10; 0 turns the snap off |
 
-All six are exposed on the General page of *Edit → Preferences* (see
+All seven are exposed on the General page of *Edit → Preferences* (see
 **[Preferences reference](preferences)** §1, "Grid and keyboard movement").
 The in-app spin boxes cap X/Y grid spacing at 1–30; there is no upper cap in
 the underlying setting itself, only in that dialog.
@@ -42,14 +43,13 @@ the two values as you zoom in from 100% up to 500% (`Diagram::drawGrid()`).
 This is purely cosmetic: it does not change spacing or snap behaviour, only
 how visible the dots are at a given zoom level.
 
-**Mouse-drag movement always snaps to `Xgrid`/`Ygrid`**, independent of the
-keyboard-nudge settings above; Ctrl while dragging bypasses the snap. See
-**[Mouse modifiers](mouse_modifiers)** for the full modifier table. One
-exception is tracked as a bug: dragging a *dynamic element text* (the text
-attached to an element, under the cursor) does not snap at all, unlike every
-other draggable text or item — reported upstream as
-[issue #923](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/923).
-If a device label refuses to land on the grid after a drag, this is why.
+**Mouse-drag movement snaps to `Xgrid`/`Ygrid`**, independent of the
+keyboard-nudge settings above; Ctrl while dragging bypasses the snap. Texts
+are the exception: they snap to the *text grid*, the folio grid divided by
+`text_grid_divisor`, so a label can sit between two grid points and still
+line up with the labels of other symbols. The default of 1 is the folio grid
+itself. See **[Mouse modifiers](mouse_modifiers)** §2 for where to change it
+and for the full modifier table.
 
 ## 2. Element size: how the element editor enforces the grid
 
@@ -120,5 +120,5 @@ against neighbouring symbols and resize by hand if it needs to match.
 - **[Preferences reference](preferences)** — where the grid settings live in the UI
 - **[Using the element editor](element_editor)** — drawing tools, saving, checks
 - **[Mouse modifiers](mouse_modifiers)** — Shift/Ctrl/Alt while dragging
-- **[Aligning items](aligning_items)** — putting symbols that left the grid back on it *(pending)*
+- **[Aligning items](aligning_items)** — putting symbols that left the grid back on it
 - **[Elements XML](elements_XML)** — the `<definition>` `width`/`height`/`hotspot` attributes
