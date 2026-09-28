@@ -151,6 +151,8 @@
 
 **[MCP server](mcp_server)** — let an AI assistant read, verify and edit projects
 
+**[Connecting an AI assistant](ai_assistants)** — setup for Claude, Copilot, Gemini, Codex, Cursor, LM Studio
+
 **[Development Roadmap](development_roadmap)**
 
 **[Vision](vision)** — _proposal, under discussion_
