@@ -65,12 +65,6 @@ they can arrive in either order.
 
 ### Editing one member on its own
 
-> **Status: pending.** This section describes
-> [PR #1110](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1110),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 1. Click any member: the whole group is selected, as before.
 2. Click the **same or another member of that group again**, without
    dragging: now only that member is selected.
@@ -91,17 +85,13 @@ What stays the same:
 
 ### Rotating a group as one piece
 
-> **Status: pending.** This section describes
-> [PR #1111](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1111),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 With a whole group selected (and nothing else), **Space**, **Pivoter**
 (*rotate*) turns the group 90° round its centre, keeping its layout —
 exactly what **Shift+Space**, **Pivoter le groupe** (*rotate as group*), does.
-Until this lands, Space turns each member where it stands and pulls the group
-apart; use Shift+Space.
+In builds before
+[PR #1111](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1111)
+(merged 28 September 2026), Space turns each member where it stands and
+pulls the group apart; use Shift+Space there.
 
 Any other selection rotates as before: several items that are not one group,
 a group together with other items, or a single member picked out of its

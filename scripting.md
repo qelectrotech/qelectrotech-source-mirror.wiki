@@ -145,12 +145,6 @@ attribute.
 
 ### Find a wire by its uuid
 
-> **Status: pending.** This section describes
-> [PR #1106](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1106),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 The conductor calls name a wire by one of its ends — an element uuid and a
 terminal index — which cannot tell apart two wires meeting at one terminal.
 A wire's uuid names it for good:
