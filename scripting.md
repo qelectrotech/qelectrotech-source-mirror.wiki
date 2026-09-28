@@ -171,12 +171,6 @@ section 4).
 
 ### Find a terminal by its uuid
 
-> **Status: pending.** This section describes
-> [PR #1125](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1125),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 `qet.addConductor()` and the conductor calls take a terminal as an element
 uuid and a terminal **index**. The index is the terminal's place in a list
 sorted top to bottom, then left to right — not the order the symbol file
