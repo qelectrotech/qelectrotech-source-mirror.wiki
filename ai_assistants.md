@@ -63,7 +63,7 @@ explicitly. They go to a new file you name.
 > is when it asks. This section will drop this notice once the PR lands.
 
 Exports and edits start QElectroTech in the background. The server finds it
-from `QET_BINARY`, or from `qelectrotech` on your `PATH`. The assistant
+from `QET_BINARY`, else from `qelectrotech` on your `PATH`. The assistant
 cannot pick another program.
 
 ---

@@ -246,7 +246,7 @@ and a call cannot choose:
 
 | Variable | Effect |
 |---|---|
-| `QET_BINARY` | the QElectroTech the tools launch. Without it: `qelectrotech` on `PATH`, else the installation the server sits in (`<prefix>/share/qelectrotech/mcp/qet_mcp.py`) |
+| `QET_BINARY` | the QElectroTech the tools launch. Without it: the installation the server sits in (`<prefix>/share/qelectrotech/mcp/qet_mcp.py`), else `qelectrotech` on `PATH` |
 | `QET_MCP_BINARIES` | other executables a call may name as `binary`, separated like `QET_MCP_WORKSPACE` — for comparing two builds |
 | `QET_MCP_ALLOW_ANY_BINARY=1` | turns the check off: a call can then run any program |
 | `QET_MCP_ELEMENTS` | element collections a call may name as `elements_dir`, besides the workspace and the installed one |
