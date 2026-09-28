@@ -197,16 +197,13 @@ stored symbols had no terminal uuid. How that is handled:
   ([PR #1116](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1116)),
   and a wire that still cannot be reattached is listed in a warning when the
   project opens, instead of disappearing silently.
-
-> **Status: pending.** This point describes
-> [PR #1122](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1122),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This point will drop
-> this notice once it does.
->
-> - The symbol editor gives the terminals of an old symbol file the same
->   worked-out uuids when it opens it, instead of random ones, so every
->   copy of that symbol agrees with the projects that use it.
+- Since
+  [PR #1122](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1122),
+  the symbol editor gives the terminals of an old symbol file the same
+  worked-out uuids when it opens it, instead of random ones, so every copy
+  of that symbol agrees with the projects that use it. The collection's
+  last three symbols without terminal uuids got these values too
+  ([elements #83](https://github.com/qelectrotech/qelectrotech-elements/pull/83)).
 
 `projectDataBase::excludedConductorCount()` reports how many conductors could
 not be keyed at all, counted from the live scene rather than the database —

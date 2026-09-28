@@ -284,6 +284,13 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   take `"conductor": "{uuid}"` (as `qet_conductors` reports it) in place of
   `element` + `terminal`, which works where two conductors meet at a
   terminal, as long as one of the conductor's two terminals carries only it.
+- **A terminal can be given by its uuid.** *Pending,
+  [PR #1126](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1126):*
+  `terminal`, `from_terminal` and `to_terminal` will also take the
+  terminal's uuid (as `qet_element_info` lists it) in place of its index, on
+  the op's own element — for `add_conductor`, each end's own. Unlike the
+  index, it tells apart two terminals at the same point. A uuid the element
+  does not have stops the run, with a note naming the argument.
 - **`link_elements` takes a folio for each end**, because a master and its
   slave are normally on different folios. Whether a pair may be linked is
   decided by QElectroTech's own `isLinkable()`, so a script cannot make a

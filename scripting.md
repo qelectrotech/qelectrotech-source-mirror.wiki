@@ -164,8 +164,43 @@ var e = ends[0].split(" terminal ");
 qet.setConductorProperty(0, e[0], parseInt(e[1], 10), "num", "W12");
 ```
 
-Wires in a project saved by an older QElectroTech have no saved uuid yet, so
-theirs are different each time the project opens until that changes (see
+Wires in a project saved by an older QElectroTech get a uuid worked out from
+what they connect when the project opens, the same every time, and saved
+from the next save on (see [the project database](project_database),
+section 4).
+
+### Find a terminal by its uuid
+
+> **Status: pending.** This section describes
+> [PR #1125](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1125),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+`qet.addConductor()` and the conductor calls take a terminal as an element
+uuid and a terminal **index**. The index is the terminal's place in a list
+sorted top to bottom, then left to right — not the order the symbol file
+lists them in, and undefined between two terminals at the same point.
+`qet.elementTerminals()` shows that numbering, and ends each line with the
+terminal's uuid:
+
+```js
+qet.elementTerminals(0, elementUuid)
+// -> ["0: A1 (1 conductor(s)) {5c1e…}", "1: A2 (0 conductor(s)) {9d04…}"]
+qet.terminalIndex(0, elementUuid, "{9d04…}")   // -> 1, or -1 if not found
+```
+
+A terminal's uuid comes from its symbol, so every placed copy of one symbol
+has the same ones: it names a terminal only together with its element. Hold
+the uuid, and turn it into the index when calling:
+
+```js
+var a2 = qet.terminalIndex(0, coil, "{9d04…}");
+qet.addConductor(0, coil, a2, lamp, qet.terminalIndex(0, lamp, "{77aa…}"));
+```
+
+`qet_element_info` in the [MCP server](mcp_server) lists the uuids of a
+symbol file's terminals. Every terminal of an opened project has one (see
 [the project database](project_database), section 4).
 
 ### Navigate and message
