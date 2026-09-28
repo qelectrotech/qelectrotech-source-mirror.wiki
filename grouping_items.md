@@ -57,7 +57,58 @@ selected.
 another group) and choose **Grouper**: the result is one group holding all of
 them. There are no groups inside groups.
 
-## 3. Ungrouping
+## 3. Coming next: editing one member, and rotating a group
+
+Two things [discussion #1070](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1070)
+proposed that the first version did not do. Each is its own pull request;
+they can arrive in either order.
+
+### Editing one member on its own
+
+> **Status: pending.** This section describes
+> [PR #1110](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1110),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+1. Click any member: the whole group is selected, as before.
+2. Click the **same or another member of that group again**, without
+   dragging: now only that member is selected.
+3. Edit it on its own — move it, change its properties, delete it. The rest
+   of the group stays where it is and stays grouped.
+
+Clicking a member of that group once more selects the whole group again.
+Clicking on a symbol's own text (its label, for example) counts as clicking
+the symbol.
+
+What stays the same:
+
+| You do | What happens |
+|---|---|
+| Drag a member of a selected group | the whole group moves — a drag never picks one member out |
+| **Ctrl**+click a member | exactly as before (the whole group leaves or joins the selection) |
+| Click a member of a group that is not selected | the whole group is selected |
+
+### Rotating a group as one piece
+
+> **Status: pending.** This section describes
+> [PR #1111](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1111),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+With a whole group selected (and nothing else), **Space**, **Pivoter**
+(*rotate*) turns the group 90° round its centre, keeping its layout —
+exactly what **Shift+Space**, **Pivoter le groupe** (*rotate as group*), does.
+Until this lands, Space turns each member where it stands and pulls the group
+apart; use Shift+Space.
+
+Any other selection rotates as before: several items that are not one group,
+a group together with other items, or a single member picked out of its
+group (see above), which turns where it stands. Wires between the group's
+symbols do not count as "other items" — they follow their symbols.
+
+## 4. Ungrouping
 
 Select a group, or any member of it, and choose **Édition ▸ Dégrouper**
 (*Edit ▸ Ungroup*), also in the right-click menu and command search. Every
@@ -70,7 +121,7 @@ Neither command has a default shortcut (**Ctrl+G** is already *go to
 element*). You can assign one under **Configurer QElectroTech ▸ Raccourcis**
 (*Settings ▸ Shortcuts*), in the *Éditeur de schémas* group.
 
-## 4. In the project file
+## 5. In the project file
 
 Each grouped item carries one extra attribute, `group`, holding the group's
 id; members of the same group share the id. Nothing else in the file
@@ -86,16 +137,17 @@ the element, shape, free-text and picture tables), so a query or script can
 find which items belong together. See
 **[The project database](project_database)**.
 
-## 5. Not included yet
+## 6. Not included yet
 
 Planned in [discussion #1070](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1070),
 not built:
 
-- **Editing one member without ungrouping.** For now, ungroup, edit, and
-  group again.
-- **Space rotating a group as a unit.** Today Space turns each member in
-  place; use **Shift+Space** (*Pivoter le groupe*) to turn the group as a
-  whole.
+- **Editing one member without ungrouping** and **Space rotating a group as
+  a unit** — both in review, see [section 3](#3-coming-next-editing-one-member-and-rotating-a-group).
+  Until they land: ungroup, edit, and group again; and use **Shift+Space**
+  (*Pivoter le groupe*) to turn a group as a whole.
+- **Align and distribute treating a group as one item** (see
+  [Aligning items](aligning_items)): today they move each member on its own.
 - **Nested groups.**
 - **Locked items.** A locked member is not treated specially: it stays where
   it is while the rest of its group moves.

@@ -280,6 +280,11 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   is what the application does, since a wire number describes a potential.
   Name a terminal carrying exactly one conductor; a terminal several
   conductors meet at names none of them and is refused.
+  *Pending, [PR #1108](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1108):*
+  `set_conductor`, `move_conductor_segment` and `delete_conductor` will also
+  take `"conductor": "{uuid}"` (as `qet_conductors` reports it) in place of
+  `element` + `terminal`, which works where two conductors meet at a
+  terminal, as long as one of the conductor's two terminals carries only it.
 - **`link_elements` takes a folio for each end**, because a master and its
   slave are normally on different folios. Whether a pair may be linked is
   decided by QElectroTech's own `isLinkable()`, so a script cannot make a

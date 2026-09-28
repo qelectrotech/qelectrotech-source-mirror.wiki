@@ -143,6 +143,37 @@ attribute.
 `deleteElement()` refuses to remove an element with a non-deletable terminal
 (a linked master/slave, for instance) — same rule the Delete key follows.
 
+### Find a wire by its uuid
+
+> **Status: pending.** This section describes
+> [PR #1106](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1106),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+The conductor calls name a wire by one of its ends — an element uuid and a
+terminal index — which cannot tell apart two wires meeting at one terminal.
+A wire's uuid names it for good:
+
+```js
+qet.conductorUuids(folioIndex)        // -> ["{…}", "{…}", …], same order as qet.conductors()
+qet.conductorEnds(folioIndex, uuid)   // -> ["{element uuid} terminal 0", "{element uuid} terminal 2"]
+                                      //    or [] if the folio has no such wire
+```
+
+Each end comes back in the form `qet.conductors()` prints and the conductor
+calls take, so a script can go from a uuid to a call:
+
+```js
+var ends = qet.conductorEnds(0, uuid);
+var e = ends[0].split(" terminal ");
+qet.setConductorProperty(0, e[0], parseInt(e[1], 10), "num", "W12");
+```
+
+Wires in a project saved by an older QElectroTech have no saved uuid yet, so
+theirs are different each time the project opens until that changes (see
+[the project database](project_database), section 4).
+
 ### Navigate and message
 
 ```js

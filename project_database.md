@@ -142,8 +142,28 @@ add an `ORDER BY`.
 
 ## 4. Identity, and why terminals are hard
 
-Rows need stable keys. Elements, diagrams and conductors have real UUIDs, so
-they are fine. Since September 2026 so do shapes, free texts and pictures on a
+Rows need stable keys. Elements and diagrams have real UUIDs, so they are
+fine. So do conductors drawn or saved by a recent QElectroTech — but a
+conductor loaded from a file that has no `uuid` on it (every wire in an older
+project) gets a **new random uuid each time the project opens**, and it is
+never saved. Its `conductor` row is keyed by a uuid that will be different
+next session.
+
+> **Status: pending.** The next two points describe
+> [PR #1105](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1105)
+> and [PR #1107](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1107),
+> not yet merged. Until they land, the paragraph above is how it works.
+>
+> - A symbol saved without a uuid gets one worked out from its type, its
+>   position on the folio and its rotation — the same every time the file
+>   opens, and saved from then on (#1105).
+> - A wire saved without a uuid gets one worked out from **what it connects**
+>   — the symbol and terminal at each end — never from its place in the file
+>   or its folio's number, so inserting or moving a folio does not change it.
+>   It is saved from then on, so reconnecting the wire later keeps it (#1107).
+>   A worked-out uuid is never one the file already carries.
+
+Since September 2026 shapes, free texts and pictures on a
 folio, and the parts drawn inside a symbol: each carries a `uuid` attribute in
 the saved file. An item from a file saved before then gets one worked out from
 its folio, its kind and its order in the file, so opening the same file twice
