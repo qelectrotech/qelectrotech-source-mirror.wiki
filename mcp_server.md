@@ -176,19 +176,13 @@ server. A path outside it is refused with an error naming what was allowed;
 symlinks are resolved first, so a link planted inside the workspace is
 judged by where it points.
 
-Two arguments are deliberately **not** confined: `binary` (the
-`qelectrotech` executable) and `elements_dir` (the element collection).
-**This changes with the PR below.**
+`binary` (the `qelectrotech` executable) and `elements_dir` (the element
+collection) have their own rule, below.
 
 #### The program the server runs
 
-> **Status: pending.** This section describes
-> [PR #1129](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1129),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
-Before this change, `binary` was taken from each tool call and whatever
+Since [PR #1129](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1129)
+(merged 2026-09-29). Before it, `binary` was taken from each tool call and whatever
 executable file it named was run, with the call's own paths as arguments.
 Text inside a project from someone else could therefore steer an assistant
 into starting another program. Now the server finds QElectroTech itself
