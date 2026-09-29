@@ -199,6 +199,18 @@ matches where its terminals are — because something moved without the path
 being updated — QElectroTech quietly discards it on load and re-routes
 automatically. The drawing looks fine; the hand-routing is lost.
 
+> **Status: pending.** The next paragraph describes
+> [PR #1161](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1161),
+> not yet merged. Until it lands, one unreadable length (`nan`) in a damaged
+> file turns the whole stored route into `nan` on the first save, and the
+> next save drops it. This notice will come out once it merges.
+
+The same happens when a stored segment length is not a usable number — a
+project file damaged by an outside tool or a disk error, with `nan` or `inf`
+where a length should be. The conductor is routed automatically on load and
+the file saves normally from then on. The storage format is described in
+**[conductors (XML)](project_diagram_child_conductors)**.
+
 ---
 
 ## 7. Colouring quickly
