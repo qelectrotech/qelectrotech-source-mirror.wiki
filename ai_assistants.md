@@ -219,43 +219,6 @@ The server speaks MCP over standard input and output.
 
 ---
 
-## By web address
-
-> **Status: pending.** This section describes
-> [PR #1132](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1132),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
-Some assistants connect to a server by address instead of starting it. Start
-it yourself, on this computer only:
-
-```bash
-QET_MCP_WORKSPACE=/path/to/drawings python3 qet_mcp.py --http
-python3 qet_mcp.py --show-token
-```
-
-and give the assistant `http://127.0.0.1:8731/mcp` with the header
-`Authorization: Bearer <token>`. For example in VS Code:
-
-```json
-{
-  "servers": {
-    "qet": {
-      "type": "http",
-      "url": "http://127.0.0.1:8731/mcp",
-      "headers": { "Authorization": "Bearer ${input:qet-token}" }
-    }
-  },
-  "inputs": [
-    { "id": "qet-token", "type": "promptString", "description": "qet-mcp token", "password": true }
-  ]
-}
-```
-
-It offers only the reading tools unless started with `--allow-edit`. Every
-option and what it refuses is on the [MCP server](mcp_server#over-http) page.
-
 ## ChatGPT, and Claude or Copilot in a web browser
 
 These reach a server only through the internet, from their own computers.
