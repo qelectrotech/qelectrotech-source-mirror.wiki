@@ -258,10 +258,10 @@ option and what it refuses is on the [MCP server](mcp_server#over-http) page.
 
 ## ChatGPT, and Claude or Copilot in a web browser
 
-These reach a server only through the internet, from their own computers,
-and need a login QElectroTech's server does not have yet. That is planned.
-Until then, a web chat that can run Python can use the server's reading
-tools on a project you upload. See
+These reach a server only through the internet, from their own computers.
+QElectroTech's server does not open itself to the internet, and there is no
+plan to: it stays on your computer. A web chat that can run Python can
+still use the server's reading tools on a project you upload to it. See
 [Using it without Claude Code](mcp_server#using-it-without-claude-code).
 
 ## See also
