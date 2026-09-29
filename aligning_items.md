@@ -59,12 +59,6 @@ what happened:
 
 ### Which items move, and to which grid
 
-> **Status: pending.** The shape changes in this section describe
-> [PR #1152](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1152),
-> not yet merged. Until it lands, shapes are left out: a selection of
-> shapes only greys the commands out, and a shape outside a group is not
-> moved. This notice will come out once it merges.
-
 | Item | Snaps to |
 |---|---|
 | Symbols | the folio grid, by the symbol's origin point: exactly where dragging it would have dropped it |
@@ -96,13 +90,6 @@ Items already on the grid stay exactly where they are.
 ---
 
 ## Align
-
-> **Status: pending.** The shape changes in this section, and "a single
-> group counts as one item", describe
-> [PR #1152](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1152),
-> not yet merged. Until it lands, shapes are left out: a selection of
-> shapes only greys the commands out, and a shape outside a group is not
-> moved. This notice will come out once it merges.
 
 ### Using it
 

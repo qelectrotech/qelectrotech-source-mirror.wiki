@@ -62,6 +62,9 @@ Terminal *type* and *function* (generic, fuse, diode, ground…) are set
 afterward in the terminal's own properties, not while placing it — see
 **[Linking elements](element_linking)** §4.
 
+Give every terminal a **name** in its properties too, and never the same name
+twice in one symbol — see §5, *Terminal names*.
+
 ---
 
 ## 3. Width, height and hotspot are computed, not typed
@@ -117,6 +120,58 @@ proceeds) or an **error** (save is blocked):
 An element with zero terminals still saves — you'll just get a dialog telling
 you it can't be wired to anything, which is sometimes exactly what you want
 (a thumbnail, a text block, a title-block decoration).
+
+### Terminal names
+
+> **Status: pending.** Everything in this subsection describes
+> [PR #1159](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1159),
+> not yet merged. Nothing here works until that lands — check the PR before
+> trying any of this against your own build. This notice will come out once
+> it merges.
+
+Every terminal of a symbol should have a name, and no two terminals of the
+same symbol may share one. The wiring list (what connects to what) names each
+end of a wire as *symbol label : terminal name*, so two terminals both called
+`N` on `-K1` give two different wires the same address, `-K1:N`, and nobody
+wiring the panel can tell them apart. IEC 61666 §4.1 states the rule: *"Each
+terminal shall be unambiguously identified with respect to the object
+itself."*
+
+| Condition | Severity |
+|---|---|
+| Two or more terminals share a name | **error** — the save is blocked, and the terminals involved are selected so you can find them |
+| One or more terminals have no name | **warning** — the save goes ahead. Folio reports, conductor definitions and thumbnails are not checked |
+
+![The error dialog when saving a Shelly Pro 2PM with three terminals named N: "Plusieurs bornes portent le même nom : N ×3", with the fix "Donner un nom unique à chaque borne, par exemple N.1 et N.2"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-duplicate-terminal-names.png)
+
+How names are compared:
+
+- Spaces at the start and end are ignored: `PE` and ` PE ` are the same name.
+- Case counts: `n` and `N` are different names.
+- Unnamed terminals are counted as unnamed, never as duplicates of each other.
+
+**Real devices sometimes print the same marking twice.** Some Shelly relays
+have two terminals marked N or two marked L, bridged inside the device. The marking on the device is still not enough
+for the drawing: IEC 61666 §4.2 says that when the manufacturer's marking is
+insufficient to tell terminals apart, you assign your own designations and
+explain them. Give each one a distinct name that keeps the printed marking,
+for example `N.1` and `N.2`.
+
+![The warning dialog for a feed-through terminal whose two terminals have no name: "2 borne(s) sans nom"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-unnamed-terminals.png)
+
+#### Turning the check off
+
+*Configuration → Configurer QElectroTech → Général → Editor →*
+**Vérifier les noms des bornes à l'enregistrement** (*Check terminal names
+when saving*). It is on by default. Unticked, neither the error nor the
+warning appears and every symbol saves as before.
+
+![The Editor tab of the configuration dialog, with the "Vérifier les noms des bornes à l'enregistrement" checkbox ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/settings-check-terminal-names.png)
+
+The setting belongs to your QElectroTech installation, not to the symbol or
+the project. The command-line check (`--check-elements`, see
+**[Automating QElectroTech](api_reference)**) ignores it and always checks
+names.
 
 ---
 

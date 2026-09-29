@@ -213,6 +213,21 @@ It reports each file as OK, WARN (loads but suspicious — for instance zero
 terminals) or FAIL (unparseable, wrong root tag, missing bounding box), and
 exits non-zero on any failure. Put it in CI if you generate `.elmt` files.
 
+> **Status: pending.** The terminal-name checks in this paragraph describe
+> [PR #1159](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1159),
+> not yet merged. This notice will come out once it merges.
+
+It also checks terminal names, with the same rule the element editor applies
+on save (see **[Using the element editor](element_editor)** §5): two terminals
+of one element sharing a name is a **FAIL**, and terminals without a name are
+a **WARN** (folio reports, conductor definitions and thumbnails excepted).
+The element editor's setting to turn the check off does not apply here.
+
+```text
+FAIL  my_elements/shelly_pro_2pm.elmt  (repeated terminal names: N ×3)
+WARN  my_elements/90-10-0111.elmt  (2 of 2 terminals have no name)
+```
+
 ### Rules of thumb
 
 - **Close the project in QET before rewriting its file.** QET holds its own
