@@ -269,7 +269,7 @@ so Windows users need not install Python themselves. The command becomes
 > before trying any of this against your own build. This section will drop
 > this notice once it does.
 
-**Aide → Connecter un assistant IA…** (*Help → Connect an AI assistant*)
+**Aide → Connecter un assistant IA...** (*Help → Connect an AI assistant*)
 writes the setup for your assistant with this installation's paths filled
 in:
 
