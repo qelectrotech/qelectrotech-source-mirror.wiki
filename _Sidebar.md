@@ -7,6 +7,8 @@
 
 **[Downloads](downloads)**
 
+**[Windows without admin rights](windows_without_admin)** — the portable archive, no installer
+
 **[Quick Start Guide](quick_start_guide)**
 
 **[User Manual](user_manual)**

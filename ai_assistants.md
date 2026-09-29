@@ -222,16 +222,11 @@ The server speaks MCP over standard input and output.
 
 ## Not merged yet
 
-Four changes will make this simpler. Until each lands, the setup above is
-the way.
+Four changes make this simpler. All four merged on 29 September 2026, so
+they are in builds made after that (on Windows, nightlies newer than
+git10275). With an older build, the setup above is the way.
 
 ### Windows: exports and edits
-
-> **Status: pending.** This section describes
-> [PR #1135](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1135),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 Without it, on Windows only the reading tools work: every export, edit,
 check and query fails, because the server could not start QElectroTech
@@ -239,35 +234,17 @@ there.
 
 ### The server installed with QElectroTech
 
-> **Status: pending.** This section describes
-> [PR #1136](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1136),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 `qet_mcp.py` comes with QElectroTech (`share/qelectrotech/mcp/` on Linux,
 `mcp\` in the Windows installation folder) and finds that QElectroTech and
 its symbols by itself, so no download and no `QET_BINARY` are needed.
 
 ### Python with the Windows installer
 
-> **Status: pending.** This section describes
-> [PR #1137](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1137),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 The installer offers "Python for the AI assistant" (unticked by default),
 so Windows users need not install Python themselves. The command becomes
 `C:\Program Files\QElectroTech\mcp\python\python.exe` (in JSON, each `\` is written `\\`).
 
 ### Help → Connect an AI assistant
-
-> **Status: pending.** This section describes
-> [PR #1138](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1138),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 **Aide → Connecter un assistant IA...** (*Help → Connect an AI assistant*)
 writes the setup for your assistant with this installation's paths filled

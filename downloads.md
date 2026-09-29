@@ -58,10 +58,14 @@ Get QElectroTech running on your system. Choose your platform below for specific
 
 **No installation required; run from USB or folder.**
 
-1. **Download** the portable ZIP from downloads page
-2. **Extract** the ZIP file to a folder
-3. **Run** `QElectroTech.exe` directly from the folder
-4. No registry changes; safe to run from USB
+**Also the way to install without administrator rights.**
+
+1. **Download** the archive whose name ends in `-readytouse` (`.7z` for 0.100.0, `.zip` for the 0.200.1 nightly)
+2. **Extract** it to a folder you can write to
+3. **Run** the launcher in the top folder: `Lancer QET.bat` (0.100.0) or `Lancer QET_qt6.bat` (0.200.1), not `bin\QElectroTech.exe`
+4. Your own symbols and title blocks stay in `conf\` inside the folder, so it runs from a USB stick too
+
+Full steps, where things are stored, file associations and updating: **[Installing on Windows without admin rights](windows_without_admin)**.
 
 ### Option 3: Microsoft Store
 
@@ -351,7 +355,7 @@ sudo snap refresh qelectrotech
 ### When to Use Portable
 
 - ✅ Running from USB drive
-- ✅ No admin rights on computer
+- ✅ No admin rights on computer — see [Installing on Windows without admin rights](windows_without_admin)
 - ✅ Temporary installation
 - ✅ Trying before full install
 - ✅ Multiple versions
