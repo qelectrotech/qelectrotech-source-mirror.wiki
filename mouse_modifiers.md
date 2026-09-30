@@ -149,9 +149,14 @@ puts it back.
 
 | Action | Result |
 |---|---|
-| **Ctrl**+mouse wheel | zoom in and out (trackpad/gesture mode) |
+| mouse wheel | zoom in and out (default mouse mode) |
+| **Ctrl**+mouse wheel | scroll up and down (default mouse mode); zoom in and out (trackpad/gesture mode) |
 | **Ctrl**+**+** / **Ctrl**+**−** | zoom in and out |
+| middle button drag | pan |
 | **Ctrl**+wheel over the folio tabs | switch folio |
+
+The zoom commands, trackpad mode and the *Centre on cursor* key are in
+**[Finding your place on a folio](navigating_folios)** §4.
 
 ---
 

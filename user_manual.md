@@ -436,15 +436,21 @@ is silently left as literal text rather than flagged as an error.
 ### Zoom & Pan
 
 **Zoom Methods:**
-- **Scroll wheel:** Up to zoom in, down to zoom out
-- **+/-** keys: Magnify or reduce
-- **Ctrl+Scroll:** Fine zoom control
-- **View → Zoom → Fit to Page:** Auto-fit diagram
+- **Scroll wheel:** Up to zoom in, down to zoom out, around the mouse pointer
+- **Ctrl++ / Ctrl+−** (your platform's standard zoom keys): Magnify or reduce
+  — the bare + and − keys do nothing
+- **Affichage → Zoom sur le contenu** (Ctrl+8): fit everything drawn
+- **Affichage → Zoom adapté** (Ctrl+9): fit the folio border
+- **Affichage → Pas de zoom** (Ctrl+0): back to 100 %
 
 **Pan (Move View):**
 - **Middle mouse button:** Click and drag to pan
-- **Space + drag:** Hold space and drag to pan
-- **Arrow keys:** Nudge view (when nothing selected)
+- **Ctrl+Scroll:** Scroll up and down without zooming
+- **Mode Visualisation** (hand icon): the left button pans too, nothing can be
+  edited
+
+Arrow keys move the *selection*, not the view. Trackpad settings and the
+full list: **[Moving around a zoomed-in folio](navigating_folios#4-moving-around-a-zoomed-in-folio)**.
 
 ---
 
@@ -604,7 +610,9 @@ See **[Automating QElectroTech](api_reference)** and the
 | Rotate group as one | Shift+Space | Shift+Space |
 | Zoom In | Ctrl++ | Cmd++ |
 | Zoom Out | Ctrl+- | Cmd+- |
+| Zoom on content (fit everything drawn) | Ctrl+8 | Cmd+8 |
 | Fit to Page | Ctrl+9 | Cmd+9 |
+| No zoom (100 %) | Ctrl+0 | Cmd+0 |
 
 ---
 

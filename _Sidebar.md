@@ -48,7 +48,7 @@
 
 **[Grouping items](grouping_items)** — select, move and copy several items as one
 
-**[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits
+**[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits, zoom and pan
 
 **[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures
 

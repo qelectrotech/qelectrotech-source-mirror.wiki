@@ -120,13 +120,17 @@ For **Wires:**
 - **Ctrl+8:** Zoom on content
 - **Ctrl+9:** Fit zoom (adapted to the folio)
 - **Ctrl+0** (Cmd+0 Mac): Reset zoom
-- **Mouse wheel:** Fine zoom control
-- **Ctrl+Scroll:** Precise zoom
+- **Mouse wheel:** Zoom in and out around the mouse pointer — zoom out, point
+  at the next area, zoom back in
 
 **Pan Tricks:**
-- Hold **Space + drag** to pan without selecting
 - **Middle mouse button** drag to pan
-- **Arrow keys** nudge view (when nothing selected)
+- **Ctrl+Scroll** scrolls up and down without zooming
+- **Mode Visualisation** (hand icon): left-drag pans without selecting
+- Space rotates the selection; it does not pan
+
+Full reference, trackpad mode and the *Centre on cursor* key:
+**[Moving around a zoomed-in folio](navigating_folios#4-moving-around-a-zoomed-in-folio)**.
 
 **Quick Navigation:**
 - **Project panel** (left): Click folio to jump to it

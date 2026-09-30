@@ -5,7 +5,8 @@ down the side. People use it to talk about a drawing — "the contactor in
 B13", "the report to 4-B7" — and QElectroTech uses it too, in cross-reference
 and folio-report labels.
 
-This page covers three ways of using that grid while you work:
+This page covers three ways of using that grid while you work, and then the
+zoom and pan controls for getting around a folio:
 
 1. **[Going to a cell](#1-going-to-a-cell)** — type `B13`, or `4-B7` for a
    cell on another page, and the view zooms there.
@@ -14,6 +15,9 @@ This page covers three ways of using that grid while you work:
    the view instead of scrolling away.
 3. **[Showing the cell limits](#3-showing-the-cell-limits-across-the-drawing)**
    — faint dashed lines across the drawing where each column and row ends.
+4. **[Moving around a zoomed-in folio](#4-moving-around-a-zoomed-in-folio)**
+   — the zoom commands, the mouse wheel and middle button, and a key that
+   brings the point under the mouse to the middle of the window.
 
 The first two were asked for in
 [issue #1034](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/1034).
@@ -164,6 +168,82 @@ screenshots above.
 
 Like the bars, the lines are part of the view, not the drawing: they are
 **never printed** and never appear in a PDF, PNG, SVG or DXF export.
+
+---
+
+## 4. Moving around a zoomed-in folio
+
+### Zoom commands
+
+All of these are in the **Affichage** (*View*) menu, at the bottom. Every
+shortcut can be changed in the shortcut editor.
+
+| Command | Default shortcut | What it does |
+|---|---|---|
+| **Zoom avant** / **Zoom arrière** (*Zoom in / out*) | your platform's standard zoom keys — usually **Ctrl++** / **Ctrl+−**, not the bare + and − keys | one step in or out, about 15 % |
+| **Zoom sur le contenu** (*Zoom on content*) | **Ctrl+8** | fits everything drawn on the folio into the window, ignoring the folio border — what other CAD programs call *zoom extents* |
+| **Zoom adapté** (*Fit*) | **Ctrl+9** | fits the folio border into the window |
+| **Pas de zoom** (*No zoom*) | **Ctrl+0** | back to 100 % |
+| **Centrer sur le curseur** (*Centre on cursor*) | none — see below | brings the point under the mouse to the middle of the window, keeping the zoom |
+
+The zoom keys and the mouse wheel zoom **around the mouse pointer**: the
+point under the pointer stays where it is while everything else grows or
+shrinks. A quick way across a large folio is therefore to zoom out, put the
+pointer on the part you want, and zoom back in.
+
+### Mouse and trackpad
+
+| Action | Result |
+|---|---|
+| Mouse wheel | zoom in and out |
+| **Ctrl**+mouse wheel | scroll the folio up and down, without zooming |
+| Middle button held and dragged | pan: the folio follows the mouse |
+| **Mode Visualisation** (hand icon on the toolbar, or *Affichage → Mode Visualisation*) | the left button pans too; nothing can be selected or edited until you switch back to **Mode Selection** |
+
+A trackpad sends its two-finger scroll as mouse-wheel turns, so with the
+settings above a two-finger swipe zooms. Tick **Utiliser les gestes du pavé
+tactile** (*Use trackpad gestures*) in *Configuration → Configurer
+QElectroTech → Général* and it changes to:
+
+| Action | Result |
+|---|---|
+| Two-finger swipe | scroll the folio in any direction |
+| **Ctrl**+two-finger swipe | zoom in and out |
+
+The folio stops scrolling at its border. To zoom out further than the whole
+folio, tick **Autoriser le dézoom au delà du folio** (*Allow zooming out
+beyond the folio*) on the same page.
+
+### Centre on cursor
+
+> **Status: pending.** This subsection describes
+> [PR #1190](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1190),
+> not yet merged. Nothing here works until that lands — check the PR before
+> trying any of this against your own build. This notice will come out once
+> it merges.
+
+**Affichage → Centrer sur le curseur** scrolls the folio so the point under
+the mouse becomes the middle of the window. The zoom does not change. Point
+at the part of the drawing you want to look at next, press the key, and it
+comes to the middle; press it again somewhere else to keep going. It is the
+*centre on cursor* key of KiCad and similar programs, and was asked for in
+[forum topic 3199](https://qelectrotech.org/forum/viewtopic.php?id=3199).
+
+**It has no key until you give it one.** Most single letters are already
+used or would get in the way of typing, so it ships without one. To set one:
+
+1. *Configuration → Configurer QElectroTech*, page **Raccourcis**
+   (*Shortcuts* — see **[Preferences](preferences)** §4).
+2. Type `centrer` in the filter box and pick **Centrer sur le curseur**
+   under *Éditeur de schémas*.
+3. Give it a key — for example **C**. If another command already uses that
+   key, the page tells you which one.
+
+| Situation | What happens |
+|---|---|
+| Pointer over the folio | the point under it moves to the middle of the window |
+| Pointer near the folio border | the folio scrolls as far as its border allows, so the point ends up as close to the middle as it can get |
+| Pointer outside the drawing area — for instance, choosing the command from the menu with the mouse | nothing |
 
 ---
 

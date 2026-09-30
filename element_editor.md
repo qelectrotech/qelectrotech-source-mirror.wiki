@@ -123,12 +123,6 @@ you it can't be wired to anything, which is sometimes exactly what you want
 
 ### Terminal names
 
-> **Status: pending.** Everything in this subsection describes
-> [PR #1159](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1159),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This notice will come out once
-> it merges.
-
 Every terminal of a symbol should have a name, and no two terminals of the
 same symbol may share one. The wiring list (what connects to what) names each
 end of a wire as *symbol label : terminal name*, so two terminals both called

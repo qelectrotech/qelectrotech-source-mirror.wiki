@@ -31,10 +31,6 @@ attribute : none
    routed automatically. A conductor with no `<segment>` children is routed
    automatically.
 
-> **Status: pending.** The next paragraph describes
-> [PR #1161](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1161),
-> not yet merged. This notice will come out once it merges.
-
 Every number above must be finite. `nan`, `inf` and `-inf` parse as numbers,
 so QElectroTech checks for them: a non-finite segment length is ignored (so
 the route no longer adds up and is routed automatically), a non-finite `x` or
