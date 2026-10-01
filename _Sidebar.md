@@ -22,7 +22,7 @@
 <details open>
 <summary><b>Guides</b></summary>
 
-**[Conductors](conductors)** — wire properties, what feeds which export, and cables
+**[Conductors](conductors)** — wire properties, what feeds which export, cables, and hops where wires cross
 
 **[Printing and exporting](printing_and_export)** — paper, PDF, images, and what each path does differently
 
