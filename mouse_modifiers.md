@@ -90,6 +90,11 @@ While dragging out a rectangle or an ellipse:
 Shift has no effect on lines, polygons or paths — only on rectangles and
 ellipses.
 
+With the **Arc** tool (pending:
+[PR #1202](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1202)), **Shift** makes a true half circle and **Ctrl** only takes the
+clicks off the grid — there is no centre-anchored arc. See
+[Arcs and curved wires](drawing_arcs).
+
 Whether the shape is centre-anchored is decided **at the first click**, not
 re-checked while you drag. Letting go of Ctrl halfway through does not snap
 the shape back to corner-anchored; that is deliberate, so a tired hand does
@@ -109,6 +114,7 @@ Select a shape or an image and drag one of its handles.
 | Rotate | **Shift** | snap the angle to 15° steps |
 | Skew | **Shift** | snap the skew to 15° steps |
 | Arc start/end | **Shift** | snap the arc angle to 15° steps |
+| Arc middle (half arcs; pending: [PR #1202](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1202)) | **Ctrl** | off the grid; no other modifier. The ends stay put — see [Arcs and curved wires](drawing_arcs) |
 | Path node (node-edit mode) | **Alt** | give the node symmetric curve handles |
 | Curve handle | **Alt** | break the symmetry, making it a corner instead of mirroring the opposite handle |
 

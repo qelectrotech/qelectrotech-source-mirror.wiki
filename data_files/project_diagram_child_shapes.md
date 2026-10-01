@@ -15,6 +15,12 @@ attribute : none
    * closed -- for polygons
    * z -- stacking order
    * is_movable -- `1` / `0`
+ * inside an `Ellipse` shape that is cut down to an arc, an `<arc>` child:
+   * startAngle -- where the arc starts, in degrees, anticlockwise from three o'clock
+   * spanAngle -- how far it runs; negative runs clockwise
+   * closure -- `chord` or `pie` when the arc is closed; absent when it is open
+
+   A whole ellipse has no `<arc>` child. See [Arcs and curved wires](drawing_arcs).
 
 These are diagram shapes and are **not** the same as the element drawing
 primitives documented under [description](elements_child_description), even

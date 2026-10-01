@@ -293,12 +293,6 @@ Both are per project, and both are toggles you can leave off.
 
 ## 9. Hops where wires cross
 
-> **Status: pending.** This section describes
-> [PR #1200](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1200),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This notice will come out once
-> it merges.
-
 Where two wires cross without being connected, a project can draw a small
 arc — a **hop** — on one of them, so the crossing cannot be read as a
 connection. Until now the only way to show this was to insert a jump symbol

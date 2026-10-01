@@ -46,6 +46,8 @@
 
 **[Pictures on a folio](pictures)** — labels, crop, transparency, what they cost in the file
 
+**[Arcs and curved wires](drawing_arcs)** — the Arc tool, pulling an arc in or out, dashed arcs for lighting layouts
+
 **[Grouping items](grouping_items)** — select, move and copy several items as one
 
 **[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits, zoom and pan
