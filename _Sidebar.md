@@ -46,7 +46,7 @@
 
 **[Pictures on a folio](pictures)** — labels, crop, transparency, what they cost in the file
 
-**[Arcs and curved wires](drawing_arcs)** — the Arc tool, pulling an arc in or out, dashed arcs for lighting layouts
+**[Arcs and curved wires](drawing_arcs)** — the Arc tool, pulling an arc in or out, rounding a corner with a fillet, dashed arcs for lighting layouts
 
 **[Grouping items](grouping_items)** — select, move and copy several items as one
 
