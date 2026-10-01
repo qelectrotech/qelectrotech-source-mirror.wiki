@@ -40,9 +40,8 @@ below it.
 
 A new arc takes the line colour, thickness and style of the last shape you
 drew, but **never its fill**: a filled arc would close into a half disc. The
-tool stays active, so you can draw the next arc straight away; clicking the
-selection arrow, or the Arc button again, ends it, and Enter starts it again
-later
+tool stays active, so you can draw the next arc straight away; **Escape**, or
+clicking the Arc button again, ends it, and Enter starts it again later
 (see [Drawing faster](drawing_faster)).
 
 ### Pulling an arc in or out
