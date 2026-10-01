@@ -75,7 +75,7 @@ Right-click an empty spot on a folio. The menu puts drawing first:
 |---|---|---|
 | **Renvoi de folio ▸** (*folio reference*) | places a folio report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
 | **Insérer le dernier élément** (*insert last element*) | starts placing the last symbol again, as **A** does; shown once something has been placed | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
-| **Ajouter ▸** (*add*) | text, image, PDF, line, rectangle, ellipse, arc (pending: [PR #1202](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1202)), polyline, curve, terminal strip | merged ([#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041)) |
+| **Ajouter ▸** (*add*) | text, image, PDF, line, rectangle, ellipse, arc, polyline, curve, terminal strip | merged ([#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041)) |
 | **Propriétés du folio** (*folio properties*) | the folio's properties dialog | merged |
 | **Lignes et colonnes ▸** (*rows and columns*) | add or remove a row or a column | merged — moved one level down by #1041 |
 

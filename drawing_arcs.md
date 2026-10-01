@@ -15,11 +15,7 @@ an ellipse down with its end handles.
 
 ## 1. The Arc tool
 
-> **Status: pending.** This section describes
-> [PR #1202](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1202),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This notice will come out once
-> it merges.
+Added in [PR #1202](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1202).
 
 ![The drawing toolbar: line, rectangle, ellipse, the new arc button, polyline](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-arc-toolbar.png)
 

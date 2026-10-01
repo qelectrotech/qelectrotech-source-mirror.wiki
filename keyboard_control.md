@@ -115,7 +115,7 @@ asking whichever item has focus for its default one.
 
 **Édition → Ajouter** is a submenu holding every drawing tool that used to
 be toolbar-only: text field, image, PDF (where compiled in), line,
-rectangle, ellipse, arc (pending: [PR #1202](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1202)), polyline, curve, and terminal strip. Reach it with
+rectangle, ellipse, arc, polyline, curve, and terminal strip. Reach it with
 `Alt+E` then `→` to open the submenu, arrow keys to pick a tool, `Enter` to
 activate it. The automatic-conductor-break toggle sits in **Projet**,
 beside the automatic-conductor setting it pairs with.
