@@ -110,17 +110,24 @@ Only drawn when the type is single-line:
 This is the practical answer to "why is this field here". Blank fields become
 blank columns.
 
-**`--export-cables`** — the from-to wiring list, one row per conductor:
+**`--export-cables`** — the from-to wiring list, one row per conductor. The
+menu entry **Projet → Exporter le plan de câblage** (*Export the wiring
+diagram*) writes the same CSV file.
 
 | Column | Comes from |
 |---|---|
-| Folio | the folio the conductor is on |
+| Page | the folio the conductor is on, as its number is shown on the folio |
 | Component 1 / Terminal 1 | the element and terminal at one end |
 | Component 2 / Terminal 2 | the element and terminal at the other end |
 | Tension / Protocol | **Tension / protocol** |
 | Wire colour | **Wire colour** (the text field, not the drawn colour) |
 | Wire section | **Wire section** |
 | Function | **Function** |
+| Cable | **cable** — last column, in the nightly builds from 1 October 2026 onwards ([#1197](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1197)); release 0.100 does not have it |
+
+A wire drawn through a folio report (an arrow to another folio) is one row,
+not two. Its fields are taken from both halves: written once when the halves
+agree, both values separated by a comma when they do not.
 
 **`--export-wires`** produces the conductor-number list.
 
@@ -174,13 +181,41 @@ What exists is smaller than the name suggests:
 
 | Thing | What it really is |
 |---|---|
-| The **Cable** field on a conductor | free text, stored and reloaded, read by nothing |
+| The **cable** field on a conductor | free text, stored and reloaded; written as the last column of the wiring list export (nightly builds from 1 October 2026), and readable from a **[script](scripting)** |
 | The **`--export-cables`** command | the from-to wiring list — one row per *conductor*, not per cable |
 
 So a conductor can record which cable you intend it to belong to, and that text
-survives in the file, but nothing collects conductors into cables, checks core
-counts, or reports on them. If you need cable management, it has to live in the
-wire numbering convention or outside QElectroTech.
+survives in the file, but nothing inside QElectroTech collects conductors into
+cables, checks core counts, or draws a cable list. **[Search &
+Replace](search_and_replace)** does not cover the field either, so renaming a
+cable means editing each of its wires.
+
+### Getting a cable list from a spreadsheet
+
+Until QElectroTech has a cable list of its own, the wiring list export gets you
+most of the way:
+
+1. **Give each wire its cable name.** Double-click the wire to open its
+   properties and type the name in the **cable** field, for example `W1`.
+   The name is saved with the project.
+2. **Export the wiring list:** **Projet → Exporter le plan de câblage**
+   (*Export the wiring diagram*), or on the command line:
+
+   ```bash
+   qelectrotech --export-cables project.qet wiring.csv
+   ```
+
+3. **Open the CSV in a spreadsheet** (the separator is a semicolon) and sort
+   or filter on the last column, **Cable**. Each cable's wires are then
+   together, with both ends of each wire, its colour and its section. Counting
+   the rows per cable gives the number of cores used.
+
+Wires with no cable name have an empty last column; filter them out, or sort
+them to the end.
+
+Discussion [#956](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/956)
+is about a real cable model inside QElectroTech; the export above is what works
+today.
 
 ---
 

@@ -216,12 +216,6 @@ beyond the folio*) on the same page.
 
 ### Centre on cursor
 
-> **Status: pending.** This subsection describes
-> [PR #1190](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1190),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This notice will come out once
-> it merges.
-
 **Affichage → Centrer sur le curseur** scrolls the folio so the point under
 the mouse becomes the middle of the window. The zoom does not change. Point
 at the part of the drawing you want to look at next, press the key, and it

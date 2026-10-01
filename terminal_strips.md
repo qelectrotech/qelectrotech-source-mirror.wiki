@@ -56,9 +56,13 @@ terminal you have reserved on the rail but not drawn — a spare, a future
 connection, a manufacturer-supplied end block — exists in the strip as a real
 terminal with no element behind it.
 
-This is what the editor's **free terminal** list is for: terminals that exist in
-the strip and not in the schematic. It is also why a strip's terminal count can
-legitimately exceed the number of terminal elements in your folios.
+This is why a strip's terminal count can legitimately exceed the number of
+terminal elements in your folios.
+
+Do not confuse these with the editor's **Bornes indépendantes** (*Independent
+terminals*) list, which is the opposite case: terminals **drawn on a folio**
+that are **not in any strip yet**. Moving those into a strip is covered in
+§2, *Moving drawn terminals into a strip*.
 
 ---
 
@@ -75,7 +79,7 @@ way an element is.
 
 Terminals reach a strip by being added to it, either from the drawn terminal
 elements the project already has, or as free terminals you create in the strip
-itself.
+itself. The first case is described below.
 
 ### The terminal table
 
@@ -94,6 +98,72 @@ itself.
 
 Type and function come from the terminal element's own definition — see
 **[Linking elements](element_linking)** for how an element declares them.
+
+### Moving drawn terminals into a strip
+
+> Drag and drop, and the tooltips that say why the button is greyed out, are in
+> the **nightly builds from 1 October 2026** onwards
+> ([#1198](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1198),
+> [#1199](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1199)).
+> Release 0.100 has the button only.
+
+Every terminal element drawn on a folio that is not yet in a strip is listed in
+the tree under **Bornes indépendantes** (*Independent terminals*). Click any one
+of them and the right-hand side shows **all** of them in a table, with the
+move controls at the top right.
+
+![The terminal strip manager with X2:10 selected in the tree under Bornes indépendantes. The table on the right lists the free terminals, none of its rows is selected, and the Déplacer dans list and its ✓ button are greyed out.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-free-terminals.png)
+
+**Selecting a terminal in the tree does not select it in the table.** The tree
+item you click only opens this page. Both ways of moving work on what is
+selected **in the table** (or, for a drag, on what you drag). In the picture
+above, X2:10 is selected in the tree but no row of the table is, so the button
+is greyed out.
+
+There are two ways to move terminals into a strip.
+
+**1. The button.** Select one or more rows in the table (Ctrl+click or
+Shift+click for several), choose the strip in **Déplacer dans** (*Move to*),
+and click the ✓ button next to it.
+
+**2. Drag and drop.** Drag the terminals onto a strip in the tree on the left:
+
+| Drag from | What moves |
+|---|---|
+| the table | every selected row |
+| the tree, under *Bornes indépendantes* | the terminal you drag, one at a time |
+
+Drop them on the strip itself, or on any terminal already in that strip. They
+are added after the strip's existing terminals, and the strip is then
+selected, so you see the result straight away:
+
+![After dragging X2:11 and X2:12 from the table onto strip XT1: the tree shows them under XT1 after X2:1, and the strip's table lists X2:1, X2:11 and X2:12 at positions 0, 1 and 2.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-after-drop.png)
+
+Either way, the move is **one undo step**: the undo button in the manager's
+toolbar puts every terminal of that move back.
+
+#### When the button is greyed out
+
+Hover over it: the tooltip says why. When more than one reason applies, it
+names the most basic one first.
+
+| Situation | Tooltip | What to do |
+|---|---|---|
+| The project has no strip yet | *Le projet n'a aucun bornier : créez-en un avec le bouton +* | create a strip with the **+** button at the top left of the manager |
+| You changed cells in the table (shown in yellow) and have not applied them | *Appliquez ou annulez les modifications en cours avant de déplacer* (*Apply or cancel the current changes before moving*) | click **Apply** or **Reset** at the bottom first |
+| No row of the table is selected | *Sélectionnez dans le tableau les bornes à déplacer* | select the rows to move |
+
+A drop is refused, and nothing moves, in the same pending-changes case, and
+whenever it is not over a strip or one of its terminals. Moving reloads the
+table, which would throw away changes not yet applied; that is why both the
+button and the drop wait for **Apply** or **Reset**.
+
+#### Not possible by dragging
+
+- taking terminals back out of a strip, or moving them from one strip to
+  another — the strip's own page has a **Déplacer dans** list for that, which
+  includes *Bornes indépendantes*;
+- changing the order of terminals within a strip.
 
 ---
 
@@ -206,6 +276,7 @@ its uuid loses its place in the strip.
 
 ---
 
-See also: **[Linking elements](element_linking)** ·
+See also: **[Conductors](conductors)** — the wire properties, and the Cable field ·
+**[Linking elements](element_linking)** ·
 **[Variables & formulas](variables)** ·
 **[The project database](project_database)**
