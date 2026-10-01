@@ -1,6 +1,6 @@
-# Grouping items on a folio
+# Grouping items on a sheet
 
-Some things on a folio belong together: a picture and its caption, a symbol
+Some things on a sheet belong together: a picture and its caption, a symbol
 with a frame drawn round it, a block of symbols with the notes that explain
 them. Without groups they have to be selected piece by piece every time they
 move or are copied, and it is easy to leave one behind.
@@ -48,7 +48,7 @@ follow their symbols when the group moves, exactly as they do today.
 | **Shift+Space**, **Pivoter le groupe** (*rotate as group*) | the whole group turns 90° round its centre, keeping its layout |
 | **Space**, **Pivoter** (*rotate*) | each member turns where it stands, as for any selection |
 | Paste | the copy is a new group of its own, separate from the original |
-| Duplicate a folio | each group on it becomes a new group on the copy |
+| Duplicate a sheet | each group on it becomes a new group on the copy |
 
 Clicking a member of a group that is already selected keeps the whole group
 selected.

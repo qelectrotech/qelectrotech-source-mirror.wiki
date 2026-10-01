@@ -1,5 +1,5 @@
 # elementhundredfolioseq
-The hundreds counter for element auto-numbering on this folio.
+The hundreds counter for element auto-numbering on this sheet.
 
 parent : [elementautonumfoliosequentials](project_diagram_child_elementautonumfoliosequentials)
 

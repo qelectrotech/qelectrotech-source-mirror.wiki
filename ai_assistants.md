@@ -54,7 +54,7 @@ the examples say `python3`.
 | Setting | Tools the assistant gets |
 |---|---|
 | nothing extra | read projects and symbols, compare two versions of a project (`qet_diff`), search the symbol collection, export to PDF/PNG/SVG/DXF and lists |
-| `QET_ENABLE_SCRIPTING=1` | also **edit**: place symbols, draw wires, set labels, add folios, check design rules, query the project database |
+| `QET_ENABLE_SCRIPTING=1` | also **edit**: place symbols, draw wires, set labels, add sheets, check design rules, query the project database |
 
 Leave `QET_ENABLE_SCRIPTING` out if you only want the assistant to read.
 Edits are never saved over an existing file unless the assistant asks for it

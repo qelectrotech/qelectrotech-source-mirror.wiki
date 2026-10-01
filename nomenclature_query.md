@@ -1,13 +1,13 @@
 # Building a custom nomenclature or summary table
 
-Nomenclature (BOM) and folio-summary tables aren't fixed layouts — each one
+Nomenclature (BOM) and sheet-summary tables aren't fixed layouts — each one
 is backed by a query you build interactively, over the same views
 **[The project database](project_database)** documents. The same builder
 also drives **Projet → Exporter au format CSV**, for a report you want as a
-file rather than a table on a folio.
+file rather than a table on a sheet.
 
 Source: `sources/dataBase/ui/elementquerywidget.{cpp,h}` (nomenclature),
-`sources/dataBase/ui/summaryquerywidget.{cpp,h}` (folio summary) — wired
+`sources/dataBase/ui/summaryquerywidget.{cpp,h}` (sheet summary) — wired
 into a table's properties via `projectdbmodelpropertieswidget.cpp`, and
 into the CSV export dialog via `ui/bomexportdialog.{cpp,h}`.
 
@@ -18,7 +18,7 @@ into the CSV export dialog via `ui/bomexportdialog.{cpp,h}`.
 | Widget | Queries | Table it configures |
 |---|---|---|
 | `ElementQueryWidget` | `element_nomenclature_view` | nomenclature / BOM |
-| `SummaryQueryWidget` | `project_summary_view` | folio summary |
+| `SummaryQueryWidget` | `project_summary_view` | sheet summary |
 
 Both work the same way: pick columns, order them, optionally filter and
 group, and the widget assembles the `SELECT` for you.
@@ -84,9 +84,9 @@ Whatever you type into "Edit SQL query" has to be a single `SELECT` or
 - **As you type**, the field's border turns red and a message appears
   underneath explaining why — before you've tried to run or save anything.
 - **Whenever the query actually runs** — Preview, CSV export, or inserting
-  the table onto a folio — as a second, independent check. A query that
+  the table onto a sheet — as a second, independent check. A query that
   reached this widget some other way (loaded from a saved report, or from
-  a table already placed on a folio) is checked here too, not just the
+  a table already placed on a sheet) is checked here too, not just the
   live typing feedback.
 
 A query is rejected if it isn't a single statement (a trailing `;` is fine,
@@ -103,7 +103,7 @@ from this box, not to be a hard security boundary.
 builder inside a dedicated export dialog, with a **Preview** button below
 it: run the current query and see the actual result in a table before
 deciding to save it as a CSV file. This is the export path specifically —
-inserting a table onto a folio (**Projet → Ajouter une nomenclature** /
+inserting a table onto a sheet (**Projet → Ajouter une nomenclature** /
 **Ajouter un sommaire**) uses the same builder widget but doesn't have a
 separate preview step, since the table itself *is* the live result once
 placed.
@@ -140,7 +140,7 @@ Both buttons sit next to the existing save/load controls in §5.
 - **Not the same as `--export-bom`.** The CLI export reads the same view but
   with its own fixed column set — see
   **[Automating QElectroTech](api_reference)**. This widget is for a table
-  rendered *on* a folio, and its column choices don't affect the CLI
+  rendered *on* a sheet, and its column choices don't affect the CLI
   export or vice versa.
 
 ---

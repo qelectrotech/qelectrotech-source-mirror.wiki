@@ -1,7 +1,7 @@
 # Drawing faster: placing symbols and running commands without hunting for them
 
 Drawing a schematic is mostly two things repeated hundreds of times: **put a
-symbol on the folio**, and **run a command on what you just drew** — rotate
+symbol on the sheet**, and **run a command on what you just drew** — rotate
 it, wire it, delete it, draw a line. Traditionally QElectroTech made you drag
 every symbol from the Collections panel and fetch every command from a menu
 or toolbar at the edge of the window, far from where you are working.
@@ -22,14 +22,14 @@ and were built as a series of small pull requests, one per feature.
 | § | Feature | How you reach it | Pull request |
 |---|---|---|---|
 | 1 | [Place a symbol without dragging](#1-placing-a-symbol-without-dragging), and place the last one again | Double-click or Enter in Collections; **A** | [#1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
-| 2 | [Placing from the right-click menu](#2-the-folios-right-click-menu) | Right-click an empty spot | [#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041), [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| 2 | [Placing from the right-click menu](#2-the-sheets-right-click-menu) | Right-click an empty spot | [#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041), [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
 | 3 | [Ranked collection search](#3-searching-the-collection-best-match-first) | The Collections search box | [#1051](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1051) |
 | 4 | [Element picker at the cursor](#4-the-element-picker-insert) | **Insert** | [#1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052) |
 | 5 | [Shortcut bar](#5-the-shortcut-bar-s) | **S** | [#1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053) |
 | 6 | [Customising the shortcut bar in place](#6-customising-the-shortcut-bar) | "…" on the bar | [#1054](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1054) |
 | 6 | [Your own symbols on the bar, and its width](#putting-your-own-symbols-on-the-bar) | *Éléments* in the edit window; the bar's corner grip | [#1060](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1060) |
 | 7 | [Commands beside the selection](#7-commands-beside-the-selection) | Click something | [#1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
-| 8 | [Repeat the last command](#8-enter-repeats-the-last-command) | **Enter** on the folio | [#1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
+| 8 | [Repeat the last command](#8-enter-repeats-the-last-command) | **Enter** on the sheet | [#1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
 | 9 | [Command search](#9-command-search-ctrlshiftm) | **Ctrl+Shift+M** | [#1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
 | 10 | [Mouse gestures](#10-mouse-gestures-right-drag) | Right-drag | [#1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
 
@@ -41,7 +41,7 @@ until the translations are updated, with an English gloss in italics.
 ## 1. Placing a symbol without dragging
 
 In the **Collections** panel, **double-click** a symbol, or select it and
-press **Enter**. The symbol attaches to the cursor; click on the folio to put
+press **Enter**. The symbol attaches to the cursor; click on the sheet to put
 it down. You stay in placing mode, so each further click places another copy.
 **Escape** or a right-click stops.
 
@@ -62,38 +62,38 @@ right-click menu, and a preference brings the old behaviour back:
 la collection ouvre l'éditeur d'élément au lieu de l'insérer** (*double-click
 in the collection opens the element editor instead of inserting*).
 
-With no folio open, or on a read-only project, double-click still opens the
+With no sheet open, or on a read-only project, double-click still opens the
 editor, since there is nowhere to place.
 
 ---
 
-## 2. The folio's right-click menu
+## 2. The sheet's right-click menu
 
-Right-click an empty spot on a folio. The menu puts drawing first:
+Right-click an empty spot on a sheet. The menu puts drawing first:
 
 | Entry | Does | Since |
 |---|---|---|
-| **Renvoi de folio ▸** (*folio reference*) | places a folio report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| **Renvoi de folio ▸** (*sheet reference*) | places a sheet report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
 | **Insérer le dernier élément** (*insert last element*) | starts placing the last symbol again, as **A** does; shown once something has been placed | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
 | **Ajouter ▸** (*add*) | text, image, PDF, line, rectangle, ellipse, arc, polyline, curve, terminal strip | merged ([#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041)) |
-| **Propriétés du folio** (*folio properties*) | the folio's properties dialog | merged |
+| **Propriétés du folio** (*sheet properties*) | the sheet's properties dialog | merged |
 | **Lignes et colonnes ▸** (*rows and columns*) | add or remove a row or a column | merged — moved one level down by #1041 |
 
-![The folio's right-click menu with the Renvoi de folio submenu open: Coming arrow, Going arrow, Next folio](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-folio-menu.png)
+![The sheet's right-click menu with the Renvoi de folio submenu open: Coming arrow, Going arrow, Next sheet](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-folio-menu.png)
 
 ### Which arrows "Renvoi de folio" lists
 
-It lists **the folio report symbols your project already uses**, read from
+It lists **the sheet report symbols your project already uses**, read from
 the project's embedded collection — typically two to seven per project, with
 dated copies of the same symbol shown once. That keeps the list to the
-arrows your drawings actually use rather than the 48 folio-referencing
+arrows your drawings actually use rather than the 48 sheet-referencing
 symbols in the shipped collection.
 
 A project that has none yet gets the common collection's **Coming arrow** and
 **Going arrow**. If the common collection isn't available either, the
-submenu is hidden. It is also hidden on a read-only folio.
+submenu is hidden. It is also hidden on a read-only sheet.
 
-For what a folio report does once placed, see
+For what a sheet report does once placed, see
 **[Linking wires across pages](folio_links)**.
 
 ---
@@ -123,7 +123,7 @@ symbols' **displayed names** in your language, not their file names.
 
 ## 4. The element picker (Insert)
 
-Press **Insert** with the mouse over the folio (*Édition → Insérer un
+Press **Insert** with the mouse over the sheet (*Édition → Insérer un
 élément…*). A small window opens at the cursor:
 
 - With the search box empty it shows your **palette**: a grid of the symbols
@@ -150,15 +150,15 @@ same way as any collection, and there is nothing extra to back up.
 
 ## 5. The shortcut bar (S)
 
-Press **S** with the mouse over the folio (*Édition → Barre de raccourcis*).
+Press **S** with the mouse over the sheet (*Édition → Barre de raccourcis*).
 The element picker opens at the cursor with **a row of command buttons on
 top**, chosen for what is selected — the same idea as SolidWorks' S key.
 
-![The shortcut bar with nothing selected: insert last, picker, text, line, rectangle, terminal strip, paste, folio properties above the palette](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar.png)
+![The shortcut bar with nothing selected: insert last, picker, text, line, rectangle, terminal strip, paste, sheet properties above the palette](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar.png)
 
 | What is selected | Default commands |
 |---|---|
-| Nothing | Insert last element, element picker, text, line, rectangle, terminal strip, paste, folio properties |
+| Nothing | Insert last element, element picker, text, line, rectangle, terminal strip, paste, sheet properties |
 | Only wires | Reset the wire's path, edit, delete |
 | Anything else | Rotate, orient texts, edit, copy, cut, delete |
 
@@ -299,7 +299,7 @@ Hover a button for what it does, as on the shortcut bar (§5).
 
 It fades as the mouse moves away and disappears beyond about 200 pixels, or
 at the next key press. It does **not** appear after dragging something, while
-placing a symbol or running a drawing tool, or on a read-only folio.
+placing a symbol or running a drawing tool, or on a read-only sheet.
 
 **It is on by default.** Turn it off with *Configuration → Configurer
 QElectroTech → Général → Apparence →* **Afficher les commandes près de la sélection**
@@ -309,7 +309,7 @@ QElectroTech → Général → Apparence →* **Afficher les commandes près de 
 
 ## 8. Enter repeats the last command
 
-Press **Enter** on the folio to start the last drawing or placing command
+Press **Enter** on the sheet to start the last drawing or placing command
 again. Draw a line, press Escape, press Enter — you are drawing another.
 Place a fuse, Escape, Enter — you are placing another fuse.
 
@@ -340,7 +340,7 @@ any command's name, and press **Enter** to run it — like SolidWorks' *Search
 Commands* or the command palette of many editors. Useful for the command you
 know exists but can't find in the menus.
 
-![Typing "ajout" lists every Ajouter command: text field, folio, PDF, terminal strip, rectangle, curve, ellipse, image, line, polyline](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-command-search.png)
+![Typing "ajout" lists every Ajouter command: text field, sheet, PDF, terminal strip, rectangle, curve, ellipse, image, line, polyline](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-command-search.png)
 
 - It searches **every command of this window** that has a shortcut entry —
   the same list as the Shortcuts preferences page — by the name shown in
@@ -373,7 +373,7 @@ Drag back to the middle before releasing to run nothing.
 The eight commands are the first eight of the shortcut bar's list for the
 current selection (§5), clockwise from the top, so a gesture becomes muscle
 memory: with the default list, *right-drag right* adds a text field on an
-empty folio and *right-drag up* rotates a selected symbol.
+empty sheet and *right-drag up* rotates a selected symbol.
 
 A **plain right-click still opens the menu** — it opens when you release the
 button rather than when you press it. A right-click while placing a symbol
@@ -392,13 +392,13 @@ QElectroTech → Général → Apparence →* **Gestes de la souris avec le bout
 | **A** | place the last symbol again | 1 |
 | **Insert** | element picker | 4 |
 | **S** | shortcut bar | 5 |
-| **Enter** (on the folio) | repeat the last drawing or placing command | 8 |
+| **Enter** (on the sheet) | repeat the last drawing or placing command | 8 |
 | **Ctrl+Shift+M** | command search | 9 |
 | Right-drag | gesture ring | 10 |
 
 Every key can be changed in *Configuration → Configurer QElectroTech →
 Raccourcis* (*shortcuts*) (see **[Preferences reference](preferences)**). None of these keys
-did anything on the folio before; the element editor and title block editor
+did anything on the sheet before; the element editor and title block editor
 are separate windows with their own keys.
 
 ## Limitations
@@ -422,8 +422,8 @@ are separate windows with their own keys.
 - **[Managing collections](collection_browser)** — folders, and building the
   shortlist that becomes your palette
 - **[Mouse modifiers](mouse_modifiers)** — Shift, Ctrl and Alt while you drag
-- **[Linking wires across pages](folio_links)** — what a folio reference
+- **[Linking wires across pages](folio_links)** — what a sheet reference
   arrow does
-- **[Finding your place on a folio](navigating_folios)** — go to a cell,
+- **[Finding your place on a sheet](navigating_folios)** — go to a cell,
   keep the headers in sight
 - **[Preferences reference](preferences)** — every settings page

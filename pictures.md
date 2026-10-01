@@ -1,6 +1,6 @@
-# Pictures on a folio
+# Pictures on a sheet
 
-A folio can carry pictures alongside the drawing: a photo of the cabinet, a
+A sheet can carry pictures alongside the drawing: a photo of the cabinet, a
 supplier's logo, a screenshot of an HMI page. QElectroTech copies the picture
 **into the project file**, so the project stays complete when it is moved or
 sent on; nothing points back to the file you picked.
@@ -15,10 +15,10 @@ picture's own right-click menu, and what it costs in the saved file.
 1. Click **Ajouter une image** (*Add a picture*) on the **Ajouter** (*Add*)
    toolbar.
 2. Pick a file: PNG, JPEG, BMP or SVG.
-3. Click on the folio where the picture should go.
+3. Click on the sheet where the picture should go.
 
-A picture is an ordinary folio item: it moves, copies, pastes, snaps to the
-folio grid and undoes like everything else.
+A picture is an ordinary sheet item: it moves, copies, pastes, snaps to the
+sheet grid and undoes like everything else.
 
 ---
 
@@ -57,8 +57,8 @@ properties*) panel shows:
 
 Text typed in **Libellé** is drawn centred under the picture. It belongs to
 the picture: it moves, copies, rotates and prints with it, and clicking the
-label selects the picture. It stays at normal folio text size however large or
-small the picture is scaled, using the font set for folio texts in the
+label selects the picture. It stays at normal sheet text size however large or
+small the picture is scaled, using the font set for sheet texts in the
 preferences. Leave the field empty to remove the label.
 
 Before the label existed, the only way to caption a picture was a separate free
@@ -71,12 +71,12 @@ There is no per-label font, colour or position.
 
 ## 4. The right-click menu
 
-Right-click a picture for its own commands, above the usual folio ones:
+Right-click a picture for its own commands, above the usual sheet ones:
 
 | Command | Does |
 |---|---|
 | **Remplacer l'image…** (*Replace picture*) | swaps in another file, keeping position, scale and rotation; any crop or transparent colours are cleared |
-| **Enregistrer l'image sous…** (*Save picture as*) | writes the picture as it looks on the folio, crop and transparency applied, to PNG, JPEG, BMP or SVG |
+| **Enregistrer l'image sous…** (*Save picture as*) | writes the picture as it looks on the sheet, crop and transparency applied, to PNG, JPEG, BMP or SVG |
 | **Enregistrer l'image d'origine sous…** (*Save original picture as*) | writes the picture as it was inserted, before any crop or transparency |
 | **Couleur transparente…** (*Transparent colour*) | picks one or more colours to make see-through, each with a tolerance — for a logo on a white background, say |
 | **Rogner…** (*Crop*) | keeps only a rectangle of the picture |
@@ -92,7 +92,7 @@ saving a see-through picture to one of them.
 
 ## 5. In the project file
 
-Each picture is an `<image>` element in its folio's `<images>` block (see
+Each picture is an `<image>` element in its sheet's `<images>` block (see
 **[Project XML](project_diagram_child_images)**):
 
 | Part | Holds |
@@ -129,7 +129,7 @@ A picture also appears in the project database's `image` table and in
 | Limitation | Detail |
 |---|---|
 | DXF export | pictures become outline boxes: see **[DXF import & export](dxf)** |
-| Label styling | the label uses the folio text font; no per-label font, colour or position |
+| Label styling | the label uses the sheet text font; no per-label font, colour or position |
 | No link to the source file | changing the file on disk does not update the project; use **Remplacer l'image…** |
 
 ---

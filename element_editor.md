@@ -113,8 +113,8 @@ proceeds) or an **error** (save is blocked):
 
 | Condition | Severity |
 |---|---|
-| No terminals at all | **warning** — unless the element is a folio report, a conductor definition, or a thumbnail, which are allowed to have none |
-| A folio report element has anything other than **exactly one** terminal | **error** |
+| No terminals at all | **warning** — unless the element is a sheet report, a conductor definition, or a thumbnail, which are allowed to have none |
+| A sheet report element has anything other than **exactly one** terminal | **error** |
 | A conductor definition element has anything other than **exactly one** terminal | **error** |
 
 An element with zero terminals still saves — you'll just get a dialog telling
@@ -134,7 +134,7 @@ itself."*
 | Condition | Severity |
 |---|---|
 | Two or more terminals share a name | **error** — the save is blocked, and the terminals involved are selected so you can find them |
-| One or more terminals have no name | **warning** — the save goes ahead. Folio reports, conductor definitions and thumbnails are not checked |
+| One or more terminals have no name | **warning** — the save goes ahead. Sheet reports, conductor definitions and thumbnails are not checked |
 
 ![The error dialog when saving a Shelly Pro 2PM with three terminals named N: "Plusieurs bornes portent le même nom : N ×3", with the fix "Donner un nom unique à chaque borne, par exemple N.1 et N.2"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-duplicate-terminal-names.png)
 

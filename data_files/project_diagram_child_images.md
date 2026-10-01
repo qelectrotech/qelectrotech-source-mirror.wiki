@@ -1,5 +1,5 @@
 # images
-Container for bitmap images dropped onto the folio.
+Container for bitmap images dropped onto the sheet.
 
 parent : [diagram](project_child_diagram)
 
@@ -23,6 +23,6 @@ Optional children, each written only when it carries something:
    * `<crop>` -- x, y, w, h of the kept region
    * `<image_base>` -- the untouched original, PNG base64, when cropped or keyed
 
-See **[Pictures on a folio](pictures)** for what each does.
+See **[Pictures on a sheet](pictures)** for what each does.
 
-Written only when the folio has at least one image, by `Diagram::toXml()`.
+Written only when the sheet has at least one image, by `Diagram::toXml()`.

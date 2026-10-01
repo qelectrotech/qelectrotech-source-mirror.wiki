@@ -17,7 +17,7 @@ Source: `sources/dataBase/projectdatabase.{h,cpp}`.
 ## 1. Why it exists
 
 Answering "list every component in this project, with manufacturer references,
-grouped by folio" from a graphics scene means walking thousands of
+grouped by sheet" from a graphics scene means walking thousands of
 `QGraphicsItem`s and comparing strings. Answering it from a table is a `SELECT`.
 
 So QET keeps the *same* information in a second shape, one that is good at
@@ -25,12 +25,12 @@ queries, and uses it for the things that are naturally queries:
 
 | Consumer | What it reads |
 |---|---|
-| Nomenclature / BOM tables placed on a folio | `element_nomenclature_view`, via `ProjectDBModel` |
+| Nomenclature / BOM tables placed on a sheet | `element_nomenclature_view`, via `ProjectDBModel` |
 | The nomenclature query builder | any of the views, assembled in `ElementQueryWidget` |
 | Wiring list dialog | `wiring_list_view` |
 | `--export-bom` (CLI) | `element_nomenclature_view` |
 | `--export-wires`, `--export-cables` (CLI) | `wiring_list_view` |
-| Folio summary tables | `project_summary_view` |
+| Sheet summary tables | `project_summary_view` |
 | Scripting's `qet.query()` | any table or view |
 
 None of these are storage. Every one of them is a *report* about data that
@@ -79,25 +79,25 @@ Nine tables:
 
 | Table | Key | Notes |
 |---|---|---|
-| `diagram` | `uuid` | plus `pos`, the folio order |
+| `diagram` | `uuid` | plus `pos`, the sheet order |
 | `element` | `uuid` | `diagram_uuid`, `pos`, `type`, `sub_type` |
 | `diagram_info` | `diagram_uuid` | one column per `QETInformation::diagramInfoKeys()` — 9 today |
 | `element_info` | `element_uuid` | one column per `QETInformation::elementInfoKeys()` — 57 today |
 | `terminal` | **(`uuid`, `element_uuid`)** | see §4 |
 | `conductor` | `uuid` | both endpoints as (terminal uuid, element uuid) pairs |
 | `shape` | `uuid` | lines, rectangles, ellipses, polygons: `type`, `color`, `fill` |
-| `independent_text` | `uuid` | free texts on a folio: `text`, `rotation` |
+| `independent_text` | `uuid` | free texts on a sheet: `text`, `rotation` |
 | `image` | `uuid` | pictures: `pixel_width`, `pixel_height` of the source image |
 
 The last three share their first columns: `uuid`, `diagram_uuid`, `pos` (the
-folio cell of the item's top-left corner, as for `element`), and `x`, `y`,
-`width`, `height`, the item's bounding box on the folio. They follow edits as
+sheet cell of the item's top-left corner, as for `element`), and `x`, `y`,
+`width`, `height`, the item's bounding box on the sheet. They follow edits as
 they happen, like the element and conductor tables.
 
 Four views: `element_nomenclature_view`, `project_summary_view`,
 `wiring_list_view`, and `drawing_item_view`, which lists shapes, texts and
 pictures together with a `kind` column (`shape`, `text`, `image`) and the
-folio's position in the project as `folio`:
+sheet's position in the project as `folio`:
 
 ```sql
 SELECT kind, folio, pos, description FROM drawing_item_view ORDER BY folio, pos;
@@ -111,7 +111,7 @@ consequence of the cache being derived.
 
 ### The filter lives in the view, not the table
 
-`element` holds **every** element type, slaves and folio reports included.
+`element` holds **every** element type, slaves and sheet reports included.
 Restricting to "things a parts list should mention"
 (`type IN ('simple','terminal','master','thumbnail')`) happens inside
 `element_nomenclature_view`.
@@ -147,18 +147,18 @@ fine. So do conductors drawn or saved by a recent QElectroTech. Items saved
 by an older version, without a `uuid`, get one worked out when the project
 opens, the same every time, and saved from then on:
 
-- A symbol gets one from its type, its position on the folio and its
+- A symbol gets one from its type, its position on the sheet and its
   rotation
   ([PR #1105](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1105)).
 - A wire gets one from **what it connects** — the symbol and terminal at
-  each end — never from its place in the file or its folio's number, so
-  inserting or moving a folio does not change it. Once saved, reconnecting
+  each end — never from its place in the file or its sheet's number, so
+  inserting or moving a sheet does not change it. Once saved, reconnecting
   the wire keeps it
   ([PR #1107](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1107)).
   A worked-out uuid is never one the file already carries.
-- Shapes, free texts and pictures on a folio, and the parts drawn inside a
-  symbol, get one from their folio, their kind and their order in the file.
-  Paste and folio duplication give the copies new ids. Older versions of
+- Shapes, free texts and pictures on a sheet, and the parts drawn inside a
+  symbol, get one from their sheet, their kind and their order in the file.
+  Paste and sheet duplication give the copies new ids. Older versions of
   QElectroTech open such files and drop the attribute when they save.
 
 ### Terminals

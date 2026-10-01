@@ -7,7 +7,7 @@ different defaults.
 | You want | Use | What it is |
 |---|---|---|
 | Paper, or a PDF | **File → Print**, or **File → Export to PDF** | the same window, with the output format switched |
-| PNG, JPEG, BMP, SVG or DXF | **File → Export to images** | a per-folio dialog with its own size controls |
+| PNG, JPEG, BMP, SVG or DXF | **File → Export to images** | a per-sheet dialog with its own size controls |
 | The same thing from a script | `qelectrotech --export-pdf` / `--export-png` / `--export-svg` | see **[CLI reference](cli_reference)** |
 
 ---
@@ -17,12 +17,12 @@ different defaults.
 **File → Export to PDF** opens the print window with the output format set to
 PDF. Everything below applies to both.
 
-You get a folio list with **check all** / **uncheck all**, a live preview, and
+You get a sheet list with **check all** / **uncheck all**, a live preview, and
 these options:
 
 | Option | Default | Effect |
 |---|---|---|
-| **Fit in page** | on | scale each folio to the paper. Turn it off to print at true size, which may span several sheets |
+| **Fit in page** | on | scale each sheet to the paper. Turn it off to print at true size, which may span several sheets |
 | **Use full page** | off | ignore the printer's unprintable margin and use the whole sheet. Only do this if the printer really can |
 | **Draw border** | on | the frame with row and column headers |
 | **Draw title block** | on | the title block |
@@ -33,17 +33,17 @@ these options:
 
 There is deliberately **no grid option here**: the editor grid is never printed.
 
-### Picking folios by date
+### Picking sheets by date
 
-Above the folio list is a date filter — **Toutes les dates**, **À partir de la
+Above the sheet list is a date filter — **Toutes les dates**, **À partir de la
 date du**, **À la date du**. It does not filter the printout; it **ticks and
-unticks the folio list for you**, using each folio's title-block date:
+unticks the sheet list for you**, using each sheet's title-block date:
 
 | Choice | Ticks |
 |---|---|
-| All dates | every folio |
-| From the date | folios dated on or after the date you pick |
-| On the date | folios dated exactly that date |
+| All dates | every sheet |
+| From the date | sheets dated on or after the date you pick |
+| On the date | sheets dated exactly that date |
 
 That makes "print everything revised since the 3rd" one click rather than
 forty. You can still tick and untick by hand afterwards.
@@ -53,20 +53,20 @@ export's — changing one does not change the other.
 
 ### Two things a QElectroTech PDF does that people do not expect
 
-- **Cross-references become clickable.** Cross-references and folio reports are
+- **Cross-references become clickable.** Cross-references and sheet reports are
   turned into internal hyperlinks, so clicking a reference in the PDF jumps to
-  the folio it points at. This happens automatically, on both the GUI and the
+  the sheet it points at. This happens automatically, on both the GUI and the
   command-line path — nothing to switch on.
 - **Component information can be attached as pop-up annotations.** Tick
   **Component information** (only shown when the output is a PDF) and each
   element's information fields are attached to it as a PDF annotation a reader
-  can open. Folio reports and slave elements are skipped.
+  can open. Sheet reports and slave elements are skipped.
 
 ---
 
 ## 2. Exporting images
 
-**File → Export to images** is a different dialog: one row per folio, each with
+**File → Export to images** is a different dialog: one row per sheet, each with
 its own file name, **width × height**, a **keep ratio** toggle, a **reset
 size** button, a **preview**, and a **copy to clipboard** button. Plus select
 all / deselect all.
@@ -87,7 +87,7 @@ These apply to image export, and their out-of-the-box values are:
 
 | Option | Default | Notes |
 |---|---|---|
-| **Exported area** | border | the folio **with** its border and title block. The alternative is elements only — the drawing cropped to its content |
+| **Exported area** | border | the sheet **with** its border and title block. The alternative is elements only — the drawing cropped to its content |
 | **Draw grid** | off | |
 | **Draw border** | on | |
 | **Draw title block** | on | |
@@ -110,9 +110,9 @@ documents folder, and falls back to it if the saved folder no longer exists.
 | Situation | Path |
 |---|---|
 | Sending a schematic to someone | PDF — it keeps the clickable cross-references |
-| Putting a folio in a document or an email | PNG at a chosen size |
+| Putting a sheet in a document or an email | PNG at a chosen size |
 | Handing a drawing to another CAD tool | SVG or DXF |
-| A folio for the web, over a coloured background | SVG with a transparent background |
+| A sheet for the web, over a coloured background | SVG with a transparent background |
 | The same export every week | the command line — see **[CLI reference](cli_reference)** |
 
 ---
@@ -121,7 +121,7 @@ documents folder, and falls back to it if the saved folder no longer exists.
 
 - **The editor grid is never in the output.** Grid and guides are off by
   default for image export and are not offered at all when printing.
-- **"Fit in page" is on by default**, so a printed folio is scaled to the
+- **"Fit in page" is on by default**, so a printed sheet is scaled to the
   paper. If you need true scale, turn it off and expect more sheets.
 - **Elements-only area crops to the drawing**, which is usually what you want
   for a figure in a document and never what you want for a drawing someone has
@@ -129,7 +129,7 @@ documents folder, and falls back to it if the saved folder no longer exists.
 - **Print settings and image-export settings are separate.** Setting up one
   does not set up the other.
 - **SVG transparency only applies to SVG.** Ticking it for a PNG does nothing.
-- **The folio background colour is screen-only for printing.** The background
+- **The sheet background colour is screen-only for printing.** The background
   chosen with the *Couleur de fond du folio* button on the *Affichage* toolbar
   is used by **File → Export to images**, which exports what you see, but
   printing and PDF always use white, and so do command-line exports.

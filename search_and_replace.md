@@ -1,6 +1,6 @@
 # Search & Replace
 
-Bulk-edit properties across a whole project: folio titles, element labels
+Bulk-edit properties across a whole project: sheet titles, element labels
 and information, conductor text, independent text. Despite the name,
 **this isn't text find/replace** — see §2 for what it actually does.
 
@@ -14,15 +14,15 @@ logic), `ui/searchandreplacewidget.cpp` (the main scoping tree),
 
 The main dialog is a tree of everything matched, grouped by kind:
 
-- **Folios**
+- **Sheets**
 - **Text fields** (independent text)
-- **Elements**, further split into simple / master / slave / folio-report /
+- **Elements**, further split into simple / master / slave / sheet-report /
   terminal — the same categories **[Linking elements](element_linking)**
   documents
 - **Conductors**
 
-Right-click a folio in the tree for **Select the elements/conductors/texts
-of this folio** — jumps straight from a search result to a real selection on
+Right-click a sheet in the tree for **Select the elements/conductors/texts
+of this sheet** — jumps straight from a search result to a real selection on
 the canvas, useful for checking a match before you commit to changing it.
 
 ---
@@ -30,7 +30,7 @@ the canvas, useful for checking a match before you commit to changing it.
 ## 2. It sets values, it doesn't find-and-replace text
 
 Each category opens a dialog with one field per property (label, comment,
-folio title, conductor colour…). **Leave a field blank and that property is
+sheet title, conductor colour…). **Leave a field blank and that property is
 left completely untouched** on everything matched. Fill one in, and it
 **replaces the value outright** — not a substring swap, the whole field
 becomes what you typed.
@@ -59,13 +59,13 @@ Matches `SearchAndReplaceWorker`'s four target types:
 
 | Category | Typical fields |
 |---|---|
-| Folio | title, author, indexrev, and other title-block fields |
+| Sheet | title, author, indexrev, and other title-block fields |
 | Element | label and the standard element-information fields |
 | Conductor | wire number, formula, function, tension/protocol, wire colour, wire section, drawn colour and second colour, two-colour on/off, dash size, line style, thickness, show-text, text size, text rotation on horizontal and vertical runs, both alignments, and the single-line symbols |
 | Independent text | the text content itself |
 
 An **Advanced** mode combines several of these into one operation across
-mixed selections, rather than working through folios/elements/conductors
+mixed selections, rather than working through sheets/elements/conductors
 one dialog at a time.
 
 > **Two conductor fields are missing: Cable and Bus.** They are the only

@@ -1,5 +1,5 @@
 # properties
-Custom title-block fields for this folio: the user-defined variables a title
+Custom title-block fields for this sheet: the user-defined variables a title
 block template can display, over and above the fixed ones (author, title, date,
 ...) that live as attributes on [diagram](project_child_diagram) itself.
 

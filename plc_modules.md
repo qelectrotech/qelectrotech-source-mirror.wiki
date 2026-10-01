@@ -71,7 +71,7 @@ and disables the ordinary type list, exactly as documented in
 ## 3. Linking a slave to a specific I/O entry
 
 Both elements need to already be placed somewhere in the project — the
-master on any folio, the slave wherever its wire actually is. Then:
+master on any sheet, the slave wherever its wire actually is. Then:
 
 1. Select the slave on its diagram and open its properties. Because its
    type is PLC, the properties panel shows an **Automate (PLC)** tab
@@ -86,7 +86,7 @@ master on any folio, the slave wherever its wire actually is. Then:
 
 Once linked, the tab changes shape: the tree disappears, replaced by
 **Cet élément est déjà lié**, a **Délier** button, and **Voir cet élément**
-(jumps to and highlights the master on its folio). Unlink first if you
+(jumps to and highlights the master on its sheet). Unlink first if you
 need to attach the slave somewhere else — there's no direct re-link.
 
 ### Finding the right row in a large project

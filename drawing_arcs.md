@@ -3,7 +3,7 @@
 Lighting and house-wiring layouts often draw the wire from a switch to a lamp
 as a curve rather than a straight line, so it stands apart from walls and
 furniture on the plan. QElectroTech draws these as **arcs**: free drawing on
-the folio, like lines and rectangles, not conductors. An arc is not connected
+the sheet, like lines and rectangles, not conductors. An arc is not connected
 to anything — it does not appear in the wiring list, the parts list or any
 export that follows wires.
 

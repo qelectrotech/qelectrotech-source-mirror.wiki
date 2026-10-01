@@ -1,5 +1,5 @@
 # defaultconductor
-The conductor properties a newly drawn conductor on this folio starts from.
+The conductor properties a newly drawn conductor on this sheet starts from.
 Same attribute vocabulary as an individual
 [conductor](project_diagram_child_conductors).
 

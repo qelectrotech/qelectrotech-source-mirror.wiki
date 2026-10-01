@@ -2,7 +2,7 @@
 
 Several fields in QElectroTech accept a **formula** — text with `%` variables
 that QET substitutes when it draws. `%f-%l%c` on an element label becomes
-`3-B7`. `%id/%total` in the folio field becomes `3/12`.
+`3-B7`. `%id/%total` in the sheet field becomes `3/12`.
 
 The catch is that **there is no single variable language**. Five different
 places accept formulas, each resolves a different set, and a variable that works
@@ -19,35 +19,35 @@ Sources: `sources/autoNum/assignvariables.cpp` (`AssignVariables`,
 
 | Where | Set in | Resolves |
 |---|---|---|
-| **Element label** | element information, or Project properties → element auto-numbering | position, folio, sequences, `%{…}` info |
-| **Conductor text** | conductor properties → formula, or conductor auto-numbering | position, folio, sequences, wire properties |
-| **Folio field** | folio properties → *Folio* | **only** `%autonum`, `%id`, `%total` |
+| **Element label** | element information, or Project properties → element auto-numbering | position, sheet, sequences, `%{…}` info |
+| **Conductor text** | conductor properties → formula, or conductor auto-numbering | position, sheet, sequences, wire properties |
+| **Sheet field** | sheet properties → *Sheet* | **only** `%autonum`, `%id`, `%total` |
 | **Title block cells** | the `.titleblock` template | whatever is in the title-block context |
 | **Cross-reference labels** | Project properties → cross-references | same as element labels |
 
 ---
 
-## 2. Folio and position variables
+## 2. Sheet and position variables
 
 These resolve on element labels, conductor texts and cross-reference labels.
 
 | Variable | Becomes |
 |---|---|
-| `%f` | folio **index**, 1-based |
-| `%id` | the same folio index — `%f` and `%id` are identical here |
-| `%F` | the folio **field**, i.e. whatever the folio's *Folio* setting renders to |
-| `%total` | total number of folios in the project |
-| `%M` | plant (*installation*) of the folio |
-| `%LM` | location / machine (*locmach*) of the folio |
+| `%f` | sheet **index**, 1-based |
+| `%id` | the same sheet index — `%f` and `%id` are identical here |
+| `%F` | the sheet **field**, i.e. whatever the sheet's *Sheet* setting renders to |
+| `%total` | total number of sheets in the project |
+| `%M` | plant (*installation*) of the sheet |
+| `%LM` | location / machine (*locmach*) of the sheet |
 | `%l` | the row letter of the element's position in the border |
 | `%c` | the column number of the element's position |
 | `%prefix` | the element's prefix |
 
 ### `%f` and `%F` are not interchangeable
 
-`%f` is the folio's index — a plain number. `%F` inserts the folio *field*,
+`%f` is the sheet's index — a plain number. `%F` inserts the sheet *field*,
 which is itself a formula. QET's default for that field is `%id/%total`, so on
-folio 3 of 12:
+sheet 3 of 12:
 
 ```
 %f  →  3
@@ -55,7 +55,7 @@ folio 3 of 12:
 ```
 
 Both then read naturally in a label, which is why the difference goes unnoticed
-until someone changes the folio field and every element label changes shape with
+until someone changes the sheet field and every element label changes shape with
 it. If you want the number, use `%f`.
 
 ### `%c` counts from 0 or 1 depending on a preference
@@ -83,10 +83,10 @@ Only on conductor formulas:
 ## 4. Sequence variables
 
 Auto-numbering supplies numbered sequences. Each comes in a per-project and a
-per-folio flavour, and each takes a trailing index — `_1` is the first sequence
+per-sheet flavour, and each takes a trailing index — `_1` is the first sequence
 you defined in that numbering scheme, `_2` the second, and so on.
 
-| Family | Per project | Per folio |
+| Family | Per project | Per sheet |
 |---|---|---|
 | Unit | `%sequ_1` | `%sequf_1` |
 | Ten | `%seqt_1` | `%seqtf_1` |
@@ -95,7 +95,7 @@ you defined in that numbering scheme, `_2` the second, and so on.
 | Wrap | `%seqw_1` | — |
 
 A sequence variable whose index does not exist in the current numbering scheme
-is **left in the text as-is**. Seeing a literal `%sequ_2` on a folio means the
+is **left in the text as-is**. Seeing a literal `%sequ_2` on a sheet means the
 scheme defines only one sequence, not that numbering failed.
 
 ---
@@ -154,20 +154,20 @@ written, and the drift is why counting from the source matters.
 
 ---
 
-## 6. Folio field variables
+## 6. Sheet field variables
 
-The folio field is the exception on this page: it is resolved by a different
+The sheet field is the exception on this page: it is resolved by a different
 function and understands **three variables only**.
 
 | Variable | Becomes |
 |---|---|
-| `%id` | this folio's index |
-| `%total` | number of folios |
-| `%autonum` | the folio auto-numbering value |
+| `%id` | this sheet's index |
+| `%total` | number of sheets |
+| `%autonum` | the sheet auto-numbering value |
 
 The default is `%id/%total`. **`%f`, `%l`, `%c`, `%M`, `%LM` and `%{…}` do
 nothing here** — they are left in the field verbatim and will be printed on
-every folio exactly as typed. This is the single most common variable
+every sheet exactly as typed. This is the single most common variable
 disappointment in QET.
 
 ---
@@ -178,9 +178,9 @@ Title block template cells use their own mechanism: every key in the title
 block's context is substituted, in **both** the braced and bare forms —
 `%{author}` and `%author` both work.
 
-The standard keys are the folio's own information fields: `title`, `author`,
+The standard keys are the sheet's own information fields: `title`, `author`,
 `filename`, `folio`, `plant`, `locmach`, `indexrev`, `date`, `display_folio`.
-Project properties and any custom fields you add to the folio are substituted
+Project properties and any custom fields you add to the sheet are substituted
 too.
 
 Two details worth knowing:
@@ -208,9 +208,9 @@ replacements, and the order is fixed:
 
 Two consequences:
 
-- **`%F` works because it is expanded first.** It inserts the folio field, which
+- **`%F` works because it is expanded first.** It inserts the sheet field, which
   may itself contain `%id` and `%total` — and those are substituted in the same
-  step, just after. Anything the folio field contains that step 1 does not know
+  step, just after. Anything the sheet field contains that step 1 does not know
   about will survive to the drawing as literal text.
 - **An unknown variable is never an error.** It is simply not replaced. A label
   showing `%seqh_3` or `%{machine_manufacturer_reference_auxiliary1}` is QET
@@ -222,9 +222,9 @@ Two consequences:
 
 | I want… | Use | Where it works |
 |---|---|---|
-| the folio number | `%f` | element / conductor / xref labels |
-| the folio number in the folio field | `%id` | folio field only |
-| folio number *and* total, e.g. `3/12` | `%F` | element / conductor / xref labels |
+| the sheet number | `%f` | element / conductor / xref labels |
+| the sheet number in the sheet field | `%id` | sheet field only |
+| sheet number *and* total, e.g. `3/12` | `%F` | element / conductor / xref labels |
 | the element's grid position | `%l%c` | element labels |
 | an incrementing number | `%sequ_1` | element / conductor labels |
 | an element's part number on the drawing | `%{manufacturer_reference}` | dynamic texts, labels |

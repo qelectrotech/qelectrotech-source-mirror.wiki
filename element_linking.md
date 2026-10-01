@@ -31,8 +31,8 @@ rely on today.
 | `simple` | Simple | Ordinary element. **The default** — an unknown or missing value falls back to this. |
 | `master` | Maître | Owns a cross-reference: coils, protections, switches, PLC modules. |
 | `slave` | Esclave | A contact that attaches to a master and is listed in its cross-reference. |
-| `next_report` | Renvoi de folio suivant | Folio report, forward. |
-| `previous_report` | Renvoi de folio précédent | Folio report, backward. |
+| `next_report` | Renvoi de folio suivant | Sheet report, forward. |
+| `previous_report` | Renvoi de folio précédent | Sheet report, backward. |
 | `terminal` | Bornier | A terminal-strip terminal. |
 | `thumbnail` | Vignette | Thumbnail element. |
 | `conductor_definition` | Définition de conducteur | Conductor definition. |
@@ -127,7 +127,7 @@ change the contact count again.
 
 By default a master's contact comb (the cross-reference drawn as contacts under
 a coil) shows only the slaves actually linked to it, in their order on the
-folios. When the master declares contact groups, it can show **all** of them
+sheets. When the master declares contact groups, it can show **all** of them
 instead, before any slave is placed, so you can see which contacts are still
 free.
 
@@ -145,7 +145,7 @@ With it on:
 |---|---|
 | Linked to a slave | as before: the slave's position, hover and double-click to jump to it |
 | Free | the contact symbol and the terminal numbers from the group, with no position and no hover or double-click |
-| A linked slave with no group assigned | added after the declared groups, in folio order |
+| A linked slave with no group assigned | added after the declared groups, in sheet order |
 
 A master that declares no contact groups draws exactly as before, with or
 without the option. It is saved in the project as the `showallconfiguredslaves`

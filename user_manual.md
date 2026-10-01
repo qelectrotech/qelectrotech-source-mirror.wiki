@@ -6,7 +6,7 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 
 1. [Basics](#basics)
 2. [Interface Overview](#interface-overview)
-3. [Projects & Folios](#projects--folios)
+3. [Projects & Sheets](#projects--sheets)
 4. [Working with Elements](#working-with-elements)
 5. [Drawing Wires & Conductors](#drawing-wires--conductors)
 6. [Text, Labels & Annotations](#text-labels--annotations)
@@ -59,7 +59,7 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 │ Project │                             │  Elements Panel │
 │ Panel   │   DIAGRAM CANVAS            │  (Search & Browse)
 │         │   (Your drawing area)       │                 │
-│ (Folios)│                             │  Properties     │
+│ (Sheets)│                             │  Properties     │
 │         │                             │  (Selected item)│
 ├─────────┴─────────────────────────────┴─────────────────┤
 │ Status Bar (Coordinates, Zoom, Current Mode)          │
@@ -75,10 +75,10 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 - Shows "Master" elements and connections info
 
 **Project Panel (Left Side)**
-- Lists all folios (pages) in your project
-- Add new folios (diagrams)
-- Organize and rename folios
-- Right-click for folio properties
+- Lists all sheets (pages) in your project
+- Add new sheets (diagrams)
+- Organize and rename sheets
+- Right-click for sheet properties
 
 **Toolbar**
 - **Selection Tool** — Select and move objects
@@ -101,33 +101,36 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 
 ---
 
-## Projects & Folios
+## Projects & Sheets
 
 ### Creating a New Project
 
 **File → New Project** creates a blank project immediately — there is no
 wizard or settings dialog at this step. The new project starts with one
-empty folio, using whatever border, conductor and title-block defaults the
+empty sheet, using whatever border, conductor and title-block defaults the
 project inherited (see **[Project properties](project_XML)** to change page
 size, margins and other defaults afterward).
 
-### Understanding Folios
+### Understanding Sheets
 
-A **folio** is a single page/diagram within your project. QET does not have
-a "folio type" you choose when creating one — a folio is a folio, and what
+A **sheet** is a single page/diagram within your project. QET does not have
+a "sheet type" you choose when creating one — a sheet is a sheet, and what
 it ends up showing (single-line, multiline, control logic…) is purely a
 matter of what you draw on it.
 
-To create a new folio, right-click in the Project panel → **Add a folio**.
+Earlier versions of QElectroTech called a sheet a **folio**, and so do many
+forum posts; it is the same thing. The French interface still says *folio*.
+
+To create a new sheet, right-click in the Project panel → **Add a sheet**.
 It's added immediately, using the project's stored default border,
 conductor and title-block settings — again, no dialog or type choice.
 
 ### Organizing Your Project
 
-- **Rename folios:** Right-click folio → **Rename**
-- **Reorder folios:** Drag & drop in Project panel
-- **Delete folios:** Right-click → **Delete** (confirm)
-- **Folio properties:** Right-click → **Properties**
+- **Rename sheets:** Right-click sheet → **Rename**
+- **Reorder sheets:** Drag & drop in Project panel
+- **Delete sheets:** Right-click → **Delete** (confirm)
+- **Sheet properties:** Right-click → **Properties**
   - Title block information — see **[Title block templates](title_blocks)**
   - Author, date and other title-block fields
 
@@ -237,7 +240,7 @@ Select the element(s) and press **Space** to rotate 90°, or right-click →
 each element individually; **Ctrl+Space** rotates just the labels/text, not
 the graphics.
 
-There is no flip/mirror action for elements placed on a folio — flipping a
+There is no flip/mirror action for elements placed on a sheet — flipping a
 symbol is done once, in the **[element editor](element_editor)**, by
 redrawing or mirroring the symbol itself.
 
@@ -361,9 +364,9 @@ To add element label:
 ### Dynamic Text Fields
 
 A dynamic text field can show a live value instead of fixed text — an
-element's label, a folio number, a manufacturer reference, and more. This
+element's label, a sheet number, a manufacturer reference, and more. This
 is a whole variable language of its own, with different variables valid in
-different places (an element label isn't the same set as a folio field).
+different places (an element label isn't the same set as a sheet field).
 See **[Variables & formulas](variables)** for the full reference — it's
 worth reading before guessing at a variable name, since an unrecognized one
 is silently left as literal text rather than flagged as an error.
@@ -440,7 +443,7 @@ is silently left as literal text rather than flagged as an error.
 - **Ctrl++ / Ctrl+−** (your platform's standard zoom keys): Magnify or reduce
   — the bare + and − keys do nothing
 - **Affichage → Zoom sur le contenu** (Ctrl+8): fit everything drawn
-- **Affichage → Zoom adapté** (Ctrl+9): fit the folio border
+- **Affichage → Zoom adapté** (Ctrl+9): fit the sheet border
 - **Affichage → Pas de zoom** (Ctrl+0): back to 100 %
 
 **Pan (Move View):**
@@ -450,7 +453,7 @@ is silently left as literal text rather than flagged as an error.
   edited
 
 Arrow keys move the *selection*, not the view. Trackpad settings and the
-full list: **[Moving around a zoomed-in folio](navigating_folios#4-moving-around-a-zoomed-in-folio)**.
+full list: **[Moving around a zoomed-in sheet](navigating_folios#4-moving-around-a-zoomed-in-sheet)**.
 
 ---
 
@@ -476,13 +479,13 @@ a printer (paper size, duplex, colour vs. grayscale — whatever your driver
 offers; these are not QET settings). Confirming there opens a **print
 window with a live preview** — the same window used for File → Export to
 PDF, which skips the OS dialog and goes straight here. That window lets you
-choose which folios to include, whether to keep conductor colours, and set
+choose which sheets to include, whether to keep conductor colours, and set
 up the page via a separate **Page setup** button (disabled on Windows when
 exporting to PDF). There is no separate "Print Preview" menu item and no
-manual scale setting — a folio is fit to the page automatically.
+manual scale setting — a sheet is fit to the page automatically.
 
 **Wire (conductor) labels are ordinary diagram content, not a separate
-print feature.** They print or export as part of the folio like any other
+print feature.** They print or export as part of the sheet like any other
 item — there's no toggle to include or exclude them specifically (unlike
 terminal markers, which do have one — see
 **[Preferences reference](preferences)** §3).
@@ -503,7 +506,7 @@ duplicate rows on large jobs.
 - **[DXF](dxf)** — CAD format for collaboration (outlines and text only, see limitations)
 
 **Export Process:**
-1. Select folio(s) to export
+1. Select sheet(s) to export
 2. **File → Export**
 3. Choose format and location
 4. Configure export options
@@ -544,8 +547,8 @@ edited by one instance at a time, the same way any other document is (see
 query cache is per-process, not shared). Two practical options if several
 people need to work on the same project:
 
-- **Split by folio.** Since a project is folios inside one file, agreeing
-  who owns which folio avoids collisions entirely.
+- **Split by sheet.** Since a project is sheets inside one file, agreeing
+  who owns which sheet avoids collisions entirely.
 - **Version control (Git or similar) on the `.qet` file.** This works for
   taking turns, but a genuine **merge conflict is a conflict in raw XML**,
   not a structured diagram merge — resolving one means editing the XML by

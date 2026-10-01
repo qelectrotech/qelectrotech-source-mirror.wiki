@@ -1,7 +1,7 @@
 # Grid size and element size
 
 Elements from different sub-collections — or different authors — can look
-very different in size next to each other on the same folio, even though
+very different in size next to each other on the same sheet, even though
 they all snap correctly to the same grid. New users sometimes read this the
 way model railway modellers read gauges: N, HO, and O scale are all "the
 same kind of thing" (a train) drawn at deliberately different, named
@@ -17,7 +17,7 @@ Source: `sources/diagram.cpp`, `sources/diagram.h`, `sources/editor/elementscene
 
 ## 1. The diagram grid
 
-The folio grid is a set of dots at regular intervals, purely for visual
+The sheet grid is a set of dots at regular intervals, purely for visual
 alignment and mouse-snap — it carries no unit of measurement (not mm, not
 inches). Seven settings control it, all under `QSettings` key prefix
 `diagrameditor/`:
@@ -45,9 +45,9 @@ how visible the dots are at a given zoom level.
 
 **Mouse-drag movement snaps to `Xgrid`/`Ygrid`**, independent of the
 keyboard-nudge settings above; Ctrl while dragging bypasses the snap. Texts
-are the exception: they snap to the *text grid*, the folio grid divided by
+are the exception: they snap to the *text grid*, the sheet grid divided by
 `text_grid_divisor`, so a label can sit between two grid points and still
-line up with the labels of other symbols. The default of 1 is the folio grid
+line up with the labels of other symbols. The default of 1 is the sheet grid
 itself. See **[Mouse modifiers](mouse_modifiers)** §2 for where to change it
 and for the full modifier table.
 
@@ -75,12 +75,12 @@ as a margin, and the whole element is written to `.elmt` with `width` and
 `height` attributes that are always multiples of 10 — the same 10 that is
 the diagram grid's default spacing. That is why an element's hotspot and its
 terminals always land on a diagram grid intersection once it's placed on a
-folio, regardless of how finely you drew it: the file format itself only
+sheet, regardless of how finely you drew it: the file format itself only
 ever stores multiples of the diagram's grid unit.
 
 If you've changed `Xgrid`/`Ygrid` away from 10, note that the element
 editor's own rounding is still hard-coded to 10 — an element built on a
-folio with a 12-unit grid, say, will not necessarily land back on that
+sheet with a 12-unit grid, say, will not necessarily land back on that
 grid's intersections.
 
 ## 3. Why element *size* still varies so much
@@ -105,7 +105,7 @@ manufacturer footprint traced from a datasheet). There's no schema field,
 naming convention, or `qet-lint` rule (checked in `tools/qet-lint/`) that
 enforces or even flags a consistent size *within* a symbol family — the
 mechanical-lock-sized problem is a purely visual one you only notice once
-two mismatched elements sit on the same folio.
+two mismatched elements sit on the same sheet.
 
 **Practical takeaway:** don't expect elements from different sub-collections
 — or the same sub-collection at different manufacturer generations — to

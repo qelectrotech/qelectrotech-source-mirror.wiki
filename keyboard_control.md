@@ -13,7 +13,7 @@ see [Changing a shortcut](#changing-a-shortcut) below.
 ## Placing a new element from the keyboard
 
 Placing a symbol used to be the one thing that needed a mouse: the only way
-to put a catalog symbol on a folio was to drag it from the Collections panel.
+to put a catalog symbol on a sheet was to drag it from the Collections panel.
 It no longer is:
 
 | To | Do |
@@ -90,7 +90,7 @@ canvas focused (click into it once, or Tab to it from another widget):
 | Undo | Ctrl+Z |
 | Redo | your platform's standard "redo" key (`QKeySequence::Redo` — Ctrl+Y on Windows, Ctrl+Shift+Z on most Linux desktops) |
 | Find / Search & Replace | Ctrl+F |
-| Jump to an element on the current folio: type part of its label or information, Enter selects it and scrolls to it. The same popup also goes to a cell such as `B13` or `4-B7` — see **[Finding your place on a folio](navigating_folios)** | Ctrl+G |
+| Jump to an element on the current sheet: type part of its label or information, Enter selects it and scrolls to it. The same popup also goes to a cell such as `B13` or `4-B7` — see **[Finding your place on a sheet](navigating_folios)** | Ctrl+G |
 
 **Grid step size is configurable** — *Configuration → Configurer
 QElectroTech → Général* has both the normal arrow-key step and the
@@ -108,7 +108,7 @@ the selection rather than the middle of nowhere. It used to fall back to a
 generic, mostly-greyed-out Undo/Redo/Cut/Copy/Paste/Delete/Select-All menu
 regardless of what was selected, which made most of this page's own
 per-item actions unreachable without a mouse. Fixed at the source: a
-keyboard-raised event now builds the folio's own menu directly instead of
+keyboard-raised event now builds the sheet's own menu directly instead of
 asking whichever item has focus for its default one.
 
 ## Adding shapes and text to a diagram
@@ -184,8 +184,8 @@ sits.
 | Close project | your platform's standard "close" key (`QKeySequence::Close` — usually Ctrl+W) |
 | Print | Ctrl+P |
 | Quit | Ctrl+Q |
-| Add a folio | Ctrl+T |
-| Folio properties | Ctrl+L |
+| Add a sheet | Ctrl+T |
+| Sheet properties | Ctrl+L |
 | Export as images | Ctrl+Shift+X |
 | Next / previous project window | your platform's standard window-switch keys (`QKeySequence::NextChild`/`PreviousChild`) |
 | Toggle full screen | Ctrl+Shift+F |
@@ -243,7 +243,7 @@ The full description is on **[Drawing faster](drawing_faster)**.
 | Place the last symbol again | A | [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
 | Element picker at the cursor: type a name, Enter places it | Insert | [PR #1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052) |
 | Shortcut bar: commands for the selection, plus the picker | S | [PR #1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053) |
-| Repeat the last drawing or placing command | Enter (on the folio) | [PR #1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
+| Repeat the last drawing or placing command | Enter (on the sheet) | [PR #1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
 | Search every command by name and run it | Ctrl+Shift+M | [PR #1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
 
 Command search makes every command reachable without knowing its menu, and

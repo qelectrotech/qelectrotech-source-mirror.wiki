@@ -20,11 +20,11 @@ The Elements panel has two tabs:
 | Tab | Shows |
 |---|---|
 | **Collections** | the element tree — common, custom, company, and anything embedded in the current project |
-| **Templates** | reusable diagram fragments ("macros") you drag onto a folio, separate from single elements — see **[Templates](templates)** |
+| **Templates** | reusable diagram fragments ("macros") you drag onto a sheet, separate from single elements — see **[Templates](templates)** |
 
 A macro is a saved chunk of diagram content — elements, conductors, whatever
 was selected — dropped back in as a group. It is placed by **dragging it onto
-the folio**: clicking or double-clicking its name does nothing, which catches
+the sheet**: clicking or double-clicking its name does nothing, which catches
 people out. It is a distinct mechanism from an element and is covered on its
 own page, **[Templates](templates)**; the browsing and folder-management rules
 on this page apply equally to both tabs.
@@ -33,7 +33,7 @@ The **search box** at the top filters the current tab as you type.
 
 A search shows one flat list, best match first, instead of the filtered
 tree, and **double-clicking** a symbol (or pressing **Enter** on it) places it
-on the folio instead of opening the element editor; a preference restores the
+on the sheet instead of opening the element editor; a preference restores the
 old behaviour. See **[Drawing faster](drawing_faster)**.
 
 ---
@@ -157,7 +157,7 @@ select all, invert selection) rather than finding one to place? That's
 ## 6. Cleaning a project's embedded collection
 
 A project accumulates embedded copies: every element you place is stored inside
-the `.qet` file, and deleting the element from a folio does not remove the
+the `.qet` file, and deleting the element from a sheet does not remove the
 stored definition. Over a long project that adds up.
 
 **Project → Nettoyer le projet** offers three checkboxes, **all ticked by
@@ -165,11 +165,11 @@ default**:
 
 | Option | Removes |
 |---|---|
-| Unused title block templates | embedded title block templates no folio uses |
-| Unused elements | embedded element definitions that no folio places |
+| Unused title block templates | embedded title block templates no sheet uses |
+| Unused elements | embedded element definitions that no sheet places |
 | Empty categories | embedded folders left with nothing in them |
 
-"Unused" is decided by looking at what the folios actually place, so an element
+"Unused" is decided by looking at what the sheets actually place, so an element
 you deleted from the drawing yesterday counts as unused today.
 
 > **This cannot be undone.** Cleaning does not go through the undo stack — there

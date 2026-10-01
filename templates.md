@@ -1,8 +1,8 @@
 # Templates (the "Modèles" tab)
 
-A **template** is a saved chunk of a folio — the elements you had selected,
+A **template** is a saved chunk of a sheet — the elements you had selected,
 with their own symbol definitions travelling inside the file — that you can
-drop back onto any folio, in any project, as a group. QElectroTech calls them
+drop back onto any sheet, in any project, as a group. QElectroTech calls them
 templates in the interface and *macros* in the source and on disk (`.qetmak`);
 the two words mean the same thing.
 
@@ -14,16 +14,16 @@ symbol; a template is an arrangement of them.
 > its name in the list does nothing at all — deliberately, in the code — and
 > its right-click menu has no "insert" entry. If you have selected a template
 > and waited for something to happen, nothing was broken: drag it onto the
-> folio instead. This is the single most common confusion about the feature.
+> sheet instead. This is the single most common confusion about the feature.
 
 ---
 
 ## 1. Creating a template
 
-1. On a folio, select the items you want to keep. Anything you can select
+1. On a sheet, select the items you want to keep. Anything you can select
    works — elements, conductors, texts, images.
 2. **Right-click the selection → "Créer un template"**. The entry only appears
-   when something is selected; right-clicking empty space gives you the folio
+   when something is selected; right-clicking empty space gives you the sheet
    menu instead (properties, add/remove row or column).
 3. A dialog, *"Enregistrer un template"*, asks where to put it. Pick the
    collection in the tree, type a name in **"Nom du nouveau template"**, and
@@ -42,16 +42,16 @@ template is listed in the panel.
 ## 2. Placing a template
 
 Open the **Modèles** tab of the elements panel (beside **Collections**),
-then **drag the template onto the folio**.
+then **drag the template onto the sheet**.
 
 | Step | What happens |
 |---|---|
-| You drop it on the folio | A semi-transparent preview of the whole template appears and follows the pointer, snapped to the grid |
+| You drop it on the sheet | A semi-transparent preview of the whole template appears and follows the pointer, snapped to the grid |
 | **Left click** | The template is placed at the preview's position |
 | **Right click** | Placement is cancelled, nothing is added |
 | **Escape** | Also cancels — from the moment you drop, not just after the first click |
 
-While a placement is in progress the folio's own right-click menu is switched
+While a placement is in progress the sheet's own right-click menu is switched
 off, which is why right-click cancels rather than opening a menu.
 
 What does **not** place a template, by design:
@@ -121,7 +121,7 @@ project does not need the elements to be installed already.
 | Part | What it holds |
 |---|---|
 | `<collection>` | one `<element>` per **distinct** symbol used, with its complete definition — a template using six identical relays stores the relay once |
-| `<diagram_content>` | the selected content itself, as a normal folio fragment |
+| `<diagram_content>` | the selected content itself, as a normal sheet fragment |
 | `type` attributes | rewritten to `macro://…` so the placed items resolve against the definitions carried in the file |
 
 A template holding a single lamp is around 3 KB, almost all of it the symbol
@@ -141,7 +141,7 @@ definition.
 | Edited after saving | re-create it from a new selection | element editor | n/a |
 
 There is no template editor: to change a template, place it, adjust it on a
-folio, and save a new template over the old name.
+sheet, and save a new template over the old name.
 
 ---
 
@@ -156,7 +156,7 @@ folio, and save a new template over the old name.
   so the names you choose are the only clue to what they contain —
   [issue #932](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/932).
 - If you are running a development build from before **13 September 2026**,
-  dragging a template onto a folio does nothing on Qt 6 builds; that was
+  dragging a template onto a sheet does nothing on Qt 6 builds; that was
   fixed in
   [PR #853](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/853).
   Update before concluding the feature is broken.
@@ -165,13 +165,13 @@ folio, and save a new template over the old name.
 
 ## 7. Troubleshooting
 
-**"I select my template in the list and nothing lands on the folio."**
-Expected: selecting does nothing. Drag it onto the folio instead. See the note
+**"I select my template in the list and nothing lands on the sheet."**
+Expected: selecting does nothing. Drag it onto the sheet instead. See the note
 at the top of this page.
 
 **"I dragged it and still nothing happened."**
 Check the build date — see the Qt 6 note above. Then check you dropped inside
-the folio's drawing area rather than the grey surround.
+the sheet's drawing area rather than the grey surround.
 
 **"The preview is stuck to my pointer."**
 A placement is in progress: left click to place it, or press Escape or right
@@ -191,6 +191,6 @@ path, or copy the `.qetmak` files into the default folder above.
 - **[Using the element editor](element_editor)** — for building the single
   symbols a template is assembled from
 - **[Preferences reference](preferences)** — where the templates folder is set
-- **[Grouping items](grouping_items)** — keeping items together on the folio, rather than saving them for reuse
+- **[Grouping items](grouping_items)** — keeping items together on the sheet, rather than saving them for reuse
 - **[Tips & Tricks](tips_and_tricks)** — other ways to speed up repeated
   drawing

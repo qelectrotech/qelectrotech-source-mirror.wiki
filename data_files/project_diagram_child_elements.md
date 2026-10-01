@@ -1,5 +1,5 @@
 # elements
-Container for every element placed on the folio. Written only when the folio
+Container for every element placed on the sheet. Written only when the sheet
 has at least one element.
 
 Example:

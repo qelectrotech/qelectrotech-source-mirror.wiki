@@ -155,7 +155,7 @@ You now have a basic electrical diagram showing:
 - Browse **[Features](features)** to see what else QET can do
 
 **Create More:**
-- Add more folios (pages) to your project via **Project → New Folio**
+- Add more sheets (pages) to your project via **Project → New Sheet**
 - Create multi-page electrical schematics
 - Export to PDF, PNG, or SVG
 

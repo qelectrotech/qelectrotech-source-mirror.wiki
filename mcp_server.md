@@ -227,19 +227,19 @@ from before the setting existed need nothing.
 
 | Tool | What it answers | Launches QET? |
 |---|---|---|
-| `qet_project_info` | Title, format version, folios, element/conductor counts per folio | No |
-| `qet_elements` | Placed elements: uuid, type, position, label, information bag; filter by folio or name | No |
+| `qet_project_info` | Title, format version, sheets, element/conductor counts per sheet | No |
+| `qet_elements` | Placed elements: uuid, type, position, label, information bag; filter by sheet or name | No |
 | `qet_conductors` | Conductors and their documentation fields (`num`, `formula`, `cable`, `bus`, `function`, `colour`, `section`); filter by attribute | No |
-| `qet_diff` | **What an edit actually changed** — element moves/adds/removes/relabels, conductor field changes, folio fields/texts/shapes/images/symbol text fields/terminal strips | No |
+| `qet_diff` | **What an edit actually changed** — element moves/adds/removes/relabels, conductor field changes, sheet fields/texts/shapes/images/symbol text fields/terminal strips | No |
 | `qet_scan` | Sweep a directory of projects, counting nodes carrying an attribute, with distinct values found | No |
 | `qet_element_info` | Introspect a `.elmt`: translated names, terminals, dynamic-text info fields, part counts | No |
 | `qet_export` | Headless export: pdf, png, svg, bom, cables, wires, wiring, nets, links, info | Yes |
 | `qet_edit` | **Change a project** — place, move, rotate, label, wire, number, cross-reference, add text/shapes/images, restyle a symbol's text fields, delete; returns a `qet_diff` of the result | Yes |
 | `qet_query` | Read-only SQL `SELECT`/`WITH` against the project's SQLite database; omit `sql` to list queryable views/tables | Yes* |
-| `qet_continuity` | ERC-style checks against the live Terminal/Conductor graph: unconnected terminals, potential mismatches, folio-report link mismatches | Yes* |
-| `qet_project_new` | Start from nothing: an empty project with a title and folios, written and read back by QElectroTech itself | Yes* |
+| `qet_continuity` | ERC-style checks against the live Terminal/Conductor graph: unconnected terminals, potential mismatches, sheet-report link mismatches | Yes* |
+| `qet_project_new` | Start from nothing: an empty project with a title and sheets, written and read back by QElectroTech itself | Yes* |
 | `qet_element_search` | Find a symbol in a collection by name (any language), link type, kind or terminal count; results carry the `common://` path and terminal index order `qet_edit` needs | No |
-| `qet_check` | Design-rule checks: duplicate labels, unlabelled masters, unnumbered conductors, empty folios, masters missing a manufacturer reference | Yes* |
+| `qet_check` | Design-rule checks: duplicate labels, unlabelled masters, unnumbered conductors, empty sheets, masters missing a manufacturer reference | Yes* |
 | `qet_element_build` | Author a new `.elmt`: draw from lines/rects/ellipses/circles/arcs/polygons/text, with terminals to wire it by; computes and checks the size header | No |
 
 \* Needs `QET_ENABLE_SCRIPTING=1`.
@@ -362,8 +362,8 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   hangs. The tool uses the positional form.
 - **Conductor identity is the hard part of `qet_diff`.** Conductors are keyed
   by owning element uuid plus terminal, which is stable across a save — the
-  file's own folio-scoped integer ids are renumbered on every save and
-  would make every conductor of an untouched folio read as removed and
+  file's own sheet-scoped integer ids are renumbered on every save and
+  would make every conductor of an untouched sheet read as removed and
   re-added. Where an element predates persisted uuids the end cannot be
   resolved and keeps a `#`-marked unstable key; the diff then reports
   `unstable_keys` instead of pretending to be comparable.
@@ -388,24 +388,24 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   take `"conductor": "{uuid}"` (as `qet_conductors` reports it) in place of
   `element` + `terminal`, which works where two conductors meet at a
   terminal, as long as one of the conductor's two terminals carries only it.
-- **A folio's wire defaults: `set_conductor_default`.**
+- **A sheet's wire defaults: `set_conductor_default`.**
 
   > **Status: pending.** This item describes
   > [PR #1214](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1214),
   > not yet merged. It does not work until that lands.
 
-  Sets one of the defaults in *Propriétés du folio* (*Folio properties*).
+  Sets one of the defaults in *Propriétés du folio* (*Sheet properties*).
   `onetextperfolio` is the option *activer l'option un texte par potentiel*:
-  `"true"` draws one wire number per potential on that folio instead of one
+  `"true"` draws one wire number per potential on that sheet instead of one
   per wire. Any `set_conductor` property is accepted too, as the starting
-  value for wires drawn later on that folio.
+  value for wires drawn later on that sheet.
 
   ```json
   {"op": "set_conductor_default", "folio": 0, "property": "onetextperfolio", "value": "true"}
   ```
 
-  `"folio": -1` sets the project's defaults instead. Folios added
-  afterwards copy them; existing folios keep their own, so set each one.
+  `"folio": -1` sets the project's defaults instead. Sheets added
+  afterwards copy them; existing sheets keep their own, so set each one.
   Like the dialogs, this has no undo.
 - **A terminal can be given by its uuid**
   ([PR #1126](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1126)):
@@ -414,8 +414,8 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   the op's own element — for `add_conductor`, each end's own. Unlike the
   index, it tells apart two terminals at the same point. A uuid the element
   does not have stops the run, with a note naming the argument.
-- **`link_elements` takes a folio for each end**, because a master and its
-  slave are normally on different folios. Whether a pair may be linked is
+- **`link_elements` takes a sheet for each end**, because a master and its
+  slave are normally on different sheets. Whether a pair may be linked is
   decided by QElectroTech's own `isLinkable()`, so a script cannot make a
   link the GUI would refuse.
 - **An element must live inside a collection to be placeable.** An absolute

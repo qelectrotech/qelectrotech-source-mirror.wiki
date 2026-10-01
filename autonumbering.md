@@ -1,6 +1,6 @@
 # Auto-numbering
 
-QElectroTech can number elements, conductors and folios for you. There are
+QElectroTech can number elements, conductors and sheets for you. There are
 **three independent numbering systems**, plus terminal numbering, which is a
 fourth thing entirely and works differently.
 
@@ -8,10 +8,10 @@ fourth thing entirely and works differently.
 |---|---|---|
 | Element | element labels (`K1`, `Q55`) | Project properties → element auto-numbering |
 | Conductor | conductor texts (wire numbers) | Project properties → conductor auto-numbering |
-| Folio | the folio field's `%autonum` | Project properties → folio auto-numbering |
+| Sheet | the sheet field's `%autonum` | Project properties → sheet auto-numbering |
 | Terminal | terminal strip numbering | its own dialog — see §8 |
 
-Each project can hold **several named schemes** per system, and each folio
+Each project can hold **several named schemes** per system, and each sheet
 chooses which scheme it uses. That is how one project can number power wiring
 one way and control wiring another.
 
@@ -24,7 +24,7 @@ editors; `sources/conductorautonumerotation.cpp` for conductors.
 ## 1. A scheme is an ordered list of parts
 
 A numbering scheme (a *numerotation context* in the code) is a list of **parts**
-joined together in order. `K` + a unit counter gives `K1`, `K2`, `K3`. Folio
+joined together in order. `K` + a unit counter gives `K1`, `K2`, `K3`. Sheet
 number + `-` + a counter gives `3-1`, `3-2`.
 
 Each part has a type, and sixteen types exist:
@@ -38,9 +38,9 @@ These hold a number and advance. Seven types:
 | `unit` | none | plain counter: 1, 2, 3 |
 | `ten` | to 2 digits | 01, 02 … 10, 11 |
 | `hundred` | to 3 digits | 001, 002 … 010 … 100 |
-| `unitfolio` | none | as `unit`, but restarts on each folio |
-| `tenfolio` | to 2 digits | as `ten`, per folio |
-| `hundredfolio` | to 3 digits | as `hundred`, per folio |
+| `unitfolio` | none | as `unit`, but restarts on each sheet |
+| `tenfolio` | to 2 digits | as `ten`, per sheet |
+| `hundredfolio` | to 3 digits | as `hundred`, per sheet |
 | `wrap` | none | wraps back to 0 every *modulus* values |
 
 The `folio` variants are the useful ones for drawings where numbering should
@@ -52,10 +52,10 @@ These take their value from where the element is, not from a counter:
 
 | Type | Becomes |
 |---|---|
-| `idfolio` | the folio index (`%id`) |
-| `folio` | the folio field (`%F`) |
-| `plant` | the folio's installation (`%M`) |
-| `locmach` | the folio's location/machine (`%LM`) |
+| `idfolio` | the sheet index (`%id`) |
+| `folio` | the sheet field (`%F`) |
+| `plant` | the sheet's installation (`%M`) |
+| `locmach` | the sheet's location/machine (`%LM`) |
 | `elementline` | the element's row letter (`%l`) |
 | `elementcolumn` | the element's column number (`%c`) |
 | `elementprefix` | the element's prefix |
@@ -105,7 +105,7 @@ in the order they are defined.
 
 So a scheme with one `string` part (`K`) and one `unit` part, with formula
 `K%sequ_1`, produces `K1`, `K2`, `K3`. Changing the formula to
-`%f-K%sequ_1` produces `3-K1` on folio 3, without touching the scheme.
+`%f-K%sequ_1` produces `3-K1` on sheet 3, without touching the scheme.
 
 A sequence variable whose index the scheme does not define is **left in the text
 verbatim**. A label reading `%sequ_2` means the scheme has only one unit part —
@@ -115,7 +115,7 @@ it is not a numbering failure, and nothing warns you.
 
 ## 4. When numbering runs
 
-**Elements** are numbered when placed, if the folio has an element scheme
+**Elements** are numbered when placed, if the sheet has an element scheme
 selected and new elements are not frozen.
 
 **Conductors** are more involved, because a wire number belongs to a *potential*
@@ -131,10 +131,10 @@ selected and new elements are not frozen.
 That is why adding one wire sometimes renumbers nothing, and sometimes asks a
 question.
 
-> A related subtlety worth knowing: folio variables in a conductor formula
-> resolve **per conductor**, not per potential. A potential spanning two folios
-> therefore does not get one folio number for the whole potential — each
-> conductor resolves against the folio it is drawn on.
+> A related subtlety worth knowing: sheet variables in a conductor formula
+> resolve **per conductor**, not per potential. A potential spanning two sheets
+> therefore does not get one sheet number for the whole potential — each
+> conductor resolves against the sheet it is drawn on.
 
 ---
 
@@ -146,24 +146,24 @@ and they are easy to confuse:
 | Scope | What it does |
 |---|---|
 | **Project** — freeze new elements / new conductors | newly placed items are created with their label frozen |
-| **Folio** — `freezeNewElement`, `freezeNewConductor` | the same, per folio |
+| **Sheet** — `freezeNewElement`, `freezeNewConductor` | the same, per sheet |
 | **Item** — freeze label | this one element or conductor keeps its current text |
 
-A frozen label is no longer recomputed. Insert a folio ahead of it, and a frozen
+A frozen label is no longer recomputed. Insert a sheet ahead of it, and a frozen
 `3-K1` stays `3-K1` while its unfrozen neighbours become `4-K1`. That is the
 point of the feature — an issued drawing should not renumber itself — but it is
 also why a project can end up with numbers that disagree with their own formula.
 
 ---
 
-## 6. Folio auto-numbering
+## 6. Sheet auto-numbering
 
-Folio numbering is the odd one out: it feeds a single variable, `%autonum`,
-which is only meaningful in the **folio field**. Set the folio field to
-`%autonum` (instead of the default `%id/%total`) and the folio scheme decides
+Sheet numbering is the odd one out: it feeds a single variable, `%autonum`,
+which is only meaningful in the **sheet field**. Set the sheet field to
+`%autonum` (instead of the default `%id/%total`) and the sheet scheme decides
 what appears.
 
-Note the consequence: `%f`, `%l`, `%c` and `%{…}` do **nothing** in the folio
+Note the consequence: `%f`, `%l`, `%c` and `%{…}` do **nothing** in the sheet
 field — it understands only `%autonum`, `%id` and `%total`. See
 **[Variables & formulas](variables)** §6.
 
@@ -198,7 +198,7 @@ zero.
 empty formula is **not written at all** — so a half-configured scheme silently
 disappears on save.
 
-Per folio, `<diagram>` carries `freezeNewElement` and `freezeNewConductor`.
+Per sheet, `<diagram>` carries `freezeNewElement` and `freezeNewConductor`.
 
 ---
 

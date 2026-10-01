@@ -29,13 +29,13 @@ only the relevant half is drawn.
 ## 2. Where a conductor's settings come from
 
 There are three levels, and they are separate places in the interface. A new
-conductor takes the folio default; changing that default does not rewrite
+conductor takes the sheet default; changing that default does not rewrite
 conductors already drawn.
 
 | Level | Where | Applies to |
 |---|---|---|
 | Application default | **Preferences → New project** | conductors in projects you create from now on |
-| Folio default | the folio's properties dialog | conductors drawn on that folio from now on |
+| Sheet default | the sheet's properties dialog | conductors drawn on that sheet from now on |
 | One conductor | double-click the conductor, or the **Selection properties** panel (below) | that conductor only |
 
 To change many existing conductors at once, select them and use
@@ -104,7 +104,7 @@ What the fields show:
   in Section gives both 1.5 mm².
 - A text field they all agree on shows that value.
 - Every other field (colours, sizes, checkboxes, alignment) shows the value of
-  the **first wire**: the one highest on the folio, and of those the leftmost.
+  the **first wire**: the one highest on the sheet, and of those the leftmost.
 - **Texte** (the wire number) is locked while several wires are selected,
   since the same number on all of them would make duplicates. To give a whole
   potential one number, select one of its wires and tick *Apply to all
@@ -168,14 +168,14 @@ named in the last column.
 | Field | What it does | XML attribute |
 |---|---|---|
 | **Show text** | draw the number, or hide it | `displaytext` |
-| **One text per folio** | show the number **once per potential per folio**, on the longest conductor of that potential, and hide it on the rest | `onetextperfolio` |
+| **One text per sheet** | show the number **once per potential per sheet**, on the longest conductor of that potential, and hide it on the rest | `onetextperfolio` |
 | **Size** | text size, default 9 | `numsize` |
 | **Text colour** | — | `text_color` |
 | **Rotation** | angle for the label on horizontal and on vertical runs, default 0° and 270° | `horizrotatetext`, `vertirotatetext` |
 | **Alignment** | where the label sits relative to the line | `horizontal-alignment`, `vertical-alignment` |
 
 Conductors joined through elements form a **potential** — an equipotential net.
-"One text per folio" is what stops the same wire number being repeated a dozen
+"One text per sheet" is what stops the same wire number being repeated a dozen
 times along one potential.
 
 ### Single-line mode
@@ -202,7 +202,7 @@ diagram*) writes the same CSV file.
 
 | Column | Comes from |
 |---|---|
-| Page | the folio the conductor is on, as its number is shown on the folio |
+| Page | the sheet the conductor is on, as its number is shown on the sheet |
 | Component 1 / Terminal 1 | the element and terminal at one end |
 | Component 2 / Terminal 2 | the element and terminal at the other end |
 | Tension / Protocol | **Tension / protocol** |
@@ -211,7 +211,7 @@ diagram*) writes the same CSV file.
 | Function | **Function** |
 | Cable | **cable** — last column, in the nightly builds from 1 October 2026 onwards ([#1197](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1197)); release 0.100 does not have it |
 
-A wire drawn through a folio report (an arrow to another folio) is one row,
+A wire drawn through a sheet report (an arrow to another sheet) is one row,
 not two. Its fields are taken from both halves: written once when the halves
 agree, both values separated by a comma when they do not.
 
@@ -237,9 +237,9 @@ a window, one row per conductor:
 | **Fil** | the wire number |
 | **Composant 1 / Borne 1** | the element and terminal at one end |
 | **Composant 2 / Borne 2** | the element and terminal at the other end |
-| **Folio** | where the conductor is |
+| **Sheet** | where the conductor is |
 
-Rows are ordered by folio, then by wire number — numeric wire numbers first in
+Rows are ordered by sheet, then by wire number — numeric wire numbers first in
 numeric order, so `9` comes before `10`, then anything non-numeric as text.
 
 Two things this window tells you that the CSV does not:
@@ -249,7 +249,7 @@ Two things this window tells you that the CSV does not:
 - It **counts what it left out**. A conductor whose end is not attached to any
   element cannot appear in a from-to list, and the window says how many were
   excluded rather than presenting a short list as if it were complete. If that
-  number is not zero, something on a folio is not connected to what you think.
+  number is not zero, something on a sheet is not connected to what you think.
 
 Being database-backed, it carries the same limitation as `--export-wiring`: no
 tension, wire colour, section or function columns, because the database does
@@ -333,7 +333,7 @@ the file saves normally from then on. The storage format is described in
 The **Couleur de conducteur** (*Conductor colour*) swatch on the **Schéma**
 toolbar colours every selected conductor in one click:
 
-1. Select the conductors: one, several, or **Ctrl+A** for the whole folio.
+1. Select the conductors: one, several, or **Ctrl+A** for the whole sheet.
 2. Open the swatch and pick a colour.
 
 The menu lists the colours electricians name — Noir, Marron, Gris, Bleu,
@@ -352,10 +352,10 @@ What it does:
 - **Nothing is saved as a setting.** The colour lives on the conductors it was
   applied to; the recent list is forgotten when QET closes.
 
-The swatch is greyed out when no folio is open or the project is read-only.
+The swatch is greyed out when no sheet is open or the project is read-only.
 
 **F2** still opens the colour picker for exactly one selected conductor, and
-does nothing with several selected or none. For bulk changes across folios by
+does nothing with several selected or none. For bulk changes across sheets by
 some other criterion, use **[Search & Replace](search_and_replace)**.
 
 There are **no named conductor presets**. A project has a single default set of
@@ -405,7 +405,7 @@ the **Croisements de conducteurs** (*wire crossings*) list at the bottom:
 
 You choose the orientation rather than "whichever wire was drawn last", so
 the whole project looks consistent. The setting belongs to the project: it
-is saved in the `.qet` file and every folio follows it, on any computer.
+is saved in the `.qet` file and every sheet follows it, on any computer.
 
 ### Which crossings hop
 
@@ -435,7 +435,7 @@ is saved in the `.qet` file and every folio follows it, on any computer.
 
 - **[User manual](user_manual)** — the walkthrough for drawing wires
 - **[Auto-numbering](autonumbering)** — how wire numbers are generated and frozen
-- **[Linking wires across pages](folio_links)** — folio reports
+- **[Linking wires across pages](folio_links)** — sheet reports
 - **[Terminal strips](terminal_strips)** — where conductors land on real terminals
 - **[Search & Replace](search_and_replace)** — changing many conductors at once
 - **[CLI reference](cli_reference)** — the export commands above

@@ -1,5 +1,5 @@
 # shapes
-Container for free drawing on the folio -- lines, rectangles, ellipses and
+Container for free drawing on the sheet -- lines, rectangles, ellipses and
 polygons drawn directly on the diagram rather than belonging to an element.
 
 parent : [diagram](project_child_diagram)
@@ -26,4 +26,4 @@ These are diagram shapes and are **not** the same as the element drawing
 primitives documented under [description](elements_child_description), even
 though they draw similar figures.
 
-Written only when the folio has at least one shape, by `Diagram::toXml()`.
+Written only when the sheet has at least one shape, by `Diagram::toXml()`.

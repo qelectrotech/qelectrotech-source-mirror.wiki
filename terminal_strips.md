@@ -1,9 +1,9 @@
 # Terminal strips
 
 A terminal strip in QElectroTech is a **separate object from the terminals
-drawn on your folios**. The folio terminals stay where they are; the strip is a
+drawn on your sheets**. The sheet terminals stay where they are; the strip is a
 list that references them, adds the terminals that exist only in the cabinet,
-records levels and bridges, and can be drawn on a folio as a strip plan.
+records levels and bridges, and can be drawn on a sheet as a strip plan.
 
 > **Status: marked (DEV).** The menu entry is
 > *Project → Terminal strip manager (DEV)*, and that label is in the shipped
@@ -49,7 +49,7 @@ mounting plate                                   door
 Level 0 is the back. That ordering is the same one the editor's *Level* column
 shows and the same one bridging compares against.
 
-### Real terminals that are not on any folio
+### Real terminals that are not on any sheet
 
 A real terminal does **not** have to correspond to a drawn terminal element. A
 terminal you have reserved on the rail but not drawn — a spare, a future
@@ -57,10 +57,10 @@ connection, a manufacturer-supplied end block — exists in the strip as a real
 terminal with no element behind it.
 
 This is why a strip's terminal count can legitimately exceed the number of
-terminal elements in your folios.
+terminal elements in your sheets.
 
 Do not confuse these with the editor's **Bornes indépendantes** (*Independent
-terminals*) list, which is the opposite case: terminals **drawn on a folio**
+terminals*) list, which is the opposite case: terminals **drawn on a sheet**
 that are **not in any strip yet**. Moving those into a strip is covered in
 §2, *Moving drawn terminals into a strip*.
 
@@ -74,7 +74,7 @@ table.
 
 A strip carries five pieces of identification: **installation**, **location**,
 **name**, **comment** and **description**. Installation and location are the
-same concepts as a folio's `plant` and `locmach` — a strip is addressed the same
+same concepts as a sheet's `plant` and `locmach` — a strip is addressed the same
 way an element is.
 
 Terminals reach a strip by being added to it, either from the drawn terminal
@@ -107,7 +107,7 @@ Type and function come from the terminal element's own definition — see
 > [#1199](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1199)).
 > Release 0.100 has the button only.
 
-Every terminal element drawn on a folio that is not yet in a strip is listed in
+Every terminal element drawn on a sheet that is not yet in a strip is listed in
 the tree under **Bornes indépendantes** (*Independent terminals*). Click any one
 of them and the right-hand side shows **all** of them in a table, with the
 move controls at the top right.
@@ -205,9 +205,9 @@ reads as documentation.
 
 ---
 
-## 5. Drawing a strip on a folio
+## 5. Drawing a strip on a sheet
 
-A strip can be placed on a folio as a graphical item. What gets drawn is
+A strip can be placed on a sheet as a graphical item. What gets drawn is
 governed by a **layout pattern**, a named, reusable set of geometry: header
 rectangle and text orientation, spacer, per-level terminal rectangles, terminal
 and cross-reference text height, position and orientation, font, and the
@@ -226,7 +226,7 @@ them; the strip plan will not show them all.
 
 ## 6. How it is stored
 
-Strips live in the project file, not in the folios:
+Strips live in the project file, not in the sheets:
 
 ```xml
 <project>
@@ -268,7 +268,7 @@ its uuid loses its place in the strip.
 - The feature is labelled **(DEV)** in the interface. Its data is saved and
   reloaded, but its scope is still moving.
 - The strip is a **view over** your terminals plus the ones only it knows about.
-  It does not renumber your folios and does not create terminal elements.
+  It does not renumber your sheets and does not create terminal elements.
 - Terminal renumbering is a **separate** feature — see `auto_num_locked` in
   **[Linking elements](element_linking)** for how to exempt a terminal from it.
 - Nothing in the shipped example projects uses terminal strips, so there is no

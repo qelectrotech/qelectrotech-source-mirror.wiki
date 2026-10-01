@@ -10,7 +10,7 @@ attribute :
    * date
    * author
    * indexrev
-   * folio
+   * sheet
    * displayAt
    * filename
    * version

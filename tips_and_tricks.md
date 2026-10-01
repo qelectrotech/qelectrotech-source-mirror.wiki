@@ -90,10 +90,10 @@ faster tool — see the Duplicate Trick below.
 
 ### Master Large Projects
 
-**Folio Strategy:**
-- **One folio per major section:** Power Supply, Control Logic, Outputs, Safety, etc.
+**Sheet Strategy:**
+- **One sheet per major section:** Power Supply, Control Logic, Outputs, Safety, etc.
 - **Clear naming:** "01-Power Distribution", "02-Motor Control", "03-Safety"
-- **Cross-references:** Use automatic xref for inter-folio connections
+- **Cross-references:** Use automatic xref for inter-sheet connections
 
 **Naming Conventions** (Best Practice):
 
@@ -108,9 +108,9 @@ For **Wires:**
 - Improves readability and documentation
 
 **Hierarchical Organization:**
-- Level 1: Single folio (simple projects)
-- Level 2: 3-5 folios (medium projects)
-- Level 3: 10+ folios (split into multiple files)
+- Level 1: Single sheet (simple projects)
+- Level 2: 3-5 sheets (medium projects)
+- Level 3: 10+ sheets (split into multiple files)
 
 ### Navigate Like a Pro
 
@@ -118,7 +118,7 @@ For **Wires:**
 - Your platform's standard zoom-in/out keys (`QKeySequence::ZoomIn`/`ZoomOut`
   — usually Ctrl+Plus/Ctrl+Minus, **not** the bare +/- keys)
 - **Ctrl+8:** Zoom on content
-- **Ctrl+9:** Fit zoom (adapted to the folio)
+- **Ctrl+9:** Fit zoom (adapted to the sheet)
 - **Ctrl+0** (Cmd+0 Mac): Reset zoom
 - **Mouse wheel:** Zoom in and out around the mouse pointer — zoom out, point
   at the next area, zoom back in
@@ -130,12 +130,12 @@ For **Wires:**
 - Space rotates the selection; it does not pan
 
 Full reference, trackpad mode and the *Centre on cursor* key:
-**[Moving around a zoomed-in folio](navigating_folios#4-moving-around-a-zoomed-in-folio)**.
+**[Moving around a zoomed-in sheet](navigating_folios#4-moving-around-a-zoomed-in-sheet)**.
 
 **Quick Navigation:**
-- **Project panel** (left): Click folio to jump to it
-- **Tab key** doesn't cycle folios — it cycles the *selection* through every
-  item on the current folio instead (Shift+Tab goes backward). See
+- **Project panel** (left): Click sheet to jump to it
+- **Tab key** doesn't cycle sheets — it cycles the *selection* through every
+  item on the current sheet instead (Shift+Tab goes backward). See
   **[Keyboard-only control](keyboard_control)** for the full keyboard
   picture, including what actually is and isn't reachable without a mouse.
 - **Ctrl+G:** Jump to a specific element (finds it in the Collections panel)
@@ -168,7 +168,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 - Clear signal flow direction
 
 **Good Diagram Habits:**
-1. **One function per folio** — Easier to understand
+1. **One function per sheet** — Easier to understand
 2. **Logical flow** — Left to right, top to bottom
 3. **Consistent spacing** — Use grid alignment
 4. **Minimal crossing** — Reduce complexity
@@ -204,7 +204,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 **Numbering Schemes:**
 - **Elements:** Auto-number as S1, S2, R1, R2, etc.
 - **Conductors:** Auto-number L1, L2, L3, N, PE, etc.
-- **Folios:** Use consistent naming: "Sheet 1 of 10"
+- **Sheets:** Use consistent naming: "Sheet 1 of 10"
 
 ---
 
@@ -260,7 +260,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 - **Disable grid display** (View → Grid) if not needed
 - **Close unused panels** (View → Panels) to free memory
 - **Zoom to working area** rather than whole page
-- **Split into multiple folios** if very large
+- **Split into multiple sheets** if very large
 
 **For 500+ Elements:**
 - **Split into separate .qet files** instead of one massive file
@@ -293,10 +293,10 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 ### Team Project Management
 
 **Basic Sharing:**
-1. Each team member works on **different folios**
+1. Each team member works on **different sheets**
 2. Save .qet file to **shared network drive**
-3. Work in sequence (one at a time) or parallel (different folios)
-4. Merge changes manually if editing same folio
+3. Work in sequence (one at a time) or parallel (different sheets)
+4. Merge changes manually if editing same sheet
 
 **Git Integration:**
 1. **Initialize Git** in project directory
@@ -308,7 +308,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 **Best Practices:**
 - **Communicate** who's working on what
 - **Save frequently** to avoid conflicts
-- **Use meaningful names** for files and folios
+- **Use meaningful names** for files and sheets
 - **Document changes** in commit messages or notes
 
 ### Combining Work from Multiple Contributors
@@ -334,7 +334,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 ### Professional Document Generation
 
 **PDF Workflow (Best for Sharing):**
-1. Ensure all folios are complete and labeled
+1. Ensure all sheets are complete and labeled
 2. **File → Print** or **Export → PDF**
 3. Configure: scale, color/B&W, margins
 4. Generate PDF
@@ -480,17 +480,17 @@ verified list):
 ### Industrial Control Systems
 
 **Pattern:**
-1. Create power distribution folio
-2. Create PLC/controller folio
-3. Create I/O terminal folio
-4. Create sensor/actuator folio
-5. Use cross-references between folios
+1. Create power distribution sheet
+2. Create PLC/controller sheet
+3. Create I/O terminal sheet
+4. Create sensor/actuator sheet
+5. Use cross-references between sheets
 6. Generate wiring list for technicians
 
 ### Automotive Wiring
 
 **Pattern:**
-1. One folio per major system (engine, lights, climate)
+1. One sheet per major system (engine, lights, climate)
 2. Label with wire gauge (AWG)
 3. Color code per standard
 4. Export for manufacturing/assembly instructions
@@ -523,7 +523,7 @@ verified list):
 
 **Build Skills:**
 3. Create simple projects (5-10 elements)
-4. Try multi-folio projects
+4. Try multi-sheet projects
 5. Learn export and reports
 6. Create custom elements
 

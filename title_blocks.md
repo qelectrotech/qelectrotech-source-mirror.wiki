@@ -1,7 +1,7 @@
 # Title block templates
 
 The title block is the framed panel of drawing information in the corner of a
-folio. Its layout is not hard-coded — it is a **template**, a `.titleblock`
+sheet. Its layout is not hard-coded — it is a **template**, a `.titleblock`
 file, and you can edit or write your own.
 
 QElectroTech ships ten templates and includes a dedicated editor for them.
@@ -39,7 +39,7 @@ each with a prefix:
 So `cols="t22%;r100%;t22%;"` — the shipped default — is: a column of 22% of the
 width, then a column that absorbs everything left over, then another 22%. The
 middle column stretches and the outer two stay proportional, whatever the
-folio's width.
+sheet's width.
 
 **Rows are always absolute**, given as plain pixel heights: `rows="25;25;"`.
 There is no relative row height.
@@ -66,7 +66,7 @@ A text cell holds two pieces of text, and **both are translatable**:
 
 - The **label** is the fixed caption — *Author* — and is normally translated
   into every language the template supports.
-- The **value** is what changes per folio, and normally holds a variable. It
+- The **value** is what changes per sheet, and normally holds a variable. It
   usually needs only one entry, since `%author` is the same in every language.
 - `displaylabel` decides whether the caption is drawn at all. A big title cell
   typically sets it `false`.
@@ -79,12 +79,12 @@ A text cell holds two pieces of text, and **both are translatable**:
 ## 3. Variables
 
 Title block cells use their own substitution, and it is **more permissive than
-anywhere else in QET**: every key in the folio's context is replaced, in both
+anywhere else in QET**: every key in the sheet's context is replaced, in both
 the braced and bare forms. `%{author}` and `%author` both work.
 
-Standard keys are the folio's own fields: `title`, `author`, `filename`,
+Standard keys are the sheet's own fields: `title`, `author`, `filename`,
 `folio`, `plant`, `locmach`, `indexrev`, `date`, `display_folio`. Project
-properties and any custom folio fields are substituted too — which is how a
+properties and any custom sheet fields are substituted too — which is how a
 template can carry a field QET knows nothing about.
 
 Two details:
@@ -209,8 +209,8 @@ absent `fontsize` means "default". A `logo` cell adds `resource`.
 - **Use `%{braced}` variables** so the editor can list them.
 - **Keep a template self-contained.** Logos live inside the file; do not rely on
   an external path.
-- **A custom folio field is enough to add a row.** You do not need to modify
-  QET to show project-specific information — add the field to the folio and
+- **A custom sheet field is enough to add a row.** You do not need to modify
+  QET to show project-specific information — add the field to the sheet and
   reference it as `%{yourfield}`.
 
 ---

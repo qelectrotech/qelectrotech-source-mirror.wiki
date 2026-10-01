@@ -1,6 +1,6 @@
 # elementautonumfoliosequentials
-Per-folio counters for element auto-numbering: the highest sequential value
-reached on this folio, so numbering survives a save/reload.
+Per-sheet counters for element auto-numbering: the highest sequential value
+reached on this sheet, so numbering survives a save/reload.
 
 parent : [diagram](project_child_diagram)
 

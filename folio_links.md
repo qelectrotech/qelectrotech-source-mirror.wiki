@@ -1,12 +1,13 @@
 # Linking wires across pages
 
 A wire that runs off the edge of one page and continues on another is drawn in
-QElectroTech as a pair of **folio reports** — one arrow saying "continues on
+QElectroTech as a pair of **sheet reports** — one arrow saying "continues on
 page 4", another on page 4 saying "comes from page 2", and a link between them.
 
-> **Vocabulary.** The interface and this page say *page* and *wire*; the code
-> and some dialogs say **folio** and **conductor**. A folio report is also
-> called a *renvoi de folio*. They are the same things —
+> **Vocabulary.** This page says *page* and *wire*; the interface says
+> **sheet** and **conductor** (earlier versions and many forum posts
+> say *folio*). A sheet report is also called a *folio report*, or a
+> *renvoi de folio* in French. They are the same things —
 > see the **[glossary](#7-vocabulary)** at the end.
 
 Source: `sources/qetgraphicsitem/reportelement.cpp`,
@@ -16,7 +17,7 @@ Source: `sources/qetgraphicsitem/reportelement.cpp`,
 
 ## 1. The two halves
 
-A folio report is an ordinary element whose `link_type` is one of two values:
+A sheet report is an ordinary element whose `link_type` is one of two values:
 
 | `link_type` | Editor label | Meaning |
 |---|---|---|
@@ -35,7 +36,7 @@ step.
 Select a report element and open its properties. It offers *Link the element*,
 with a list of the **free** reports of the opposite kind elsewhere in the
 project — free meaning "not already linked to something". The list shows each
-candidate's wire number, function, tension/protocol, position and folio title,
+candidate's wire number, function, tension/protocol, position and sheet title,
 so you can tell two similar arrows apart.
 
 Pick one, and the pair is linked. The operation is undoable.
@@ -58,13 +59,13 @@ When deciding whether two elements may be linked, QET checks **two things**:
 That is the whole contract. QET does **not** check:
 
 - that the two reports are on **different pages** — you can link two reports on
-  the same folio;
+  the same sheet;
 - that either one has a **wire connected** at all;
 - that the wires at the two ends belong to the same **potential**, or carry the
   same number, or are electrically related in any way;
 - that the arrows **point** in sensible directions.
 
-A folio report link is therefore a statement *you* make about your drawing, and
+A sheet report link is therefore a statement *you* make about your drawing, and
 QET renders it faithfully without verifying it. Two arrows can claim continuity
 between wires that have nothing to do with each other, and nothing will object.
 
@@ -91,7 +92,7 @@ changes with it. The variables are the ordinary label variables — see
 
 Typing a report's label such as `4-B7` into **Ctrl+G** jumps
 to that page and zooms onto the cell — see
-**[Finding your place on a folio](navigating_folios)**.
+**[Finding your place on a sheet](navigating_folios)**.
 
 Because the text is generated from the partner's position, it **follows the
 partner**. Move the other arrow to a different column, insert a page ahead of
@@ -111,7 +112,7 @@ ordinary element's:
 | `%{conductor_section}` | wire section |
 
 Anything else you put in a report's composite text is stripped. If you expected
-`%{comment}` or a manufacturer field to appear on a folio report, this is why it
+`%{comment}` or a manufacturer field to appear on a sheet report, this is why it
 does not.
 
 ---
@@ -163,18 +164,18 @@ with no partner is a wire that goes nowhere.
 |---|---|---|
 | page | diagram | folio |
 | wire | conductor | conducteur |
-| link between pages | folio report | renvoi de folio |
+| link between pages | sheet report | renvoi de folio |
 | onward arrow | `next_report` | renvoi de folio suivant |
 | return arrow | `previous_report` | renvoi de folio précédent |
 | cross-reference | master / slave | référence croisée |
 
 ---
 
-## 8. Folio reports are not cross-references
+## 8. Sheet reports are not cross-references
 
 The two mechanisms look alike and are often confused:
 
-| | Folio report | Cross-reference |
+| | Sheet report | Cross-reference |
 |---|---|---|
 | Links | a wire to its continuation | a coil to its contacts |
 | Types | `next_report` ↔ `previous_report` | `master` ↔ `slave` |

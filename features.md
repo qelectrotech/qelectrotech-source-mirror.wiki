@@ -50,7 +50,7 @@ Beyond electrical diagrams, QET handles:
 - **Manual control** — Full control over wire paths when needed
 - **Point-to-point connectivity** — Precise terminal-to-terminal connections
 - **Automatic alignment** — Elements snap to grid for neat organization
-- **Multi-folio projects** — Organize work across multiple pages/diagrams
+- **Multi-sheet projects** — Organize work across multiple pages/diagrams
 
 ### Text & Annotations
 
@@ -93,7 +93,7 @@ Beyond electrical diagrams, QET handles:
 
 ### Configurable Pages & Title Blocks
 
-- **Customizable folios** — Set headers, columns, rows per page
+- **Customizable sheets** — Set headers, columns, rows per page
 - **Embedded titleblock editor** — Add project info, author, date
 - **Custom variables** — Store project metadata
 - **Page styles** — Define look and feel
@@ -144,7 +144,7 @@ Beyond electrical diagrams, QET handles:
 ### Professional Printing
 
 - **Print preview** — See output before printing
-- **Selective export** — Print specific folios or all pages
+- **Selective export** — Print specific sheets or all pages
 - **Scale control** — Fit to page or print at actual size
 - **Multi-page support** — Automatically split large diagrams
 - **Color & B&W options** — Control output appearance
@@ -155,9 +155,9 @@ Beyond electrical diagrams, QET handles:
 
 ### Multi-Page Projects
 
-- **Folios (pages)** — Create multiple diagrams in one project
+- **Sheets (pages)** — Create multiple diagrams in one project
 - **Types** — Single-line, multiline, control diagrams
-- **Organization** — Reorder, rename, delete folios easily
+- **Organization** — Reorder, rename, delete sheets easily
 - **Cross-references** — Link between pages automatically
 
 ### Workspace Customization
@@ -173,7 +173,7 @@ Beyond electrical diagrams, QET handles:
 - **Version control integration** — Works with Git, SVN
 - **File sharing** — Network drives, cloud storage compatible
 - **Import/merge** — Combine work from multiple contributors
-- **Concurrent editing** — Multiple users on different folios
+- **Concurrent editing** — Multiple users on different sheets
 
 ---
 

@@ -1,5 +1,5 @@
 # elementunitfolioseq
-The units counter for element auto-numbering on this folio.
+The units counter for element auto-numbering on this sheet.
 
 parent : [elementautonumfoliosequentials](project_diagram_child_elementautonumfoliosequentials)
 

@@ -49,7 +49,7 @@ QET 2.0 cannot begin until these features are complete:
 - Better compatibility with external tools
 
 **Project Files (.qet → Structured Zip):**
-- **Main .qet file:** Simplified manifest with folios and element coordinates
+- **Main .qet file:** Simplified manifest with sheets and element coordinates
 - **SQLite database:** Comprehensive project metadata
 - **Organized folder structure:**
   ```
@@ -104,7 +104,7 @@ QET 2.0 cannot begin until these features are complete:
 **Cross-Reference (Xref) Expansion:**
 - Increased flexibility in display options
 - Better positioning and sizing control
-- More intuitive multi-folio linking
+- More intuitive multi-sheet linking
 - Improved link visualization
 
 **Text Rendering Modernization:**
@@ -170,7 +170,7 @@ Contributors can work on these areas:
 
 ### UI/UX Issues
 
-- **#735:** Folio report link picker displays valid candidates as blank rows
+- **#735:** Sheet report link picker displays valid candidates as blank rows
   - Impact: Users cannot see available links
   - Fix: Fix link picker rendering logic
 
@@ -201,7 +201,7 @@ Contributors can work on these areas:
 ### User Interface
 
 **Planned:**
-- Better folio navigation
+- Better sheet navigation
 - Improved element picker
 - Terminal strip visual improvements
 - Conductor rendering enhancements

@@ -130,7 +130,7 @@ See **[User Manual → Export & Printing](user_manual#export--printing)** for ex
 ### Q: How do I export my diagram?
 
 **A:**
-1. **File → Export** (or right-click project/folio)
+1. **File → Export** (or right-click project/sheet)
 2. Choose format:
    - **PDF** — Best for sharing/printing
    - **PNG** — Image format for web/documents
@@ -148,7 +148,7 @@ See **[User Manual → Export & Printing](user_manual#export--printing)** for ex
    - Page size and orientation
    - Scaling (fit to page, actual size, etc.)
 3. Print to printer or PDF
-4. For multi-page: Set up folio (page) layout first
+4. For multi-page: Set up sheet (page) layout first
 
 ### Q: How do I save my project?
 
@@ -166,21 +166,21 @@ See **[User Manual → Export & Printing](user_manual#export--printing)** for ex
 
 **A:**
 1. **Right-click in Project panel** (left side)
-2. **New Folio** (a folio = one page/diagram)
-3. Choose folio type (Single-line, Multiline, etc.)
+2. **New Sheet** (a sheet = one page/diagram)
+3. Choose sheet type (Single-line, Multiline, etc.)
 4. Enter title
 5. New diagram ready to edit
 
 **Organize:**
-- Drag folios to reorder them
-- Right-click folio for rename/properties
+- Drag sheets to reorder them
+- Right-click sheet for rename/properties
 
 ### Q: How do I organize a large project?
 
 **A:** Best practices:
 - **Group by function:** Power, Control, Safety, etc.
 - **Name clearly:** "Main Power", "Control Logic", "Outputs", etc.
-- **Use multiple folios:** One per major section
+- **Use multiple sheets:** One per major section
 - **Consistent labeling:** Use reference designators (S1, R1, etc.)
 
 See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
@@ -254,7 +254,7 @@ See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 1. **Reduce zoom level** if viewing entire diagram
 2. **Disable grid display** (View → Grid)
 3. **Close unused panels** (View → Panels)
-4. **Split into multiple folios** if diagram is very large (100+ elements)
+4. **Split into multiple sheets** if diagram is very large (100+ elements)
 5. **Turn off selection handles** when not editing
 
 For very large projects (1000+ elements), performance may be limited.

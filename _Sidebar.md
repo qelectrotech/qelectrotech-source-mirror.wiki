@@ -44,13 +44,13 @@
 
 **[Aligning items](aligning_items)** — snap symbols back to the grid, or line them up
 
-**[Pictures on a folio](pictures)** — labels, crop, transparency, what they cost in the file
+**[Pictures on a sheet](pictures)** — labels, crop, transparency, what they cost in the file
 
 **[Arcs and curved wires](drawing_arcs)** — the Arc tool, pulling an arc in or out, rounding a corner with a fillet, dashed arcs for lighting layouts
 
 **[Grouping items](grouping_items)** — select, move and copy several items as one
 
-**[Finding your place on a folio](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits, zoom and pan
+**[Finding your place on a sheet](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits, zoom and pan
 
 **[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures
 
@@ -62,7 +62,7 @@
 
 **[Building a nomenclature query](nomenclature_query)** — the BOM/summary table builder
 
-**[Linking wires across pages](folio_links)** — folio reports
+**[Linking wires across pages](folio_links)** — sheet reports
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences
 

@@ -40,7 +40,7 @@ still to come.
 
 ### Using it
 
-1. Select the items to fix. **Ctrl+A** selects everything on the folio,
+1. Select the items to fix. **Ctrl+A** selects everything on the sheet,
    which is the quickest way to tidy a whole page.
 2. Choose **Édition ▸ Aligner ▸ Aligner sur la grille** (*Edit ▸ Align ▸
    Snap to grid*). The same command is in the right-click menu of the
@@ -61,10 +61,10 @@ what happened:
 
 | Item | Snaps to |
 |---|---|
-| Symbols | the folio grid, by the symbol's origin point: exactly where dragging it would have dropped it |
-| Pictures | the folio grid |
-| Free texts | the text grid, the finer step set under **Affichage ▸ Grille des textes** (*View ▸ Text grid*), so a text you placed on a finer step is not pulled onto the coarser folio grid |
-| Shapes (lines, rectangles, ellipses, polygons) | the folio grid, by the **top-left corner of the shape as drawn**: a rectangle's corner, the corner of an ellipse's box. The line thickness does not count |
+| Symbols | the sheet grid, by the symbol's origin point: exactly where dragging it would have dropped it |
+| Pictures | the sheet grid |
+| Free texts | the text grid, the finer step set under **Affichage ▸ Grille des textes** (*View ▸ Text grid*), so a text you placed on a finer step is not pulled onto the coarser sheet grid |
+| Shapes (lines, rectangles, ellipses, polygons) | the sheet grid, by the **top-left corner of the shape as drawn**: a rectangle's corner, the corner of an ellipse's box. The line thickness does not count |
 | Locked items | not moved |
 | Wires | follow their symbols, as they do when you drag |
 
@@ -81,7 +81,7 @@ Items already on the grid stay exactly where they are.
 - **No default shortcut.** You can assign one under **Configurer
   QElectroTech ▸ Raccourcis** (*Settings ▸ Shortcuts*); the command is listed
   in the *Éditeur de schémas* group.
-- **The grid is the folio's own grid.** If you changed the grid size in the
+- **The grid is the sheet's own grid.** If you changed the grid size in the
   preferences, symbols snap to that size.
 - **A symbol whose terminals are off the grid inside the symbol itself**
   still gives bent wires after snapping. That is a problem in the symbol, not
@@ -148,7 +148,7 @@ the group keeps its shape.
   or right, never up or down; *Aligner en haut* never moves anything
   sideways.
 - **The grid wins.** Every item lands on the grid its drag would have used:
-  symbols, pictures and shapes on the folio grid, free texts on the text grid. So
+  symbols, pictures and shapes on the sheet grid, free texts on the text grid. So
   aligning never takes a symbol off the grid. The price: two symbols whose
   left edges are at different distances from their origin points cannot
   both sit on the grid *and* on the same left edge, so one can end up as
@@ -165,7 +165,7 @@ the group keeps its shape.
 
 ## See also
 
-- **[Grid size and element size](grid_and_element_size)** — the folio grid,
+- **[Grid size and element size](grid_and_element_size)** — the sheet grid,
   and why symbols are drawn to it
 - **[Mouse modifiers](mouse_modifiers)** — what Ctrl, Shift and Alt change
   while you drag or nudge

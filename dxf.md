@@ -5,11 +5,11 @@ format:
 
 | | Direction | Where | How |
 |---|---|---|---|
-| **Export** | folio → `.dxf` | *File → Export*, alongside PDF/PNG/SVG | in-process, QET's own code |
+| **Export** | sheet → `.dxf` | *File → Export*, alongside PDF/PNG/SVG | in-process, QET's own code |
 | **Import** | `.dxf` → element geometry | the **element editor**'s *Import a DXF file* | shells out to a separate third-party program |
 
 They don't round-trip each other and aren't part of the same code path. If
-you're looking for "import a DXF drawing as a folio", that isn't what either
+you're looking for "import a DXF drawing as a sheet", that isn't what either
 of these does — see §3.
 
 Source: `sources/createdxf.{cpp,h}`, `sources/dxfpaintdevice.{cpp,h}`,
@@ -18,10 +18,10 @@ Source: `sources/createdxf.{cpp,h}`, `sources/dxfpaintdevice.{cpp,h}`,
 
 ---
 
-## 1. Exporting a folio to DXF
+## 1. Exporting a sheet to DXF
 
-*File → Export*, same dialog as PDF/PNG/SVG, one `.dxf` file per folio. The
-border, title block and every diagram item on that folio are included.
+*File → Export*, same dialog as PDF/PNG/SVG, one `.dxf` file per sheet. The
+border, title block and every diagram item on that sheet are included.
 
 It also runs from the command line, like the PDF, PNG and SVG exports.
 
@@ -32,7 +32,7 @@ qelectrotech --export-dxf myproject.qet out/
 qelectrotech --export-dxf myproject.qet out/ --show-terminals
 ```
 
-- **One file per folio**, named like the PNG and SVG exports: the folio
+- **One file per sheet**, named like the PNG and SVG exports: the sheet
   number on two digits, then its title — `01_General.dxf`,
   `02_Macro 3.dxf`. The output folder is created if it does not exist.
 - **The same file the Export dialog writes**, with the dialog's default
@@ -51,7 +51,7 @@ qelectrotech --export-dxf myproject.qet out/ --show-terminals
 Exit codes are the same as the other exports: `0` success, `1` the export
 failed (for example, the output folder cannot be written), `2` called wrongly.
 
-**Two exports of the same folio give identical files**, so a DXF can be
+**Two exports of the same sheet give identical files**, so a DXF can be
 compared with an earlier one to see what changed. (Before
 [PR #1075](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1075),
 every export wrote its entities in a different order.)
@@ -65,7 +65,7 @@ everything sat on **layer 0**.)
 
 | Layer | What is on it |
 |---|---|
-| `QET_BORDER` | the folio frame, with its column and row headers |
+| `QET_BORDER` | the sheet frame, with its column and row headers |
 | `QET_TITLEBLOCK` | the title block |
 | `QET_SYMBOLS` | the drawing of each symbol |
 | `QET_SYMBOL_TEXTS` | texts belonging to symbols: labels and the like |
@@ -75,7 +75,7 @@ everything sat on **layer 0**.)
 | `QET_JUNCTIONS` | junction dots |
 | `QET_TEXTS` | free texts |
 | `QET_XREFS` | cross-references: contact tables beside a master, labels beside a slave |
-| `QET_SHAPES` | lines, rectangles, ellipses and polygons drawn on the folio |
+| `QET_SHAPES` | lines, rectangles, ellipses and polygons drawn on the sheet |
 | `QET_TABLES` | tables such as the parts list |
 | `QET_IMAGES` | the outline boxes that stand in for pictures |
 
@@ -84,16 +84,16 @@ a CAD user's layer filters and scripts keep working. The `QET_` prefix keeps
 them together in the layer list and apart from the receiving drawing's own
 layers.
 
-![Left: a folio as exported. Middle: the same file with the border, title block and tables layers switched off. Right: the wires layer recoloured red and the symbols layer blue](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/dxf-layers.png)
+![Left: a sheet as exported. Middle: the same file with the border, title block and tables layers switched off. Right: the wires layer recoloured red and the symbols layer blue](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/dxf-layers.png)
 
-*`2612_ats_singlephase.qet`, folio 1, exported with this change and rendered
+*`2612_ats_singlephase.qet`, sheet 1, exported with this change and rendered
 with ezdxf. Only layer settings in the viewer differ between the three.*
 
 **Colours.** Where QElectroTech sets no colour of its own, entities take
 their layer's colour (*BYLAYER*), so recolouring a layer in the CAD program
 recolours everything on it. The file still looks the same when opened, since
 every layer starts white on black, black on white. Wires keep the colour they
-have on the folio: until this change every wire was exported in the default
+have on the sheet: until this change every wire was exported in the default
 colour, and 723 of the 3,190 wires in the example projects lost theirs. A
 two-colour wire gets its main colour.
 
@@ -145,7 +145,7 @@ surviving into DXF, they won't — plan around outlines and text.
 ## 2. Importing a DXF into an element
 
 This is a **symbol-authoring** tool, found in the **element editor**
-(*File → Import a DXF file*), not the diagram/folio editor. It reads
+(*File → Import a DXF file*), not the diagram/sheet editor. It reads
 geometry out of a `.dxf` and adds it as drawing primitives to the element you
 currently have open — a way to trace or reuse CAD line art when drawing a new
 symbol, not a way to bring a DXF schematic into a project.
@@ -174,7 +174,7 @@ project, not with QET.
 
 ## 3. What neither of these is
 
-- **Not a way to place a DXF drawing on a folio as-is.** Import only feeds
+- **Not a way to place a DXF drawing on a sheet as-is.** Import only feeds
   the element editor.
 - **Not round-trip safe.** Export's outline-only, no-image limitations (§1)
   mean a `.dxf` written by QET is not a faithful source to import back,

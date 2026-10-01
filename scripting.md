@@ -197,7 +197,7 @@ qet.addConductor(0, coil, a2, lamp, qet.terminalIndex(0, lamp, "{77aa…}"));
 symbol file's terminals. Every terminal of an opened project has one (see
 [the project database](project_database), section 4).
 
-### A folio's wire defaults
+### A sheet's wire defaults
 
 > **Status: pending.** This section describes
 > [PR #1214](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1214),
@@ -208,12 +208,12 @@ qet.setConductorDefault(folioIndex, property, value)   // -> false if refused
 qet.conductorDefault(folioIndex, property)             // -> "" if unknown
 ```
 
-The defaults in *Propriétés du folio* (*Folio properties*): what wires drawn
-later on the folio start from, and the folio-wide option
+The defaults in *Propriétés du folio* (*Sheet properties*): what wires drawn
+later on the sheet start from, and the sheet-wide option
 *activer l'option un texte par potentiel*, named `onetextperfolio`
 (`"true"` / `"false"`). The other property names are the ones
 `setConductorProperty()` takes. A `folioIndex` of `-1` means the project's
-defaults, which each folio added later copies.
+defaults, which each sheet added later copies.
 
 ```js
 for (var i = 0; i < qet.folioCount(); i++)

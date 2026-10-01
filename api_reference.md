@@ -45,16 +45,16 @@ qelectrotech --export-pdf myproject.qet out.pdf
 
 | Flag | Output | Notes |
 |---|---|---|
-| `--export-pdf` | one PDF | all folios, one page each |
-| `--export-png` | a directory | one `NN_Title.png` per folio |
-| `--export-svg` | a directory | one `NN_Title.svg` per folio |
+| `--export-pdf` | one PDF | all sheets, one page each |
+| `--export-png` | a directory | one `NN_Title.png` per sheet |
+| `--export-svg` | a directory | one `NN_Title.svg` per sheet |
 | `--export-bom` | CSV | bill of materials, from the project database — same source as the GUI export |
 | `--export-wiring` | CSV | from-to wiring list, one row per conductor — same as menu *Project → Wiring list (database)* / *Export the wiring plan* |
 | `--export-cables` | CSV | the same logical list, built from the document XML instead |
 | `--export-wires` | CSV | conductor numbers — same as menu *Project → Export the list of conductor names* |
 | `--export-nets` | CSV | electrical nets — terminals grouped into potentials |
 | `--export-links` | CSV | cross-references, flagging masters and slaves with no link |
-| `--info` | JSON | structural dump: per-folio element and conductor counts, unconnected terminals. Writes to **stdout** if no output path is given |
+| `--info` | JSON | structural dump: per-sheet element and conductor counts, unconnected terminals. Writes to **stdout** if no output path is given |
 | `--resave` | `.qet` | loads and writes the XML back out |
 | `--set-titleblock` | `.qet` | stamps title-block fields, then saves |
 | `--check-elements` | report | validates `.elmt` files — takes **a file or directory**, not a project |
@@ -156,11 +156,11 @@ than inside it.
 Points that trip people up:
 
 - **There is no `<diagrams>` wrapper.** `<diagram>` elements are direct
-  children of `<project>`, one per folio, ordered by their `order` attribute.
+  children of `<project>`, one per sheet, ordered by their `order` attribute.
 - **`<element>` has no `id`.** It is identified by `uuid`, and its `type`
   attribute is a *location*, usually `embed://…` for an element copied into the
   project's own collection.
-- **`<newdiagrams>` holds the defaults for new folios**, not the folios
+- **`<newdiagrams>` holds the defaults for new sheets**, not the sheets
   themselves.
 - Project-wide element definitions live under `<collection>`, so a project is
   usually self-contained.
@@ -216,7 +216,7 @@ exits non-zero on any failure. Put it in CI if you generate `.elmt` files.
 It also checks terminal names, with the same rule the element editor applies
 on save (see **[Using the element editor](element_editor)** §5): two terminals
 of one element sharing a name is a **FAIL**, and terminals without a name are
-a **WARN** (folio reports, conductor definitions and thumbnails excepted).
+a **WARN** (sheet reports, conductor definitions and thumbnails excepted).
 The element editor's setting to turn the check off does not apply here.
 
 ```text
@@ -276,8 +276,8 @@ Orientation points, all in `sources/`:
 
 | Class | File | Role |
 |---|---|---|
-| `QETProject` | `qetproject.cpp` | a project: folios, collection, load and save |
-| `Diagram` | `diagram.cpp` | one folio (a `QGraphicsScene`) |
+| `QETProject` | `qetproject.cpp` | a project: sheets, collection, load and save |
+| `Diagram` | `diagram.cpp` | one sheet (a `QGraphicsScene`) |
 | `Element` | `qetgraphicsitem/element.cpp` | a placed symbol |
 | `Conductor` | `qetgraphicsitem/conductor.cpp` | a wire |
 | `Terminal` | `qetgraphicsitem/terminal.cpp` | a connection point |

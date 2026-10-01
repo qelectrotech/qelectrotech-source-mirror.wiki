@@ -1,5 +1,5 @@
 # conductors
-Container for every conductor (wire) on the folio. Written only when the folio
+Container for every conductor (wire) on the sheet. Written only when the sheet
 has at least one conductor.
 
 parent : [diagram](project_child_diagram)

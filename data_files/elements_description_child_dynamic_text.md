@@ -1,6 +1,6 @@
 # dynamic_text
 Text whose value can be taken from the element or the project rather than typed
-in, and which the user can reposition on the folio. Compare the static
+in, and which the user can reposition on the sheet. Compare the static
 [text](elements_description_child_text).
 
 Example:

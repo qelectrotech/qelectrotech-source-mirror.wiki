@@ -18,7 +18,7 @@ attribute :
    * displaycols
    * auto_page_num
    * title
-   * folio
+   * sheet
    * version
    * displayAt
    * author

@@ -1,7 +1,7 @@
 # 3D mouse (SpaceMouse)
 
 A 3Dconnexion 3D mouse — SpaceMouse, SpacePilot, SpaceNavigator and the like —
-can pan and zoom QElectroTech's folios and the element editor with one hand,
+can pan and zoom QElectroTech's sheets and the element editor with one hand,
 leaving the other on the ordinary mouse for drawing. Its buttons can run any
 QElectroTech command that has a keyboard shortcut.
 
@@ -20,7 +20,7 @@ Reports from real devices are welcome there: see §6.
 | Tilt | nothing |
 | A button | the command you bound to it, if any |
 
-It acts on whichever window is in front: the current folio of the schematic
+It acts on whichever window is in front: the current sheet of the schematic
 editor, or the element editor's drawing. Zoom stops at the same limits as the
 mouse wheel.
 
@@ -173,7 +173,7 @@ for a line like `QET_ENABLE_SPACEMOUSE      ON  (backend: hidapi 0.14.0)`.
 
 | Limitation | Detail |
 |---|---|
-| Pan and zoom only | tilting the cap does nothing; there is no rotation of the folio |
+| Pan and zoom only | tilting the cap does nothing; there is no rotation of the sheet |
 | Button numbers are raw | there is no "press the button to bind it"; find the number by trying |
 | 3DxWare app events | on macOS, only raw button presses are read, not the named actions newer 3DxWare versions send |
 | Hardware coverage | tested on the devices reported in discussion #599; other models may need a recording (§6) |
@@ -183,6 +183,6 @@ for a line like `QET_ENABLE_SPACEMOUSE      ON  (backend: hidapi 0.14.0)`.
 ## See also
 
 - **[Preferences reference](preferences)** — the other preference pages
-- **[Finding your place on a folio](navigating_folios)** — going to a cell, keeping the headers in sight
+- **[Finding your place on a sheet](navigating_folios)** — going to a cell, keeping the headers in sight
 - **[Keyboard-only control](keyboard_control)** — the commands a button can be bound to
 - **[Building from Source](building)** — the full build instructions

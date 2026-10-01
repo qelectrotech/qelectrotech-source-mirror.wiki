@@ -28,7 +28,7 @@ Two things follow that are easy to trip over:
 - Ctrl also **toggles selection** when you *click* an item. A Ctrl+click adds
   or removes that item from the selection; Ctrl held during a *drag* frees it
   from the grid. Same key, two jobs, decided by whether you moved.
-- **Ctrl+Shift is not available** as a modifier of your own. The folio view
+- **Ctrl+Shift is not available** as a modifier of your own. The sheet view
   reserves that combination for its own mode switch, so a Ctrl+Shift drag does
   not behave like "Ctrl and Shift at once" everywhere.
 
@@ -50,25 +50,25 @@ Hold **Shift** as you press, and the label moves on its own.
 
 While you drag an element's text, the status bar names the text grid in use
 and repeats the hint: *release Shift, hold Ctrl to place freely*. Ctrl and
-Shift together are reserved by the folio view (§1).
+Shift together are reserved by the sheet view (§1).
 
 ### The text grid
 
-Texts do not have to snap to the full folio grid. **Affichage ▸ Grille des
+Texts do not have to snap to the full sheet grid. **Affichage ▸ Grille des
 textes** (*View ▸ Text grid*), the **Textes 1:1** button on the **Affichage**
 (*View*) toolbar, and *Preferences ▸ General ▸ Grille + Clavier* all set the same
 choice:
 
 | Choice | A dragged text snaps to |
 |---|---|
-| **1:1** (default) | the folio grid, as symbols do |
+| **1:1** (default) | the sheet grid, as symbols do |
 | **1:2**, **1:5**, **1:10** | a half, a fifth or a tenth of a grid step |
 | **Désactivée** (*Off*) | the nearest unit, as with Ctrl |
 
-Every step divides the folio grid exactly, so texts on different symbols still
+Every step divides the sheet grid exactly, so texts on different symbols still
 line up with each other. The choice is a preference of your installation, not
 of the project: nothing in a saved file changes. The finer grid is not drawn on
-the folio.
+the sheet.
 
 Before September 2026 an element's own text did not snap at all, so most labels
 in older projects sit off the grid. The first drag of such a label pulls it
@@ -158,10 +158,10 @@ puts it back.
 | **Ctrl**+mouse wheel | scroll up and down (default mouse mode); zoom in and out (trackpad/gesture mode) |
 | **Ctrl**+**+** / **Ctrl**+**−** | zoom in and out |
 | middle button drag | pan |
-| **Ctrl**+wheel over the folio tabs | switch folio |
+| **Ctrl**+wheel over the sheet tabs | switch sheet |
 
 The zoom commands, trackpad mode and the *Centre on cursor* key are in
-**[Finding your place on a folio](navigating_folios)** §4.
+**[Finding your place on a sheet](navigating_folios)** §4.
 
 ---
 
@@ -173,7 +173,7 @@ placement is in progress and follows your pointer until you finish it.
 | Key | Result |
 |---|---|
 | **Left click** | place it |
-| **Right click** | cancel. The folio's own context menu is suppressed while a placement runs, which is why right-click cancels rather than opening a menu |
+| **Right click** | cancel. The sheet's own context menu is suppressed while a placement runs, which is why right-click cancels rather than opening a menu |
 | **Escape** | cancel, from the moment the placement starts |
 
 > The **text** tool is the exception: neither Escape nor right-click cancels
@@ -194,7 +194,7 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 ## 10. Things that catch people out
 
 - **Ctrl+click versus Ctrl+drag** do different jobs, as above.
-- **Ctrl+Shift is reserved** by the folio view; do not expect it to combine
+- **Ctrl+Shift is reserved** by the sheet view; do not expect it to combine
   freely.
 - **Shift on an element's text** is the only way to move a label without its
   element — there is no menu item for it.
@@ -211,6 +211,6 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 - **[Templates](templates)** — which are placed by dragging, and nothing else
 - **[Aligning items](aligning_items)** — snap a selection back to the grid
 - **[Grouping items](grouping_items)** — select and move several items as one
-- **[Pictures on a folio](pictures)** — the handles for resizing, rotating and skewing a picture
+- **[Pictures on a sheet](pictures)** — the handles for resizing, rotating and skewing a picture
 - **[3D mouse](3d_mouse)** — panning and zooming with a SpaceMouse
 - **[Tips & Tricks](tips_and_tricks)** — faster drawing generally

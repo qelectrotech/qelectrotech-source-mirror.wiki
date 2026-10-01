@@ -5,7 +5,7 @@ Print, Shortcuts. That's the whole list — there is no separate "Display" or
 "Grid" category; those live inside General.
 
 A second, related dialog — **Project Properties** — reuses one of these
-pages (New project/New folio) to edit the *current project's* defaults
+pages (New project/New sheet) to edit the *current project's* defaults
 instead of the application's. See §2.
 
 Source: `sources/configdialog.cpp` (the dialog shell),
@@ -34,7 +34,7 @@ title-block templates, custom title-block templates, and custom macros.
 
 - Use system colours
 - Use trackpad gestures
-- Allow zooming out beyond the folio edge
+- Allow zooming out beyond the sheet edge
 - HDPI scaling rounding policy (round up at .5, always ceil, always floor,
   round up at .75, or no rounding) — matters on fractional-scale displays
 - Language
@@ -65,7 +65,7 @@ Three more options in this group come with the features on
 ### Element texts, independent texts, other texts
 
 Default font size and behaviour for each of these three separately — an
-element's own dynamic text fields, free-standing text on a folio, and
+element's own dynamic text fields, free-standing text on a sheet, and
 everything else, respectively.
 
 ### Grid and keyboard movement
@@ -74,28 +74,28 @@ everything else, respectively.
 - Keyboard-nudge step (1–30) — how far arrow keys move a selection
 - Keyboard-nudge step with **Alt** held (1–9) — the fine-movement modifier
 - *Grille des textes déplacés à la souris* (text grid for dragged texts): 1:1,
-  1:2, 1:5, 1:10 of the folio grid, or off — see
+  1:2, 1:5, 1:10 of the sheet grid, or off — see
   **[Mouse modifiers](mouse_modifiers)** §2
 
 ---
 
-## 2. New project / New folio
+## 2. New project / New sheet
 
 **The same page, two names**, depending on where you open it:
 
 | Opened from | Title | Edits |
 |---|---|---|
 | *Edit → Preferences* | **New project** | the defaults every future new project starts with |
-| A project's own *Properties* dialog | **New folio** | that one project's defaults |
+| A project's own *Properties* dialog | **New sheet** | that one project's defaults |
 
 Five tabs, and this is the page behind everything documented in
 **[Project XML](project_XML)**'s `newdiagrams` block:
 
 | Tab | Sets |
 |---|---|
-| **Folio** | border (rows/columns/size) and title block template |
+| **Sheet** | border (rows/columns/size) and title block template |
 | **Conductor** | the default conductor properties every new wire starts with |
-| **Folio reports** | the label formula for `next_report`/`previous_report` elements — see **[Linking wires across pages](folio_links)** §4 |
+| **Sheet reports** | the label formula for `next_report`/`previous_report` elements — see **[Linking wires across pages](folio_links)** §4 |
 | **Cross-references** | master/slave label formulas — see **[Linking elements](element_linking)** |
 | **Guides** | default alignment guides |
 
@@ -113,7 +113,7 @@ expose:
 
 - Output format: PNG, JPG, BMP, SVG or DXF (Print naturally constrains this
   further)
-- Export the whole folio (border + title block + content) or elements only
+- Export the whole sheet (border + title block + content) or elements only
 - Draw grid / draw border / draw title block
 - Draw terminals / draw terminal names — off by default, since the
   interactive editor's terminal markers aren't meant to appear in output
@@ -122,7 +122,7 @@ expose:
 
 These are the same settings the **File → Export** dialog itself exposes —
 this page just sets what a *new* export starts with, the same relationship
-New project/New folio has to a brand-new project.
+New project/New sheet has to a brand-new project.
 
 For the DXF format's own fidelity limits (what does and doesn't survive
 export), see **[DXF import & export](dxf)**.
@@ -168,13 +168,13 @@ to commands. See **[3D mouse](3d_mouse)**.
 - **No per-diagram auto-save interval.** QET writes a periodic
   crash-recovery backup in the background, but its timing isn't a setting
   — see the User Manual's note on this.
-- **No project-wide "page size" setting** separate from the Folio tab's
+- **No project-wide "page size" setting** separate from the Sheet tab's
   border configuration above — border rows/columns/size *is* the page
   layout.
 - **No dark-mode toggle distinct from "use system colours."** Theme follows
   the OS unless you opt out of that.
-- **The folio background colour is not on any page.** It is the **Couleur de
-  fond du folio** (*Folio background colour*) button on the **Affichage**
+- **The sheet background colour is not on any page.** It is the **Couleur de
+  fond du folio** (*Sheet background colour*) button on the **Affichage**
   (*View*) toolbar: *Couleur système* (follow the system theme, dark on a dark
   desktop), a list of fixed colours, recent choices, or *Autre couleur…*. It
   applies to every open project and, since September 2026, is remembered

@@ -184,9 +184,9 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 
 | Flag | Output |
 |---|---|
-| `--export-pdf` | one PDF, all folios |
-| `--export-png` / `--export-svg` | a directory, one image per folio |
-| `--export-dxf` | a directory, one DXF per folio; see **[DXF import & export](dxf)** |
+| `--export-pdf` | one PDF, all sheets |
+| `--export-png` / `--export-svg` | a directory, one image per sheet |
+| `--export-dxf` | a directory, one DXF per sheet; see **[DXF import & export](dxf)** |
 | `--export-bom` | CSV bill of materials |
 | `--export-wiring` | CSV from-to wiring list |
 | `--export-cables` | CSV wiring list, built from the document XML |
