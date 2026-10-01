@@ -388,6 +388,25 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   take `"conductor": "{uuid}"` (as `qet_conductors` reports it) in place of
   `element` + `terminal`, which works where two conductors meet at a
   terminal, as long as one of the conductor's two terminals carries only it.
+- **A folio's wire defaults: `set_conductor_default`.**
+
+  > **Status: pending.** This item describes
+  > [PR #1214](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1214),
+  > not yet merged. It does not work until that lands.
+
+  Sets one of the defaults in *Propriétés du folio* (*Folio properties*).
+  `onetextperfolio` is the option *activer l'option un texte par potentiel*:
+  `"true"` draws one wire number per potential on that folio instead of one
+  per wire. Any `set_conductor` property is accepted too, as the starting
+  value for wires drawn later on that folio.
+
+  ```json
+  {"op": "set_conductor_default", "folio": 0, "property": "onetextperfolio", "value": "true"}
+  ```
+
+  `"folio": -1` sets the project's defaults instead. Folios added
+  afterwards copy them; existing folios keep their own, so set each one.
+  Like the dialogs, this has no undo.
 - **A terminal can be given by its uuid**
   ([PR #1126](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1126)):
   `terminal`, `from_terminal` and `to_terminal` also take the
