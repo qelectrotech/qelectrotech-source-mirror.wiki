@@ -388,6 +388,8 @@ the element editor have no width yet, so no handles. Since
 [PR #591](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/591) (discussion
 [#577](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/577)).
 
+![Two views of coil KM1, enlarged: on the left its label KM1 selected, with a green handle at each end of the text; on the right after dragging the right-hand handle outwards, the handle sits further right because the text box is wider](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/text-width-handles.png)
+
 ### Text Formatting
 
 **Font & Style:**

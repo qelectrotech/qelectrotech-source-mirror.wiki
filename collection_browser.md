@@ -164,6 +164,8 @@ ready to drag onto a cabinet layout sheet.
 
 ![A selection's right-click menu with Générer une vignette d'armoire below Créer un template](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cabinet-thumbnail-menu.png)
 
+![Three coils KM1, KM2 and KM3 on a sheet, with a thumbnail placed below each: frames reading Schneider Electric LC1D09BD, Schneider Electric LC1D18BD and Siemens 3RT2015-1BB41; on the right, the same three in the project's Cabinet thumbnails folder](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cabinet-thumbnails-placed.png)
+
 Since [PR #1170](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1170) (merged 2026-09-29); discussion
 [#602](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/602).
 
