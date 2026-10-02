@@ -5,15 +5,15 @@ recording to an AI assistant, which turns it into a general, tested
 **[script button](script_buttons)** — "rotate the selected coils half a
 turn" rather than "rotate KA1 and KA2".
 
-> **Status: pending.** Nothing on this page is merged yet:
+> **Status: merged** on 2 October 2026. Everything on this page is in
+> development builds made since then; it is not in a release yet. The pull requests:
 >
 > | PR | What it adds | Builds on |
 > |---|---|---|
 > | [#1227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1227) | recording in QElectroTech: start, stop, the files, the status bar, the request to paste | [#1223](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1223) |
 > | [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228) | the `qet_recording_*` MCP tools | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) |
 >
-> Both sit at the end of the [script buttons](script_buttons) series. Check
-> the PRs before trying any of this against your own build.
+> Both sit at the end of the [script buttons](script_buttons) series.
 
 > **Not the same "macros" as templates.** QElectroTech's
 > **[templates](templates)** — reusable blocks of symbols — live in a folder
@@ -41,8 +41,6 @@ QElectroTech answers. So the recording is saved where the assistant's
 ---
 
 ## Recording
-
-> **Status: pending** — [PR #1227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1227).
 
 1. Open the project and select what the task starts from (the selection is
    recorded too).
@@ -114,8 +112,6 @@ step.
 ---
 
 ## Turning it into a script
-
-> **Status: pending** — [PR #1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228).
 
 Paste the copied request into the assistant's chat. It names the recording and
 asks the assistant to read it with `qet_recording_read`, write a script that

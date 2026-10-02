@@ -278,13 +278,11 @@ It also tells you, in bold, when something is missing:
 | *Python est introuvable sur cet ordinateur* | the Python the setup names is not there. On Windows, run the QElectroTech installer again and tick *Python pour l'assistant IA*, or install Python; elsewhere, install Python 3 from your system's packages |
 | *Python n'est peut-être pas installé* (Windows) | only the Microsoft Store shortcut answers to `python`, which opens the Store instead of running the server |
 
-## Coming next: buttons, live mode, recordings
+## Buttons, live mode, recordings
 
-> **Status: pending.** Described on their own pages, each in open pull
-> requests ([#1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219)–[#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225),
-> [#1227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1227),
-> [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228)).
-> None works until they are merged.
+Merged on 2 October 2026 ([#1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219)–[#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225),
+[#1227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1227), [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228)), so in development builds made since then.
+Each has its own page:
 
 - **[Script buttons](script_buttons)**: ask the assistant for a button; it
   writes the script, tests it on a copy of a project, and stores it with an
@@ -308,4 +306,4 @@ still use the server's reading tools on a project you upload to it. See
 
 - **[MCP server](mcp_server)**: every tool and setting
 - **[JavaScript Scripting](scripting)**: what edits run underneath
-- **[Script buttons](script_buttons)**, **[Live mode](assistant_live_mode)**, **[Macro recorder](macro_recorder)**: pending
+- **[Script buttons](script_buttons)**, **[Live mode](assistant_live_mode)**, **[Macro recorder](macro_recorder)**: what an assistant can do with buttons, the open project and recordings

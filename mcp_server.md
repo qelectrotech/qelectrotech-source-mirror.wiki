@@ -244,16 +244,15 @@ from before the setting existed need nothing.
 
 \* Needs `QET_ENABLE_SCRIPTING=1`.
 
-> **Status: pending.** Three more groups of tools are in open pull requests,
-> each described on its own page:
->
-> | Tools | Page | PR |
-> |---|---|---|
-> | `qet_script_api`, `qet_script_test`, `qet_script_install`, `qet_script_list`, `qet_script_read`, `qet_script_remove`, `qet_about` | [Script buttons](script_buttons#letting-an-ai-assistant-write-the-script) | [#1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224) |
-> | `qet_live_status`, `qet_live_run_script`, `qet_live_run_stored`, `qet_live_command`, `qet_live_show_folio`, `qet_live_undo_last`, `qet_live_screenshot` | [Live mode](assistant_live_mode#what-the-assistant-can-do) | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) |
-> | `qet_recording_list`, `qet_recording_read`, `qet_recording_check`, `qet_recording_remove` | [Macro recorder](macro_recorder#turning-it-into-a-script) | [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228) |
->
-> None of them works until its PR is merged.
+Three more groups of tools, merged on 2 October 2026, are described on their
+own pages:
+
+| Tools | Page | PR |
+|---|---|---|
+| `qet_script_api`, `qet_script_test`, `qet_script_install`, `qet_script_list`, `qet_script_read`, `qet_script_remove`, `qet_about` | [Script buttons](script_buttons#letting-an-ai-assistant-write-the-script) | [#1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224) |
+| `qet_live_status`, `qet_live_run_script`, `qet_live_run_stored`, `qet_live_command`, `qet_live_show_folio`, `qet_live_undo_last`, `qet_live_screenshot` | [Live mode](assistant_live_mode#what-the-assistant-can-do) | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) |
+| `qet_recording_list`, `qet_recording_read`, `qet_recording_check`, `qet_recording_remove` | [Macro recorder](macro_recorder#turning-it-into-a-script) | [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228) |
+
 
 ---
 
@@ -401,10 +400,6 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   terminal, as long as one of the conductor's two terminals carries only it.
 - **A sheet's wire defaults: `set_conductor_default`.**
 
-  > **Status: pending.** This item describes
-  > [PR #1214](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1214),
-  > not yet merged. It does not work until that lands.
-
   Sets one of the defaults in *Propriétés du folio* (*Sheet properties*).
   `onetextperfolio` is the option *activer l'option un texte par potentiel*:
   `"true"` draws one wire number per potential on that sheet instead of one
@@ -472,7 +467,7 @@ regression in the thing under test, not a missing switch.
 - **[JavaScript Scripting](scripting)** — the `qet.*` engine `qet_edit` and
   `qet_query` drive underneath
 - **[Script buttons](script_buttons)**, **[Live mode](assistant_live_mode)**,
-  **[Macro recorder](macro_recorder)** — the pending script, live and recording tools
+  **[Macro recorder](macro_recorder)** — the script, live and recording tools
 - **[The project database](project_database)** — what `qet_query` reads
 - **[CLI Reference](cli_reference)** — the export flags `qet_export` wraps
 - **[Automating QElectroTech](api_reference)** — the file-format and

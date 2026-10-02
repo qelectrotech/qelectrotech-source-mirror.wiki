@@ -66,12 +66,7 @@ along its width or height (section 2, with Shift). Drag one of the end handles a
 the middle handle disappears, and the end handles work as in section 2. Drag
 the end back to make a half arc again and the middle handle returns.
 
-> **Status: pending.** This paragraph describes
-> [PR #1211](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1211),
-> not yet merged. Until it lands, the middle handle shows in both handle
-> modes and covers the handle under it.
-
-The middle handle shows with the **size** handles only. Click the arc again
+Since [PR #1211](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1211) (2 October 2026) the middle handle shows with the **size** handles only. Click the arc again
 to switch to the rotate and skew handles and it goes away, so the skew handle
 at the top of the arc can be grabbed. With the size handles, the resize handle
 that would sit under it is hidden: the middle handle already changes that

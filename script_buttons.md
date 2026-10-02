@@ -7,10 +7,9 @@ an AI assistant write, test and store it through the
 **[MCP server](mcp_server)**. Both end in the same place: a file in your
 scripts folder, which QElectroTech turns into a button.
 
-> **Status: pending.** Nothing on this page is merged yet; the series starts
-> with [PR #1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219). Each section names
-> its own pull request; check it before trying any of this against your own
-> build. The whole series:
+> **Status: merged** on 2 October 2026. Everything on this page is in
+> development builds made since then; it is not in a release yet.
+> The pull requests:
 >
 > | PR | What it adds | Builds on |
 > |---|---|---|
@@ -52,8 +51,6 @@ switch.
 ---
 
 ## The scripts folder
-
-> **Status: pending** — [PR #1220](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1220).
 
 Each script is one `.js` file in the `scripts` folder of your QElectroTech
 data folder:
@@ -126,8 +123,6 @@ A file name becomes the script's id: `add-revision-note.js` is
 
 ## Running a script
 
-> **Status: pending** — [PR #1220](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1220).
-
 Every stored script is an ordinary command, so you can reach it any of these
 ways:
 
@@ -152,16 +147,12 @@ Below the scripts, the **Projet > Scripts** menu holds:
 
 ### One click, one Ctrl+Z
 
-> **Status: pending** — [PR #1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219).
-
 A script run from the editor is **one undo step**, named *Script : &lt;name&gt;*.
 A button that adds twenty items is undone with one Ctrl+Z, not twenty. This
 also applies to *Exécuter un script…*. A script that changes nothing leaves no
 empty step behind. Headless `--run` keeps one step per call, as before.
 
 ### Which sheet the script works on
-
-> **Status: pending** — [PR #1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219).
 
 `qet.currentFolio()` returns the index of the sheet on screen, so a button
 acts where you are looking. Headless (`--run`, or an assistant testing a copy)
@@ -171,8 +162,6 @@ window. It returns `-1` if the project has no sheet.
 ---
 
 ## The script manager
-
-> **Status: pending** — [PR #1221](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1221).
 
 **Projet > Scripts > Gérer les scripts…** (*Manage scripts*) lists your
 scripts with their icons on the left, and edits the selected one on the right.
@@ -208,8 +197,6 @@ text editor and an AI assistant can never disagree about what a script is.
 ---
 
 ## Letting an AI assistant write the script
-
-> **Status: pending** — [PR #1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224).
 
 With the **[MCP server](mcp_server)** set up
 (**[Connecting an AI assistant](ai_assistants)**), you can ask: *"make me a

@@ -7,7 +7,8 @@ assistant on one screen, QElectroTech on the other, and each thing it does
 happens in front of you, in the project you have open — where you can watch
 it, refuse it, undo it, or carry on by hand.
 
-> **Status: pending.** Nothing on this page is merged yet:
+> **Status: merged** on 2 October 2026. Everything on this page is in
+> development builds made since then; it is not in a release yet. The pull requests:
 >
 > | PR | What it adds | Builds on |
 > |---|---|---|
@@ -15,8 +16,7 @@ it, refuse it, undo it, or carry on by hand.
 > | [#1223](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1223) | the *Assistant* panel, ask-first, the allowed commands, the screenshot | #1222 |
 > | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) | the `qet_live_*` MCP tools | [#1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224) |
 >
-> Check those PRs before trying any of this against your own build. The
-> proposal is
+> The proposal is
 > [discussion #1226](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1226).
 
 Menu and option names are given in French, as QElectroTech shows them until
@@ -89,8 +89,6 @@ there was one.
 
 ### The Assistant panel
 
-> **Status: pending** — [PR #1223](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1223).
-
 A panel called **Assistant** opens on the right while live mode is open. It
 lists every action, newest first: the time, ✓ or ✗, and its undo step's name.
 Hover an entry, or double-click it, for the details: the error, what the
@@ -127,9 +125,6 @@ hand stays yours to undo.
 ---
 
 ## What the assistant can do
-
-> **Status: pending** — [PR #1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225)
-> (and #1223 for the commands and the screenshot).
 
 | Tool | Does | Needs `QET_ENABLE_SCRIPTING=1` |
 |---|---|---|
