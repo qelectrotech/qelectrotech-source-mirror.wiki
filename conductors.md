@@ -178,6 +178,15 @@ Conductors joined through elements form a **potential** — an equipotential net
 "One text per sheet" is what stops the same wire number being repeated a dozen
 times along one potential.
 
+The setting that counts is the sheet's own, in the sheet's properties
+(*activer l'option un texte par potentiel*). Since
+[PR #1191](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1191) (merged 2026-10-01) the drawing follows it as soon as you
+press OK: unticking shows the hidden wire texts, ticking hides the repeats.
+Before, nothing changed until each wire was edited or the project reopened,
+which made the option look broken (bugtracker #344). The project's own
+setting, under the project properties' Conductors tab, still only applies to
+sheets created afterwards.
+
 ### Single-line mode
 
 Only drawn when the type is single-line:
@@ -355,7 +364,17 @@ What it does:
 The swatch is greyed out when no sheet is open or the project is read-only.
 
 **F2** still opens the colour picker for exactly one selected conductor, and
-does nothing with several selected or none. For bulk changes across sheets by
+does nothing with several selected or none.
+
+**Double-click a colour to apply it.** In the colour dialog opened by **F2** or
+by *Autre couleur…*, a double-click on a colour picks it and closes the
+dialog, as OK does; a single click still only selects it
+([PR #1172](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1172), merged 2026-09-30). This works where QElectroTech uses
+Qt's own colour dialog — always on Windows. Where the desktop's own dialog is
+shown instead (macOS, and Linux desktops such as GNOME or KDE), nothing
+changes.
+
+For bulk changes across sheets by
 some other criterion, use **[Search & Replace](search_and_replace)**.
 
 There are **no named conductor presets**. A project has a single default set of

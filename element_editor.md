@@ -184,6 +184,24 @@ names.
 > `elementeditor/max-parts-element-editor-list`, so it can be raised if you
 > routinely draw elements that big.
 
+### The background frame
+
+The canvas is an endless grid of dots, which gives nothing to judge how big a
+symbol will look on a real sheet. **Affichage ▸ Afficher le cadre de fond**
+(*View ▸ Show background frame*), also a button on the view toolbar, draws a
+dashed frame centred on the symbol's origin, the size of a default sheet's
+drawing area: 1020 × 640.
+
+**Affichage ▸ Taille du cadre de fond...** (*Background frame size*) sets
+another width and height, for example the size of one cell or of the space a
+symbol usually gets. Both settings are remembered between sessions; the frame
+is off by default.
+
+The frame is only drawn on screen. It is not saved in the symbol, and it does
+not appear in an SVG export.
+
+Since [PR #1164](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1164) (merged 2026-09-29).
+
 ---
 
 ## 7. Getting drawings in and out

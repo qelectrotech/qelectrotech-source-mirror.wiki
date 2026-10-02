@@ -206,6 +206,37 @@ qet.addConductor(0, coil, a2, lamp, qet.terminalIndex(0, lamp, "{77aa…}"));
 symbol file's terminals. Every terminal of an opened project has one (see
 [the project database](project_database), section 4).
 
+### Find a sheet, text, shape, picture, table or symbol text by its uuid
+
+Most calls name things by **position**: sheet 2, text 0, table 1. Positions
+shift when something before them is added or removed, so a script that deletes
+table 0 and then moves "table 1" moves the wrong one. Hold the uuid instead,
+and turn it into the current position when you need it:
+
+```js
+qet.folioUuid(index)                           // -> "{…}", or ""
+qet.folioIndex(uuid)                           // -> current index, or -1
+
+qet.textIndex(folioIndex, uuid)                // a free text, in qet.texts(folioIndex)
+qet.shapeIndex(folioIndex, uuid)               // a shape, in qet.shapes(folioIndex)
+qet.imageIndex(folioIndex, uuid)               // a picture, in qet.images(folioIndex)
+qet.tableIndex(folioIndex, uuid)               // a table, in qet.tables(folioIndex)
+qet.elementTextIndex(folioIndex, elementUuid, textUuid)
+                                               // a symbol's text field, in qet.elementTexts(folioIndex, elementUuid)
+```
+
+Each returns `-1` when there is no such item.
+
+- **Symbol text fields take the symbol too**, because copies of a symbol keep
+  their fields' uuids — in `2612_ats_singlephase.qet` one field uuid appears
+  on 20 copies.
+- **Older files work too.** Most shipped examples save no sheet uuid; a sheet
+  gets one on load, the same on every load, written on the next save.
+
+Since [PR #1098](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1098) (tables, symbol text fields) and
+[PR #1114](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1114) (sheets), both merged 2026-09-28. The
+[MCP server](mcp_server)'s `qet_items` lists every drawn item with its uuid.
+
 ### A sheet's wire defaults
 
 > **Status: pending.** This section describes

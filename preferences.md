@@ -47,6 +47,7 @@ Three more options in this group come with the features on
 | *Double-cliquer dans la collection ouvre l'éditeur d'élément au lieu de l'insérer* — double-click in Collections opens the editor instead of placing the symbol | off (double-click places) | [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
 | *Afficher les commandes près de la sélection* — a small command bar beside what you just clicked | **on** | [PR #1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
 | *Gestes de la souris avec le bouton droit* — right-drag runs a command from a ring | **on** | [PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
+| *Afficher les résultats de recherche sous forme de liste triée* — a Collections search shows one ranked list. Untick it for the filtered tree search of older versions. The Insert picker and the shortcut bar stay ranked either way | **on** | [PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083) |
 
 ### Startup state
 
@@ -167,7 +168,9 @@ to commands. See **[3D mouse](3d_mouse)**.
 
 - **No per-diagram auto-save interval.** QET writes a periodic
   crash-recovery backup in the background, but its timing isn't a setting
-  — see the User Manual's note on this.
+  — see the User Manual's note on this, and
+  **[After a crash](faq#q-qet-crashed--how-do-i-get-my-work-back)** in the FAQ
+  for the three copies it keeps.
 - **No project-wide "page size" setting** separate from the Sheet tab's
   border configuration above — border rows/columns/size *is* the page
   layout.
@@ -181,6 +184,39 @@ to commands. See **[3D mouse](3d_mouse)**.
   between runs, recent choices included. It is kept in your settings, not in
   the project. See **[Printing and exporting](printing_and_export)** §4 for
   what it does to output.
+
+## 6. Keeping your settings in a file
+
+From the **Configuration** menu, below *Configurer QElectroTech*:
+
+| Entry | Does |
+|---|---|
+| **Enregistrer la configuration sous...** (*Save configuration as*) | saves every setting to a `.conf` file |
+| **Charger une configuration...** (*Load configuration*) | replaces your settings with a saved file, then **closes QElectroTech**; start it again to use them |
+
+Use it to keep one set of settings per customer or drawing standard, to move
+your settings to another computer, or to keep a copy before trying something.
+The file is plain text in ini format, the same on every system.
+
+- **Kept out of the file, and kept when loading:** window and dialog sizes and
+  positions, and the recent-files lists. They belong to the computer, not to
+  the way you work.
+- **Loading replaces, it does not merge.** A setting the loaded file does not
+  have is removed, so switching from one saved configuration to another leaves
+  nothing of the first behind.
+- Only files saved by QElectroTech are accepted.
+
+Since [PR #1166](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1166) (merged 2026-09-29).
+
+### Dialogs remember their size
+
+Resize a dialog — this Preferences window, Search and Replace, Export and the
+others — and it reopens at that size and place, also after restarting
+QElectroTech. A dialog last left partly off-screen (a monitor unplugged, say)
+reopens fully on screen. The recovery prompt and the image crop dialog keep
+their fixed size. Since [PR #1165](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1165) (merged 2026-09-29), which also
+fixed the PLC input/output table's *Type* column showing as light grey boxes
+under a dark system theme.
 
 ---
 

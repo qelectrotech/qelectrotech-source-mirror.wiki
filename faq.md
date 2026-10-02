@@ -270,6 +270,47 @@ For very large projects (1000+ elements), performance may be limited.
 
 See **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** for bug reports.
 
+### Q: QET crashed — how do I get my work back?
+
+Every 20 minutes QElectroTech writes a crash-recovery copy of each open project
+that changed since the last copy. If nothing changed, no copy is written, so a
+big project that sits unchanged no longer freezes for a moment every 20
+minutes ([PR #1013](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1013)).
+
+It keeps **the last three copies** of each project, written in turn
+([PR #1167](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1167), merged 2026-09-29). If a project was already damaged when
+a copy was taken, that copy only replaces the oldest of the three, not your
+only one.
+
+At the next start after a crash, a window titled **Fichiers de restauration**
+(*Recovery files*) lists each project with a drop-down of its copies. The
+newest, marked *(la plus récente)* (*most recent*), is selected; pick an older
+one if the newest is the broken one. The copies you did not pick are deleted.
+
+A copy that cannot be read gives a warning instead of crashing QElectroTech
+again ([PR #1031](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1031)).
+
+This is separate from **autosave**, which saves the project itself on a timer
+and is off unless you set an interval for *Sauvegarde automatique des
+projets* (*Autosave projects*) in **Configurer QElectroTech > Général**.
+
+### Q: What does a crash report contain?
+
+After a crash, QElectroTech shows a report to send with your bug report. On
+Windows it now says what went wrong and where ([PR #1181](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1181), merged
+2026-09-30):
+
+- the error by name, such as *access violation* or *stack overflow*, and for a
+  bad memory access the address used;
+- where it happened, and the chain of calls that led there, one line per step
+  as `module+offset`;
+- crashes from a failed check (`abort()`) or a fatal Qt error, which used to
+  leave no report at all.
+
+Include the whole report when you report the crash: a developer with the same
+build can turn each `module+offset` line into a function and line in the
+source. Reports from Linux are unchanged.
+
 ### Q: QET won't start
 
 **A:** Try:

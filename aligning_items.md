@@ -110,6 +110,10 @@ Items already on the grid stay exactly where they are.
 | Centrer verticalement | *Centre vertically* | one horizontal line, through the average of their centres |
 | Aligner en bas | *Align bottom* | the bottom-most bottom edge |
 
+Each of these commands, and *Aligner sur la grille*, has its own icon in the
+menu, the right-click menu, command search and the shortcut bar
+([PR #1153](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1153), merged 2026-09-29).
+
 With a single item selected the six commands are greyed out; only Snap to
 grid is available. A single group counts as one item, however many things
 are in it.

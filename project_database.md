@@ -48,6 +48,7 @@ QETProject constructed
                                          └── updateDB()
 project XML read
     └── updateDB()   ← full repopulate, once, after everything is loaded
+                       (read from the .qet document since PR #1142, see below)
 user edits the diagram
     └── addElement / removeElement / elementInfoChanged
         addDiagram  / removeDiagram / diagramInfoChanged / diagramOrderChanged
@@ -70,6 +71,29 @@ losing the whole thing costs nothing: it is rebuilt on the next open.
 `QETProject::readProjectXml()` logs how long each load phase took, the database
 rebuild among them, so the cost on a given project can be read straight from
 the console output rather than guessed at.
+
+### Filled from the file, not from the built sheets
+
+Since [PR #1142](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1142) (merged 2026-09-29), the full fill at load reads the
+`.qet` document instead of walking the sheets QElectroTech has built. The
+tables hold the same rows either way — a test fills them both ways on all 24
+shipped examples and requires identical results — but the database no longer
+needs every sheet built before it can say what is on them. That is the first
+step towards opening a big project without building every sheet up front
+(discussion [#1141](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1141)).
+
+- **Labels from formulas** are computed from the document too. The file keeps
+  the last computed value, which can be stale (`K%total-%id` saved as `K1-1`,
+  shown as `K3-1`), so the formula is evaluated again rather than the saved
+  text trusted.
+- **A file that lacks something the fill needs** — older files without saved
+  uuids, or wires with a frozen formula text — falls back to the old way and
+  says why in the log.
+- `QET_DATABASE_FROM_FOLIOS=1` in the environment forces the old way.
+- **Not moved yet:** shapes, free texts and pictures still come from the built
+  sheets (text sizes need fonts). Opening is not faster yet.
+
+The incremental updates while you edit are unchanged.
 
 ---
 

@@ -39,6 +39,7 @@ follow their symbols when the group moves, exactly as they do today.
 | You do | What happens |
 |---|---|
 | Click any member | the whole group is selected |
+| Click again on a member of a selected group, without dragging | only that member stays selected, to edit it on its own ([PR #1110](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1110)). A click on a symbol's own text counts as a click on the symbol |
 | Drag a member | the whole group moves |
 | Arrow keys, with the group selected | the whole group moves |
 | Draw a selection rectangle that touches part of a group | the whole group is selected when you release the mouse |

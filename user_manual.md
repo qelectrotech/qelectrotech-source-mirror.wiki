@@ -361,6 +361,13 @@ To add element label:
 2. Set the reference (e.g., "Q1") in the label field
 3. Confirm the dialog
 
+**Values already used are suggested.** In the Informations tab, each field
+(manufacturer, supplier, reference…) offers the values other elements in the
+same project already use, as you type: matching ignores case and works
+anywhere in the text, so "ard" finds "Arduino". Pick one instead of typing it
+again. *Label* gets no suggestions, since a label names one element. Since
+[PR #1021](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1021) (bugtracker #217).
+
 ### Dynamic Text Fields
 
 A dynamic text field can show a live value instead of fixed text — an
@@ -370,6 +377,16 @@ different places (an element label isn't the same set as a sheet field).
 See **[Variables & formulas](variables)** for the full reference — it's
 worth reading before guessing at a variable name, since an unrecognized one
 is silently left as literal text rather than flagged as an error.
+
+**Resizing a symbol's text box by dragging.** Select a text of a placed
+symbol (its label, an information field, a composite text) and two handles
+appear at its left and right edges. Drag one to set the text's width; a
+rotated text resizes along its own direction. One undo step per drag, and
+undo brings back automatic width if that is what it had. The width field in
+the selection properties panel follows the drag. Free texts and texts inside
+the element editor have no width yet, so no handles. Since
+[PR #591](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/591) (discussion
+[#577](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/577)).
 
 ### Text Formatting
 

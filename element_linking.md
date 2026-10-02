@@ -266,6 +266,23 @@ examples uses them.
 
 ---
 
+## 6b. Copying linked elements
+
+Copy and paste a coil **together with** its contacts (or a PLC master with its
+slave I/O), or duplicate a whole sheet from the project panel's right-click
+**Copier et coller** (*Copy and paste*), and the copies are linked **to each
+other**, as the originals are. The originals keep their own links, and no copy
+links back to an original. Before
+[PR #997](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/997) (merged 2026-09-23) every copy arrived unlinked.
+
+If only one side is copied — the contact without its coil — the copy comes in
+unlinked, as before: there is nothing in the paste for it to link to. The
+follow-up for cut and paste, where keeping the link to the *original* partner
+would be right, is
+[discussion #1174](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1174).
+
+---
+
 ## 7. Quick reference
 
 | I want to… | Set |

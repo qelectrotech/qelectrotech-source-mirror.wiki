@@ -36,6 +36,11 @@ tree, and **double-clicking** a symbol (or pressing **Enter** on it) places it
 on the sheet instead of opening the element editor; a preference restores the
 old behaviour. See **[Drawing faster](drawing_faster)**.
 
+Prefer the filtered tree? Untick *Afficher les résultats de recherche sous
+forme de liste triée* (*Show search results as a ranked list*) in
+**Configurer QElectroTech > Général** ([PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083)). The search then
+filters the tree as it did before, with the tree's own keyboard navigation.
+
 ---
 
 ## 2. The three collections, and which ones you can actually edit
@@ -139,6 +144,24 @@ collection on disk — that's the **Embedded** row above. This is what makes a
 `.qet` file self-contained: send someone the file, and elements you pulled
 from your custom collection travel with it, correctly rendered, even though
 the recipient has no such collection.
+
+### Cabinet thumbnails
+
+To lay out a cabinet you need a block for each device that says what it is.
+Select symbols on a sheet, right-click, and choose **Générer une vignette
+d'armoire** (*Generate cabinet thumbnail*). Every selected symbol that has
+both a **manufacturer** and a **manufacturer reference** in its information
+gets a thumbnail: a 120 × 30 frame showing those two values. The thumbnails go
+into a **Cabinet thumbnails** folder of the project's embedded collection,
+ready to drag onto a cabinet layout sheet.
+
+- A device already in the folder is skipped, so running it again, or on
+  several copies of one device, adds nothing.
+- The entry is hidden when no selected symbol has both values.
+- Like anything embedded, the thumbnails travel inside the `.qet` file.
+
+Since [PR #1170](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1170) (merged 2026-09-29); discussion
+[#602](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/602).
 
 ---
 
