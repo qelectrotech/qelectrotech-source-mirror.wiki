@@ -157,6 +157,12 @@
 
 **[Connecting an AI assistant](ai_assistants)** — setup for Claude, Copilot, Gemini, Codex, Cursor, LM Studio
 
+**[Script buttons](script_buttons)** — stored scripts with an icon, by hand or by an assistant _(pending)_
+
+**[Live mode](assistant_live_mode)** — an assistant working in the open project while you watch _(pending)_
+
+**[Macro recorder](macro_recorder)** — record a task by hand, for an assistant to script _(pending)_
+
 **[Development Roadmap](development_roadmap)**
 
 **[Vision](vision)** — _proposal, under discussion_

@@ -93,6 +93,18 @@ A project that has none yet gets the common collection's **Coming arrow** and
 **Going arrow**. If the common collection isn't available either, the
 submenu is hidden. It is also hidden on a read-only sheet.
 
+> **Status: pending.** The paragraph below describes
+> [PR #1218](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1218),
+> not yet merged. Until it lands, current builds show the bug it fixes
+> ([#1210](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/1210)):
+> once you place a Coming arrow, the Going arrow drops out of the submenu
+> (and the other way round), and comes back only after closing the project
+> without saving.
+
+With #1218 the submenu always lists the standard **Coming arrow** and
+**Going arrow**, after the report symbols the project already uses, and each
+name appears once. Placing one arrow no longer hides the other.
+
 For what a sheet report does once placed, see
 **[Linking wires across pages](folio_links)**.
 

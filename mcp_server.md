@@ -244,6 +244,17 @@ from before the setting existed need nothing.
 
 \* Needs `QET_ENABLE_SCRIPTING=1`.
 
+> **Status: pending.** Three more groups of tools are in open pull requests,
+> each described on its own page:
+>
+> | Tools | Page | PR |
+> |---|---|---|
+> | `qet_script_api`, `qet_script_test`, `qet_script_install`, `qet_script_list`, `qet_script_read`, `qet_script_remove`, `qet_about` | [Script buttons](script_buttons#letting-an-ai-assistant-write-the-script) | [#1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224) |
+> | `qet_live_status`, `qet_live_run_script`, `qet_live_run_stored`, `qet_live_command`, `qet_live_show_folio`, `qet_live_undo_last`, `qet_live_screenshot` | [Live mode](assistant_live_mode#what-the-assistant-can-do) | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) |
+> | `qet_recording_list`, `qet_recording_read`, `qet_recording_check`, `qet_recording_remove` | [Macro recorder](macro_recorder#turning-it-into-a-script) | [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228) |
+>
+> None of them works until its PR is merged.
+
 ---
 
 ## Worked examples
@@ -460,6 +471,8 @@ regression in the thing under test, not a missing switch.
 - **[Connecting an AI assistant](ai_assistants)** — setup for each assistant
 - **[JavaScript Scripting](scripting)** — the `qet.*` engine `qet_edit` and
   `qet_query` drive underneath
+- **[Script buttons](script_buttons)**, **[Live mode](assistant_live_mode)**,
+  **[Macro recorder](macro_recorder)** — the pending script, live and recording tools
 - **[The project database](project_database)** — what `qet_query` reads
 - **[CLI Reference](cli_reference)** — the export flags `qet_export` wraps
 - **[Automating QElectroTech](api_reference)** — the file-format and

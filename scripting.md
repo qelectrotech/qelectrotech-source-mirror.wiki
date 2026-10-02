@@ -52,6 +52,15 @@ qelectrotech --run export_after_revision.js "$1"
 and runs the chosen script against the *currently open* project. Useful for
 one-off macros you don't want to wire into CI.
 
+> **Status: pending.** [PR #1220](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1220)
+> moves this entry to **Projet → Scripts → Exécuter un script...**, and adds
+> stored scripts with their own button, icon and shortcut — see
+> **[Script buttons](script_buttons)**.
+> [PR #1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219)
+> makes a run from the editor **one undo step**, named *Script : &lt;name&gt;*,
+> so one Ctrl+Z undoes the whole script; headless `--run` keeps one step per
+> call. Neither is merged yet.
+
 ---
 
 ## What a script can do
@@ -245,6 +254,20 @@ Every method above is either non-blocking by construction, or — for
 `showMessage` — safe under QET's existing non-interactive mode, which is
 already on for the whole process before any headless script runs.
 
+### Which sheet is on screen, and what calls exist
+
+> **Status: pending** — [PR #1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219), not yet merged.
+
+```js
+var f = qet.currentFolio()   // index of the sheet on screen; 0 headless; -1 if the project has none
+qet.apiSignatures()          // every call this build offers, with its arguments
+```
+
+`currentFolio()` lets a script act where the user is looking, which a
+[script button](script_buttons) needs. `apiSignatures()` comes from the
+running build itself, so a list made from it (as the MCP server's
+`qet_script_api` does) cannot drift from what the build really has.
+
 ### Logging
 
 ```js
@@ -353,5 +376,8 @@ change of mind shows up in one obvious place:
 - **[Automating QElectroTech](api_reference)** — the file-format and headless
   export ground this builds on
 - **[MCP server](mcp_server)** — an AI assistant driving this engine through `qet_edit`/`qet_query`
+- **[Script buttons](script_buttons)** — store a script and run it from a button _(pending, [PR #1220](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1220))_
+- **[Live mode](assistant_live_mode)** — an assistant running scripts in the open project _(pending, [PR #1222](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1222))_
+- **[Macro recorder](macro_recorder)** — record a task by hand for an assistant to script _(pending, [PR #1227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1227))_
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion

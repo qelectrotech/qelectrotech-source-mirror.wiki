@@ -230,7 +230,7 @@ The server speaks MCP over standard input and output.
 
 ---
 
-## Not merged yet
+## Added on 29 September 2026
 
 Four changes make this simpler. All four merged on 29 September 2026, so
 they are in builds made after that (on Windows, nightlies newer than
@@ -278,6 +278,24 @@ It also tells you, in bold, when something is missing:
 | *Python est introuvable sur cet ordinateur* | the Python the setup names is not there. On Windows, run the QElectroTech installer again and tick *Python pour l'assistant IA*, or install Python; elsewhere, install Python 3 from your system's packages |
 | *Python n'est peut-être pas installé* (Windows) | only the Microsoft Store shortcut answers to `python`, which opens the Store instead of running the server |
 
+## Coming next: buttons, live mode, recordings
+
+> **Status: pending.** Described on their own pages, each in open pull
+> requests ([#1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219)–[#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225),
+> [#1227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1227),
+> [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228)).
+> None works until they are merged.
+
+- **[Script buttons](script_buttons)**: ask the assistant for a button; it
+  writes the script, tests it on a copy of a project, and stores it with an
+  icon. You press it.
+- **[Live mode](assistant_live_mode)**: with a setting turned on and a warning
+  accepted at each start, the assistant works in the project you have open,
+  one Ctrl+Z per action.
+- **[Macro recorder](macro_recorder)**: do the task once by hand while
+  recording, paste the request, and the assistant writes a script it has
+  checked does the same.
+
 ## ChatGPT, and Claude or Copilot in a web browser
 
 These reach a server only through the internet, from their own computers.
@@ -290,3 +308,4 @@ still use the server's reading tools on a project you upload to it. See
 
 - **[MCP server](mcp_server)**: every tool and setting
 - **[JavaScript Scripting](scripting)**: what edits run underneath
+- **[Script buttons](script_buttons)**, **[Live mode](assistant_live_mode)**, **[Macro recorder](macro_recorder)**: pending
