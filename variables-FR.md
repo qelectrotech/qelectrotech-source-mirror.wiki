@@ -120,45 +120,49 @@ Les plus courantes : `%{label}`, `%{plant}`, `%{location}`, `%{function}`,
 
 Également disponibles : `%{auxiliary1}` … `%{auxiliary4}` et leurs variantes
 `description_`, `designation_`, `manufacturer_`, `manufacturer_reference_`,
-`supplier_`, `quantity_` et `unity_` ; les champs API `%{plc_type}`,
+`machine_manufacturer_reference_`, `supplier_`, `quantity_` et `unity_` ; les champs API `%{plc_type}`,
 `%{plc_address}`, `%{plc_function}`, `%{plc_comment}`, `%{plc_crossref}`,
 `%{plc_t1}` … `%{plc_t4}`, `%{plc_tc}` ; les champs de conducteur
 `%{conductor_color}`, `%{conductor_section}`, `%{tension_protocol}` ; et
 `%{void}`, qui se résout en rien.
 
-### La liste est codée en dur, et quatre champs y manquent
+### La liste est codée en dur, et huit champs y manquent
 
 La substitution `%{…}` est une liste fixe dans
 `AssignVariables::replaceVariable()`, non une recherche parmi tous les champs
-d'information. `QETInformation::elementInfoKeys()` recense **61** clés
-d'information ; **59** variables entre accolades sont reconnues, et les deux
+d'information. `QETInformation::elementInfoKeys()` recense **64** clés
+d'information ; **63** variables entre accolades sont reconnues, et les deux
 ensembles ne se recouvrent pas entièrement.
 
 Deux clés sont absentes à dessein : `formula` (c'est *elle*, la formule) et
-`xref`. Neuf autres n'ont aucune variable entre accolades :
+`xref`. Huit autres n'ont aucune variable entre accolades :
 
 ```
-%{machine_manufacturer_reference_auxiliary1}
-%{machine_manufacturer_reference_auxiliary2}
-%{machine_manufacturer_reference_auxiliary3}
-%{machine_manufacturer_reference_auxiliary4}
 %{category}  %{model}  %{notes}  %{voltage_rating}  %{current_rating}
+%{width}  %{height}  %{depth}
 ```
 
-Vous pouvez renseigner n'importe lequel de ces champs sur un élément, et le
-`%{machine_manufacturer_reference}` simple se résout normalement — mais aucune
-des neuf ne figure dans la liste de substitution et elles restent donc sur le
-dessin sous forme de texte littéral. Utilisez un autre champ en attendant la
-correction.
+Vous pouvez renseigner n'importe lequel de ces champs sur un élément, mais
+aucune des huit ne figure dans la liste de substitution : elles restent donc
+sur le dessin sous forme de texte littéral. Utilisez un autre champ en
+attendant la correction.
 
-Les cinq dernières sont arrivées avec les champs de métadonnées « smart device »
-et n'ont jamais été ajoutées à `replaceVariable()` ; les quatre variantes
-auxiliaires manquent depuis plus longtemps.
+Les cinq premières sont arrivées avec les champs de métadonnées « smart
+device », et `width`, `height` et `depth` (les dimensions de l'appareil en mm)
+avec les champs de dimensions des éléments ; aucune n'a été ajoutée à
+`replaceVariable()`.
 
-Mesuré sur master `3cbb93075`. Les révisions précédentes de cette page
-indiquaient 57 clés, trois absentes à dessein et quatre inexpliquées : c'était
-exact au moment de la rédaction, et cette dérive est la raison pour laquelle il
-faut compter depuis le code source.
+Les quatre variables `%{machine_manufacturer_reference_auxiliary1}` … `4`
+manquaient aussi, jusqu'à la
+[PR #1236](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1236)
+(fusionnée le 2 octobre 2026). Dans les versions compilées depuis, elles se
+résolvent comme les autres ; dans les versions plus anciennes, elles restent
+sur le dessin sous forme de texte littéral.
+
+Mesuré sur master `b48525842`. Les révisions précédentes de cette page
+indiquaient 57, puis 61 clés : chaque chiffre était exact au moment de la
+rédaction, et cette dérive est la raison pour laquelle il faut compter dans le
+code source.
 
 ---
 
@@ -222,7 +226,7 @@ Deux conséquences :
   survivra jusqu'au dessin sous forme de texte littéral.
 - **Une variable inconnue n'est jamais une erreur.** Elle n'est simplement pas
   remplacée. Une étiquette affichant `%seqh_3` ou
-  `%{machine_manufacturer_reference_auxiliary1}` est la façon dont QET vous dit
+  `%{category}` est la façon dont QET vous dit
   que cette variable n'est pas résoluble ici.
 
 ---

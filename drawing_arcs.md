@@ -111,12 +111,6 @@ ellipse arcs. See [shapes](project_diagram_child_shapes).
 
 ## 5. Rounding a corner: the fillet tool
 
-> **Status: pending.** This section describes
-> [PR #1212](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1212),
-> not yet merged. Nothing here works until that lands — check the PR before
-> trying any of this against your own build. This notice will come out once
-> it merges.
-
 The **fillet** tool rounds the corner between two drawn lines, like the sketch
 fillet in a CAD program. It turns a sharp corner into a curve of the radius
 you choose, which is the usual way to draw a cable or pipe run that bends.

@@ -115,42 +115,45 @@ Commonly used: `%{label}`, `%{plant}`, `%{location}`, `%{function}`,
 
 Also available: `%{auxiliary1}` … `%{auxiliary4}` and their
 `description_`, `designation_`, `manufacturer_`, `manufacturer_reference_`,
-`supplier_`, `quantity_` and `unity_` variants; the PLC fields `%{plc_type}`,
+`machine_manufacturer_reference_`, `supplier_`, `quantity_` and `unity_`
+variants; the PLC fields `%{plc_type}`,
 `%{plc_address}`, `%{plc_function}`, `%{plc_comment}`, `%{plc_crossref}`,
 `%{plc_t1}` … `%{plc_t4}`, `%{plc_tc}`; the conductor fields
 `%{conductor_color}`, `%{conductor_section}`, `%{tension_protocol}`; and
 `%{void}`, which resolves to nothing.
 
-### The list is hard-coded, and four fields are missing from it
+### The list is hard-coded, and eight fields are missing from it
 
 `%{…}` substitution is a fixed list in `AssignVariables::replaceVariable()`, not
 a lookup over every information field. `QETInformation::elementInfoKeys()` lists
-**61** information keys; **59** braced variables are recognised, and they do not
+**64** information keys; **63** braced variables are recognised, and they do not
 fully overlap.
 
 Two keys are absent by design: `formula` (it *is* the formula) and `xref`.
-Nine more have no braced variable at all:
+Eight more have no braced variable at all:
 
 ```
-%{machine_manufacturer_reference_auxiliary1}
-%{machine_manufacturer_reference_auxiliary2}
-%{machine_manufacturer_reference_auxiliary3}
-%{machine_manufacturer_reference_auxiliary4}
 %{category}  %{model}  %{notes}  %{voltage_rating}  %{current_rating}
+%{width}  %{height}  %{depth}
 ```
 
-You can fill any of these in on an element, and the plain
-`%{machine_manufacturer_reference}` resolves normally — but none of the nine is
-in the substitution list, so they stay on the drawing as literal text. Put the
-value in another field until this is fixed.
+You can fill any of these in on an element, but none of the eight is in the
+substitution list, so they stay on the drawing as literal text. Put the value
+in another field until this is fixed.
 
-The last five arrived with the smart-device metadata fields and were never added
-to `replaceVariable()`; the four auxiliary variants have been missing for
-longer.
+The first five arrived with the smart-device metadata fields, and `width`,
+`height` and `depth` (the device's size in mm) with the element dimension
+fields; none of them was added to `replaceVariable()`.
 
-Measured against master `3cbb93075`. Earlier revisions of this page said 57
-keys, three absent by design and four unexplained — that was correct when
-written, and the drift is why counting from the source matters.
+The four `%{machine_manufacturer_reference_auxiliary1}` … `4` variables were
+missing too, until
+[PR #1236](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1236)
+(merged 2 October 2026). In builds made since then they resolve like the others;
+in older builds they stay on the drawing as literal text.
+
+Measured against master `b48525842`. Earlier revisions of this page said 57,
+then 61 keys — each was correct when written, and the drift is why counting
+from the source matters.
 
 ---
 
@@ -213,7 +216,7 @@ Two consequences:
   step, just after. Anything the sheet field contains that step 1 does not know
   about will survive to the drawing as literal text.
 - **An unknown variable is never an error.** It is simply not replaced. A label
-  showing `%seqh_3` or `%{machine_manufacturer_reference_auxiliary1}` is QET
+  showing `%seqh_3` or `%{category}` is QET
   telling you that variable is not resolvable here.
 
 ---

@@ -119,44 +119,46 @@ Gebräuchlich: `%{label}`, `%{plant}`, `%{location}`, `%{function}`,
 
 Ebenfalls verfügbar: `%{auxiliary1}` … `%{auxiliary4}` samt ihren Varianten
 `description_`, `designation_`, `manufacturer_`, `manufacturer_reference_`,
-`supplier_`, `quantity_` und `unity_`; die SPS-Felder `%{plc_type}`,
+`machine_manufacturer_reference_`, `supplier_`, `quantity_` und `unity_`; die SPS-Felder `%{plc_type}`,
 `%{plc_address}`, `%{plc_function}`, `%{plc_comment}`, `%{plc_crossref}`,
 `%{plc_t1}` … `%{plc_t4}`, `%{plc_tc}`; die Leiterfelder
 `%{conductor_color}`, `%{conductor_section}`, `%{tension_protocol}`; und
 `%{void}`, das sich zu nichts auflöst.
 
-### Die Liste ist fest verdrahtet, und vier Felder fehlen darin
+### Die Liste ist fest verdrahtet, und acht Felder fehlen darin
 
 Die `%{…}`-Ersetzung ist eine feste Liste in
 `AssignVariables::replaceVariable()`, kein Nachschlagen über alle
-Informationsfelder. `QETInformation::elementInfoKeys()` führt **61**
-Informationsschlüssel; **59** geschweifte Variablen werden erkannt, und beide
+Informationsfelder. `QETInformation::elementInfoKeys()` führt **64**
+Informationsschlüssel; **63** geschweifte Variablen werden erkannt, und beide
 Mengen decken sich nicht vollständig.
 
 Zwei Schlüssel fehlen absichtlich: `formula` (das *ist* die Formel) und `xref`.
-Neun weitere haben überhaupt keine geschweifte Variable:
+Acht weitere haben überhaupt keine geschweifte Variable:
 
 ```
-%{machine_manufacturer_reference_auxiliary1}
-%{machine_manufacturer_reference_auxiliary2}
-%{machine_manufacturer_reference_auxiliary3}
-%{machine_manufacturer_reference_auxiliary4}
 %{category}  %{model}  %{notes}  %{voltage_rating}  %{current_rating}
+%{width}  %{height}  %{depth}
 ```
 
-Sie können jedes dieser Felder an einem Element ausfüllen, und das einfache
-`%{machine_manufacturer_reference}` löst normal auf — keine der neun steht aber
-in der Ersetzungsliste, sie bleiben daher als wörtlicher Text auf der Zeichnung.
-Nutzen Sie bis zur Behebung ein anderes Feld.
+Sie können jedes dieser Felder an einem Element ausfüllen, aber keine der acht
+steht in der Ersetzungsliste; sie bleiben daher als wörtlicher Text auf der
+Zeichnung. Nutzen Sie bis zur Behebung ein anderes Feld.
 
-Die letzten fünf kamen mit den Smart-Device-Metadatenfeldern hinzu und wurden nie
-in `replaceVariable()` eingetragen; die vier Zusatz-Varianten fehlen schon
-länger.
+Die ersten fünf kamen mit den Smart-Device-Metadatenfeldern hinzu, `width`,
+`height` und `depth` (die Gerätemaße in mm) mit den Element-Abmessungsfeldern;
+keine davon wurde in `replaceVariable()` eingetragen.
 
-Gemessen an master `3cbb93075`. Frühere Fassungen dieser Seite nannten 57
-Schlüssel, drei absichtlich fehlend und vier unerklärt — das stimmte damals, und
-genau diese Abweichung ist der Grund, aus dem man im Quelltext nachzählen
-sollte.
+Die vier Variablen `%{machine_manufacturer_reference_auxiliary1}` … `4`
+fehlten ebenfalls, bis
+[PR #1236](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1236)
+(gemergt am 2. Oktober 2026). In seither erstellten Builds lösen sie wie die
+anderen auf; in älteren Builds bleiben sie als wörtlicher Text auf der
+Zeichnung.
+
+Gemessen an master `b48525842`. Frühere Fassungen dieser Seite nannten 57, dann
+61 Schlüssel — jede Zahl stimmte damals, und genau diese Abweichung ist der
+Grund, aus dem man im Quelltext nachzählen sollte.
 
 ---
 
@@ -220,7 +222,7 @@ Zwei Folgen daraus:
   Schritt 1 nicht kennt, überlebt als wörtlicher Text bis auf die Zeichnung.
 - **Eine unbekannte Variable ist nie ein Fehler.** Sie wird schlicht nicht
   ersetzt. Eine Beschriftung, die `%seqh_3` oder
-  `%{machine_manufacturer_reference_auxiliary1}` zeigt, ist QETs Art zu sagen,
+  `%{category}` zeigt, ist QETs Art zu sagen,
   dass diese Variable hier nicht auflösbar ist.
 
 ---

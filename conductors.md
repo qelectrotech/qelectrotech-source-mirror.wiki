@@ -82,11 +82,6 @@ applies the field.
 
 #### Editing several wires at once
 
-> **Status: pending.** This describes
-> [PR #1205](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1205),
-> not yet merged. Until it lands, the panel stays empty when more than one wire
-> is selected. This notice will be removed once it does.
-
 Select several wires, by clicking with **Ctrl** or by drawing a box across
 them. A box that also catches the wire numbers is fine: a selected number
 counts as its wire. A line above the fields says how many wires are selected.
