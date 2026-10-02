@@ -194,6 +194,8 @@ From the **Configuration** menu, below *Configurer QElectroTech*:
 | **Enregistrer la configuration sous...** (*Save configuration as*) | saves every setting to a `.conf` file |
 | **Charger une configuration...** (*Load configuration*) | replaces your settings with a saved file, then **closes QElectroTech**; start it again to use them |
 
+![The Configuration menu: Afficher, Passer en mode plein écran, Configurer QElectroTech, then Enregistrer la configuration sous… and Charger une configuration…](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-configuration-menu.png)
+
 Use it to keep one set of settings per customer or drawing standard, to move
 your settings to another computer, or to keep a copy before trying something.
 The file is plain text in ini format, the same on every system.
@@ -217,6 +219,10 @@ reopens fully on screen. The recovery prompt and the image crop dialog keep
 their fixed size. Since [PR #1165](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1165) (merged 2026-09-29), which also
 fixed the PLC input/output table's *Type* column showing as light grey boxes
 under a dark system theme.
+
+| Before | After |
+|---|---|
+| ![PLC input/output table under a dark system theme, Type column drawn as light grey boxes](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-plc-table-dark-before.png) | ![The same table after the fix, Type column dark like the others](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-plc-table-dark-after.png) |
 
 ---
 

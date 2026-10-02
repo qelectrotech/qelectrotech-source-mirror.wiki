@@ -67,6 +67,8 @@ The tools are kept apart so one can never be taken for the other.
 
    So a setting you forgot about can never leave the door open silently.
 
+   ![The startup warning: live mode is on, each action is undone with Ctrl+Z, the Arrêter button cuts the connection; buttons Désactiver, Pas pour cette session and Continuer](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-warning.png)
+
 With the setting off, QElectroTech opens nothing at all and behaves exactly as
 it does without this feature; the `qet_live_*` tools answer that live mode is
 off and do nothing. When they cannot connect, they say which of the three
@@ -94,6 +96,8 @@ lists every action, newest first: the time, ✓ or ✗, and its undo step's name
 Hover an entry, or double-click it, for the details: the error, what the
 script logged, and the script itself.
 
+![The Assistant panel during a test session (ask-first unticked): a list of timed actions with ticks and crosses — screenshot, undo_last refused, show_folio, a refused diagrameditor.delete_selection, zoom_fit — and below it the status bar reading 'Mode direct : ✓ screenshot à 10:36:25' with the Arrêter button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-dock.png)
+
 At the top: *Demander avant d'exécuter un script écrit par l'assistant* (*Ask
 before running a script the assistant wrote*), **ticked at every start**. While
 it is ticked, a script the assistant wrote on the spot is shown to you first,
@@ -105,6 +109,8 @@ run a script*):
 | *Exécuter* (*Run*) | runs it |
 | *Refuser* (*Refuse*) | nothing happens; the assistant is told you refused |
 | *Toujours pour cette session* (*Always this session*) | runs it and stops asking until the next start |
+
+![The ask-first box: the assistant's one-line script that adds a text on the sheet on screen, with Toujours pour cette session, Refuser and Exécuter](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-ask-first.png)
 
 Stored scripts — the **[script buttons](script_buttons)** you already have —
 run without asking: you put them there.

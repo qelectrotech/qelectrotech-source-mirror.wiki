@@ -197,6 +197,8 @@ another width and height, for example the size of one cell or of the space a
 symbol usually gets. Both settings are remembered between sessions; the frame
 is off by default.
 
+![The symbol editor with a relay symbol in the middle of a large dashed blue frame; the frame toggle is checked on the toolbar](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-background-frame.png)
+
 The frame is only drawn on screen. It is not saved in the symbol, and it does
 not appear in an SVG export.
 

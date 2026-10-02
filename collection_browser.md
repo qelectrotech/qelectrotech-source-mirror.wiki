@@ -41,6 +41,8 @@ forme de liste triée* (*Show search results as a ranked list*) in
 **Configurer QElectroTech > Général** ([PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083)). The search then
 filters the tree as it did before, with the tree's own keyboard navigation.
 
+![Searching 'diode' two ways: on the left the ranked list (Diode, diode-tube, Diode bridge…), on the right the filtered tree, opened down to Electric > All-pole > Electronics and semiconductors > Diode](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/collections-search-list-vs-tree.png)
+
 ---
 
 ## 2. The three collections, and which ones you can actually edit
@@ -159,6 +161,8 @@ ready to drag onto a cabinet layout sheet.
   several copies of one device, adds nothing.
 - The entry is hidden when no selected symbol has both values.
 - Like anything embedded, the thumbnails travel inside the `.qet` file.
+
+![A selection's right-click menu with Générer une vignette d'armoire below Créer un template](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cabinet-thumbnail-menu.png)
 
 Since [PR #1170](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1170) (merged 2026-09-29); discussion
 [#602](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/602).

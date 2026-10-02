@@ -117,6 +117,8 @@ broken.js: unknown header key @shortcutt* (*Ignored*), so you can see which
 line is wrong. A misspelt shortcut that silently did nothing would be harder
 to find.
 
+![The Projet > Scripts menu: a stored script with its icon, then a greyed entry 'Ignoré : broken.js: unknown header key @shortcutt', then Gérer les scripts, Exécuter un script and Ouvrir le dossier des scripts (captured before the macro recorder entry was added)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-menu.png)
+
 A file name becomes the script's id: `add-revision-note.js` is
 `diagrameditor.script.add-revision-note` in the shortcut settings.
 
@@ -145,6 +147,8 @@ Below the scripts, the **Projet > Scripts** menu holds:
 | *Gérer les scripts…* (*Manage scripts*) | the script manager, below |
 | *Exécuter un script...* (*Run script*) | run any `.js` file once, as before — it moves here from the *Projet* menu |
 | *Ouvrir le dossier des scripts* | open the scripts folder |
+
+![The Scripts toolbar after the arrange buttons: one script with an SVG page icon, one with an orange initials tile reading HL](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-toolbar.png)
 
 ### One click, one Ctrl+Z
 
@@ -182,6 +186,8 @@ scripts with their icons on the left, and edits the selected one on the right.
 | *Actif :* (*Active*) | `@context`: *Toujours* (*Always*), *Avec une sélection* (*With a selection*), *Avec un conducteur sélectionné* (*With a wire selected*) |
 
 Below the fields is the script's text, a plain text editor.
+
+![The Gérer les scripts window: three scripts listed with their icons on the left; on the right the Nom, Icône (pick.svg, with a blue triangle preview), Info-bulle, Raccourci and Actif fields, the script text, and the Nouveau, Supprimer, Tester, Enregistrer, Ouvrir le dossier and Fermer buttons](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-manager.png)
 
 | Button | Does |
 |---|---|

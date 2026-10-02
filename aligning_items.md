@@ -114,6 +114,8 @@ Each of these commands, and *Aligner sur la grille*, has its own icon in the
 menu, the right-click menu, command search and the shortcut bar
 ([PR #1153](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1153), merged 2026-09-29).
 
+![Command search for 'align' and 'centrer' in light and dark palettes, each Align command with its icon](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-icons-command-search.png)
+
 With a single item selected the six commands are greyed out; only Snap to
 grid is available. A single group counts as one item, however many things
 are in it.
