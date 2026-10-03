@@ -24,7 +24,7 @@
 
 **[Conductors](conductors)** — wire properties, what feeds which export, cables, and hops where wires cross
 
-**[Wires per terminal](wires_per_terminal)** — limit the wires on a terminal, list the crowded ones, angled branches instead of dots (pending)
+**[Wires per terminal](wires_per_terminal)** — limit the wires on a terminal, list the crowded ones (partly pending)
 
 **[Printing and exporting](printing_and_export)** — paper, PDF, images, and what each path does differently
 

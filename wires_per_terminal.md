@@ -1,4 +1,4 @@
-# Wires per terminal: limits, chains and angled branches
+# Wires per terminal: limits and chains
 
 A real terminal takes one or two wires — four at most, with a double ferrule
 either side of the screw. A folio report (the arrow that carries a wire to
@@ -8,8 +8,8 @@ either: any number of wires can be connected anywhere, and a drawing that
 looks fine can be impossible to wire in the workshop.
 
 This page covers a set of optional rules that make QElectroTech check this
-while you draw, list the places where an existing drawing breaks it, and show
-on paper which wire runs where. They were asked for in
+while you draw and list the places where an existing drawing breaks it. They
+were asked for in
 [discussion #1158](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1158).
 
 **Everything here is off until you turn it on.** A project that never uses
@@ -20,12 +20,11 @@ preferences turns all of them off for every project.
 QElectroTech represents them today. If wires and conductors become separate
 objects in a future version, these rules — and the values you set — may have
 to change. QElectroTech says so in a warning pop-up when you turn a rule on
-(a limit where there was none, one wire per folio report, or angled
-branches).
+(a limit where there was none, or one wire per folio report).
 
-> **Status: pending.** Nothing on this page is merged yet. Each section names
-> its own pull request; check it before trying that section against your own
-> build. Each notice comes out when its pull request merges.
+> **Status: partly merged.** §1–§4 and §7 are merged. §5 and §6 are still
+> pending; each names its own pull request, check it before trying that
+> section against your own build.
 
 | § | Feature | Where | Pull request |
 |---|---|---|---|
@@ -35,8 +34,7 @@ branches).
 | 4 | [Chains instead of stars](#4-chains-instead-of-stars) | polygon wiring, deleting a symbol | [#1273](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1273) |
 | 5 | [Terminals already over the limit](#5-terminals-already-over-the-limit) | *Propriétés du projet* | [#1274](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1274) |
 | 6 | [A terminal's own limit, set in the symbol](#6-a-terminals-own-limit-set-in-the-symbol) | element editor | [#1276](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1276) |
-| 7 | [Angled branches instead of junction dots](#7-angled-branches-instead-of-junction-dots) | *Général*, *Propriétés du projet* | [#1275](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1275) |
-| 8 | [Counting with an AI assistant](#8-counting-with-an-ai-assistant) | `qet_check` | [#1271](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1271) |
+| 7 | [Counting with an AI assistant](#7-counting-with-an-ai-assistant) | `qet_check` | [#1271](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1271) |
 
 Menu and option names are given in French, as QElectroTech shows them until
 the translations are updated, with an English gloss in italics.
@@ -45,21 +43,16 @@ the translations are updated, with an English gloss in italics.
 
 ## 1. The limits, set for every project
 
-> **Status: pending.** This section describes
-> [PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272),
-> not yet merged.
-
 **Configuration → Configurer QElectroTech**, page **Général**, tab
 **Apparence**:
 
-![The wires-per-terminal options in the preferences: the master switch ticked, the most wires per terminal set to 4, one wire per folio report unticked, branches drawn as junction dots.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-settings-general.png)
+![The wires-per-terminal options in the preferences: the master switch ticked, the most wires per terminal set to 4, one wire per folio report unticked.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-settings-general.png)
 
 | Option | Default | What it does |
 |---|---|---|
 | **Appliquer les règles de conducteurs par borne des projets** (*apply the projects' wires-per-terminal rules*) — the master switch | ticked | unticked, **every** rule on this page is off in **every** project, whatever the project says. The other options grey out |
 | **Nombre maximal de conducteurs par borne** (*most wires per terminal*) | **Sans limite** (*no limit*) | a new wire that would give a terminal more than this is refused. 4 is two double ferrules, one either side of the screw |
 | **Un seul conducteur par renvoi de folio** (*one wire per folio report*) | unticked | a folio report takes one wire, whatever the limit above |
-| **Embranchements** (*branches*) | **Point de jonction** (*junction dot*) | see §7 |
 
 These values are kept with your other QElectroTech settings, on this
 computer, and apply to every project that does not set its own (§2).
@@ -69,14 +62,10 @@ Changing them takes effect at once, in projects already open too.
 
 ## 2. A project's own limits
 
-> **Status: pending.** This section describes
-> [PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272),
-> not yet merged.
-
 **Projet → Propriétés du projet** (*Project properties*), page **Général**,
 the **Conducteurs par borne** (*wires per terminal*) group:
 
-![The Conducteurs par borne group in the project properties, with Utiliser les réglages de l'application unticked: this project's own limit of 2, angled branches, and the button that lists the terminals over the limit.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-project-properties.png)
+![The Conducteurs par borne group in the project properties, with Utiliser les réglages de l'application unticked: this project's own limit of 2, and the button that lists the terminals over the limit.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-project-properties.png)
 
 - **Utiliser les réglages de l'application** (*use the application's
   settings*) is ticked by default. The fields below then show the values
@@ -94,10 +83,6 @@ the **Conducteurs par borne** (*wires per terminal*) group:
 ---
 
 ## 3. What is refused, and what is not
-
-> **Status: pending.** This section describes
-> [PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272),
-> not yet merged.
 
 **Refused:** drawing a new wire onto a terminal that already has as many
 wires as the limit — or, with the report rule on, a second wire onto a folio
@@ -129,10 +114,6 @@ those terminals.
 ---
 
 ## 4. Chains instead of stars
-
-> **Status: pending.** This section describes
-> [PR #1273](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1273),
-> not yet merged.
 
 Two of QElectroTech's own tools connect several terminals at once, and both
 used to connect them all to **one** of them — a star:
@@ -221,57 +202,7 @@ keeps the attribute when it opens and saves a project that embeds the symbol.
 
 ---
 
-## 7. Angled branches instead of junction dots
-
-> **Status: pending.** This section describes
-> [PR #1275](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1275),
-> not yet merged.
-
-A junction dot says that wires meet, not which wire goes where. Many
-drawings, German ones especially, show the order instead: where wires part,
-one of them turns off **diagonally**, so "from X1:2 to X3:5, then from
-X3:5 to K47:A1" reads off the drawing exactly as it does off the wiring
-list.
-
-![perceuse.qet, sheet 3, twice: on the left the default, a junction dot where wires meet; on the right angled branches, where each wire leaving a supply line turns off it diagonally, and where two wires part one keeps its square corner while the other slants away.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-dots-vs-angled.png)
-
-**Embranchements** (*branches*), in the preferences (§1) and in a project's
-own settings (§2):
-
-| Choice | What is drawn |
-|---|---|
-| **Point de jonction** (*junction dot*) — the default | a dot where wires meet, as before |
-| **En biais** (*angled*) | where wires part, one turns off diagonally and the other keeps its square corner; no dot is drawn |
-
-Which wire slants:
-
-- a wire that **joins** one running straight on (a T) always slants, and
-  the straight one stays straight;
-- where **both** wires turn at the same point, the one leaving towards the
-  **right** (or **downwards**) slants and the other keeps its corner, so
-  exactly one of the two does;
-- the diagonal starts two grid steps back along the wire, less on a short
-  leg.
-
-The style is one choice per project, not per crossing.
-
-What it changes, and what it does not:
-
-- **Drawing only.** No wire is changed: the saved wire paths, the wire
-  numbers, the wiring list and the parts list are the same either way.
-- **Exports:** PDF, SVG, image export and printing show the angled branches.
-  **DXF export** draws the same angled lines and leaves the dots out.
-- **[Hops where wires cross](conductors#9-hops-where-wires-cross)** still
-  work on top of it.
-- Turning the master switch off (§1) brings the dots back everywhere.
-
----
-
-## 8. Counting with an AI assistant
-
-> **Status: pending.** This section describes
-> [PR #1271](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1271),
-> not yet merged.
+## 7. Counting with an AI assistant
 
 The `qet_check` tool of the [AI assistant server](ai_assistants) gets two
 read-only checks, so you can count a project before turning any limit on:
@@ -291,12 +222,12 @@ QElectroTech, with or without the features above.
 
 ---
 
-## 9. In the file
+## 8. In the file
 
 | Where | What is stored | When |
 |---|---|---|
-| your QElectroTech settings, group `diagrameditor` | `wiring_rules_enabled` (master switch), `wiring_rules_max_wires`, `wiring_rules_one_wire_per_report`, `wiring_rules_angled_branches` | always, on this computer only |
-| the project, `<wiring_rules …/>` under `<project>` | the project's own values: `max_wires_per_terminal="2"`, `one_wire_per_report="true"`, `branches="angled"` | only when the project sets its own (§2); `<wiring_rules/>` alone means "its own: no rule" |
+| your QElectroTech settings, group `diagrameditor` | `wiring_rules_enabled` (master switch), `wiring_rules_max_wires`, `wiring_rules_one_wire_per_report` | always, on this computer only |
+| the project, `<wiring_rules …/>` under `<project>` | the project's own values: `max_wires_per_terminal="2"`, `one_wire_per_report="true"` | only when the project sets its own (§2); `<wiring_rules/>` alone means "its own: no rule" |
 | the symbol, on a `<terminal>` | `max_wires="1"` | only when set (§6) |
 
 A project that follows the application's settings writes nothing, so it is
@@ -315,9 +246,6 @@ rule".
   preferences, unless the project has its own values (§2).
 - Wires already in the drawing are never removed or moved; §5 lists them, the
   rest is up to you.
-- Angled branches change the drawing only. The order of the wires comes from
-  how they were drawn — each wire's two ends — not from anything stored
-  separately.
 
 ---
 
