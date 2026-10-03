@@ -49,6 +49,13 @@ Three more options in this group come with the features on
 | *Gestes de la souris avec le bouton droit* — right-drag runs a command from a ring | **on** | [PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
 | *Afficher les résultats de recherche sous forme de liste triée* — a Collections search shows one ranked list. Untick it for the filtered tree search of older versions. The Insert picker and the shortcut bar stay ranked either way | **on** | [PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083) |
 
+The wires-per-terminal options — a master switch, the most wires per
+terminal, one wire per folio report, and the branch style — are in this tab
+too, below *Afficher les propriétés d'un conducteur sélectionné…*. They are
+pending ([PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272),
+[PR #1275](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1275));
+see **[Wires per terminal](wires_per_terminal)** §1.
+
 ### Startup state
 
 - Show the grid by default (takes effect on the *next* launch, not

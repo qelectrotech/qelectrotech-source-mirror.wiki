@@ -448,6 +448,7 @@ is saved in the `.qet` file and every sheet follows it, on any computer.
 ## See also
 
 - **[User manual](user_manual)** — the walkthrough for drawing wires
+- **[Wires per terminal](wires_per_terminal)** — an optional limit on wires per terminal, and angled branches instead of junction dots (pending, [PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) and the PRs that follow it)
 - **[Auto-numbering](autonumbering)** — how wire numbers are generated and frozen
 - **[Linking wires across pages](folio_links)** — sheet reports
 - **[Terminal strips](terminal_strips)** — where conductors land on real terminals

@@ -65,6 +65,12 @@ afterward in the terminal's own properties, not while placing it — see
 Give every terminal a **name** in its properties too, and never the same name
 twice in one symbol — see §5, *Terminal names*.
 
+A terminal can also say how many wires it accepts (**Conducteurs max**): 1
+for an earth terminal, no limit for a cable or busbar symbol. It only
+matters in projects that limit the wires per terminal — see
+**[Wires per terminal](wires_per_terminal)** §6 (pending,
+[PR #1276](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1276)).
+
 ---
 
 ## 3. Width, height and hotspot are computed, not typed
