@@ -221,12 +221,12 @@ keeps the attribute when it opens and saves a project that embeds the symbol.
 > not yet merged.
 
 A junction dot says that wires meet, not which wire goes where. Many
-drawings, German ones especially, show the order instead: where wires leave
-one line, each turns off **diagonally**, so "from X1:2 to X3:5, then from
+drawings, German ones especially, show the order instead: where wires part,
+one of them turns off **diagonally**, so "from X1:2 to X3:5, then from
 X3:5 to K47:A1" reads off the drawing exactly as it does off the wiring
 list.
 
-![perceuse.qet, sheet 3: on the left the default, a junction dot where each wire leaves the line; on the right angled branches, where each wire drops to its terminal and the next leaves from it, with a notch instead of a dot.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-dots-vs-angled.png)
+![perceuse.qet, sheet 3, twice: on the left the default, a junction dot where wires meet; on the right angled branches, where each wire leaving a supply line turns off it diagonally, and where two wires part one keeps its square corner while the other slants away.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-dots-vs-angled.png)
 
 **Embranchements** (*branches*), in the preferences (§1) and in a project's
 own settings (§2):
@@ -234,14 +234,19 @@ own settings (§2):
 | Choice | What is drawn |
 |---|---|
 | **Point de jonction** (*junction dot*) — the default | a dot where wires meet, as before |
-| **En biais** (*angled*) | each wire's corner at a junction is cut diagonally, and no dot is drawn |
+| **En biais** (*angled*) | where wires part, one turns off diagonally and the other keeps its square corner; no dot is drawn |
 
-What you see:
+Which wire slants:
 
-- a **chain** of wires — in along the line, down to a terminal, back up and
-  on — shows a small **notch** where the line drops to each terminal;
-- a wire that runs **straight through** a junction stays straight; only the
-  wire that turns off is angled.
+- a wire that **joins** one running straight on (a T) always slants, and
+  the straight one stays straight;
+- where **both** wires turn at the same point, the one leaving towards the
+  **right** (or **downwards**) slants and the other keeps its corner, so
+  exactly one of the two does;
+- the diagonal starts two grid steps back along the wire, less on a short
+  leg.
+
+The style is one choice per project, not per crossing.
 
 What it changes, and what it does not:
 
