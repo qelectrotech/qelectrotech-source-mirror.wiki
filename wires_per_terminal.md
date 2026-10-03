@@ -16,6 +16,12 @@ on paper which wire runs where. They were asked for in
 these rules is drawn and saved exactly as before, and one switch in the
 preferences turns all of them off for every project.
 
+**It is experimental.** The rules count the wires on a terminal as
+QElectroTech represents them today. If wires and conductors become separate
+objects in a future version, these rules — and the values you set — may have
+to change. QElectroTech shows a warning box saying so wherever the rules are
+set.
+
 > **Status: pending.** Nothing on this page is merged yet. Each section names
 > its own pull request; check it before trying that section against your own
 > build. Each notice comes out when its pull request merges.
