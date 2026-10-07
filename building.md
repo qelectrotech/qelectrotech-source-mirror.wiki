@@ -177,6 +177,19 @@ cmake -DCMAKE_CXX_FLAGS="-fsanitize=thread" ..
 cmake --build .
 ```
 
+### With 3D mouse support
+
+Off by default. Turn it on with `-DQET_ENABLE_SPACEMOUSE=ON`; it needs
+libspnav or hidapi, and builds without the feature (with a warning) if neither
+is found:
+
+```bash
+cmake -DQET_ENABLE_SPACEMOUSE=ON -DQET_SPACEMOUSE_BACKEND=hid ..
+```
+
+Backends, packages and what each needs at run time:
+**[3D mouse](3d_mouse)**, §7.
+
 ---
 
 ## Troubleshooting Build Issues

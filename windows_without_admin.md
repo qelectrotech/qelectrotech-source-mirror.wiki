@@ -102,6 +102,12 @@ Don't use *Open with → Choose another app → `bin\QElectroTech.exe`*: that st
 3. If you registered file associations, run `register_filetypes.bat` in the new folder.
 4. Delete the old folder when you're happy.
 
+Moving to a **different computer**? The preferences stay behind in the old
+computer's registry. Save them first with **Configuration → Enregistrer la
+configuration sous...** (*Settings → Save settings as...*), and load the file
+on the new one with **Charger une configuration...** (*Load settings...*) — see
+**[Saving and loading settings](settings_file)**.
+
 ---
 
 ## Removing it
@@ -120,6 +126,28 @@ Don't use *Open with → Choose another app → `bin\QElectroTech.exe`*: that st
 | *"This app has been blocked by your system administrator"*, or nothing happens | The company allows only approved programs (AppLocker or similar) | Only your IT department can allow it. Point them at the release page. |
 | The symbol collection is empty | QElectroTech was started as `bin\QElectroTech.exe` | Start it with the launcher |
 | `register_filetypes.bat` says *"…Lancer QET.bat n'a pas été trouvé"* | Bug in nightlies up to git10275 | Use a newer nightly, or open files as described above |
+| Symbols in deeply nested folders show no name or thumbnail, or a script reports a symbol "would collide with a different element" | The full path to the symbol file is 260 characters or longer | Use a build from 2 October 2026 or later; see *Long folder paths* below |
+
+### Long folder paths
+
+Windows traditionally limits a file's full path to 260 characters, and a symbol
+collection several folders deep, inside an already long folder such as
+`C:\Users\<you>\AppData\Local\QElectroTech\…`, can pass that. Older builds then
+found the symbol file but could not read it: it appeared without its name or
+thumbnail, and a script adding it was told it would collide with another
+element.
+
+Builds from 2 October 2026 onwards read symbol files in a way that has no such
+limit ([PR #1243](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1243)).
+A symbol that still cannot be read is now reported as unreadable, with its full
+path and its length, rather than as a collision.
+
+The same builds also tell Windows that QElectroTech handles long paths
+([PR #1244](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1244)).
+That only matters on computers where Windows' own long-path support is switched
+on (`LongPathsEnabled` in the registry, a machine-wide setting that needs an
+administrator); there, other files with long paths open too. Without it, keep the
+path of the extracted folder short, for example `C:\QET`.
 
 ---
 

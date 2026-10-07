@@ -52,7 +52,7 @@ are switched off in it, so the view does not move twice.
 
 ## 3. Settings
 
-*Edit → Preferences*, page **Souris 3D** (*3D mouse*).
+**Configuration → Configurer QElectroTech** (*Settings → Configure QElectroTech*), page **Souris 3D** (*3D mouse*).
 
 ### Mouvement (*Motion*)
 
