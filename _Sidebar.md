@@ -56,6 +56,8 @@
 
 **[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures
 
+**[Customising QElectroTech](customising)** — keys, toolbar size and contents, the gesture ring (partly pending)
+
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
 **[Templates](templates)** — reusable multi-element blocks, and why clicking one does nothing

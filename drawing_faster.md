@@ -305,6 +305,13 @@ It fades as the mouse moves away and disappears beyond about 200 pixels, or
 at the next key press. It does **not** appear after dragging something, while
 placing a symbol or running a drawing tool, or on a read-only sheet.
 
+**Giving the ring its own commands.** Once
+[PR #1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364) merges
+(pending), *Configurer QElectroTech → Gestes de la souris* lets you choose
+the ring's commands separately from the shortcut bar, put each in the
+direction you want, and switch to a four-direction ring with bigger wedges.
+See **[Customising QElectroTech](customising)** §4.
+
 **It is on by default.** Turn it off with *Configuration → Configurer
 QElectroTech → Général → Apparence →* **Afficher les commandes près de la sélection**
 (*show the commands near the selection*).
@@ -401,7 +408,7 @@ QElectroTech → Général → Apparence →* **Gestes de la souris avec le bout
 | Right-drag | gesture ring | 10 |
 
 Every key can be changed in *Configuration → Configurer QElectroTech →
-Raccourcis* (*shortcuts*) (see **[Preferences reference](preferences)**). None of these keys
+Raccourcis* (*shortcuts*) (see **[Customising QElectroTech](customising)**). None of these keys
 did anything on the sheet before; the element editor and title block editor
 are separate windows with their own keys.
 
@@ -423,6 +430,8 @@ are separate windows with their own keys.
 
 - **[Keyboard-only control](keyboard_control)** — every other shortcut, and
   what still needs a mouse
+- **[Customising QElectroTech](customising)** — keys, toolbars and the
+  gesture ring's own commands
 - **[Managing collections](collection_browser)** — folders, and building the
   shortlist that becomes your palette
 - **[Mouse modifiers](mouse_modifiers)** — Shift, Ctrl and Alt while you drag

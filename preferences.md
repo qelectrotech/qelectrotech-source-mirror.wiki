@@ -1,15 +1,33 @@
 # Preferences reference
 
-*Edit → Preferences* opens **five** pages: General, New project, Export,
-Print, Shortcuts. That's the whole list — there is no separate "Display" or
-"Grid" category; those live inside General.
+*Configuration → Configurer QElectroTech* (*Configure QElectroTech*), in the
+*Configuration* menu of every window, opens these pages, listed down the
+left:
+
+| Page | What it sets | § |
+|---|---|---|
+| **Général** | interface, paths, startup, element and text defaults, grid and keyboard movement | 1 |
+| **Nouveau projet** | the defaults a new project and a new sheet start with | 2 |
+| **Export**, **Impression** | export and print defaults | 3 |
+| **Raccourcis** | the key for every command | 4 |
+| **Barre de raccourcis** | the commands the **S** shortcut bar shows | 3b |
+| **Barres d'outils** | toolbar icon size, text with the icons, locking | 4c |
+| **Souris 3D** | only in builds with 3D mouse support | 4b |
+
+Two more pages are in pull requests under review: **Gestes de la souris**
+(the gesture ring's own commands, [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364))
+and **Contenu des barres** (what each toolbar holds,
+[#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363)) — see §4c.
+There is no separate "Display" or "Grid" category; those live inside
+*Général*. Everything about shortcuts, toolbars and gestures is gathered on
+**[Customising QElectroTech](customising)**.
 
 A second, related dialog — **Project Properties** — reuses one of these
 pages (New project/New sheet) to edit the *current project's* defaults
 instead of the application's. See §2.
 
 Source: `sources/configdialog.cpp` (the dialog shell),
-`sources/ui/configpage/` (the five pages),
+`sources/ui/configpage/` (the pages),
 `QETApp::configureQET()` (where they're assembled).
 
 ---
@@ -138,8 +156,9 @@ export), see **[DXF import & export](dxf)**.
 
 ## 3b. Barre de raccourcis (shortcut bar)
 
-Chooses the commands the **S** shortcut bar shows (and, with later pull
-requests, the command bar beside a selection and the gesture ring). Pick the
+Chooses the commands the **S** shortcut bar shows, and so also the command
+bar beside a selection and the gesture ring (the gesture ring gets a list of
+its own once [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364) merges). Pick the
 situation under *Contexte* — nothing selected, only wires, or anything else —
 then move commands between *Commandes disponibles* and *Dans la barre, dans
 l'ordre* with **Ajouter →** / **← Retirer**, and order them with **Monter** /
@@ -151,14 +170,24 @@ for that situation. Stored in your settings, never in a project. See
 
 ## 4. Shortcuts
 
-A searchable, filterable table of every registered action and its key
-combination, with a **Reset all** button and a per-shortcut reset. The quick
-filter narrows to: all, assigned only, unassigned only, or **conflicts
-only** — the fast way to find two actions fighting over the same key after
-you've customised things.
+*Raccourcis* lists every command that can have a key, grouped by where it
+applies, with three columns: **Action** (with its icon), **Menu** (where the
+command lives) and **Raccourci** (click it and press the new combination).
+Every command of the sheet editor's menus and toolbars is listed.
 
-A conflict is shown, not silently allowed — QET tells you which other
-action already uses a key you're about to reassign.
+- *Filtrer les raccourcis…* and *Toutes les catégories* narrow the list; the
+  second filter shows all commands, only those with a key, only those
+  without, or **conflicts only** — the fast way to find two commands
+  fighting over the same key.
+- **Rechercher par touche** (*search by key*): press a combination and the
+  list shrinks to the command that uses it.
+- **Copier la liste** copies the rows shown, tab-separated, ready to paste
+  into a spreadsheet as a cheat sheet.
+- **Tout réinitialiser** resets every key; the arrow at the end of a row
+  resets that one.
+
+A conflict is shown, not silently allowed. Details and a screenshot:
+**[Customising QElectroTech](customising)** §1.
 
 ---
 
@@ -167,6 +196,27 @@ action already uses a key you're about to reassign.
 Only in builds with 3D mouse support: pan and zoom speed, zoom by push/pull or
 twist, dead zone, inverting each direction, and binding the device's buttons
 to commands. See **[3D mouse](3d_mouse)**.
+
+---
+
+## 4c. Barres d'outils (toolbars)
+
+**Taille des icônes** (*Par défaut*, 16, 24, 32 or 48 px), **Boutons**
+(*Icône seule*, *Texte à côté de l'icône*, *Texte sous l'icône*) and
+**Verrouiller les barres d'outils**, for the sheet editor, the element
+editor and the title block editor. OK applies them to the windows already
+open. Showing and hiding a toolbar stays on a toolbar's right-click menu.
+
+Pending: **Contenu des barres**
+([#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363)) chooses
+the buttons on each sheet editor toolbar and adds toolbars of your own;
+**Gestes de la souris**
+([#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364)) gives the
+gesture ring its own commands and 4 or 8 directions; and
+*Configuration → Personnaliser…*
+([#1365](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1365)) shows all
+of these pages as tabs of one window. See
+**[Customising QElectroTech](customising)**.
 
 ---
 

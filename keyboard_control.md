@@ -254,11 +254,18 @@ lists each command's own key next to it.
 *Configuration → Configurer QElectroTech → Raccourcis* lists every
 registered shortcut in this app as a keyboard-navigable tree (arrow keys to
 move, Tab into a row's key-capture field, then just press the combination
-you want — no typing the key names out). **Reset all** clears every
-customisation back to the defaults in the tables above; each row also has
-its own reset. A conflict (two actions bound to the same combination) is
-flagged, not silently allowed, and the page's quick filter can narrow the
-list to conflicts only.
+you want — no typing the key names out). **Tout réinitialiser** (*reset
+all*) clears every customisation back to the defaults in the tables above;
+each row also has its own reset. A conflict (two actions bound to the same
+combination) is flagged, not silently allowed, and the page's quick filter
+can narrow the list to conflicts only.
+
+Two helpers on the same page: **Rechercher par touche** (*search by key*) —
+press a combination and the list shows only the command that uses it — and
+**Copier la liste**, which copies the list to paste into a spreadsheet as a
+printed cheat sheet. Every command of the sheet editor's menus and toolbars
+is on the page, each with the **Menu** it lives in. More on
+**[Customising QElectroTech](customising)**.
 
 ## What still needs a mouse
 
@@ -277,6 +284,8 @@ Everything else on this page is real, verified keyboard control, not a
 roadmap.
 
 ## See also
+
+- **[Customising QElectroTech](customising)** — keys, toolbars and gestures
 
 - **[Mouse modifiers](mouse_modifiers)** — the other half: what Shift,
   Ctrl and Alt change while you drag with a mouse
