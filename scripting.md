@@ -30,6 +30,14 @@ That was a deliberate choice, not the obvious one:
 
 ## Two ways to run a script
 
+**Scripting is off until you switch it on.** A script runs with your rights:
+it can read and change the project and write files. Tick *Autoriser
+l'exécution de scripts JavaScript* (*Allow running JavaScript scripts*) in
+**Configurer QElectroTech > Général > Projets** (*Settings > General >
+Projects*), or, for a run with nobody to tick a box (CI, a batch job), set the
+environment variable `QET_ENABLE_SCRIPTING=1`. With neither, `--run` stops
+with exit code `3` and says how to turn it on.
+
 ### Headless — `--run`
 
 ```bash
@@ -38,7 +46,7 @@ qelectrotech --run script.js project.qet
 
 Opens the project, runs the script, exits. Exit codes match the rest of the
 CLI: `0` success, `1` the script threw or the project failed to open, `2`
-called wrongly (missing arguments, file not found).
+called wrongly (missing arguments, file not found), `3` scripting is off.
 
 ```bash
 #!/bin/bash
@@ -48,13 +56,11 @@ qelectrotech --run export_after_revision.js "$1"
 
 ### Interactive — "Run Script..."
 
-**Projet → Exécuter un script...** opens a file picker (filtered to `*.js`)
-and runs the chosen script against the *currently open* project. Useful for
-one-off macros you don't want to wire into CI.
-
-Since 2 October 2026 ([PR #1220](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1220)) this entry is **Projet → Scripts →
-Exécuter un script...**, next to stored scripts with their own button, icon and
-shortcut — see **[Script buttons](script_buttons)**. A run from the editor is
+**Projet → Scripts → Exécuter un script...** (*Project → Scripts → Run
+script*) opens a file picker (filtered to `*.js`) and runs the chosen script
+against the *currently open* project. Useful for one-off macros you don't want
+to wire into CI. The same menu holds stored scripts with their own button,
+icon and shortcut — see **[Script buttons](script_buttons)**. A run from the editor is
 **one undo step**, named *Script : &lt;name&gt;*, so one Ctrl+Z undoes the whole
 script ([PR #1219](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1219)); headless `--run` keeps one step per call.
 
@@ -92,7 +98,7 @@ qet.exportSvg(outDir, showTerminals = false)
 qet.exportDxf(outDir, showTerminals = false)
 qet.exportCables(output)
 qet.exportWires(output)
-qet.exportBom(output)
+qet.exportBom(output, noSlaves = false, noJunctions = false)
 qet.exportWiring(output)
 qet.exportNets(output)
 qet.exportLinks(output)
@@ -146,8 +152,12 @@ already embedded in this project, `common://…` / `custom://…` for the shared
 collections. Same paths you see in a `.qet` file's `<element type="…">`
 attribute.
 
-`deleteElement()` refuses to remove an element with a non-deletable terminal
-(a linked master/slave, for instance) — same rule the Delete key follows.
+`deleteElement()` removes the symbol **and the wires on its terminals**, in
+one undo step, as the Delete key does. (Before
+[PR #1270](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1270),
+merged 2026-10-03, the wires stayed in the project, attached to nothing.) It
+refuses to remove an element with a non-deletable terminal (a linked
+master/slave, for instance) — same rule the Delete key follows.
 
 ### Find a wire by its uuid
 
@@ -258,6 +268,155 @@ Changing `onetextperfolio` shows or hides the wire numbers at once, so an
 export later in the same script draws them right. There is no undo for
 these, the same as in the dialogs.
 
+### Where a symbol, a terminal or a wire is
+
+```js
+qet.elementGeometry(folioIndex, elementUuid)
+// -> {x, y, rotation, left, top, right, bottom}
+qet.terminalPosition(folioIndex, elementUuid, terminalIndex)
+// -> {x, y, facing}   facing is "n", "e", "s" or "w"
+qet.conductorPath(folioIndex, conductorUuid)
+// -> [{x, y}, {x, y}, …]
+```
+
+All three return folio coordinates (the same pixels `setElementPosition()`
+takes), and an empty result when there is no such item.
+
+- **`elementGeometry()`**: `x`, `y` are the symbol's origin, what
+  `setElementPosition()` sets. `left`/`top`/`right`/`bottom` are the box it
+  covers on the sheet, rotation included. Use it to lay one symbol out next
+  to another, or to check a move landed.
+- **`terminalPosition()`**: the point where a wire meets the terminal, and
+  which way the wire leaves, the symbol's rotation included. A wire between
+  two terminals that face each other is **straight exactly when their `x`
+  are equal** (terminals facing `n`/`s`) **or their `y` are equal**
+  (`e`/`w`). So a script can line a symbol up before it draws the wire.
+- **`conductorPath()`**: a wire's drawn path, by the wire's uuid (from
+  `qet.conductorUuids()`). The first point is at the wire's first end
+  (`conductorEnds()[0]`), the last at its second; the points between are its
+  corners.
+
+Example: put a lamp 40 px under a coil, its top terminal in line with the
+coil's bottom one, so the wire between them is straight:
+
+```js
+var f = qet.currentFolio();
+var a = qet.terminalPosition(f, coil, 1);           // the coil's lower terminal
+var lamp = qet.addElement(f, "embed://…/lamp.elmt", 0, 0);
+var b = qet.terminalPosition(f, lamp, 0);           // the lamp's upper terminal
+qet.moveElement(f, lamp, a.x - b.x, a.y + 40 - b.y); // same x, 40 px lower
+qet.addConductor(f, coil, 1, lamp, 0);               // a straight wire
+```
+
+Added in [PR #1264](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1264)
+(merged 2026-10-03). The [MCP server](mcp_server)'s `place_element` and
+`align_terminal` operations do this for an assistant.
+
+### A wire's path: segments, and routing around symbols
+
+`addConductor()` draws a wire the way the editor does when you join two
+terminals: two or three straight segments, which can run straight through
+another symbol. These calls change the path of **one** wire, not the whole
+potential:
+
+```js
+qet.conductorSegments(folioIndex, elementUuid, terminalIndex)
+// -> ["0: (120,160)-(120,170) vertical static", "1: (120,170)-(300,170) horizontal movable", …]
+qet.moveConductorSegment(folioIndex, elementUuid, terminalIndex, segmentIndex, dx, dy)
+
+qet.routeConductor(folioIndex, elementUuid, terminalIndex)
+qet.routeConductorBetween(folioIndex, elementUuidA, terminalIndexA,
+                                      elementUuidB, terminalIndexB)
+// -> "routed", "no-route", or "" if there is no such wire
+```
+
+- **`conductorSegments()`** lists the wire's segments. A `static` segment is
+  the short one fixed to a terminal; it has no handle in the editor and cannot
+  be moved.
+- **`moveConductorSegment()`** moves one segment, like dragging its handle:
+  only across its own direction, so `dx` moves a vertical segment and `dy` a
+  horizontal one; the other value is ignored.
+- **`routeConductor()`** redraws the wire so it goes **around** the symbols
+  in its way, in horizontal and vertical runs on the 10 px grid, inside the
+  sheet's frame. Every symbol's box counts as an obstacle (its texts do not),
+  except a symbol drawn around one of the wire's own ends, such as a frame.
+  Other wires are not obstacles, but the route avoids running along or
+  across them where it can. The new path is one undo step and is saved with
+  the project.
+- **`routeConductorBetween()`** does the same for the wire joining two given
+  terminals. Use it right after `addConductor()` onto a terminal that already
+  has a wire: the other calls name a wire by one terminal, and refuse a
+  terminal carrying two.
+- **`"no-route"`** is not a failure: there was no way round, the wire keeps
+  the path it had (still joining the right terminals), and the reason goes to
+  the log.
+
+Route **after** everything is placed: moving a symbol later stretches the
+routed path, it does not route it again.
+
+```js
+var f = qet.currentFolio();
+qet.addConductor(f, k1, 0, lamp, 1);
+var r = qet.routeConductorBetween(f, k1, 0, lamp, 1);
+if (r !== "routed") qet.log("left as drawn: " + r);
+```
+
+Added in [PR #1245](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1245),
+with fixes in [#1256](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1256)
+and [#1258](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1258)
+(all merged 2026-10-02).
+
+### The sheet's frame, and paper sizes
+
+The frame round a sheet is a grid of columns and rows (the
+*Propriétés du folio*, *Sheet properties*, dialog sets it):
+
+```js
+qet.folioBorder(folioIndex, property)          // -> the value as text
+qet.setFolioBorder(folioIndex, property, value) // one undo step
+qet.folioPresets()                              // -> ["a0-portrait", "a0-landscape", …]
+```
+
+| Property | Value |
+|---|---|
+| `columns`, `rows` | how many, 1 to 99 |
+| `column-width`, `row-height` | size in pixels, 1 to 1000 |
+| `display-columns`, `display-rows` | `"true"` / `"false"`: show the headers |
+| `preset` | *write only*: a sheet of paper, such as `"a3-landscape"` |
+| `width`, `height` | *read only*: the frame and title block together, in pixels |
+
+`preset` takes `a0` to `a5`, `letter`, `legal`, `tabloid` or `ledger` (the
+same 11 × 17 in sheet), each followed by `-portrait` or `-landscape`. It
+chooses whole-number column and row counts and sizes that fill that sheet
+without going over it, allowing for the title block, and keeps the cells as
+close to their current size as it can. A PDF export of the sheet then comes
+out on that paper size.
+
+```js
+for (var i = 0; i < qet.folioCount(); i++)
+    qet.setFolioBorder(i, "preset", "a3-landscape");
+qet.log(qet.folioBorder(0, "width") + " x " + qet.folioBorder(0, "height"));
+```
+
+Added in [PR #1250](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1250)
+(merged 2026-10-02).
+
+### House style
+
+```js
+qet.houseStyle()          // -> the text, or "" if none was set
+qet.setHouseStyle(text)   // always true
+```
+
+Your own drawing rules, written once in plain words: grid, which way the
+circuit flows, how wires are routed, where tags go. QElectroTech keeps the
+text in its settings, the same for every project, and every AI assistant that
+connects reads it (see [Connecting an AI assistant](ai_assistants#your-house-style)).
+QElectroTech itself does nothing else with it.
+
+Added in [PR #1315](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1315)
+(merged 2026-10-05).
+
 ### Navigate and message
 
 ```js
@@ -298,6 +457,40 @@ qet.log("anything you want in stderr")
 
 A script has no console of its own; this is how you see output, including
 under `--run`.
+
+---
+
+## Every call, at a glance
+
+The sections above explain the calls most scripts need. This is the whole
+list in current development builds, by what they act on. For the arguments of
+any of them, run `qet.log(qet.apiSignatures().join("\n"))`: the list comes
+from your own build, so it is always right for it.
+
+| Acts on | Calls |
+|---|---|
+| the project and its sheets | `projectTitle`, `setProjectTitle`, `filePath`, `folioCount`, `currentFolio`, `folioTitle`, `setFolioTitle`, `folioUuid`, `folioIndex`, `addFolio`, `insertFolio`, `removeFolio`, `folioProperty`, `setFolioProperty`, `folioBorder`, `setFolioBorder`, `folioPresets`, `titleBlockTemplates`, `embedTitleBlockTemplate` |
+| export and save | `exportPdf`, `exportPng`, `exportSvg`, `exportDxf`, `exportCables`, `exportWires`, `exportBom`, `exportWiring`, `exportNets`, `exportLinks`, `exportInfo`, `setTitleBlock`, `save` |
+| symbols | `elementCount`, `elementUuids`, `elementName`, `addElement`, `setElementPosition`, `moveElement`, `rotateElement`, `deleteElement`, `duplicateElements`, `elementGeometry`, `elementInfo`, `setElementInfo`, `elementLabel`, `setElementLabel` |
+| terminals | `elementTerminals`, `terminalIndex`, `terminalPosition` |
+| a symbol's text fields | `elementTexts`, `elementTextIndex`, `addElementText`, `elementTextProperty`, `setElementTextProperty`, `elementTextGeometry`, `deleteElementText` |
+| wires | `conductorCount`, `conductors`, `conductorUuids`, `conductorEnds`, `addConductor`, `deleteConductor`, `conductorProperty`, `setConductorProperty`, `conductorDefault`, `setConductorDefault` |
+| a wire's path | `conductorPath`, `conductorSegments`, `moveConductorSegment`, `routeConductor`, `routeConductorBetween` |
+| cross-references and PLC | `elementLinkType`, `linkedElements`, `linkElements`, `unlinkElement`, `elementLinkGroupIndex`, `plcIOs`, `addPlcIO`, `setPlcIO`, `removePlcIO` |
+| free texts | `texts`, `textIndex`, `addText`, `textContent`, `setTextContent`, `setTextColor`, `setTextRotation`, `deleteText` |
+| shapes | `shapes`, `shapeIndex`, `addShape`, `shapeProperty`, `setShapeProperty`, `deleteShape`, `addPolygon`, `shapePolygon`, `setShapePolygon`, `addPath`, `shapePathNodes`, `setShapePathNodes`, `setShapeClosed` |
+| pictures | `images`, `imageIndex`, `addImage`, `addPdfPage`, `setImageScale`, `setImageRotation`, `cropImage`, `imageCrop`, `deleteImage` |
+| tables on a sheet | `tables(folioIndex)`, `tableIndex`, `addTable`, `setTablePosition`, `deleteTable` |
+| terminal strips | `terminalStrips`, `addTerminalStrip`, `removeTerminalStrip`, `addTerminalToStrip`, `stripRealTerminals`, `groupTerminals`, `bridgeTerminals`, `sortTerminalStrip` |
+| auto-numbering | `autoNums`, `addAutoNum`, `removeAutoNum`, `renameAutoNum`, `useConductorAutoNum`, `useElementAutoNum`, `numberElement`, `renumberElementAutoNum`, `freeElementNumbers`, `assignElementNumber`, `assignElementAutoNum` |
+| the project database | `tables()`, `query`, `queryError` (read-only `SELECT`; see [the project database](project_database)) |
+| checks, search | `checkContinuity`, `searchAndReplace` |
+| undo | `undo`, `redo`, `canUndo`, `canRedo` |
+| the window | `selectElement`, `deselectAll`, `selectedElements`, `zoomFit`, `zoomToContent`, `zoomReset`, `showMessage` |
+| this installation | `houseStyle`, `setHouseStyle`, `log`, `apiSignatures` |
+
+`tables` has two forms: with no argument it lists the database's tables and
+views, with a sheet index the tables drawn on that sheet.
 
 ---
 
@@ -368,6 +561,7 @@ qet.save("");
 | Project failed to open | `1` |
 | Missing `script.js` or `project.qet` argument | `2` |
 | Script or project file not found | `2` |
+| Scripting is off (no setting, no `QET_ENABLE_SCRIPTING=1`) | `3` |
 
 An uncaught exception is reported as `Script error: <path>:<line>: <message>`
 on stderr.
