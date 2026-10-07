@@ -13,7 +13,8 @@ picture's own right-click menu, and what it costs in the saved file.
 ## 1. Inserting a picture
 
 1. Click **Ajouter une image** (*Add a picture*) on the **Ajouter** (*Add*)
-   toolbar.
+   toolbar. The same command is in **Édition ▸ Ajouter** (*Edit ▸ Add*) and
+   in the **Ajouter** submenu of the sheet's right-click menu.
 2. Pick a file: PNG, JPEG, BMP or SVG.
 3. Click on the sheet where the picture should go.
 
@@ -138,5 +139,9 @@ A picture also appears in the project database's `image` table and in
 
 - **[Mouse modifiers](mouse_modifiers)** — Shift, Ctrl and Alt while dragging
 - **[Aligning items](aligning_items)** — putting pictures back on the grid
+- **[Grouping items](grouping_items)** — keeping a picture with the symbols or
+  texts it belongs to
+- **[Showing and hiding kinds of items](showing_and_hiding_items)** — hiding
+  every picture for a while (*Affichage ▸ Afficher ▸ Images*)
 - **[Printing and exporting](printing_and_export)** — what reaches paper and PDF
 - **[The project database](project_database)** — the `image` table

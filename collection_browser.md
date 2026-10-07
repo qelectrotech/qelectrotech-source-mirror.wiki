@@ -20,21 +20,38 @@ The Elements panel has two tabs:
 | Tab | Shows |
 |---|---|
 | **Collections** | the element tree — common, custom, company, and anything embedded in the current project |
-| **Templates** | reusable diagram fragments ("macros") you drag onto a sheet, separate from single elements — see **[Templates](templates)** |
+| **Modèles** (*Templates*) | reusable diagram fragments ("macros"), separate from single elements — see **[Templates](templates)** |
 
 A macro is a saved chunk of diagram content — elements, conductors, whatever
-was selected — dropped back in as a group. It is placed by **dragging it onto
-the sheet**: clicking or double-clicking its name does nothing, which catches
-people out. It is a distinct mechanism from an element and is covered on its
-own page, **[Templates](templates)**; the browsing and folder-management rules
-on this page apply equally to both tabs.
+was selected — placed back as a group. It is a distinct mechanism from an
+element and is covered on its own page, **[Templates](templates)**; the
+browsing and folder-management rules on this page apply equally to both tabs.
+
+### Placing from the panel
+
+There are two ways to put a symbol or a template on the sheet:
+
+- **Drag it** onto the sheet.
+- **Double-click it**, or select it and press **Enter**. A preview appears at
+  the mouse pointer if the pointer is over the sheet, otherwise in the middle
+  of the view, and follows the pointer until you click. Escape or a
+  right-click cancels. **A** then places the same symbol again — see
+  **[Drawing faster](drawing_faster)**.
+
+Before 27 September 2026 a double-click opened the symbol in the element
+editor instead. To get that back, tick *Double-cliquer dans la collection
+ouvre l'éditeur d'élément au lieu de l'insérer* (*Double-clicking in the
+collection opens the element editor instead of inserting*) in **Configurer
+QElectroTech > Général**, tab **Apparence**. Either way, **Éditer l'élément**
+in the right-click menu always opens the editor.
+
+### Searching
 
 The **search box** at the top filters the current tab as you type.
 
 A search shows one flat list, best match first, instead of the filtered
-tree, and **double-clicking** a symbol (or pressing **Enter** on it) places it
-on the sheet instead of opening the element editor; a preference restores the
-old behaviour. See **[Drawing faster](drawing_faster)**.
+tree. **Down** moves from the search box into the list; **double-click** or
+**Enter** on a result places it, as above.
 
 Prefer the filtered tree? Untick *Afficher les résultats de recherche sous
 forme de liste triée* (*Show search results as a ranked list*) in
@@ -70,16 +87,17 @@ Right-click in the tree for:
 
 | Action | Does |
 |---|---|
-| **New folder** | creates a sub-folder — only where the collection is writable |
-| **New element** | starts the **[new-element wizard](element_editor)** in that folder |
-| **Edit the element** | opens it in the element editor |
-| **Edit the folder** | rename it |
-| **Delete the element** | asks for confirmation, then removes the file — **not undoable** |
-| **Delete the folder** | asks for confirmation, then removes the folder and everything in it — **not undoable** |
-| **Open the corresponding folder** | reveals the location in your OS file manager |
-| **Reload collections** | re-reads the collection tree from disk — useful after editing files outside QET |
-| **Show only this folder / Show all folders** | a "solo" filter, to focus the tree on one branch |
-| **Folder properties** | filesystem path, plus a count of elements and sub-folders it holds |
+| **Nouveau dossier** (*New folder*) | creates a sub-folder — only where the collection is writable |
+| **Nouvel élément** (*New element*) | starts the **[new-element wizard](element_editor)** in that folder |
+| **Importer une pièce EPLAN (.edz)…** | imports an EPLAN part into that folder — see **[EDZ import](edz_import)** |
+| **Éditer l'élément** (*Edit the element*) | opens it in the element editor (not offered for a template) |
+| **Éditer le dossier** (*Edit the folder*) | rename it |
+| **Supprimer l'élément** (*Delete the element*) | asks for confirmation, then removes the file — **not undoable** |
+| **Supprimer le dossier** (*Delete the folder*) | asks for confirmation, then removes the folder and everything in it — **not undoable** |
+| **Ouvrir le dossier correspondant** (*Open the corresponding folder*) | reveals the location in your OS file manager |
+| **Recharger les collections** (*Reload collections*) | re-reads the collection tree from disk — useful after editing files outside QET |
+| **Afficher uniquement ce dossier** / **Afficher tous les dossiers** (*Show only this folder / Show all folders*) | a "solo" filter, to focus the tree on one branch |
+| **Propriété du dossier** (*Folder properties*) | filesystem path, plus a count of elements and sub-folders it holds |
 
 **Drag and drop always copies, never moves.** Checked directly:
 `ElementCollectionHandler` has a `copy()` method and no `move()` at all, and

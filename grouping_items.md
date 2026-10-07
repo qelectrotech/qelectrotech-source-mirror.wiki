@@ -24,8 +24,8 @@ translations are updated, with an English gloss in italics.
    - free texts,
    - shapes (lines, rectangles, ellipses, polygons),
    - pictures.
-2. Choose **Édition ▸ Grouper** (*Edit ▸ Group*). It is also in the
-   right-click menu of the selection, and in command search
+2. Choose **Édition ▸ Grouper ▸ Grouper** (*Edit ▸ Group ▸ Group*). It is
+   also in the right-click menu of the selection, and in command search
    (**Ctrl+Shift+M**, type "grouper").
 
 **Grouper** is greyed out when the selection is fewer than two items, or is
@@ -39,7 +39,7 @@ follow their symbols when the group moves, exactly as they do today.
 | You do | What happens |
 |---|---|
 | Click any member | the whole group is selected |
-| Click again on a member of a selected group, without dragging | only that member stays selected, to edit it on its own ([PR #1110](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1110)). A click on a symbol's own text counts as a click on the symbol |
+| Click again on a member of a selected group, without dragging | only that member stays selected, to edit it on its own (§3) |
 | Drag a member | the whole group moves |
 | Arrow keys, with the group selected | the whole group moves |
 | Draw a selection rectangle that touches part of a group | the whole group is selected when you release the mouse |
@@ -47,26 +47,19 @@ follow their symbols when the group moves, exactly as they do today.
 | **Ctrl**+click a member of an unselected group | the whole group joins the selection |
 | Copy, cut, **Delete** | act on the whole group |
 | **Shift+Space**, **Pivoter le groupe** (*rotate as group*) | the whole group turns 90° round its centre, keeping its layout |
-| **Space**, **Pivoter** (*rotate*) | each member turns where it stands, as for any selection |
+| **Space**, **Pivoter** (*rotate*), with only the group selected | the same: the group turns as one piece (§3) |
 | Paste | the copy is a new group of its own, separate from the original |
 | Duplicate a sheet | each group on it becomes a new group on the copy |
-
-Clicking a member of a group that is already selected keeps the whole group
-selected.
 
 **Grouping groups merges them.** Select a group and another item (or
 another group) and choose **Grouper**: the result is one group holding all of
 them. There are no groups inside groups.
 
-## 3. Coming next: editing one member, and rotating a group
-
-Two things [discussion #1070](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1070)
-proposed that the first version did not do. Each is its own pull request;
-they can arrive in either order.
+## 3. Editing one member, rotating a group, locked members
 
 ### Editing one member on its own
 
-1. Click any member: the whole group is selected, as before.
+1. Click any member: the whole group is selected.
 2. Click the **same or another member of that group again**, without
    dragging: now only that member is selected.
 3. Edit it on its own — move it, change its properties, delete it. The rest
@@ -74,35 +67,33 @@ they can arrive in either order.
 
 Clicking a member of that group once more selects the whole group again.
 Clicking on a symbol's own text (its label, for example) counts as clicking
-the symbol.
-
-What stays the same:
-
-| You do | What happens |
-|---|---|
-| Drag a member of a selected group | the whole group moves — a drag never picks one member out |
-| **Ctrl**+click a member | exactly as before (the whole group leaves or joins the selection) |
-| Click a member of a group that is not selected | the whole group is selected |
+the symbol. A **drag** never picks one member out: dragging a member of a
+selected group moves the whole group.
 
 ### Rotating a group as one piece
 
 With a whole group selected (and nothing else), **Space**, **Pivoter**
 (*rotate*) turns the group 90° round its centre, keeping its layout —
 exactly what **Shift+Space**, **Pivoter le groupe** (*rotate as group*), does.
-In builds before
-[PR #1111](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1111)
-(merged 28 September 2026), Space turns each member where it stands and
-pulls the group apart; use Shift+Space there.
 
-Any other selection rotates as before: several items that are not one group,
-a group together with other items, or a single member picked out of its
-group (see above), which turns where it stands. Wires between the group's
-symbols do not count as "other items" — they follow their symbols.
+Any other selection rotates as before, each item where it stands: several
+items that are not one group, a group together with other items, or a single
+member picked out of its group. Wires between the group's symbols do not
+count as "other items" — they follow their symbols.
+
+### A group with a locked member
+
+If one member of a group has its position locked, **the whole group stays
+put**, whichever member you drag, and the status bar says why: *Ce groupe ne
+peut pas être déplacé : la position d'un de ses éléments est verrouillée.*
+(*This group cannot be moved: the position of one of its items is locked.*)
+The arrow keys and the **Aligner** commands follow the same rule. To move the
+group, unlock the item or ungroup.
 
 ## 4. Ungrouping
 
-Select a group, or any member of it, and choose **Édition ▸ Dégrouper**
-(*Edit ▸ Ungroup*), also in the right-click menu and command search. Every
+Select a group, or any member of it, and choose **Édition ▸ Grouper ▸
+Dégrouper** (*Edit ▸ Group ▸ Ungroup*), also in the right-click menu and command search. Every
 member becomes a separate item again, and nothing moves.
 
 Both commands are undoable. Undoing **Dégrouper** restores exactly the groups
@@ -133,15 +124,9 @@ find which items belong together. See
 Planned in [discussion #1070](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1070),
 not built:
 
-- **Editing one member without ungrouping** and **Space rotating a group as
-  a unit** — both in review, see [section 3](#3-coming-next-editing-one-member-and-rotating-a-group).
-  Until they land: ungroup, edit, and group again; and use **Shift+Space**
-  (*Pivoter le groupe*) to turn a group as a whole.
-- **Align and distribute treating a group as one item** (see
-  [Aligning items](aligning_items)): today they move each member on its own.
+- **Distribute** (spacing items evenly). The **Aligner** commands already
+  treat a group as one item, see [Aligning items](aligning_items).
 - **Nested groups.**
-- **Locked items.** A locked member is not treated specially: it stays where
-  it is while the rest of its group moves.
 - **Groups in the symbol editor** ([element editor](element_editor)).
 
 **Grouper les textes sélectionnés** (*group the selected texts*), which

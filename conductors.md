@@ -384,8 +384,8 @@ that does not exist.
 
 | Setting | Where | What it does |
 |---|---|---|
-| **Automatic conductor creation** | Project menu / toolbar | when you place an element whose terminals land on existing ones, wires them up for you |
-| **Automatic conductor break** | Project menu / toolbar | placing an element on an existing conductor splits it and connects both halves |
+| **Création automatique de conducteur(s)** (*automatic conductor creation*) | **Projet** menu / toolbar | when you place an element whose terminals land on existing ones, wires them up for you |
+| **Coupure automatique de conducteur(s)** (*automatic conductor break*) | **Projet** menu / toolbar | placing an element on an existing conductor splits it and connects both halves |
 
 Both are per project, and both are toggles you can leave off.
 
@@ -453,5 +453,8 @@ is saved in the `.qet` file and every sheet follows it, on any computer.
 - **[Linking wires across pages](folio_links)** — sheet reports
 - **[Terminal strips](terminal_strips)** — where conductors land on real terminals
 - **[Search & Replace](search_and_replace)** — changing many conductors at once
+- **[Showing and hiding kinds of items](showing_and_hiding_items)** — hiding
+  every wire number for a while (*Affichage ▸ Afficher ▸ Textes des
+  conducteurs*)
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest

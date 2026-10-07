@@ -48,6 +48,12 @@ The Shift row is the one people ask about. Clicking an element's label and
 dragging moves the element, because the label hands the event to its parent.
 Hold **Shift** as you press, and the label moves on its own.
 
+Hovering over an element's text says so too: the tooltip shows the text,
+then *Maintenir Maj et faire glisser pour déplacer ce texte seul* in the French
+interface, *Hold Shift and drag to move this text on its own* in the English
+one. Interfaces in other languages still show the older, shorter
+*&lt;Shift&gt; to move*.
+
 While you drag an element's text, the status bar names the text grid in use
 and repeats the hint: *release Shift, hold Ctrl to place freely*. Ctrl and
 Shift together are reserved by the sheet view (§1).
@@ -56,8 +62,9 @@ Shift together are reserved by the sheet view (§1).
 
 Texts do not have to snap to the full sheet grid. **Affichage ▸ Grille des
 textes** (*View ▸ Text grid*), the **Textes 1:1** button on the **Affichage**
-(*View*) toolbar, and *Preferences ▸ General ▸ Grille + Clavier* all set the same
-choice:
+(*View*) toolbar, and *Grille des textes déplacés à la souris* (*text grid
+for texts dragged with the mouse*) in *Configurer QElectroTech ▸ Général ▸
+Grille + Clavier* all set the same choice:
 
 | Choice | A dragged text snaps to |
 |---|---|
@@ -176,10 +183,8 @@ placement is in progress and follows your pointer until you finish it.
 | **Right click** | cancel. The sheet's own context menu is suppressed while a placement runs, which is why right-click cancels rather than opening a menu |
 | **Escape** | cancel, from the moment the placement starts |
 
-> The **text** tool is the exception: neither Escape nor right-click cancels
-> it, so the next click drops a text field you may not want. Fixed in
-> [PR #928](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/928);
-> until then, the way out is to pick a different tool.
+The **text** tool has no right-click branch of its own, but **Escape**
+cancels it before you click, as it does every other placement.
 
 ---
 

@@ -10,11 +10,10 @@ They are the right tool for the wiring block you draw over and over: a motor
 starter, a lighting circuit, a standard supply arrangement. An element is one
 symbol; a template is an arrangement of them.
 
-> **Placing a template is drag-and-drop only.** Clicking or double-clicking
-> its name in the list does nothing at all — deliberately, in the code — and
-> its right-click menu has no "insert" entry. If you have selected a template
-> and waited for something to happen, nothing was broken: drag it onto the
-> sheet instead. This is the single most common confusion about the feature.
+> **To place a template, double-click it or drag it onto the sheet.** A
+> single click only selects it, and its right-click menu has no "insert"
+> entry. Builds from before 27 September 2026 only accept the drag — there a
+> double-click does nothing.
 
 ---
 
@@ -28,7 +27,10 @@ symbol; a template is an arrangement of them.
 3. A dialog, *"Enregistrer un template"*, asks where to put it. Pick the
    collection in the tree, type a name in **"Nom du nouveau template"**, and
    press **Save**.
-4. A message box confirms the full path it was written to.
+4. A message box, *Modèle enregistré* (*template saved*), confirms the full
+   path it was written to. The new template shows in the **Modèles** tab at
+   once; builds from before 30 September 2026 only listed it after
+   reloading the collections or restarting.
 
 The `.qetmak` extension is added for you, and is hidden again when the
 template is listed in the panel.
@@ -42,11 +44,15 @@ template is listed in the panel.
 ## 2. Placing a template
 
 Open the **Modèles** tab of the elements panel (beside **Collections**),
-then **drag the template onto the sheet**.
+then either:
+
+- **double-click the template**: the preview appears at the mouse pointer if
+  it is over the sheet, otherwise in the middle of the view; or
+- **drag the template onto the sheet**.
 
 | Step | What happens |
 |---|---|
-| You drop it on the sheet | A semi-transparent preview of the whole template appears and follows the pointer, snapped to the grid |
+| You double-click it, or drop it on the sheet | A semi-transparent preview of the whole template appears and follows the pointer, snapped to the grid. The template's **top-left corner** sits at the pointer |
 | **Left click** | The template is placed at the preview's position |
 | **Right click** | Placement is cancelled, nothing is added |
 | **Escape** | Also cancels — from the moment you drop, not just after the first click |
@@ -54,12 +60,19 @@ then **drag the template onto the sheet**.
 While a placement is in progress the sheet's own right-click menu is switched
 off, which is why right-click cancels rather than opening a menu.
 
-What does **not** place a template, by design:
+The template lands where the preview shows it, whatever part of the sheet it
+was saved from. In builds from before 30 September 2026 it landed as far from
+the pointer as its items had sat from the top-left corner of the sheet it was
+saved from, so a template made in the lower right of a sheet could land off
+the sheet
+([PR #1171](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1171)).
+
+What does **not** place a template:
 
 | Action | Result |
 |---|---|
 | Single click on the name | selects the row, nothing else |
-| Double click on the name | nothing — an explicit early return in the code |
+| Double click, with *Double-cliquer dans la collection ouvre l'éditeur d'élément au lieu de l'insérer* ticked | nothing: that preference makes a double-click open the element editor, and a template has no editor. See **[Managing collections](collection_browser)** |
 | Right-click menu on the template | offers delete (and folder management), never "insert" |
 
 ---
@@ -137,7 +150,7 @@ definition.
 | Survives closing the project | yes | yes | no, clipboard only |
 | Reusable across projects | yes | yes | only while both are open |
 | Carries symbol definitions with it | yes | n/a | no |
-| Placed by | dragging from the Modèles tab | dragging from the Collections tab | Ctrl+V |
+| Placed by | double-click or drag from the Modèles tab | double-click or drag from the Collections tab | Ctrl+V |
 | Edited after saving | re-create it from a new selection | element editor | n/a |
 
 There is no template editor: to change a template, place it, adjust it on a
@@ -147,9 +160,9 @@ sheet, and save a new template over the old name.
 
 ## 6. Limitations
 
-- **Drag-and-drop is the only way to place one.** There is no menu item, no
-  keyboard route and no double-click shortcut —
-  [issue #931](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/931).
+- **No menu or keyboard route to place one.** Double-click or drag it from
+  the Modèles tab. **A** (*Insérer le dernier élément*) and Enter repeat the
+  last placed symbol, never a template.
 - **Templates cannot be edited in place.** Re-create them from a corrected
   selection.
 - **No preview thumbnail in the panel** — templates are listed by name only,
@@ -166,12 +179,17 @@ sheet, and save a new template over the old name.
 ## 7. Troubleshooting
 
 **"I select my template in the list and nothing lands on the sheet."**
-Expected: selecting does nothing. Drag it onto the sheet instead. See the note
-at the top of this page.
+Expected: selecting does nothing. Double-click it, or drag it onto the sheet.
+If double-clicking does nothing either, check the preference above, or the
+build date.
 
 **"I dragged it and still nothing happened."**
 Check the build date — see the Qt 6 note above. Then check you dropped inside
 the sheet's drawing area rather than the grey surround.
+
+**"The template landed far from where I clicked."**
+That is the bug fixed on 30 September 2026 (§2). Update, or move the placed
+items afterwards.
 
 **"The preview is stuck to my pointer."**
 A placement is in progress: left click to place it, or press Escape or right
