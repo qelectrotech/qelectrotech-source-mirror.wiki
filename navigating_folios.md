@@ -251,3 +251,6 @@ used or would get in the way of typing, so it ships without one. To set one:
   including Ctrl+G for elements
 - **[Preferences reference](preferences)** — the other settings pages
 - **[3D mouse](3d_mouse)** — panning and zooming around a sheet with a SpaceMouse
+- **[Showing and hiding kinds of items](showing_and_hiding_items)** — the
+  other view setting in *Affichage*: hide texts, shapes, pictures, tables or
+  cross-references on every sheet
