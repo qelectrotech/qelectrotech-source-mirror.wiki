@@ -32,7 +32,8 @@ inches). Seven settings control it, all under `QSettings` key prefix
 | Y fine-nudge step | `key_fine_Ygrid` | 1 | ↑ / ↓ step while the fine-movement modifier is held |
 | Text grid | `text_grid_divisor` | 1 | dragged texts snap to the grid divided by this: 1, 2, 5 or 10; 0 turns the snap off |
 
-All seven are exposed on the General page of *Edit → Preferences* (see
+All seven are exposed on the General page of *Configuration → Configurer
+QElectroTech* (see
 **[Preferences reference](preferences)** §1, "Grid and keyboard movement").
 The in-app spin boxes cap X/Y grid spacing at 1–30; there is no upper cap in
 the underlying setting itself, only in that dialog.

@@ -74,18 +74,22 @@ Takes about 10 minutes!
 **Tips:**
 - Browse by category if you don't know the name
 - Double-click category name to expand it
-- Right-click element for rotation/flip options
+- **Double-click** an element to place it (it follows the pointer until you
+  click), or drag it onto the sheet. Press **Space** to rotate a selected
+  element
 
 ### Q: How do I connect elements with wires?
 
 **A:**
-1. Click the **Wire tool** in the toolbar (lightning bolt icon)
-2. **Click on a terminal** (small dot/circle on element edge)
-3. Move your mouse to the next element's terminal
-4. **Click again** to complete the connection
-5. Wire is drawn automatically
+There is no wire tool. Wires are drawn straight from a terminal:
 
-**Important:** Only click on terminals (connection points). Wires won't connect to random points.
+1. **Press the mouse button on a terminal** (a connection point on the
+   element's edge)
+2. **Drag** to the next element's terminal, keeping the button down
+3. **Release** on it — the wire is drawn and routed automatically
+
+**Important:** Release on a terminal. Released anywhere else, no wire is
+created.
 
 ### Q: How do I add labels to wires and elements?
 
@@ -155,7 +159,10 @@ See **[User Manual → Export & Printing](user_manual#export--printing)** for ex
 **A:**
 - **File → Save** (Ctrl+S) — Save current changes
 - **File → Save As** — Save with new name
-- **Auto-save:** Enabled by default (every few minutes)
+- **Autosave:** off by default. Set an interval in minutes for *Sauvegarde
+  automatique des projets* in **Configuration → Configurer QElectroTech →
+  Général**, tab **Projets**; it applies from the next start. Crash-recovery
+  copies are separate and always on — see "QET crashed" below
 - Projects save as `.qet` format
 
 ---
@@ -235,10 +242,10 @@ See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 ### Q: Can I edit wire paths?
 
 **A:** Yes!
-1. **Select wire** (click on it)
-2. **Drag waypoints** to adjust routing
-3. **Right-click waypoint** to remove it
-4. **Add waypoint** by clicking on wire with Wire tool
+1. **Select the wire** (click on it)
+2. **Drag the handles** on its segments to change the route
+3. **Édition → Réinitialiser les conducteurs** (Ctrl+K) throws the changes
+   away and lets QElectroTech route the selected wires again
 
 ### Q: What does a crossed wire mean in QET?
 
@@ -252,7 +259,7 @@ See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 
 **A:** Tips to improve performance:
 1. **Reduce zoom level** if viewing entire diagram
-2. **Disable grid display** (View → Grid)
+2. **Hide the grid** (Affichage → Afficher la grille)
 3. **Close unused panels** (View → Panels)
 4. **Split into multiple sheets** if diagram is very large (100+ elements)
 5. **Turn off selection handles** when not editing

@@ -6,41 +6,39 @@ Advanced workflows, techniques, and best practices to master QElectroTech and cr
 
 ## Drawing Faster
 
-### Wire Drawing Power Moves
+### Wire Drawing
 
-**Quick Multi-Segment Wires:**
-1. Click Wire tool
-2. Click start terminal
-3. Click waypoints for routing
-4. Click end terminal
-5. Press **Escape** to finish
-6. Repeat without reselecting tool — it stays active
+**Drawing a wire:**
+1. Press on a symbol's terminal
+2. Drag to the other terminal — it shows red where a connection is refused
+3. Release. QET routes the wire itself
 
-**Shortcut:** Wires stay selected during drawing; create multiple wires without clicking the tool again.
-
-**Smart Routing:**
-- Let QET auto-route when elements are aligned
-- Click waypoints to override automatic routing
-- Delete waypoints by right-clicking them
-- Press **Escape** during draw to cancel without creating
-
-**Parallel Wires:**
-- Draw first wire
-- Select it, copy (Ctrl+C), paste (Ctrl+V)
-- Drag pasted wire to new location
-- Saves manual routing time for complex diagrams
+**Rerouting:**
+- Select the wire and drag the handles on its segments to change its path
+- **Édition → Réinitialiser les conducteurs** (**Ctrl+K**) throws your
+  changes away and lets QET route the selected wires again
+- Placing or moving a symbol so that its terminals line up with free ones can
+  wire them automatically (*Création automatique de conducteur(s)*, see
+  **[Conductors](conductors)** §8)
 
 ### Rapid Element Placement
 
-**Continuous Placement:**
-1. Click element in Elements panel (don't release)
-2. Keep holding, click canvas multiple times
-3. Places element repeatedly — efficient for many identical components
+**Double-click to place:**
+1. **Double-click** a symbol in the Collections panel (or select it and press
+   **Enter**) — it follows the pointer
+2. Click to place it
+3. Press **A** to place the same symbol again, as many times as you need
 
-**Alignment Shortcuts:**
-- Drag element near another → snaps into alignment
-- Hold **Shift** while dragging → constrains to horizontal/vertical
-- Grid snap makes neat layouts automatic
+See **[Managing collections](collection_browser)** and
+**[Drawing faster](drawing_faster)** for the picker (**Insert**), the shortcut
+bar (**S**) and repeating the last command (**Enter**).
+
+**Alignment:**
+- Everything you drag snaps to the grid; hold **Ctrl** to drag off it
+- **Édition → Aligner** lines a selection up on one edge or centre line, or
+  puts it back on the grid — see **[Aligning items](aligning_items)**
+- **Édition → Grouper → Grouper** keeps items together while you move them —
+  see **[Grouping items](grouping_items)**
 
 **Quick Rotation:**
 - Select the element and press **Space** to rotate it — this is the actual
@@ -54,8 +52,9 @@ Advanced workflows, techniques, and best practices to master QElectroTech and cr
 **Multi-Select Tricks:**
 - **Ctrl+click** elements one by one to add to selection
 - Drag selection box to select all within box
-- **Edit → Select All** (Ctrl+A) for entire diagram
-- **Edit → Select all conductors** / **Select all text fields** — these two
+- **Édition → Sélection → Tout sélectionner** (Ctrl+A) for entire diagram
+- **Édition → Sélection → Sélectionner tous les conducteurs** / **Sélectionner
+  tous les champs de texte** (*select all wires / all text fields*) — these two
   exist as real actions; there's no "select by device type" (switches,
   motors, etc.) feature to reach for instead
 - **Tab / Shift+Tab** cycles the selection through every item on the
@@ -138,7 +137,10 @@ Full reference, trackpad mode and the *Centre on cursor* key:
   item on the current sheet instead (Shift+Tab goes backward). See
   **[Keyboard-only control](keyboard_control)** for the full keyboard
   picture, including what actually is and isn't reachable without a mouse.
-- **Ctrl+G:** Jump to a specific element (finds it in the Collections panel)
+- **Ctrl+G:** jump to a placed element by its label, or to a cell such as
+  `B13` or `4-B7` — see **[Finding your place on a sheet](navigating_folios)**
+- **Affichage → Garder les en-têtes visibles** keeps the column numbers and
+  row letters in sight when zoomed in
 
 ### Color Coding for Clarity
 
@@ -257,7 +259,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 ### Handle Large Complex Diagrams
 
 **For 100+ Elements:**
-- **Disable grid display** (View → Grid) if not needed
+- **Hide the grid** (Affichage → Afficher la grille) if not needed
 - **Close unused panels** (View → Panels) to free memory
 - **Zoom to working area** rather than whole page
 - **Split into multiple sheets** if very large
@@ -455,15 +457,18 @@ verified list):
 - Save and restart QET
 
 **"Lost work/file corrupt"**
-- Auto-save enabled by default (check Preferences)
-- Recover from auto-save backup
+- After a crash, QET offers its crash-recovery copies at the next start —
+  the last three of each project, see **[FAQ](faq)**
+- Autosave is **off** by default: set an interval for *Sauvegarde automatique
+  des projets* in **Configuration → Configurer QElectroTech → Général**
 - Keep .qet files under version control
 - Regular manual backups recommended
 
 ### Recovery Strategies
 
 **File Corruption:**
-1. Check backup/auto-save files
+1. Pick an older crash-recovery copy at the next start, if the newest is
+   the broken one
 2. Open .qet in text editor (it's XML)
 3. Look for obvious corruption
 4. Try opening in different QET version

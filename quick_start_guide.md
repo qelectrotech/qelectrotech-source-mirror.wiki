@@ -45,12 +45,10 @@ sudo pacman -S qelectrotech
 ## Step 2: Launch & Create Your First Project
 
 1. **Open QElectroTech** — The application will launch with a welcome screen
-2. Click **File → New Project**
-3. **Choose your project settings:**
-   - **Page Size:** A4 (or A3 for larger diagrams)
-   - **Orientation:** Portrait or Landscape
-   - Click **OK**
-4. QElectroTech opens with a blank diagram ready for work
+2. Click **Fichier → Nouveau** (*File → New*, Ctrl+N)
+3. QElectroTech opens a new project with one blank sheet (folio), ready for
+   work. The sheet's size, title block and grid are set later in its
+   properties (**Édition → Propriétés du folio**, Ctrl+L)
 
 ---
 
@@ -65,10 +63,14 @@ Your workspace has several key areas:
 
 ### Key Toolbar Buttons
 
-- **Selection tool** (arrow) — Select and move elements
-- **Wire tool** (lightning bolt) — Draw connections
-- **Text tool** (A) — Add labels and text
-- **Zoom controls** — Enlarge/shrink view
+- **Mode Selection** (arrow) — select and move items
+- **Mode Visualisation** (hand) — pan without selecting anything
+- **Ajouter** (*Add*) toolbar — text field, picture, line, rectangle, ellipse,
+  arc, polyline and other drawing tools
+- **Zoom controls** — enlarge/shrink view
+
+There is **no wire tool**: wires are drawn straight from a symbol's terminal
+(Step 5).
 
 ---
 
@@ -78,29 +80,32 @@ Your workspace has several key areas:
 2. **Search for an element:**
    - Type "switch" in the search box, or
    - Browse categories like "03_Control" or "10_Electrical"
-3. **Drag the element** onto your canvas
-4. **Drag more elements** to build your circuit:
+3. **Double-click the element** (or drag it onto the canvas). After a
+   double-click it follows the pointer: click to place it, Escape to cancel.
+   Press **A** to place the same element again
+4. **Add more elements** to build your circuit:
    - Add a power source (battery or AC symbol)
    - Add a switch
    - Add a lamp or load
    - Arrange them roughly in a line
 
-**Tip:** Right-click on an element to rotate it 90°, flip it, or access properties.
+**Tip:** Select an element and press **Space** to rotate it 90°;
+double-click it for its properties.
 
 ---
 
 ## Step 5: Draw Wires to Connect Elements
 
-1. Click the **Wire tool** in the toolbar (looks like a lightning bolt)
-2. **Click on a terminal** (the small circle/dot at connection points on elements)
-3. **Move the mouse** to the next element's terminal
-4. **Click again** to complete the wire connection
-5. The wire is drawn automatically between the two points
+1. **Press the mouse button on a terminal** (the short line at a connection
+   point of an element)
+2. **Drag** to the next element's terminal, keeping the button down
+3. **Release** on that terminal: the wire is drawn and routed automatically
 
 **Connection Tips:**
-- Wires connect at terminal points only (small dots on elements)
-- You can create multi-segment wires by clicking multiple times
-- Press **Escape** to cancel wire drawing
+- Wires connect at terminals only
+- Release anywhere else and no wire is created
+- To change a wire's route afterwards, select it and drag the handles on its
+  segments
 
 ---
 
@@ -155,14 +160,16 @@ You now have a basic electrical diagram showing:
 - Browse **[Features](features)** to see what else QET can do
 
 **Create More:**
-- Add more sheets (pages) to your project via **Project → New Sheet**
+- Add more sheets (pages) to your project via **Projet → Ajouter un folio**
+  (*Project → Add a sheet*)
 - Create multi-page electrical schematics
 - Export to PDF, PNG, or SVG
 
 **Customize:**
 - Change wire colors and styles (right-click wire → properties)
 - Adjust element properties
-- Use the grid and snap features for alignment
+- Line items up with **Édition → Aligner** (see
+  **[Aligning items](aligning_items)**)
 
 **Share & Collaborate:**
 - Export diagrams as PDF or PNG to share
