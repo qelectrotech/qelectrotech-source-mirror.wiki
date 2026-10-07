@@ -237,10 +237,10 @@ Beyond electrical diagrams, QET handles:
 - **Open XML formats** — `.qet` and `.elmt` are plain XML, so external tools can
   read and write them
 - **Integration** — Combine with other tools
-
-QET has no embedded scripting language and no plugin system; see
-**[Automating QElectroTech](api_reference)**.
+- **JavaScript scripting** — `--run` a script against a project, or store it as a button with an icon in the menu and toolbar; off until you allow it — see [JavaScript Scripting](scripting) and [Script buttons](script_buttons)
 - **AI assistants** — an assistant can place symbols so wires come out straight, route wires around symbols, score how tidy a drawing is, size sheets for A0–A5, Letter, Legal or Tabloid paper, and follow your own house style. In live mode it works in your open window and can create, open, save, close and print projects, asking before it prints. See [MCP server](mcp_server), [Live mode](assistant_live_mode) and [Connecting an AI assistant](ai_assistants#your-house-style)
+
+There is no plugin system; see **[Automating QElectroTech](api_reference)**.
 
 ### Element Libraries
 
