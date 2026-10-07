@@ -132,7 +132,7 @@ instead, before any slave is placed, so you can see which contacts are still
 free.
 
 Turn it on in the **Cross-references** tab (*Références croisées*) of a
-project's properties, or of *Preferences ▸ New project* for future projects
+project's properties, or of *Configurer QElectroTech ▸ Nouveau projet* for future projects
 (see **[Preferences reference](preferences)** §2). Pick the element type, keep
 **Afficher en contacts** (*Show as contacts*) selected, and tick **Afficher tous
 les esclaves définis par le maître** (*Show all slaves defined by the master*).
@@ -174,7 +174,7 @@ that merely touch do not count.
 This is the checkbox **Empiler les références dont les textes se
 chevauchent** (*stack references whose texts overlap*), one per element type
 (coil, protective device, switch / button), in the project's properties and
-in *Preferences ▸ New project*. It is **ticked by default**. Untick it and
+in *Configuration ▸ Configurer QElectroTech ▸ Nouveau projet*. It is **ticked by default**. Untick it and
 references are placed exactly as before, overlapping or not. It is greyed out
 with **Sous le label de l'élément**, and not shown for PLC masters.
 
@@ -183,6 +183,8 @@ with **Sous le label de l'élément**, and not shown for PLC masters.
 | In the file | `stackoverlapping="false"` on the project's `<xref>` element when unticked; a project without the attribute stacks |
 | Re-placing | unticking or ticking the box re-places the open sheet at once; moving an element re-places the references too |
 | Limitation | deleting a coil does not lower the references above it until the sheet is re-placed (moving an element, or reopening the project) |
+
+Projects saved by older versions with an empty cross-reference position used to draw a contact's reference over its label. It now goes below the label, and the next save writes the position into the file ([#1263](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1263)).
 
 ---
 

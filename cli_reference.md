@@ -212,7 +212,7 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--export-pdf` | one PDF, all sheets |
 | `--export-png` / `--export-svg` | a directory, one image per sheet |
 | `--export-dxf` | a directory, one DXF per sheet; add `--dxf-blocks` to write symbols as DXF blocks, `--dxf-attributes` to also make their texts block attributes — see **[DXF import & export](dxf)** |
-| `--export-bom` | CSV bill of materials |
+| `--export-bom` | CSV bill of materials (parts list); add `--no-slaves` to leave contact blocks and other slave symbols out, `--no-junctions` to leave junctions out — see **[Building a nomenclature query](nomenclature_query)** |
 | `--export-wiring` | CSV from-to wiring list, from the project database (columns below) |
 | `--export-cables` | CSV wiring list, built from the document XML; the same file as **Projet → Exporter le plan de câblage** (*Project → Export the wiring diagram*), with the wire's **Cable** as its last column — see **[Conductors](conductors)** |
 | `--export-wires` | CSV conductor numbers |

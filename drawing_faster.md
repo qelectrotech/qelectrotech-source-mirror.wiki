@@ -73,8 +73,9 @@ Right-click an empty spot on a sheet. The menu puts drawing first:
 
 | Entry | Does | Since |
 |---|---|---|
-| **Renvoi de folio ▸** (*sheet reference*) | places a sheet report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| **Coller ici** (*paste here*) | pastes the clipboard at the spot you right-clicked | merged |
 | **Insérer le dernier élément** (*insert last element*) | starts placing the last symbol again, as **A** does; shown once something has been placed | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| **Renvoi de folio ▸** (*sheet reference*) | places a sheet report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
 | **Ajouter ▸** (*add*) | text, image, PDF, line, rectangle, ellipse, arc, polyline, curve, terminal strip | merged ([#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041)) |
 | **Propriétés du folio** (*sheet properties*) | the sheet's properties dialog | merged |
 | **Lignes et colonnes ▸** (*rows and columns*) | add or remove a row or a column | merged — moved one level down by #1041 |

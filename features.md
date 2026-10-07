@@ -67,7 +67,9 @@ Beyond electrical diagrams, QET handles:
 - **Multi-select** — Edit multiple objects at once
 - **Alignment & distribution** — Professional-looking layouts
 - **Grid & snap-to-grid** — Precise, organized positioning
-- **Keyboard shortcuts** — Power-user navigation
+- **Keyboard shortcuts** — Power-user navigation; every command can have a key, and you can look a key up — see [Customising QElectroTech](customising)
+- **Toolbars your way** — icon size, text under the icons, locked toolbars; choosing each toolbar's buttons and a Customise window are in review — see [Customising QElectroTech](customising)
+- **Show / hide kinds of items** — *Affichage ▸ Afficher* hides symbol texts, wire texts, text fields, shapes, pictures, tables or cross-references on every sheet, and leaves them out of printing and export — see [Showing and hiding kinds of items](showing_and_hiding_items)
 
 ---
 
@@ -138,7 +140,8 @@ Beyond electrical diagrams, QET handles:
 - **PDF** — Professional documents for sharing, archiving, printing
 - **SVG** — Vector format, editable in other design tools
 - **PNG/JPG/BMP** — Raster formats for web and documents
-- **[DXF](dxf)** — CAD format for collaboration with CAD tools (export, and separate DXF-to-symbol import)
+- **[DXF](dxf)** — CAD format for collaboration with CAD tools (export, and separate DXF-to-symbol import); symbols can be written as DXF blocks, with their texts and part data as block attributes
+- **The same PDF every time** — with `SOURCE_DATE_EPOCH` set, `--export-pdf` writes a byte-identical file for an unchanged project — see [Printing and exporting](printing_and_export)
 - **Multiple simultaneous projects** — Work with several files at once
 
 ### Professional Printing
@@ -210,9 +213,8 @@ Beyond electrical diagrams, QET handles:
 ### Stability & Reliability
 
 - **Robust error handling** — Graceful error messages
-- **Auto-save** — Periodic automatic backups
 - **Undo/redo safety** — Complete action history
-- **Crash recovery** — Recover from unexpected shutdowns
+- **Crash recovery** — a copy of each changed project every 20 minutes, the last three kept; optional autosave (off by default)
 - **Data validation** — Prevent corrupt projects
 
 ---

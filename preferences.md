@@ -110,8 +110,8 @@ everything else, respectively.
 
 | Opened from | Title | Edits |
 |---|---|---|
-| *Edit → Preferences* | **New project** | the defaults every future new project starts with |
-| A project's own *Properties* dialog | **New sheet** | that one project's defaults |
+| *Configuration → Configurer QElectroTech* | **Nouveau projet** | the defaults every future new project starts with |
+| A project's own *Propriétés du projet* dialog | **Nouveau folio** | that one project's defaults |
 
 Five tabs, and this is the page behind everything documented in
 **[Project XML](project_XML)**'s `newdiagrams` block:

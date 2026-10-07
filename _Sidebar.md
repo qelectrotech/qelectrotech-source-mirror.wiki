@@ -24,7 +24,7 @@
 
 **[Conductors](conductors)** — wire properties, what feeds which export, cables, and hops where wires cross
 
-**[Wires per terminal](wires_per_terminal)** — limit the wires on a terminal, list the crowded ones (partly pending)
+**[Wires per terminal](wires_per_terminal)** — limit the wires on a terminal, chain wiring instead of stars
 
 **[Printing and exporting](printing_and_export)** — paper, PDF, images, and what each path does differently
 
@@ -56,13 +56,15 @@
 
 **[Finding your place on a sheet](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits, zoom and pan
 
+**[Showing and hiding kinds of items](showing_and_hiding_items)** — hide texts, wire numbers, shapes, pictures, tables or cross-references on every sheet
+
 **[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures
 
 **[Customising QElectroTech](customising)** — keys, toolbar size and contents, the gesture ring (partly pending)
 
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
-**[Templates](templates)** — reusable multi-element blocks, and why clicking one does nothing
+**[Templates](templates)** — reusable multi-element blocks, placed by double-click or drag
 
 **[Search & Replace](search_and_replace)** — bulk property changes
 

@@ -217,7 +217,10 @@ diagram*) writes the same CSV file.
 
 A wire drawn through a sheet report (an arrow to another sheet) is one row,
 not two. Its fields are taken from both halves: written once when the halves
-agree, both values separated by a comma when they do not.
+agree, both values separated by a comma when they do not. That is when each
+report of the linked pair has exactly one wire. With several wires on a side,
+the drawing does not say which is wired to which, so each wire gets its own
+row ending at the report ([#1184](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1184)).
 
 **`--export-wires`** produces the conductor-number list.
 
