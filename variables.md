@@ -184,7 +184,13 @@ block's context is substituted, in **both** the braced and bare forms —
 The standard keys are the sheet's own information fields: `title`, `author`,
 `filename`, `folio`, `plant`, `locmach`, `indexrev`, `date`, `display_folio`.
 Project properties and any custom fields you add to the sheet are substituted
-too.
+too, as are the project's own `projecttitle`, `projectfilename`,
+`savedfilename`, `saveddate` and the rest — listed in
+**[Title block templates](title_blocks)**.
+
+A placeholder in the template that nothing gives a value to — typically a
+custom variable not filled in yet — is drawn as **nothing**, not as its own
+name.
 
 Two details worth knowing:
 
