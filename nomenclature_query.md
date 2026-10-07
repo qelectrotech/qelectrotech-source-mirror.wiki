@@ -50,6 +50,29 @@ Select a chosen column and set a filter on it. Seven modes:
 
 The first two need no value and disable the text box; the rest take one.
 
+### Which kinds of element are listed
+
+The **Type d'éléments** (*kind of elements*) box of the nomenclature builder
+has one tick per kind:
+
+| Tick | Lists |
+|---|---|
+| **Tous** (*all*) | every kind below |
+| **Simples** | plain symbols |
+| **Borniers** | terminals |
+| **Organes de protection** | protective devices |
+| **Contacteurs et relais** | contactors and relays |
+| **Vignettes** | thumbnails |
+| **Boutons et commutateurs** | push buttons and switches |
+| **Automates (MAE/SPS)** | PLCs |
+| **Contacts esclaves** | contact blocks: the slave elements linked to a coil or other master (see **[Linking elements](element_linking)**) |
+
+**Contacts esclaves** is unticked by default in a nomenclature table placed on
+a sheet, so tables keep the rows they had. In the CSV export (§7) it is ticked
+by default, so each contact block, which usually has its own order code, gets
+a row of its own — the same rows as `--export-bom` on the command line. Untick
+it to leave contact blocks out of the export.
+
 ---
 
 ## 4. Grouping, counting, and dropping to raw SQL
@@ -79,7 +102,7 @@ BOM layout you use across many projects.
 ## 6. Read-only enforcement
 
 Whatever you type into "Edit SQL query" has to be a single `SELECT` or
-`WITH ... SELECT` statement. This is checked twice:
+`WITH ... SELECT` statement. This is checked at two levels:
 
 - **As you type**, the field's border turns red and a message appears
   underneath explaining why — before you've tried to run or save anything.
@@ -89,15 +112,17 @@ Whatever you type into "Edit SQL query" has to be a single `SELECT` or
   a table already placed on a sheet) is checked here too, not just the
   live typing feedback.
 
-A query is rejected if it isn't a single statement (a trailing `;` is fine,
-a second one after it is not) or doesn't start with `SELECT`/`WITH`. This
-is a plain prefix/statement-count check, not a full SQL parser — it exists
-to catch an accidental or obvious attempt to modify the project database
-from this box, not to be a hard security boundary.
+The quick check rejects a query that isn't a single statement (a trailing
+`;` is fine, a second one after it is not) or doesn't start with
+`SELECT`/`WITH`. On its own that could be fooled — `WITH x AS (SELECT 1)
+DELETE FROM element` starts with `WITH` — so when a query **runs**, SQLite
+itself runs it in read-only mode (`PRAGMA query_only`) and refuses anything
+that would write, before any row is touched. This also covers a query stored
+inside a project file, which runs when the project opens.
 
 ---
 
-## 7. Live preview
+## 7. Live preview, and the CSV export's own options
 
 **Projet → Exporter au format CSV** opens this same column/filter/SQL
 builder inside a dedicated export dialog, with a **Preview** button below
@@ -107,6 +132,20 @@ inserting a table onto a sheet (**Projet → Ajouter une nomenclature** /
 **Ajouter un sommaire**) uses the same builder widget but doesn't have a
 separate preview step, since the table itself *is* the live result once
 placed.
+
+Above the builder, the export dialog has two ticks of its own:
+
+| Option | Default | Does |
+|---|---|---|
+| **Formater en tant que liste de materiel** (*format as a bill of materials*) | unticked | groups the rows by designation and adds a count column, so each part appears once with its quantity |
+| **Laisser de côté les jonctions** (*leave out the junctions*) | unticked | drops the rows of **junctions**: terminal-type elements with no label, no designation, no manufacturer and no manufacturer reference — the splice, corner and cross symbols some people draw where wires branch. A terminal block with a label or a part number stays |
+
+With junctions drawn as symbols, they can be most of a parts list: on one
+reporter's cabinet, 109 of 151 rows were empty junction rows
+([issue #1178](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/1178)).
+Leaving out junctions and contact blocks (§3) are also options of the
+command-line export (`--no-junctions`, `--no-slaves`, see
+**[CLI reference](cli_reference)**).
 
 ---
 

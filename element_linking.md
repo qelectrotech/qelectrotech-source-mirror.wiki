@@ -156,6 +156,34 @@ collection, **0** declare `slaveContactGroups` and **0** declare `max_slaves`.
 The feature works, but no element in the shipped collection exercises it yet, so
 a new element using it is breaking new ground rather than following a pattern.
 
+### Cross-references at the bottom of the sheet: stacking
+
+In the same **Références croisées** (*Cross-references*) tab, **Positionner :**
+(*position*) chooses where a master's cross-reference is drawn: **Sous le
+label de l'élément** (*under the element's label*) or **En bas de page** (*at
+the bottom of the page*).
+
+At the bottom of the page, two coils in the same column used to draw their
+cross-references on the same spot, so the texts printed over each other —
+`1-B9` and `1-D9` read as one. Now, when the **texts** of two references
+would overlap, the one belonging to the higher element is moved up, above
+the other, in the same order as the elements on the sheet. References whose
+texts do not overlap stay on the bottom row; frames, lines or empty margins
+that merely touch do not count.
+
+This is the checkbox **Empiler les références dont les textes se
+chevauchent** (*stack references whose texts overlap*), one per element type
+(coil, protective device, switch / button), in the project's properties and
+in *Preferences ▸ New project*. It is **ticked by default**. Untick it and
+references are placed exactly as before, overlapping or not. It is greyed out
+with **Sous le label de l'élément**, and not shown for PLC masters.
+
+| | |
+|---|---|
+| In the file | `stackoverlapping="false"` on the project's `<xref>` element when unticked; a project without the attribute stacks |
+| Re-placing | unticking or ticking the box re-places the open sheet at once; moving an element re-places the references too |
+| Limitation | deleting a coil does not lower the references above it until the sheet is re-placed (moving an element, or reopening the project) |
+
 ---
 
 ## 3. Slave elements
