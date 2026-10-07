@@ -112,9 +112,10 @@ machine.
    Windows path is written `\\`.
 4. Quit the app completely and start it again. The tools appear under the
    chat box's tools menu.
-5. In the chat, say where your `qelectrotech` executable is. `qet_edit` and
-   `qet_export` take it as an argument on every call; the other tools do
-   not need it.
+5. If the server did not come installed with QElectroTech, add
+   `"QET_BINARY": "C:\\Program Files\\QElectroTech\\bin\\qelectrotech.exe"`
+   (your own path) to the `env` block, so the tools that start QElectroTech
+   can find it — see [The program the server runs](#the-program-the-server-runs).
 
 Only files under `QET_MCP_WORKSPACE` can be read or written (see
 [Workspace confinement](#workspace-confinement)). Leave out
@@ -209,7 +210,7 @@ server cannot undo is the one step it will not take on its own.
 
 | | |
 |---|---|
-| Needs `QET_ENABLE_SCRIPTING=1` | `qet_query`, `qet_continuity`, `qet_check`, `qet_project_new`, `qet_edit` |
+| Needs `QET_ENABLE_SCRIPTING=1` | `qet_query`, `qet_continuity`, `qet_check`, `qet_layout_check`, `qet_project_new`, `qet_edit`, and the script, live and recording tools marked so on their own pages |
 | Unaffected | Everything else — they read the `.qet`/`.elmt` directly, or, for `qet_export`, use a plain CLI flag |
 
 The variable goes in the environment the *server* is started in (the `env`
@@ -217,8 +218,8 @@ block above), and the server passes it straight through to QElectroTech —
 it does not set the variable itself. A switch a program turns on for itself
 is not a switch: whoever configured the server and pointed it at a
 QElectroTech binary made that choice, and their own interactive
-QElectroTech keeps whatever its own setting says. Without it, the five
-tools above return `"ok": false` with a `hint` naming the variable. Builds
+QElectroTech keeps whatever its own setting says. Without it, the tools
+above return `"ok": false` with a `hint` naming the variable. Builds
 from before the setting existed need nothing.
 
 ---
@@ -227,31 +228,40 @@ from before the setting existed need nothing.
 
 | Tool | What it answers | Launches QET? |
 |---|---|---|
-| `qet_project_info` | Title, format version, sheets, element/conductor counts per sheet | No |
+| `qet_project_info` | Title, format version, sheets with their uuids, element/conductor counts per sheet | No |
+| `qet_items` | The drawn items that are not symbols or wires — free texts, shapes, pictures, tables, symbols' text fields — each with its uuid, sheet and main fields; filter by sheet or `kind` (`text`, `shape`, `image`, `table`, `element_text`) | No |
 | `qet_elements` | Placed elements: uuid, type, position, label, information bag; filter by sheet or name | No |
 | `qet_conductors` | Conductors and their documentation fields (`num`, `formula`, `cable`, `bus`, `function`, `colour`, `section`); filter by attribute | No |
 | `qet_diff` | **What an edit actually changed** — element moves/adds/removes/relabels, conductor field changes, sheet fields/texts/shapes/images/symbol text fields/terminal strips | No |
 | `qet_scan` | Sweep a directory of projects, counting nodes carrying an attribute, with distinct values found | No |
 | `qet_element_info` | Introspect a `.elmt`: translated names, terminals, dynamic-text info fields, part counts | No |
 | `qet_export` | Headless export: pdf, png, svg, bom, cables, wires, wiring, nets, links, info | Yes |
-| `qet_edit` | **Change a project** — place, move, rotate, label, wire, number, cross-reference, add text/shapes/images, restyle a symbol's text fields, delete; returns a `qet_diff` of the result | Yes |
+| `qet_edit` | **Change a project** — place, move, rotate, label, wire, number, cross-reference, add text/shapes/images, restyle a symbol's text fields, delete, line symbols up, route wires around symbols, size a sheet for paper; returns a `qet_diff` of the result | Yes |
 | `qet_query` | Read-only SQL `SELECT`/`WITH` against the project's SQLite database; omit `sql` to list queryable views/tables | Yes* |
 | `qet_continuity` | ERC-style checks against the live Terminal/Conductor graph: unconnected terminals, potential mismatches, sheet-report link mismatches | Yes* |
 | `qet_project_new` | Start from nothing: an empty project with a title and sheets, written and read back by QElectroTech itself | Yes* |
 | `qet_element_search` | Find a symbol in a collection by name (any language), link type, kind or terminal count; results carry the `common://` path and terminal index order `qet_edit` needs | No |
-| `qet_check` | Design-rule checks: duplicate labels, unlabelled masters, unnumbered conductors, empty sheets, masters missing a manufacturer reference | Yes* |
+| `qet_check` | Design-rule checks: duplicate labels, unlabelled masters, unnumbered conductors, empty sheets, masters missing a manufacturer reference, crowded terminals, folio reports with several wires | Yes* |
+| `qet_layout_check` | **How well a drawing reads**, scored 0–100: wires that jog, extra bends, wires through symbols, overlaps, symbols off the grid, crossings, labels over wires, 4-way junctions — with the moves that fix the jogs | Yes* |
 | `qet_element_build` | Author a new `.elmt`: draw from lines/rects/ellipses/circles/arcs/polygons/text, with terminals to wire it by; computes and checks the size header | No |
 
 \* Needs `QET_ENABLE_SCRIPTING=1`.
 
-Three more groups of tools, merged on 2 October 2026, are described on their
-own pages:
+Three more groups of tools, merged from 2 October 2026, are described on
+their own pages:
 
 | Tools | Page | PR |
 |---|---|---|
 | `qet_script_api`, `qet_script_test`, `qet_script_install`, `qet_script_list`, `qet_script_read`, `qet_script_remove`, `qet_about` | [Script buttons](script_buttons#letting-an-ai-assistant-write-the-script) | [#1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224) |
 | `qet_live_status`, `qet_live_run_script`, `qet_live_run_stored`, `qet_live_command`, `qet_live_show_folio`, `qet_live_undo_last`, `qet_live_screenshot` | [Live mode](assistant_live_mode#what-the-assistant-can-do) | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) |
+| `qet_live_new_project`, `qet_live_open_project`, `qet_live_switch_project`, `qet_live_save_project`, `qet_live_close_project`, `qet_live_print`, `qet_live_changes`, `qet_live_layout_check` | [Live mode](assistant_live_mode#projects-saving-and-printing) | [#1312](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1312), [#1313](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1313) |
 | `qet_recording_list`, `qet_recording_read`, `qet_recording_check`, `qet_recording_remove` | [Macro recorder](macro_recorder#turning-it-into-a-script) | [#1228](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1228) |
+
+`qet_about` is the one to call first: it reads what QElectroTech last wrote
+about itself (version, folders, whether scripting and live mode are on), and
+`house_style`, your own drawing rules if you set any, which its description
+tells the assistant to follow — see
+[Your house style](ai_assistants#your-house-style).
 
 
 ---
@@ -303,6 +313,100 @@ says the call was accepted, not that the file came out right:
          "conductors": {"before": 47, "after": 48, "added": ["4:{0aa3…}/{2904…}--{6f63…}/{2904…}"],
                         "removed": []}}
 ```
+
+### Straight wires: place symbols in line, then score the drawing
+
+A wire is straight only when its two terminals are **exactly** in line; a
+symbol 3 px off gives a wire with a small jog in it. Four `qet_edit`
+operations line symbols up
+([PR #1266](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1266)):
+
+| Op | Arguments | Does |
+|---|---|---|
+| `place_element` | `folio`, `path`, `terminal`, `next_to`, `next_to_terminal`; optional `side` (`below`, `above`, `right`, `left`; default: the way `next_to_terminal` faces), `gap` (default 40 px, terminal to terminal), `angle` (a rotation applied first) | adds a symbol with its `terminal` in line with `next_to`'s terminal, and returns its uuid like `add_element`. Notes when that terminal faces the wrong way, so the wire would bend |
+| `align_terminal` | `folio`, `element`, `terminal`, `to`, `to_terminal` | moves a placed symbol across, so its terminal is in line with the other one |
+| `align_elements` | `folio`, `elements`, `edge` (`left`, `center`, `right`, `top`, `middle`, `bottom`); optional `to` | lines up the symbols' boxes, as *Édition > Aligner* does; with `to`, on that symbol |
+| `distribute_elements` | `folio`, `elements`, `axis` (`horizontal`, `vertical`); optional `pitch` | spaces the symbols' origins evenly, or `pitch` apart |
+
+`place_element` and `align_terminal` need a QElectroTech with
+`qet.terminalPosition()` (development builds since 3 October 2026); with an
+older one the call says which call is missing and changes nothing.
+
+```json
+{"name": "qet_edit", "arguments": {
+  "project": "in.qet", "output": "out.qet", "elements_dir": "/path/to/qelectrotech/elements",
+  "operations": [
+    {"op": "add_element", "id": "k1", "folio": 0, "path": "common://.../coil.elmt", "x": 200, "y": 100},
+    {"op": "place_element", "id": "h1", "folio": 0, "path": "common://.../lamp.elmt",
+     "terminal": 0, "next_to": "$k1", "next_to_terminal": 1},
+    {"op": "add_conductor", "folio": 0, "from": "$k1", "from_terminal": 1, "to": "$h1", "to_terminal": 0}
+  ]}}
+```
+
+Then **`qet_layout_check`**
+([PR #1265](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1265))
+scores the result from 0 to 100 and lists what spoils it:
+
+```json
+{"name": "qet_layout_check", "arguments": {"project": "out.qet"}}
+```
+
+| Finding | Severity | Means |
+|---|---|---|
+| `avoidable_bend` | warning | two terminals face each other but are a few pixels out of line, so the wire jogs. `fixes` holds the move that makes it straight |
+| `extra_bends` | info | the wire bends more often than its two ends need, often a segment moved by hand; `route_conductor` redraws it |
+| `wire_through_symbol` | warning | a wire runs through a symbol it is not connected to |
+| `overlapping_symbols` | warning | two symbols overlap by more than one grid step |
+| `off_grid` | warning | a symbol is off the 10 px grid; `fixes` moves it on |
+| `label_on_wire` | warning | a symbol's label is drawn over a wire: move the label, not the symbol |
+| `four_way_junction` | warning | wires leave one point in all four directions, which reads as a crossing when printed: make it two T-junctions |
+| `misaligned_branch` | info | two symbols stacked in one side branch are a little out of line, so the branch is not one straight column |
+| `crossing` | info | two wires cross; counted so two drafts can be compared, but does not lower the score |
+
+| Argument | |
+|---|---|
+| `folio` | one sheet, counted from 1; leave out for all |
+| `style` | `iec` (current paths are columns, wires mostly vertical), `nfpa` (ladder rungs are rows, wires mostly horizontal) or `auto` (default: decided from the drawing) |
+| `max_shift` | the largest move a fix may suggest, default 40 px; a bigger jog is taken as meant |
+| `limit` | how many findings to return, default 50; the summary counts them all |
+
+The score is 60 % the share of wires with no finding and 40 % the share of
+symbols with none. `fixes` is a list of `move_element` operations, one per
+symbol, planned together: pass the whole list to **one** `qet_edit` call, then run the check
+again. It reads only; nothing is saved.
+
+### Route a wire around symbols
+
+`add_conductor` takes `"route": "avoid"` to draw the new wire around the
+symbols in its way, instead of QElectroTech's usual two or three straight
+segments that may cross a symbol. `route_conductor` does the same to a wire
+already there, named by `element` + `terminal` or by `"conductor": "{uuid}"`,
+and answers `routed` or `no-route`:
+
+```json
+{"op": "add_conductor", "folio": 0, "from": "$k1", "from_terminal": 1,
+ "to": "$h1", "to_terminal": 0, "route": "avoid"}
+```
+
+Where there is no way round, the wire keeps its path and the op's note says
+so: not a failure. Route after placing everything; moving a symbol later
+stretches the path rather than routing it again. What counts as an obstacle
+is on [JavaScript Scripting](scripting#a-wires-path-segments-and-routing-around-symbols)
+([PR #1245](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1245)).
+
+### Size the sheets for a paper size
+
+```json
+{"op": "set_folio_border", "folio": 0, "property": "preset", "value": "a3-landscape"}
+```
+
+`a0`–`a5`, `letter`, `legal`, `tabloid`, `ledger`, each `-portrait` or
+`-landscape`. It picks the column and row counts and sizes that fill that
+sheet, allowing for the title block, as one undo step; the op's note says
+what it chose and the frame's size, and `qet_export`'s PDF of it comes out
+on that paper ([PR #1250](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1250)).
+`set_folio_border` also sets `columns`, `column-width`, `display-columns`,
+`rows`, `row-height` and `display-rows` one at a time.
 
 ### Draw a symbol that does not exist yet
 
@@ -370,17 +474,26 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   supported form; `--export-bom=out.csv` is not recognised as an export at
   all, so the application starts its interface instead and a headless run
   hangs. The tool uses the positional form.
-- **Conductor identity is the hard part of `qet_diff`.** Conductors are keyed
-  by owning element uuid plus terminal, which is stable across a save — the
-  file's own sheet-scoped integer ids are renumbered on every save and
-  would make every conductor of an untouched sheet read as removed and
-  re-added. Where an element predates persisted uuids the end cannot be
-  resolved and keeps a `#`-marked unstable key; the diff then reports
-  `unstable_keys` instead of pretending to be comparable.
-- **Texts, shapes and images have no uuid**, so an edited text reads as the
-  old one removed and a new one added, both shown. Shapes and images are
-  keyed by position, so a restyle or rescale *is* reported as a change to
-  that item, but a move reads as removal plus addition.
+- **How `qet_diff` matches items.** Wires, sheets, free texts, shapes,
+  pictures, tables and symbols' text fields are matched by their uuid when
+  every item of that kind in both files has one
+  ([PR #1099](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1099));
+  each section of the answer says what it was matched by in `keyed_by`. A
+  file saved by an older QElectroTech may lack some, and then that kind is
+  matched as before: wires by the element uuid and terminal at each end,
+  the other items by position. Matched by position, a moved item reads
+  as one removed and one added. The file's own sheet-scoped wire ids are
+  never used: they are renumbered on every save.
+- **Every drawn item can be named by its uuid.** `qet_items` lists them;
+  `qet_edit` takes a uuid wherever it takes a sheet (`folio`), a wire
+  (`conductor`), a terminal, a table (`table`), a symbol's text field
+  (`index`, looked up within the op's element) or a free text, shape or
+  picture (`index`). Unlike a position, a uuid still names the same item
+  after an earlier op adds or removes one
+  ([PRs #1101](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1101),
+  [#1108](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1108),
+  [#1115](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1115),
+  [#1126](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1126)).
 - **`qet_edit` needs a build whose scripting API carries the drawing
   verbs.** Against an older one it reports exactly which methods are
   missing and changes nothing.
@@ -434,6 +547,31 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   and the drawing must fit inside it. A drawing that escaped its box is the
   classic way a hand-written element renders clipped in the collection
   panel while looking fine in the XML.
+- **Two `qet_check` rules come from the wires-per-terminal discussion**
+  ([#1158](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1158),
+  [PR #1271](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1271)),
+  both *info*: `crowded_terminals` lists terminals with more than four wires
+  (two double ferrules, one each side of the screw, is already a lot; cable,
+  busbar and single-line symbols carry more on purpose), and
+  `reports_with_several_wires` lists folio report arrows with more than one
+  wire — a style some drawings use on purpose, not an error. Pass
+  `"checks": [...]` to run only some rules.
+- **`qet_element_search` treats contact names as the same word in every
+  form**: NO, NC, N/O, NF, and "normally open/closed". A one- or two-letter
+  word such as `NC` matches only as a whole word, so "NC contact" no longer
+  offers coils whose names merely contain those letters
+  ([PR #1285](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1285)).
+- **Each launch has its own settings, on every system.** The tools that
+  start QElectroTech give it a private home folder and set
+  `QET_SETTINGS_DIR`, which makes QElectroTech keep its settings in
+  `<folder>/QElectroTech/QElectroTech.ini` instead of the registry (Windows),
+  the system preferences (macOS) or `~/.config` (Linux). That is how
+  `elements_dir` reaches QElectroTech on Windows and macOS too, and why a
+  tool run never changes your own settings
+  ([PRs #1183](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1183),
+  [#1254](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1254)).
+  You can use the same variable yourself, for example to run QElectroTech
+  with a separate set of settings.
 - **QElectroTech interrupts a script at 30 s** of its own accord, separate
   from the tool's own `timeout`. A very long operation list hits that
   first.
