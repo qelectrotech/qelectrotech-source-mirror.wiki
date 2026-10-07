@@ -87,6 +87,15 @@ see **[Wires per terminal](wires_per_terminal)** §1.
   before giving up — raising it can slow the editor down or crash it on a
   very complex element
 
+### Scripts and AI assistant
+
+On the *Projets* tab of *Général*, both **off by default**:
+
+| Option | Does |
+|---|---|
+| *Autoriser l'exécution de scripts JavaScript (Projet > Exécuter un script, et --run)* (*allow running JavaScript scripts*) | lets scripts and script buttons run. A script runs with your rights; only run scripts you trust. See **[JavaScript Scripting](scripting)** |
+| *Autoriser un assistant IA à agir sur le projet ouvert (mode direct)* (*allow an AI assistant to act on the open project — live mode*) | lets a connected assistant work in the open window. Takes effect at the next start; unticking it cuts the connection at once. See **[Live mode](assistant_live_mode)** |
+
 ### Element texts, independent texts, other texts
 
 Default font size and behaviour for each of these three separately — an

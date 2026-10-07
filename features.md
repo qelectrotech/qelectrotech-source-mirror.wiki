@@ -240,6 +240,7 @@ Beyond electrical diagrams, QET handles:
 
 QET has no embedded scripting language and no plugin system; see
 **[Automating QElectroTech](api_reference)**.
+- **AI assistants** — an assistant can place symbols so wires come out straight, route wires around symbols, score how tidy a drawing is, size sheets for A0–A5, Letter, Legal or Tabloid paper, and follow your own house style. In live mode it works in your open window and can create, open, save, close and print projects, asking before it prints. See [MCP server](mcp_server), [Live mode](assistant_live_mode) and [Connecting an AI assistant](ai_assistants#your-house-style)
 
 ### Element Libraries
 
