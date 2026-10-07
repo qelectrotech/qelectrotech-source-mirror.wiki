@@ -15,6 +15,12 @@ it, refuse it, undo it, or carry on by hand.
 > | [#1222](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1222) | the setting, the startup warning, the status-bar indicator, running scripts live | [#1221](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1221) ([script buttons](script_buttons)) |
 > | [#1223](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1223) | the *Assistant* panel, ask-first, the allowed commands, the screenshot | #1222 |
 > | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) | the `qet_live_*` MCP tools | [#1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224) |
+> | [#1312](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1312) | create, open and switch projects | #1225 |
+> | [#1313](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1313) | printing, save and close, the change list, the layout check | #1312 |
+> | [#1314](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1314) | *Ne plus demander au démarrage*, and ask-first remembered across restarts | #1222 |
+> | [#1316](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1316) | the optional timing log | #1225 |
+>
+> The project, printing and memory changes merged on 5 October 2026.
 >
 > The proposal is
 > [discussion #1226](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1226).
@@ -43,21 +49,23 @@ The tools are kept apart so one can never be taken for the other.
 
 1. **The MCP server** is started with `QET_ENABLE_SCRIPTING=1`, as for the
    editing tools (see [Scripting gate](mcp_server#scripting-gate)).
-2. **The setting.** In **Configurer QElectroTech > Général** (*Settings >
-   General*): *Autoriser un assistant IA à agir sur le projet ouvert (mode
+2. **The setting.** In **Configurer QElectroTech > Général > Projets**
+   (*Settings > General > Projects*): *Autoriser un assistant IA à agir sur le projet ouvert (mode
    direct)* (*Allow an AI assistant to act on the open project (live mode)*).
    Off by default. It takes effect at the next start; unticking it cuts the
    connection at once.
-3. **The warning, at every start.** While the setting is on, each time
+3. **The warning, at start.** While the setting is on, each time
    QElectroTech starts it shows, before anything can connect:
 
    > *Le mode direct est activé : un assistant IA connecté pourra exécuter des
    > scripts sur le projet ouvert. Chaque action s'annule d'un Ctrl+Z, et le
-   > bouton « Arrêter » de la barre d'état coupe la connexion.*
+   > bouton « Arrêter » de la barre d'état coupe la connexion. Ce réglage se
+   > trouve dans Configurer QElectroTech > Général > Projets.*
    >
    > (*Live mode is on: a connected AI assistant will be able to run scripts on
    > the open project. Each action is undone with Ctrl+Z, and the "Stop" button
-   > on the status bar cuts the connection.*)
+   > on the status bar cuts the connection. This setting is in Settings >
+   > General > Projects.*)
 
    | Button | Does |
    |---|---|
@@ -65,9 +73,14 @@ The tools are kept apart so one can never be taken for the other.
    | *Pas pour cette session* (*Not this session*) | stays closed until the next start |
    | *Désactiver* (*Turn off*) | stays closed and turns the setting off |
 
-   So a setting you forgot about can never leave the door open silently.
+   Below the buttons, *Ne plus demander au démarrage* (*Don't ask again at
+   start*): ticked when you press *Continuer*, live mode then opens at every
+   start without the warning. Unticking the setting and ticking it again
+   brings the warning back, so "don't ask again" never outlives the choice it
+   was made for. Without that box ticked, a setting you forgot about can
+   never leave the door open silently.
 
-   ![The startup warning: live mode is on, each action is undone with Ctrl+Z, the Arrêter button cuts the connection; buttons Désactiver, Pas pour cette session and Continuer](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-warning.png)
+   ![The startup warning: live mode is on, each action is undone with Ctrl+Z, the Arrêter button cuts the connection, the setting is in Configurer QElectroTech > Général > Projets; the box Ne plus demander au démarrage; buttons Désactiver, Pas pour cette session and Continuer](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-warning.png)
 
 With the setting off, QElectroTech opens nothing at all and behaves exactly as
 it does without this feature; the `qet_live_*` tools answer that live mode is
@@ -97,8 +110,8 @@ script logged, and the script itself.
 ![The Assistant panel during a test session (ask-first unticked): a list of timed actions with ticks and crosses — screenshot, undo_last refused, show_folio, a refused diagrameditor.delete_selection, zoom_fit — and below it the status bar reading 'Mode direct : ✓ screenshot à 10:36:25' with the Arrêter button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-dock.png)
 
 At the top: *Demander avant d'exécuter un script écrit par l'assistant* (*Ask
-before running a script the assistant wrote*), **ticked at every start**. While
-it is ticked, a script the assistant wrote on the spot is shown to you first,
+before running a script the assistant wrote*), ticked unless you chose
+otherwise; QElectroTech remembers it across restarts. While it is ticked, a script the assistant wrote on the spot is shown to you first,
 in a box titled *L'assistant veut exécuter un script* (*The assistant wants to
 run a script*):
 
@@ -106,9 +119,9 @@ run a script*):
 |---|---|
 | *Exécuter* (*Run*) | runs it |
 | *Refuser* (*Refuse*) | nothing happens; the assistant is told you refused |
-| *Toujours pour cette session* (*Always this session*) | runs it and stops asking until the next start |
+| *Toujours* (*Always*) | runs it and stops asking: the box above is unticked, and stays so after a restart until you tick it again |
 
-![The ask-first box: the assistant's one-line script that adds a text on the sheet on screen, with Toujours pour cette session, Refuser and Exécuter](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-ask-first.png)
+![The ask-first box: « Note de révision » sur le projet ouvert, the assistant's three-line script that adds a Rév. A note on the sheet on screen, and the buttons Toujours, Refuser and Exécuter](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-ask-first.png)
 
 Stored scripts — the **[script buttons](script_buttons)** you already have —
 run without asking: you put them there.
@@ -128,19 +141,55 @@ hand stays yours to undo.
 
 | Tool | Does | Needs `QET_ENABLE_SCRIPTING=1` |
 |---|---|---|
-| `qet_live_status` | is QElectroTech there and live mode open; the project and sheet on screen, how many sheets, what is selected, the last undo step; the stored scripts; whether a [macro recording](macro_recorder) is under way | no |
+| `qet_live_status` | is QElectroTech there and live mode open; the project and sheet on screen, how many sheets, what is selected, the last undo step; the stored scripts; whether a [macro recording](macro_recorder) is under way; every open project (`projects`: title, file, sheets, unsaved changes, which is current) | no |
 | `qet_live_run_script` | runs script text on the open project (asks you first, see above); returns what it logged, its error, and the undo step's name | yes |
 | `qet_live_run_stored` | presses one of your stored script buttons, by its id | yes |
-| `qet_live_command` | runs one editor command from a fixed list (below) | no |
+| `qet_live_command` | runs one editor command from a fixed list (below) | yes |
 | `qet_live_show_folio` | shows another sheet of the open project | no |
-| `qet_live_undo_last` | undoes the newest step, only if it was the assistant's | no |
+| `qet_live_undo_last` | undoes the newest step, only if it was the assistant's | yes |
 | `qet_live_screenshot` | an image of the sheet on screen, so the assistant sees what you see | no |
+| `qet_live_changes` | the project's undo history: each step's name, whether you or the assistant made it, whether it is undone; with `since`, only the steps after an earlier answer | no |
+| `qet_live_layout_check` | [`qet_layout_check`](mcp_server#straight-wires-place-symbols-in-line-then-score-the-drawing) on the drawing as it is on screen, unsaved changes included, plus the house-style rules (labels over wires, 4-way junctions, side branches out of line) | yes, for the QElectroTech it starts to run the check |
+
+The tools for projects, saving and printing are in the next section.
+
+### Projects, saving and printing
+
+Since 5 October 2026 ([#1312](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1312),
+[#1313](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1313)) the
+assistant can also work with whole projects in your window. The one it opens,
+creates or switches to becomes the *current* project, and every later
+`qet_live_*` call acts on it.
+
+| Tool | Does | Needs `QET_ENABLE_SCRIPTING=1` |
+|---|---|---|
+| `qet_live_new_project` | a new project, as *Fichier > Nouveau* (*File > New*) makes one, with your defaults for new sheets; optional title, number of sheets (1–100), and a file to save it to at once | yes |
+| `qet_live_open_project` | opens a saved `.qet` (full path), with no file dialog; one already open is just made current | no |
+| `qet_live_switch_project` | makes another open project current, by its place in `qet_live_status`'s list or by its file | no |
+| `qet_live_save_project` | saves the current project to its file, or to a new file, which then becomes its file | yes |
+| `qet_live_close_project` | closes a project, **only if it has no unsaved changes** | yes |
+| `qet_live_print` | prints all sheets, the one on screen, or a list of them, on a named printer or your default one, without the print dialog — or to a PDF file | yes |
+
+What protects your work:
+
+- **Nothing is written over an existing file.** Saving to a new file, creating
+  a project with a file, and printing to PDF all refuse a file that is already
+  there.
+- **Closing never discards changes.** The assistant has to save first.
+- **Printing asks you, every time**, because paper cannot be taken back. A box
+  titled *Impression* (*Printing*) says *L'assistant veut imprimer N folio(s)
+  de « project » sur « printer »* (*The assistant wants to print N sheets of
+  "project" on "printer"*), with **Imprimer** (*Print*) and **Annuler**
+  (*Cancel*). Cancel, and the assistant is told you refused. Printing to a PDF
+  file does not ask. Sheets print as a PDF export draws them: no grid, no
+  terminal markers.
 
 ### The commands it may use
 
 Only commands that open no window, so nothing can end up waiting for an
-answer nobody gives. Everything else — saving, deleting, exporting, printing —
-is refused; for edits it runs a script, which you can undo.
+answer nobody gives. Every other command id — deleting, exporting, the menus'
+save and print — is refused; for edits the assistant runs a script, which you
+can undo, and it saves and prints with the tools above.
 
 | Command id (`diagrameditor.…`) | |
 |---|---|
@@ -202,6 +251,19 @@ and one Ctrl+Z per action. If you do not need it, leave the setting off.
 5. The wires are numbered; the panel shows *Assistant : …* with ✓.
    Not what you wanted? Ctrl+Z.
 6. **Arrêter** when you are done.
+
+---
+
+## Measuring where the time goes
+
+For people looking into speed: start QElectroTech **and** the MCP server with
+the environment variable `QET_LIVE_PERF_LOG` set to a file path. Each request
+then appends one line of JSON to that file from each side: the MCP server
+writes how long the whole call took, and QElectroTech how long the request
+waited in line, waited for your answer to an ask-first box, ran, and how long
+until the sheet on screen was painted again. Without
+the variable nothing is measured or written
+([PR #1316](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1316)).
 
 ---
 
