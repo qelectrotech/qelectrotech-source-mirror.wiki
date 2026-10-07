@@ -14,10 +14,9 @@ left:
 | **Barres d'outils** | toolbar icon size, text with the icons, locking | 4c |
 | **Souris 3D** | only in builds with 3D mouse support | 4b |
 
-Two more pages are in pull requests under review: **Gestes de la souris**
-(the gesture ring's own commands, [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364))
-and **Contenu des barres** (what each toolbar holds,
-[#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363)) — see §4c.
+Two more pages, **Gestes de la souris** (the gesture ring's own commands)
+and **Contenu des barres** (what each toolbar holds), are described on
+**[Customising QElectroTech](customising)** — see §4c.
 There is no separate "Display" or "Grid" category; those live inside
 *Général*. Everything about shortcuts, toolbars and gestures is gathered on
 **[Customising QElectroTech](customising)**.
@@ -166,8 +165,8 @@ export), see **[DXF import & export](dxf)**.
 ## 3b. Barre de raccourcis (shortcut bar)
 
 Chooses the commands the **S** shortcut bar shows, and so also the command
-bar beside a selection and the gesture ring (the gesture ring gets a list of
-its own once [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364) merges). Pick the
+bar beside a selection and the gesture ring (unless the gesture ring has been
+given a list of its own on **Gestes de la souris**). Pick the
 situation under *Contexte* — nothing selected, only wires, or anything else —
 then move commands between *Commandes disponibles* and *Dans la barre, dans
 l'ordre* with **Ajouter →** / **← Retirer**, and order them with **Monter** /
@@ -216,14 +215,11 @@ to commands. See **[3D mouse](3d_mouse)**.
 editor and the title block editor. OK applies them to the windows already
 open. Showing and hiding a toolbar stays on a toolbar's right-click menu.
 
-Pending: **Contenu des barres**
-([#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363)) chooses
+**Contenu des barres** chooses
 the buttons on each sheet editor toolbar and adds toolbars of your own;
-**Gestes de la souris**
-([#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364)) gives the
+**Gestes de la souris** gives the
 gesture ring its own commands and 4 or 8 directions; and
-*Configuration → Personnaliser…*
-([#1365](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1365)) shows all
+*Configuration → Personnaliser…* shows all
 of these pages as tabs of one window. See
 **[Customising QElectroTech](customising)**.
 

@@ -210,7 +210,7 @@ Since [PR #1164](https://github.com/qelectrotech/qelectrotech-source-mirror/pull
 
 | Action | What it does |
 |---|---|
-| **Importer un élément à redimensionner** | opens another `.elmt` and brings it in so you can scale it — the way to build a variant of an existing symbol rather than redrawing it |
+| **Importer un élément à redimensionner** | opens another `.elmt` and brings it in scaled by any X and Y factor, using the separate QET_ElementScaler program (asked for if it is not installed) — the way to build a variant of an existing symbol rather than redrawing it. To scale the element you have open and keep its terminals on the grid, see §8 |
 | **Importer un fichier dxf** | brings DXF geometry in as primitives — see **[DXF import & export](dxf)** |
 | **Exporter en SVG** | writes the element out as an SVG image, for documentation rather than for QElectroTech |
 | **Recharger l'élément** | re-reads the element from disk. If you have unsaved changes it warns first, and says plainly that reloading loses them |
@@ -235,6 +235,20 @@ is where you use them most:
 | **Alt** on a corner | turn a rectangle or an ellipse into a polygon, so each corner moves on its own |
 
 The full list is on **[Mouse modifiers](mouse_modifiers)**.
+
+### Scaling the whole element
+
+> **Status: pending.** This section describes
+> [PR #1378](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1378),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+**Édition → Mettre l'élément à l'échelle…** (*Edit → Scale element…*) scales
+every part at once by ×0.5 to ×4, offering only the factors that keep the
+terminals on the grid. Texts, terminal names and arrows scale with it, and
+one undo restores the element. Which factors you get, and why, is on
+**[Grid size and element size](grid_and_element_size)** §4.
 
 ---
 

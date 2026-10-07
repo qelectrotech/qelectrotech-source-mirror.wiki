@@ -34,7 +34,7 @@
 
 **[Using the element editor](element_editor)** — drawing tools, saving, checks
 
-**[Grid size and element size](grid_and_element_size)** — why symbols aren't all the same scale
+**[Grid size and element size](grid_and_element_size)** — why symbols aren't all the same scale, and scaling one without leaving the grid
 
 **[Preferences reference](preferences)** — what each settings page does
 

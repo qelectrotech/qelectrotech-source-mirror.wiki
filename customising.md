@@ -11,17 +11,15 @@ QElectroTech settings, never in a project, so a project you send to someone
 opens with *their* toolbars and keys. Nothing changes for anyone who never
 opens these pages — every default is what QElectroTech did before.
 
-**What's merged and what isn't.** Sections 1–2 are in QElectroTech now.
-Sections 3–5 describe pull requests still under review; each carries its own
-notice and works only in a build that includes it.
+Every section below is in QElectroTech, merged on 6 and 7 October 2026.
 
-| § | What you can change | Where | State |
+| § | What you can change | Where | Since |
 |---|---|---|---|
-| 1 | Keys for every command; find a command by its key; copy the list | *Configurer QElectroTech → Raccourcis* | merged |
-| 2 | Toolbar icon size, text with the icons, lock the toolbars | *Configurer QElectroTech → Barres d'outils* | merged |
-| 3 | What each sheet editor toolbar holds; toolbars of your own | *Configurer QElectroTech → Contenu des barres* | pending, [#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363) |
-| 4 | The gesture ring's own commands; 4 or 8 directions | *Configurer QElectroTech → Gestes de la souris* | pending, [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364) |
-| 5 | All of the above in one window | *Configuration → Personnaliser…* | pending, [#1365](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1365) |
+| 1 | Keys for every command; find a command by its key; copy the list | *Configurer QElectroTech → Raccourcis* | [#1326](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1326), 2026-10-06 |
+| 2 | Toolbar icon size, text with the icons, lock the toolbars | *Configurer QElectroTech → Barres d'outils* | [#1327](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1327), 2026-10-07 |
+| 3 | What each sheet editor toolbar holds; toolbars of your own | *Configurer QElectroTech → Contenu des barres* | [#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363), 2026-10-07 |
+| 4 | The gesture ring's own commands; 4 or 8 directions | *Configurer QElectroTech → Gestes de la souris* | [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364), 2026-10-07 |
+| 5 | All of the above in one window | *Configuration → Personnaliser…* | [#1365](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1365), 2026-10-07 |
 
 *Configurer QElectroTech* (*Configure QElectroTech*) is in the
 *Configuration* menu of every QElectroTech window. The S shortcut bar is
@@ -99,12 +97,6 @@ goes behind the **»** button at the end of a toolbar.
 
 ## 3. What each toolbar holds
 
-> **Status: pending.** This section describes
-> [PR #1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 *Configuration → Configurer QElectroTech → Contenu des barres* (*toolbar
 contents*) chooses the buttons on each toolbar of the sheet editor.
 
@@ -158,14 +150,8 @@ is on none; take it off one toolbar to move it to another.
 
 ## 4. The gesture ring's commands
 
-> **Status: pending.** This section describes
-> [PR #1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 Right-dragging on a sheet opens a ring of commands
-(**[Drawing faster](drawing_faster)** §10). In merged QElectroTech the ring
+(**[Drawing faster](drawing_faster)** §10). Until you set it here, the ring
 shows the first eight commands of the **S** shortcut bar. This page gives
 the ring its own commands, and a choice of four or eight directions.
 
@@ -201,11 +187,6 @@ souris avec le bouton droit* (see **[Preferences reference](preferences)**).
 ---
 
 ## 5. The Personnaliser window
-
-> **Status: pending.** This section describes
-> [PR #1365](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1365),
-> not yet merged; it also needs #1363 and #1364. Nothing here works until
-> they land. This section will drop this notice once they do.
 
 **Configuration → Personnaliser…** (*Customise…*) brings every page above
 into one window, one tab each, in the order SolidWorks uses:
@@ -245,9 +226,9 @@ For the curious, the keys in the settings file:
 |---|---|
 | a command's key | `shortcuts/<command id>` |
 | icon size, button style, lock | `toolbars/icon_size`, `toolbars/button_style`, `toolbars/locked` |
-| a toolbar's contents *(pending #1363)* | `diagrameditor/toolbars/<toolbar>` |
-| your own toolbars *(pending #1363)* | `diagrameditor/custom_toolbars/names`, `.../titles` |
-| gesture rings *(pending #1364)* | `diagrameditor/gestures/canvas`, `.../selection`, `.../conductor`, `.../directions` |
+| a toolbar's contents | `diagrameditor/toolbars/<toolbar>` |
+| your own toolbars | `diagrameditor/custom_toolbars/names`, `.../titles` |
+| gesture rings | `diagrameditor/gestures/canvas`, `.../selection`, `.../conductor`, `.../directions` |
 
 A setting left at its default is not written, so a later version's new
 defaults still reach you.

@@ -74,10 +74,14 @@ if ((qRound(size.width())%10) > 6)
 and the same for height. The padding needed to reach that size is split out
 as a margin, and the whole element is written to `.elmt` with `width` and
 `height` attributes that are always multiples of 10 — the same 10 that is
-the diagram grid's default spacing. That is why an element's hotspot and its
-terminals always land on a diagram grid intersection once it's placed on a
-sheet, regardless of how finely you drew it: the file format itself only
-ever stores multiples of the diagram's grid unit.
+the diagram grid's default spacing. An element's hotspot always lands on a
+grid intersection once it's placed on a sheet. The rounding does not reach
+the terminals, though: a terminal is only on a grid point if it was drawn a
+whole number of grid steps from the hotspot. In the shipped collection
+(checked 2026-10-08), 3,287 of the 6,080 elements that have terminals have
+all of them on the 10-unit grid; the other 2,793 have at least one
+terminal between grid points, so a wire drawn straight to it from a
+neighbouring element bends.
 
 If you've changed `Xgrid`/`Ygrid` away from 10, note that the element
 editor's own rounding is still hard-coded to 10 — an element built on a
@@ -114,7 +118,73 @@ read at a consistent visual scale just because they're both grid-aligned.
 If a diagram's symbols look inconsistently sized after adding a new part
 from a different collection, that's expected behavior, not a bug: check the
 element's `width`/`height` in its `.elmt` file (or via *Edit element*)
-against neighbouring symbols and resize by hand if it needs to match.
+against neighbouring symbols. To make one bigger or smaller without taking
+its terminals off the grid, see §4.
+
+## 4. Scaling an element without leaving the grid
+
+> **Status: pending.** This section describes
+> [PR #1378](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1378),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+In the element editor, **Édition → Mettre l'élément à l'échelle…**
+(*Edit → Scale element…*, the last item of the menu) scales the whole
+element by one factor. It only offers the factors that keep every terminal
+on the 10-unit grid, so wires to the scaled element stay straight.
+
+![The scale dialog for an element whose terminals are 10 units from the hotspot: ×2 is selected, Scale texts too is ticked, and a note says only factors that keep the terminals on the grid are offered](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-scale-dialog.png)
+
+**How the factors are chosen.** The candidates are ×0.5, ×1.5, ×2, ×2.5,
+×3 and ×4. The element is scaled about its hotspot, so a terminal at
+(x, y) moves to (x × factor, y × factor). A factor is offered only if that
+lands every terminal on a multiple of 10. In practice:
+
+| Terminals today | Factors offered |
+|---|---|
+| all a multiple of 20 from the hotspot | all six |
+| all a multiple of 10, some not of 20 | ×2, ×3, ×4 |
+| some 5 units off the grid | ×2, ×4 — these bring them on to the grid |
+| some off by another amount (1, 2, 7 …) | none: the dialog says so and **OK** is greyed out |
+| no terminals at all (a front view, a logo) | all six |
+
+![The scale dialog for an element whose terminals are 7 units off the grid: the factor list is empty, the dialog says no factor brings them on to the grid, and OK is greyed out](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-scale-dialog-no-factor.png)
+
+For the shipped collection, ×2 and ×3 are always offered for an element
+whose terminals are on the grid. ×0.5 and ×1.5 are offered for about a
+quarter of them. Making elements smaller is usually not possible this way.
+
+The grid is fixed at 10 here, whatever *Xgrid*/*Ygrid* are set to in your
+preferences: elements are shared between users, and the collection is drawn
+to 10.
+
+**What scales:**
+
+| Part | What happens |
+|---|---|
+| lines, rectangles, circles, ellipses, arcs, polygons | size and position × factor, the same as dragging the selection handles |
+| arrows and other line ends | their length × factor |
+| terminals | position × factor; a terminal's displayed name moves out with it (its offset × factor, its font as for texts) |
+| texts and dynamic text fields | position × factor; with **Mettre aussi les textes à l'échelle** (*scale texts too*, ticked by default) the font size too, rounded to a whole point and never below 4 pt |
+| line thickness | unchanged — thickness is chosen from a short list of styles, not set as a size |
+
+**Undo.** The whole change is one step in the undo list (*mise à l'échelle
+de l'élément*); one Ctrl+Z puts every part back.
+
+**Projects that already use the element.** A project keeps its own copy of
+each element, so nothing changes in a project until you update the element
+there. Terminals keep their uuid when scaled. After updating, check the
+wires to that element, since its terminals are now somewhere else.
+
+**Compared with *Importer un élément à redimensionner*.** The element
+editor's *Fichier* menu already has *Importer un élément à redimensionner*
+(*import an element to resize*). That runs plc-user's separate
+[QET_ElementScaler](https://github.com/plc-user/QET_ElementScaler) program,
+which you install first. It takes any X and Y factor, with no grid check,
+and brings in another `.elmt` file. Use it for free or uneven scaling. Use
+*Mettre l'élément à l'échelle…* to scale the element you have open while
+keeping its wires straight.
 
 ## See also
 
