@@ -42,9 +42,9 @@ chore. Script buttons make a script a command like any other.
 Scripts are **off by default**
 ([PR #984](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/984)).
 A script runs with your rights: it can read and change the open project and
-write files. The setting is in **Configurer QElectroTech > Général** (*Settings
-> General*): *Autoriser l'exécution de scripts JavaScript* (*Allow running
-JavaScript scripts*). If it is off, the first time you press a script button
+write files. The setting is in **Configurer QElectroTech > Général > Projets** (*Settings
+> General > Projects*): *Autoriser l'exécution de scripts JavaScript (Projet >
+Exécuter un script, et --run)* (*Allow running JavaScript scripts*). If it is off, the first time you press a script button
 QElectroTech asks whether to turn it on. Nothing on this page gets around that
 switch.
 
@@ -220,7 +220,7 @@ it**: you do. (To let it act on the open project, see
 | `qet_script_list` | the stored scripts, with their header fields, and the files that give no button and why | no |
 | `qet_script_read` | the text and icon of one stored script | no |
 | `qet_script_remove` | deletes a stored script, and its icon if no other script uses it | yes |
-| `qet_about` | what QElectroTech last wrote about itself: its folders, whether scripting is on, its stored scripts | no |
+| `qet_about` | what QElectroTech last wrote about itself: its folders, whether scripting is on, its stored scripts, and your [house style](ai_assistants#your-house-style) | no |
 
 `QET_ENABLE_SCRIPTING=1` goes in the environment the MCP server is started in,
 as for the editing tools (see [Scripting gate](mcp_server#scripting-gate)).
@@ -240,8 +240,9 @@ folder (`~/.local/share/QElectroTech/QElectroTech/` on Linux,
 `--data-dir` moves everything else, so the server can always find it. It
 lists QElectroTech's version, every folder in use (data, settings, scripts,
 element and title block collections), whether scripting and live mode are on,
-every script call, the stored scripts and the ones refused, and — only while
-live mode is open — how to reach it. Only you can read it. `qet_about` shows
+every script call, the stored scripts and the ones refused, the macro
+recordings, your [house style](ai_assistants#your-house-style), and — only
+while live mode is open — how to reach it. Only you can read it. `qet_about` shows
 it to the assistant, without the live-mode token.
 
 ---

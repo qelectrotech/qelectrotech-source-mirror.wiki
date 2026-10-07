@@ -35,7 +35,8 @@ it can read and change the project and write files. Tick *Autoriser
 l'exécution de scripts JavaScript* (*Allow running JavaScript scripts*) in
 **Configurer QElectroTech > Général > Projets** (*Settings > General >
 Projects*), or, for a run with nobody to tick a box (CI, a batch job), set the
-environment variable `QET_ENABLE_SCRIPTING=1`. With neither, `--run` stops
+environment variable `QET_ENABLE_SCRIPTING=1`. With neither, running a script
+from the editor first asks whether to turn scripting on, and `--run` stops
 with exit code `3` and says how to turn it on.
 
 ### Headless — `--run`
@@ -296,17 +297,23 @@ takes), and an empty result when there is no such item.
   (`conductorEnds()[0]`), the last at its second; the points between are its
   corners.
 
-Example: put a lamp 40 px under a coil, its top terminal in line with the
-coil's bottom one, so the wire between them is straight:
+Example: put a second coil 40 px under a first one, its top terminal (A1,
+index 0) in line with the first coil's bottom one (A2, index 1), so the wire
+between them is straight:
 
 ```js
 var f = qet.currentFolio();
-var a = qet.terminalPosition(f, coil, 1);           // the coil's lower terminal
-var lamp = qet.addElement(f, "embed://…/lamp.elmt", 0, 0);
-var b = qet.terminalPosition(f, lamp, 0);           // the lamp's upper terminal
-qet.moveElement(f, lamp, a.x - b.x, a.y + 40 - b.y); // same x, 40 px lower
-qet.addConductor(f, coil, 1, lamp, 0);               // a straight wire
+var path = "common://10_electric/10_allpole/310_relays_contactors_contacts/01_coils/bobine3.elmt";
+var k1 = qet.addElement(f, path, 200, 100);
+var a = qet.terminalPosition(f, k1, 1);              // {x: 200, y: 120, facing: "s"}
+var k2 = qet.addElement(f, path, 0, 0);
+var b = qet.terminalPosition(f, k2, 0);              // facing "n"
+qet.moveElement(f, k2, a.x - b.x, a.y + 40 - b.y);   // same x, 40 px lower
+qet.addConductor(f, k1, 1, k2, 0);                   // a straight wire
 ```
+
+Check which way a terminal faces before relying on it: some symbols have
+both terminals on one side.
 
 Added in [PR #1264](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1264)
 (merged 2026-10-03). The [MCP server](mcp_server)'s `place_element` and
@@ -356,8 +363,8 @@ routed path, it does not route it again.
 
 ```js
 var f = qet.currentFolio();
-qet.addConductor(f, k1, 0, lamp, 1);
-var r = qet.routeConductorBetween(f, k1, 0, lamp, 1);
+qet.addConductor(f, k1, 0, k2, 1);
+var r = qet.routeConductorBetween(f, k1, 0, k2, 1);
 if (r !== "routed") qet.log("left as drawn: " + r);
 ```
 

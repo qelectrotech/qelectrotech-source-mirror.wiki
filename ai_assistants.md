@@ -54,7 +54,7 @@ the examples say `python3`.
 | Setting | Tools the assistant gets |
 |---|---|
 | nothing extra | read projects and symbols, compare two versions of a project (`qet_diff`), search the symbol collection, export to PDF/PNG/SVG/DXF and lists |
-| `QET_ENABLE_SCRIPTING=1` | also **edit**: place symbols, draw wires, set labels, add sheets, check design rules, query the project database |
+| `QET_ENABLE_SCRIPTING=1` | also **edit**: place symbols, draw wires (straight, or around other symbols), set labels, add sheets, size sheets for a paper size, check design rules, score how tidy a drawing is (`qet_layout_check`), query the project database |
 
 Leave `QET_ENABLE_SCRIPTING` out if you only want the assistant to read.
 Edits are never saved over an existing file unless the assistant asks for it
@@ -288,11 +288,58 @@ Each has its own page:
   writes the script, tests it on a copy of a project, and stores it with an
   icon. You press it.
 - **[Live mode](assistant_live_mode)**: with a setting turned on and a warning
-  accepted at each start, the assistant works in the project you have open,
-  one Ctrl+Z per action.
+  accepted at start, the assistant works in the project you have open, one
+  Ctrl+Z per action. Since 5 October 2026 it can also create, open, save,
+  close and print projects in your window, asking you before it prints.
 - **[Macro recorder](macro_recorder)**: do the task once by hand while
   recording, paste the request, and the assistant writes a script it has
   checked does the same.
+
+## Your house style
+
+Every company draws a little differently: which way the circuit flows, how
+far apart symbols sit, where tags go. Write your rules down once, in your own
+words, and every assistant that connects reads them before it draws — Claude,
+Copilot or any other, with no need to repeat them in each chat
+([PR #1315](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1315),
+merged 5 October 2026).
+
+QElectroTech keeps the text in its own settings, the same for every project.
+There is no box for it in the settings window yet: it is set by a script,
+with `qet.setHouseStyle()`. Two ways:
+
+- **Ask the assistant**, in [live mode](assistant_live_mode): *"set my house
+  style to: …"*. It sends a one-line script, which the ask-first box shows you
+  before it runs.
+- **Run a script yourself**: save something like this as `house-style.js` and
+  run it with **Projet > Scripts > Exécuter un script...** (*Project > Scripts
+  > Run script*):
+
+  ```js
+  qet.setHouseStyle([
+      "Grid and spacing",
+      "- Never place a symbol off the 10 px grid.",
+      "- Symbols on the same rail line up on one axis.",
+      "Flow",
+      "- Left to right, top to bottom; inputs on the left, outputs on the right.",
+      "Wires",
+      "- Orthogonal only. Never a 4-way junction dot: make two T-junctions.",
+      "Tags",
+      "- Every tag in the same place relative to its symbol, to the right."
+  ].join("\n"));
+  ```
+
+  `qet.setHouseStyle("")` clears it, and `qet.log(qet.houseStyle())` shows
+  what is set.
+
+The assistant reads it with `qet_about` (as `house_style`), whose
+description tells it to follow the text like any instruction you give it.
+QElectroTech writes it to `qet-assistant.json` as soon as you set it from the
+editor; a headless `--run` stores the setting, but the file only catches up
+the next time a QElectroTech window opens. Separately, `qet_layout_check`
+(and `qet_live_layout_check` in live mode) checks three rules of this kind
+on its own: labels drawn over wires, 4-way junctions, and side branches out
+of line.
 
 ## ChatGPT, and Claude or Copilot in a web browser
 
