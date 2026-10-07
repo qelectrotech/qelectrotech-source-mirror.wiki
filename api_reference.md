@@ -14,16 +14,19 @@ How to drive QET from other programs, and what the XML files look like.
 
 | | |
 |---|---|
-| **A headless command line** | 13 verbs that open a project and export, inspect or rewrite it without a GUI. |
-| **JavaScript scripting** | `--run script.js project.qet`, or "Run Script..." in the GUI — read the model, export, edit geometry with real undo. See **[JavaScript Scripting](scripting)**. |
+| **A headless command line** | 14 verbs that open a project and export, inspect or rewrite it without a GUI. |
+| **JavaScript scripting** | `--run script.js project.qet`, or *Exécuter un script...* in the editor — read the model, export, edit with real undo. See **[JavaScript Scripting](scripting)**. |
+| **An AI-assistant server** | `misc/qet-mcp/qet_mcp.py`, which lets Claude, Copilot and others read, check and edit projects through that scripting engine. See **[MCP server](mcp_server)**. |
 | **XML files** | `.qet` and `.elmt` are plain XML you can read and write with any tool. |
 | **An external companion program** | `qet_tb_generator`, launched from a menu entry. |
 | **C++ source** | For anyone building QET itself, or a fork. |
 
-**What it still does not offer:** a plugin API, a loadable-module directory,
-or an IPC/automation interface into an already-running instance. The
-JavaScript engine above is explicit, one-shot script execution, not a plugin
-system — nothing runs unless you tell it to.
+**What it still does not offer:** a plugin API or a loadable-module
+directory. The JavaScript engine above is explicit, one-shot script
+execution, not a plugin system — nothing runs unless you tell it to. The one
+way into an already-running QElectroTech is **[live mode](assistant_live_mode)**:
+off by default, confirmed at start, local to your computer, and limited to
+running scripts and a fixed list of commands, each one undoable.
 
 ---
 
@@ -48,6 +51,7 @@ qelectrotech --export-pdf myproject.qet out.pdf
 | `--export-pdf` | one PDF | all sheets, one page each |
 | `--export-png` | a directory | one `NN_Title.png` per sheet |
 | `--export-svg` | a directory | one `NN_Title.svg` per sheet |
+| `--export-dxf` | a directory | one DXF per sheet; see **[DXF import & export](dxf)** |
 | `--export-bom` | CSV | bill of materials, from the project database — same source as the GUI export |
 | `--export-wiring` | CSV | from-to wiring list, one row per conductor — same as menu *Project → Wiring list (database)* / *Export the wiring plan* |
 | `--export-cables` | CSV | the same logical list, built from the document XML instead |
@@ -68,6 +72,25 @@ Two extra switches:
   path: `date=today` or an ISO `YYYY-MM-DD` date, standard title-block keys, or
   any other key, which is stored as a custom field. Bad assignments fail before
   anything is written.
+
+### Environment variables
+
+| Variable | Effect |
+|---|---|
+| `QET_ENABLE_SCRIPTING=1` | lets `--run` run a script without the setting being ticked, for CI and batch jobs (see [JavaScript Scripting](scripting#two-ways-to-run-a-script)) |
+| `QET_SETTINGS_DIR=<folder>` | keeps QElectroTech's settings in `<folder>/QElectroTech/QElectroTech.ini` instead of the registry (Windows), the system preferences (macOS) or `~/.config` (Linux). Give each job its own folder and it can neither read nor change your own settings, on every system |
+| `QT_QPA_PLATFORM=offscreen` | runs without a display (see below) |
+
+`QET_SETTINGS_DIR` came from issue #1178
+([PRs #1183](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1183),
+[#1254](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1254) for macOS).
+To point a headless run at a symbol collection, write the folder into that
+INI file first:
+
+```ini
+[elements-collections]
+common-collection-path=/path/to/qelectrotech/elements
+```
 
 ### Exit codes
 
@@ -297,7 +320,7 @@ Stated plainly, because this page previously claimed otherwise:
 |---|---|
 | Embedded Python scripting | Still no Python interpreter. Every Python reference in the source is the `qet_tb_generator` launcher. |
 | A plugin system / plugin interface | Still no `QPluginLoader`, no plugin ABI, nothing that loads external code, and no directory a project or a third party can drop code into. |
-| An automation API into a running instance | Still none. SingleApplication forwards *file arguments* to a running instance; that is all. |
+| An automation API into a running instance | Only **[live mode](assistant_live_mode)**, for an AI assistant: off by default, a warning at start, a local socket readable only by you, and every action undoable. Otherwise SingleApplication forwards *file arguments* to a running instance; that is all. |
 
 **One thing that changed:** QET now has an embedded **JavaScript** engine
 (QJSEngine, not Python) for explicit, one-shot script runs — `--run script.js
