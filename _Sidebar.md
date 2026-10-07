@@ -38,6 +38,8 @@
 
 **[Preferences reference](preferences)** — what each settings page does
 
+**[Saving and loading settings](settings_file)** — your whole setup in one file, to copy or keep
+
 **[Keyboard-only control](keyboard_control)** — mouseless QET, and what still needs a mouse
 
 **[Mouse modifiers](mouse_modifiers)** — what Shift, Ctrl and Alt change while you drag

@@ -264,7 +264,7 @@ The file is plain text in ini format, the same on every system.
   nothing of the first behind.
 - Only files saved by QElectroTech are accepted.
 
-Since [PR #1166](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1166) (merged 2026-09-29).
+Since [PR #1166](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1166) (merged 2026-09-29). The full story — what is in the file, what loading does, sharing a setup — is on **[Saving and loading settings](settings_file)**.
 
 ### Dialogs remember their size
 

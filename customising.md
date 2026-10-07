@@ -237,7 +237,7 @@ Enregistrer la configuration sous…* (*save the configuration as*) writes your
 keys, toolbar contents and gesture rings to a file, and *Charger une
 configuration…* loads them on another computer. Toolbar **positions** are not
 in that file — they belong to the screen they were arranged on (see
-**[Preferences reference](preferences)** §6).
+**[Saving and loading settings](settings_file)**).
 
 For the curious, the keys in the settings file:
 
