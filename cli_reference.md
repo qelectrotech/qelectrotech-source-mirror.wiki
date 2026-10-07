@@ -149,9 +149,34 @@ qelectrotech -h
 | `--license` | `qelectrotech --license` | Show the licence |
 | `--lang-dir=DIR` | `qelectrotech --lang-dir=/opt/qet/lang` | Directory holding the translation files |
 
-Depending on how the binary was compiled, these directory overrides may also be
-available: `--common-elements-dir=DIR`, `--common-tbt-dir=DIR`,
-`--config-dir=DIR`, `--data-dir=DIR`. Run `--help` to see which your build has.
+Four more options point QElectroTech at other folders:
+
+| Option | Folder |
+|---|---|
+| `--common-elements-dir=DIR` | the shipped symbol collection |
+| `--common-tbt-dir=DIR` | the shipped title block templates |
+| `--config-dir=DIR` | your configuration files |
+| `--data-dir=DIR` | your own symbols, title blocks and logs |
+
+They are in every standard build (a packager can switch each one off at compile
+time; run `--help` to see what yours has). The Windows portable archive's
+launcher uses all four — see **[Installing on Windows without admin
+rights](windows_without_admin)**.
+
+- **A folder given on the command line wins** over the collection folder saved
+  in the preferences, for that run.
+- **They also apply to the headless runs**: the exports below, `--info`,
+  `--resave` and `--run`, and they can go anywhere among the other arguments:
+
+  ```bash
+  qelectrotech --export-pdf --common-elements-dir=/srv/qet/elements project.qet out.pdf
+  qelectrotech --run add_motor.js project.qet --common-elements-dir=/srv/qet/elements
+  ```
+
+  In builds before
+  [PR #1262](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1262)
+  (merged 2 October 2026) the headless runs ignored them, and an export took the
+  option for the project file (*Project not found*).
 
 **Note the two different syntaxes.** These options take their value with an
 `=` sign. The export flags in the next section take theirs *positionally*.
@@ -186,10 +211,10 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 |---|---|
 | `--export-pdf` | one PDF, all sheets |
 | `--export-png` / `--export-svg` | a directory, one image per sheet |
-| `--export-dxf` | a directory, one DXF per sheet; see **[DXF import & export](dxf)** |
+| `--export-dxf` | a directory, one DXF per sheet; add `--dxf-blocks` to write symbols as DXF blocks, `--dxf-attributes` to also make their texts block attributes — see **[DXF import & export](dxf)** |
 | `--export-bom` | CSV bill of materials |
-| `--export-wiring` | CSV from-to wiring list |
-| `--export-cables` | CSV wiring list, built from the document XML |
+| `--export-wiring` | CSV from-to wiring list, from the project database (columns below) |
+| `--export-cables` | CSV wiring list, built from the document XML; the same file as **Projet → Exporter le plan de câblage** (*Project → Export the wiring diagram*), with the wire's **Cable** as its last column — see **[Conductors](conductors)** |
 | `--export-wires` | CSV conductor numbers |
 | `--export-nets` | CSV electrical nets |
 | `--export-links` | CSV cross-references |
@@ -201,6 +226,29 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 
 Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG/DXF
 output.
+
+**`--export-wiring` columns**, one row per wire, sorted by sheet then wire
+number:
+
+| Column | |
+|---|---|
+| `wire_number` | the wire's number |
+| `from_element_label`, `from_terminal` | the symbol and terminal name at one end |
+| `to_element_label`, `to_terminal` | the same at the other end |
+| `diagram_position` | the sheet's place in the project |
+| `conductor_uuid` | the wire's id in the project file |
+| `from_terminal_index`, `to_terminal_index` | the terminal's number within its symbol, counted from 0, top to bottom then left to right — the number a **[script](scripting)**'s `addConductor()` takes. Empty when two terminals of one symbol sit at the same point |
+| `from_terminal_uuid`, `to_terminal_uuid` | the terminal's id in the symbol |
+
+Most shipped symbols leave their terminals unnamed, so `from_terminal` and
+`to_terminal` are often empty; the index and uuid columns still say which
+terminal each end is on. They were added as the last four columns
+([PR #1248](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1248),
+2 October 2026), so a reader of the older columns is not disturbed.
+
+**A repeatable PDF:** with the `SOURCE_DATE_EPOCH` environment variable set,
+`--export-pdf` gives the same file, byte for byte, for the same project — see
+*Environment Variables* below.
 
 Exit codes: `0` success, `1` the work failed, `2` called wrongly — so these are
 safe to chain in a script with `set -e`.
@@ -320,17 +368,51 @@ $env:QET_PATH = "C:\Program Files\QElectroTech\qelectrotech.exe"
 & $env:QET_PATH "project.qet"
 ```
 
+### `SOURCE_DATE_EPOCH`: the same PDF every time
+
+`--export-pdf` reads one environment variable. With `SOURCE_DATE_EPOCH` set
+to a number of seconds since 1 January 1970 UTC (the
+[reproducible-builds.org](https://reproducible-builds.org/docs/source-date-epoch/)
+convention), the PDF's dates are that time and its document id comes from the
+pages, so two exports of the same project are identical:
+
+```bash
+SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) qelectrotech --export-pdf project.qet project.pdf
+```
+
+Without it, the PDF carries the time of the export. A value that is not a whole
+number of seconds is reported on stderr and ignored. The print window's PDF
+does not read it. More in **[Printing and exporting](printing_and_export)**.
+
 ### Custom Configuration
 
 QET's organisation and application name are both literally `"QElectroTech"`
-(checked in `main.cpp`), which is what Qt's `QSettings` uses to build the
-path — so on Linux/macOS that's `~/.config/QElectroTech/QElectroTech.conf`,
-capitalised, not a lowercase `qelectrotech/` folder.
+(checked in `main.cpp`), which is what Qt's `QSettings` uses to place the
+settings:
 
-**There is no `QET_CONFIG_DIR` environment variable** — checked directly,
-`main.cpp`/`qetapp.cpp` never read any QET-specific environment variable for
-this. The real override is the `--config-dir=DIR` CLI flag from the table
-above.
+| System | Settings are kept in |
+|---|---|
+| Windows | the registry, `HKEY_CURRENT_USER\Software\QElectroTech\QElectroTech` |
+| Linux | `~/.config/QElectroTech/QElectroTech.conf` — capitalised, not a lowercase `qelectrotech/` folder |
+| macOS | the system preferences, a `.plist` file under `~/Library/Preferences` |
+
+**`QET_SETTINGS_DIR`** moves them. Set to a folder, QElectroTech keeps its
+settings in an ini file in that folder instead, `<folder>/QElectroTech/QElectroTech.ini`,
+on every system. A script or tool that runs QElectroTech headlessly can give
+each run its own settings this way, without touching the user's:
+
+```bash
+QET_SETTINGS_DIR=/tmp/qet-run1 qelectrotech --export-pdf project.qet out.pdf
+```
+
+There is no `QET_CONFIG_DIR` variable. `--config-dir=DIR` (table above) is a
+different thing: the folder for QElectroTech's own configuration files, such
+as saved text patterns and summary queries, not the settings.
+
+To copy your settings to another computer, or keep several sets of them, use
+**Configuration → Enregistrer la configuration sous...** (*Settings → Save
+settings as...*) and **Charger une configuration...** (*Load settings...*) —
+see **[Saving and loading settings](settings_file)**.
 
 ---
 

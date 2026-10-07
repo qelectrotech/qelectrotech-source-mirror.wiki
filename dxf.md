@@ -30,6 +30,8 @@ It also runs from the command line, like the PDF, PNG and SVG exports.
 ```bash
 qelectrotech --export-dxf myproject.qet out/
 qelectrotech --export-dxf myproject.qet out/ --show-terminals
+qelectrotech --export-dxf myproject.qet out/ --dxf-blocks
+qelectrotech --export-dxf myproject.qet out/ --dxf-attributes
 ```
 
 - **One file per sheet**, named like the PNG and SVG exports: the sheet
@@ -42,6 +44,11 @@ qelectrotech --export-dxf myproject.qet out/ --show-terminals
   preference that starts them at 0 or 1, so a machine with a different
   setting gives a different border.
 - **`--show-terminals`** draws the terminals, as the dialog's option does.
+- **`--dxf-blocks`** writes each symbol as a DXF block, and
+  **`--dxf-attributes`** also turns the symbols' texts into block
+  attributes; see *Symbols as blocks* below. `--dxf-attributes` on its own
+  implies `--dxf-blocks`. Without either flag, the two options keep the value
+  saved in the preferences (both off unless you changed them).
 - **Pictures** become outline boxes, as in the dialog (see below), and a
   note is printed saying so.
 - **Scripts** run with `--run` get the same export as
@@ -101,8 +108,70 @@ two-colour wire gets its main colour.
 version. Only the layer each entity is on and its colour code differ from an
 older export.
 
-Not included yet: an option to put everything back on layer 0, symbols as
-DXF blocks, and dashed wires (they come out continuous).
+Not included yet: an option to put everything back on layer 0, and dashed
+wires (they come out continuous).
+
+### Symbols as blocks
+
+By default every symbol is exported as loose lines, arcs and texts: in a CAD
+program, selecting a contactor means picking each of its lines. Two options in
+the export dialog change that. Both are off by default, and with both off the
+file is the same as before they existed.
+
+| Option in *Fichier → Exporter* (*File → Export*), format DXF | Command line | Effect |
+|---|---|---|
+| **DXF : symboles en blocs** (*DXF: symbols as blocks*) | `--dxf-blocks` | each symbol becomes one DXF block, placed with an `INSERT` |
+| **DXF : textes des symboles en attributs** (*DXF: symbol texts as attributes*) | `--dxf-attributes` | the symbol's own texts become attributes of its block. Can only be ticked when the first option is |
+
+The two labels are not translated yet, so the English interface shows them in
+French as above. They are in the *Options de rendu* (*Rendering options*) box
+of the export dialog, and on the *Export* page of the preferences, where they
+set the default for the dialog and for `--export-dxf`.
+
+**Symbols as blocks.** Each symbol definition a sheet uses is written once, as
+a block, and every placed symbol is an `INSERT` of that block, carrying only
+its position and its quarter-turn. A CAD program then selects, moves, counts
+and replaces a symbol as one object, and its block list shows which symbols the
+sheet uses.
+
+- **Block names** come from the symbol's file name, in capitals, with `QET_` in
+  front: `contacteur.elmt` gives `QET_CONTACTEUR`. Characters DXF does not allow
+  in a name become `_`, names are cut at 31 characters, and two different
+  symbols that end up with the same name get `_2`, `_3`… Repeat exports give the
+  same names, so two exports of an unchanged sheet are still identical.
+- **The lines inside a block keep their layers** (`QET_SYMBOLS`,
+  `QET_SYMBOL_TEXTS`, `QET_TERMINALS`), so the layer switches above still work.
+- **Wires, free texts, cross-references and everything else** stay as before:
+  only symbols become blocks.
+
+**Texts as attributes.** With the second option, the texts a symbol carries
+on the sheet — its label, function, comment and so on — are written as
+attributes of its `INSERT` instead of loose `TEXT`s. A CAD program moves them
+with the symbol and can list or edit them (in AutoCAD, `ATTEDIT` or attribute
+extraction). Each attribute is written exactly where, and as, the text was on
+the sheet.
+
+| Text on the symbol | Attribute tag |
+|---|---|
+| shows an information field | the field's name in capitals: `LABEL`, `FUNCTION`, `COMMENT`… |
+| typed text | `TEXT1`, `TEXT2`… |
+| second line of a two-line text | the tag with `_2` added |
+
+> **LibreCAD does not show attributes.** Opened in LibreCAD (checked with
+> 2.2.1.5), a file exported with this option shows the symbols without their
+> labels. That is why it is a separate option: leave it off if the drawing is
+> going to LibreCAD. AutoCAD shows them.
+
+**Part data as hidden attributes.** Whenever symbols are exported as blocks,
+every information field of a symbol that has a value — label, manufacturer,
+manufacturer reference, supplier, quantity and the rest — is also added to its
+`INSERT` as a **hidden** attribute, tagged with the field's name in capitals
+(`MANUFACTURER`, `MANUFACTURER_REFERENCE`…, cut at 31 characters). Hidden
+attributes change nothing on screen in any reader, but a CAD program can list
+them, for example with AutoCAD's attribute extraction, to build a parts list
+from the drawing. A field already written as a visible attribute is not
+repeated, and the label formula is left out: it is how the label is made, not
+part data.
 
 ### How it's rendered
 
@@ -124,10 +193,11 @@ translated calls mean some things don't come across:
 | QET drawing call | DXF result |
 |---|---|
 | Lines | `LINE` |
-| Rectangles | `LWPOLYLINE` outline — **no fill**, even if the rectangle is filled on screen (this DXF dialect has no filled-rectangle primitive) |
-| Ellipses/circles | `CIRCLE` or a full-sweep arc |
-| Arcs | a sequence of straight `LINE` chords, not a true DXF arc entity |
-| Polygons | `LWPOLYLINE` |
+| Rectangles | `POLYLINE` outline — **no fill**, even if the rectangle is filled on screen (this DXF dialect has no filled-rectangle primitive) |
+| Circles | one exact `CIRCLE` |
+| Arcs of a circle | one exact `ARC` |
+| Ellipses and arcs of an ellipse | a `POLYLINE` through the curve, one point every 5 degrees: this DXF version has no ellipse entity |
+| Polygons | `POLYLINE` |
 | Text | `TEXT` |
 | Filled paths | outline only, same as rectangles — no `HATCH` |
 | **Images / pixmaps** | **not exported.** DXF has no raster-image entity in this dialect; a placeholder rectangle is drawn in the image's position, size and rotation instead, so layout is preserved but the picture itself is not |
@@ -139,6 +209,16 @@ quietly missing content.
 
 If your drawing relies on filled shapes, hatching, or embedded images
 surviving into DXF, they won't — plan around outlines and text.
+
+**Circles, scale and the title block on the right** were fixed in
+[PR #1350](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1350)
+(merged 7 October 2026). Before it, every circle and arc came out as a
+flattened diamond made of four arcs; the drawing was scaled differently across
+and down, so round things came out oval; and a title block placed at the right
+of the sheet was squashed into the top corner. Now one scale is used for both
+directions (the largest that fits the sheet), circles and arcs are exact, and a
+title block on the right is laid out as on screen, turned a quarter. A DXF
+exported with an older build is worth exporting again.
 
 ---
 
@@ -179,10 +259,10 @@ project, not with QET.
 - **Not round-trip safe.** Export's outline-only, no-image limitations (§1)
   mean a `.dxf` written by QET is not a faithful source to import back,
   even setting aside that import and export use entirely different code.
-- **Not a general CAD interchange path**, in the sense of preserving blocks
-  or DXF metadata beyond raw geometry — both directions work at the level of
-  individual drawing primitives. Export does put content on named layers
-  (§1, *Layers*).
+- **Not a general CAD interchange path.** Export puts content on named layers
+  and can write symbols as blocks with their texts and part data as attributes
+  (§1), but wires, cross-references and the rest stay plain geometry, and
+  import works at the level of individual drawing primitives.
 
 ---
 

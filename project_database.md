@@ -29,7 +29,7 @@ queries, and uses it for the things that are naturally queries:
 | The nomenclature query builder | any of the views, assembled in `ElementQueryWidget` |
 | Wiring list dialog | `wiring_list_view` |
 | `--export-bom` (CLI) | `element_nomenclature_view` |
-| `--export-wires`, `--export-cables` (CLI) | `wiring_list_view` |
+| `--export-wiring` (CLI) | `wiring_list_view` |
 | Sheet summary tables | `project_summary_view` |
 | Scripting's `qet.query()` | any table or view |
 
@@ -193,6 +193,17 @@ therefore **identical across every placed instance of that symbol**. So a
 terminal instance is only unique as the pair **(`uuid`, `element_uuid`)**,
 which is why that pair, not `uuid` alone, is the terminal table's primary key
 and what the conductor table's foreign keys reference.
+
+Besides its `name`, each row has a `terminal_index`: the terminal's number in
+its symbol, counted from 0, top to bottom and then left to right — the number
+a **[script](scripting)**'s `addConductor()` takes. It is empty when two
+terminals of one symbol sit at the same point, where that order is not
+defined. `wiring_list_view` carries the index and uuid of both ends
+(`from_terminal_index`, `from_terminal_uuid`, `to_terminal_index`,
+`to_terminal_uuid`), and so does `--export-wiring`
+([PR #1248](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1248)):
+most shipped symbols leave their terminals unnamed, and these say which
+terminal each end of a wire is on all the same.
 
 The collection's symbols have carried terminal uuids since 2024, but each
 project keeps its own copy of every symbol it uses, and older projects keep
