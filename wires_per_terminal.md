@@ -22,19 +22,13 @@ objects in a future version, these rules — and the values you set — may have
 to change. QElectroTech says so in a warning pop-up when you turn a rule on
 (a limit where there was none, or one wire per folio report).
 
-> **Status: partly merged.** §1–§4 and §7 are merged. §5 and §6 are still
-> pending; each names its own pull request, check it before trying that
-> section against your own build.
-
 | § | Feature | Where | Pull request |
 |---|---|---|---|
 | 1 | [The limits, set for every project](#1-the-limits-set-for-every-project), and the master switch | *Configurer QElectroTech* › *Général* | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
 | 2 | [A project's own limits](#2-a-projects-own-limits) | *Propriétés du projet* | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
 | 3 | [What is refused, and what is not](#3-what-is-refused-and-what-is-not) | while drawing | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
 | 4 | [Chains instead of stars](#4-chains-instead-of-stars) | polygon wiring, deleting a symbol | [#1273](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1273) |
-| 5 | [Terminals already over the limit](#5-terminals-already-over-the-limit) | *Propriétés du projet* | [#1274](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1274) |
-| 6 | [A terminal's own limit, set in the symbol](#6-a-terminals-own-limit-set-in-the-symbol) | element editor | [#1276](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1276) |
-| 7 | [Counting with an AI assistant](#7-counting-with-an-ai-assistant) | `qet_check` | [#1271](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1271) |
+| 5 | [Counting with an AI assistant](#5-counting-with-an-ai-assistant) | `qet_check` | [#1271](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1271) |
 
 Menu and option names are given in French, as QElectroTech shows them until
 the translations are updated, with an English gloss in italics.
@@ -65,7 +59,7 @@ Changing them takes effect at once, in projects already open too.
 **Projet → Propriétés du projet** (*Project properties*), page **Général**,
 the **Conducteurs par borne** (*wires per terminal*) group:
 
-![The Conducteurs par borne group in the project properties, with Utiliser les réglages de l'application unticked: this project's own limit of 2, and the button that lists the terminals over the limit.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-project-properties.png)
+![The Conducteurs par borne group in the project properties, with Utiliser les réglages de l'application unticked: this project's own limit of 2.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-project-properties.png)
 
 - **Utiliser les réglages de l'application** (*use the application's
   settings*) is ticked by default. The fields below then show the values
@@ -108,8 +102,9 @@ refused too.
 
 **Never refused:** wires that are already in the drawing. Opening a project,
 pasting, undo and redo, and dropping a symbol onto a wire to split it all
-work as before, even where a terminal is over the limit. Use §5 to find
-those terminals.
+work as before, even where a terminal is over the limit. QElectroTech has
+no list of those terminals; the AI assistant check in §5 finds the ones with
+more than four wires.
 
 ---
 
@@ -135,74 +130,7 @@ before.
 
 ---
 
-## 5. Terminals already over the limit
-
-> **Status: pending.** This section describes
-> [PR #1274](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1274),
-> not yet merged.
-
-The limit only stops *new* wires, so a drawing made before it was set can
-still have terminals with too many. In **Propriétés du projet**, under
-**Conducteurs par borne**, press **Lister les bornes au-delà de la limite…**
-(*list the terminals over the limit*):
-
-![The list of terminals over the limit: one terminal, on folio 1 at cell B0, named top, with 3 wires against a limit of 2.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-over-limit-list.png)
-
-| Column | Meaning |
-|---|---|
-| **Folio** | the sheet, counting from 1 |
-| **Position** | the cell of the sheet's border the symbol sits in |
-| **Élément** | the symbol's label |
-| **Borne** | the terminal's name, or its number when it has none |
-| **Conducteurs** | wires on it now |
-| **Limite** | the limit that applies to it: the project's, 1 for a folio report with the report rule, or the symbol's own (§6) |
-
-The list checks against the values shown in the dialog at that moment,
-**applied or not** — so you can try a limit, see what it would catch, and
-cancel. It changes nothing: move wires to a new terminal yourself where it
-makes sense.
-
-The numbers come from the project database, which gets a view for them,
-`terminal_wires_view` (one row per wired terminal, with its wire count). A
-script or the [AI assistant server](ai_assistants) can read the same view
-with a query; see **[The project database](project_database)**.
-
----
-
-## 6. A terminal's own limit, set in the symbol
-
-> **Status: pending.** This section describes
-> [PR #1276](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1276),
-> not yet merged.
-
-One number for a whole project does not fit every terminal. An earth
-terminal takes one wire. A **cable** or **busbar** symbol, where one terminal
-stands for many wires, should take any number — the most crowded terminal in
-the shipped examples, with 19 wires, is a cable symbol in
-`affuteuse_250h.qet`.
-
-In the **element editor**, select a terminal: its properties end with
-**Conducteurs max** (*most wires*):
-
-![A terminal's properties in the element editor, ending with Conducteurs max set to 1.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-symbol-editor.png)
-
-| Choice | Meaning |
-|---|---|
-| **Réglage du projet** (*project setting*) — the default | the terminal follows the project's limit |
-| **Sans limite** (*no limit*) | the terminal takes any number of wires, even under a project limit — for cable and busbar symbols |
-| **1** to **9** | the terminal's own limit, lower or higher than the project's |
-
-The symbol's value **only applies when a limit is on** for the project. A
-symbol whose earth terminal says 1 never refuses a wire in a project that has
-no limit. The report rule (§1) still wins for folio reports.
-
-The value is saved on the terminal in the `.elmt` file as `max_wires="1"`,
-only when it is set; a symbol without it behaves as before. QElectroTech 0.9
-keeps the attribute when it opens and saves a project that embeds the symbol.
-
----
-
-## 7. Counting with an AI assistant
+## 5. Counting with an AI assistant
 
 The `qet_check` tool of the [AI assistant server](ai_assistants) gets two
 read-only checks, so you can count a project before turning any limit on:
@@ -222,13 +150,12 @@ QElectroTech, with or without the features above.
 
 ---
 
-## 8. In the file
+## 6. In the file
 
 | Where | What is stored | When |
 |---|---|---|
 | your QElectroTech settings, group `diagrameditor` | `wiring_rules_enabled` (master switch), `wiring_rules_max_wires`, `wiring_rules_one_wire_per_report` | always, on this computer only |
 | the project, `<wiring_rules …/>` under `<project>` | the project's own values: `max_wires_per_terminal="2"`, `one_wire_per_report="true"` | only when the project sets its own (§2); `<wiring_rules/>` alone means "its own: no rule" |
-| the symbol, on a `<terminal>` | `max_wires="1"` | only when set (§6) |
 
 A project that follows the application's settings writes nothing, so it is
 saved exactly as before. An older QElectroTech drops a project's
@@ -244,8 +171,13 @@ rule".
   data sheet allows: the numbers are yours to set.
 - A project opened on another computer follows **that** computer's
   preferences, unless the project has its own values (§2).
-- Wires already in the drawing are never removed or moved; §5 lists them, the
+- Wires already in the drawing are never removed or moved, and QElectroTech
+  itself has no list of the terminals that are over the limit; the
+  `crowded_terminals` check (§5) lists those with more than four wires, the
   rest is up to you.
+- The limit is one number for the whole project. A symbol cannot give one of
+  its terminals a limit of its own (an earth terminal at 1, a cable or busbar
+  symbol at no limit).
 
 ---
 
