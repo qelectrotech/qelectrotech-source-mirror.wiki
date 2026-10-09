@@ -236,12 +236,6 @@ The full list is on **[Mouse modifiers](mouse_modifiers)**.
 
 ### Scaling the whole element
 
-> **Status: pending.** This section describes
-> [PR #1378](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1378),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 **Edit → Scale the element...** scales
 every part at once by ×0.5 to ×4, offering only the factors that keep the
 terminals on the grid. Texts, terminal names and arrows scale with it, and

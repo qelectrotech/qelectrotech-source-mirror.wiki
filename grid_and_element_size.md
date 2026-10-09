@@ -122,12 +122,6 @@ its terminals off the grid, see §4.
 
 ## 4. Scaling an element without leaving the grid
 
-> **Status: pending.** This section describes
-> [PR #1378](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1378),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 In the element editor, **Edit → Scale the element...**
 (*Edit → Scale element…*, the last item of the menu) scales the whole
 element by one factor. It only offers the factors that keep every terminal
