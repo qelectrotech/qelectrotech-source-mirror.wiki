@@ -103,9 +103,8 @@ Don't use *Open with → Choose another app → `bin\QElectroTech.exe`*: that st
 4. Delete the old folder when you're happy.
 
 Moving to a **different computer**? The preferences stay behind in the old
-computer's registry. Save them first with **Configuration → Enregistrer la
-configuration sous...** (*Settings → Save settings as...*), and load the file
-on the new one with **Charger une configuration...** (*Load settings...*) — see
+computer's registry. Save them first with **Settings → Save settings as...**, and load the file
+on the new one with **Load settings...** — see
 **[Saving and loading settings](settings_file)**.
 
 ---

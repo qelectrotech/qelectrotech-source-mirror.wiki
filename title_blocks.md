@@ -77,7 +77,7 @@ A text cell holds two pieces of text, and **both are translatable**:
 The shipped templates' English captions follow the English interface, which
 calls a folio a *sheet*: since
 [PR #1216](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1216)
-(2 October 2026) their *Folio* caption reads *Sheet* in English. Only the
+(2 October 2026) their *Sheet* caption reads *Sheet* in English. Only the
 English caption changed; the variable stays `%folio`, and the other languages
 are as before.
 
@@ -126,8 +126,8 @@ opened shows those of its last save.
 ### A custom variable with no value shows nothing
 
 A template can use variables of your own, such as `%{doc-type}`. When a sheet
-uses that template, **Propriétés du folio** (*Sheet properties*) lists them in
-its **Personnalisées** (*Custom*) tab with an empty value, ready to fill in.
+uses that template, **Sheet properties** lists them in
+its **Custom** tab with an empty value, ready to fill in.
 
 Until you give one a value, the cell shows **nothing**. (Older builds printed
 the variable's own name, `%doc-type`, on the sheet until the sheet's properties
@@ -137,9 +137,7 @@ and [PR #1121](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1
 Only the template's own text is blanked like this: a value you type that
 happens to contain a `%` is shown as typed.
 
-To fill a custom variable on many sheets at once, use **Chercher/remplacer**
-(*Search / Replace*) and its **Folio** (*Sheet*) button: the **Personnalisées**
-(*Custom*) tab of the window it opens lists every custom variable the sheets
+To fill a custom variable on many sheets at once, use **Search / Replace** and its **Sheet** button: the **Custom** tab of the window it opens lists every custom variable the sheets
 and their templates use. Fill only the ones to change; a variable left empty
 there is left unchanged on the sheets. See
 **[Search & Replace](search_and_replace)**.

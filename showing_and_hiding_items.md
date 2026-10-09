@@ -3,8 +3,7 @@
 A busy sheet carries a lot besides symbols and wires: every symbol's label
 and terminal numbers, wire numbers, notes, frames, pictures, tables and
 cross-references. Sometimes you want to see only the circuit — to check the
-wiring at a glance, or to read a crowded corner. **Affichage ▸ Afficher**
-(*View ▸ Show*) hides whole kinds of items at once, on every sheet, and shows
+wiring at a glance, or to read a crowded corner. **Display ▸ Display** hides whole kinds of items at once, on every sheet, and shows
 them again just as easily.
 
 It was asked for in
@@ -18,7 +17,7 @@ translations are updated, with an English gloss in italics.
 
 ## 1. Using it
 
-Open **Affichage ▸ Afficher**. Each kind of item has a tick; all are ticked
+Open **Display ▸ Display**. Each kind of item has a tick; all are ticked
 to start with. Untick one and every item of that kind disappears from every
 sheet of every open project. Tick it again and they all come back.
 
@@ -26,13 +25,13 @@ sheet of every open project. Tick it again and they all come back.
 
 | Tick | *English* | Hides |
 |---|---|---|
-| **Textes des éléments** | *Symbol texts* | the texts of each symbol you can edit on the sheet: its label, terminal numbers, information fields |
-| **Textes des conducteurs** | *Wire texts* | wire numbers and the other texts on wires |
-| **Champs de texte** | *Text fields* | free texts placed on the sheet |
-| **Formes** | *Shapes* | lines, rectangles, ellipses, arcs, polylines and curves |
-| **Images** | *Pictures* | pictures — see **[Pictures on a sheet](pictures)** |
-| **Tableaux** | *Tables* | parts lists and summaries placed on a sheet |
-| **Références croisées** | *Cross-references* | the cross-references drawn under coils and contacts — see **[Linking elements](element_linking)** |
+| **Element texts** | *Symbol texts* | the texts of each symbol you can edit on the sheet: its label, terminal numbers, information fields |
+| **Conductor texts** | *Wire texts* | wire numbers and the other texts on wires |
+| **Text fields** | *Text fields* | free texts placed on the sheet |
+| **Shapes** | *Shapes* | lines, rectangles, ellipses, arcs, polylines and curves |
+| **Pictures** | *Pictures* | pictures — see **[Pictures on a sheet](pictures)** |
+| **Tables** | *Tables* | parts lists and summaries placed on a sheet |
+| **Cross-references** | *Cross-references* | the cross-references drawn under coils and contacts — see **[Linking elements](element_linking)** |
 
 **Symbols and wires always stay.** A text that is drawn as part of a symbol
 itself (in the element editor), rather than as one of its editable texts,
@@ -43,8 +42,8 @@ stays too: it belongs to the symbol's drawing.
 ## 2. The status bar keeps count
 
 While anything is hidden, the right-hand end of the status bar says how many
-kinds are, for example *2 type(s) d'objets masqué(s)* (*2 kinds of item
-hidden*); its tooltip points back to **Affichage ▸ Afficher**. With
+kinds are, for example *2 kinds of items hidden* (*2 kinds of item
+hidden*); its tooltip points back to **Display ▸ Display**. With
 everything shown, the message goes away. So a sheet that looks emptier than
 it should is never a mystery.
 
@@ -70,7 +69,7 @@ it should is never a mystery.
 
 ## 5. Limitations
 
-- **Zoom to fit still counts hidden items.** **Zoom sur le contenu**
+- **Zoom to fit still counts hidden items.** **Zoom content**
   (Ctrl+8) leaves room for them.
 - **There are no named layers.** You cannot hide *some* texts, or the items
   of one trade; only whole kinds. Layers of your own are planned separately

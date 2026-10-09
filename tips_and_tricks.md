@@ -15,10 +15,10 @@ Advanced workflows, techniques, and best practices to master QElectroTech and cr
 
 **Rerouting:**
 - Select the wire and drag the handles on its segments to change its path
-- **Édition → Réinitialiser les conducteurs** (**Ctrl+K**) throws your
+- **Edit → Reset conductors** (**Ctrl+K**) throws your
   changes away and lets QET route the selected wires again
 - Placing or moving a symbol so that its terminals line up with free ones can
-  wire them automatically (*Création automatique de conducteur(s)*, see
+  wire them automatically (*Automatic creation conductor (s)*, see
   **[Conductors](conductors)** §8)
 
 ### Rapid Element Placement
@@ -35,9 +35,9 @@ bar (**S**) and repeating the last command (**Enter**).
 
 **Alignment:**
 - Everything you drag snaps to the grid; hold **Ctrl** to drag off it
-- **Édition → Aligner** lines a selection up on one edge or centre line, or
+- **Edit → Align** lines a selection up on one edge or centre line, or
   puts it back on the grid — see **[Aligning items](aligning_items)**
-- **Édition → Grouper → Grouper** keeps items together while you move them —
+- **Edit → Group → Group** keeps items together while you move them —
   see **[Grouping items](grouping_items)**
 
 **Quick Rotation:**
@@ -52,9 +52,8 @@ bar (**S**) and repeating the last command (**Enter**).
 **Multi-Select Tricks:**
 - **Ctrl+click** elements one by one to add to selection
 - Drag selection box to select all within box
-- **Édition → Sélection → Tout sélectionner** (Ctrl+A) for entire diagram
-- **Édition → Sélection → Sélectionner tous les conducteurs** / **Sélectionner
-  tous les champs de texte** (*select all wires / all text fields*) — these two
+- **Edit → Selection → Select All** (Ctrl+A) for entire diagram
+- **Edit → Selection → Select all conductors** / **Select all text fields** — these two
   exist as real actions; there's no "select by device type" (switches,
   motors, etc.) feature to reach for instead
 - **Tab / Shift+Tab** cycles the selection through every item on the
@@ -79,8 +78,7 @@ faster tool — see the Duplicate Trick below.
 - Every later Ctrl+D reuses that spacing/direction silently and continues
   from the copy just placed — hold Ctrl, tap D a few times to lay out an
   evenly-spaced row
-- Change the spacing/direction later from **Édition → Configurer la
-  duplication...**
+- Change the spacing/direction later from **Edit → Configure duplication...**
 - See **[Keyboard-only control](keyboard_control)** for the full mechanics
 
 ---
@@ -125,7 +123,7 @@ For **Wires:**
 **Pan Tricks:**
 - **Middle mouse button** drag to pan
 - **Ctrl+Scroll** scrolls up and down without zooming
-- **Mode Visualisation** (hand icon): left-drag pans without selecting
+- **Move** (hand icon): left-drag pans without selecting
 - Space rotates the selection; it does not pan
 
 Full reference, trackpad mode and the *Centre on cursor* key:
@@ -139,7 +137,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
   picture, including what actually is and isn't reachable without a mouse.
 - **Ctrl+G:** jump to a placed element by its label, or to a cell such as
   `B13` or `4-B7` — see **[Finding your place on a sheet](navigating_folios)**
-- **Affichage → Garder les en-têtes visibles** keeps the column numbers and
+- **Display → Keep headers visible** keeps the column numbers and
   row letters in sight when zoomed in
 
 ### Color Coding for Clarity
@@ -189,7 +187,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 ### Generate Documentation Automatically
 
 **Auto-Numbered Reports:**
-1. **Projet → Exporter au format CSV** (there's no "Reports" submenu —
+1. **Project → Export to CSV** (there's no "Reports" submenu —
    this is the actual menu entry, and it opens a query builder with a
    configurable column set; see **[Building a custom nomenclature or
    summary table](nomenclature_query)**)
@@ -198,7 +196,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 4. Export to file, or preview on screen first
 
 **Conductor Documentation:**
-1. **Projet → Exporter la liste des noms de conducteurs**
+1. **Project → Export the list of names of wires**
 2. Lists all connections
 3. Export for manufacturing
 4. Useful for wiring technicians
@@ -259,7 +257,7 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 ### Handle Large Complex Diagrams
 
 **For 100+ Elements:**
-- **Hide the grid** (Affichage → Afficher la grille) if not needed
+- **Hide the grid** (Display → Display the grid) if not needed
 - **Close unused panels** (View → Panels) to free memory
 - **Zoom to working area** rather than whole page
 - **Split into multiple sheets** if very large
@@ -373,7 +371,7 @@ Matching ignores case and works anywhere in the text — typing "ard" offers
 values from other projects.
 
 **Generate Automatically:**
-1. **Projet → Exporter au format CSV**
+1. **Project → Export to CSV**
 2. Creates element count and reference list
 3. Export to **CSV** for spreadsheet
 4. Use for purchasing, inventory
@@ -459,8 +457,7 @@ verified list):
 **"Lost work/file corrupt"**
 - After a crash, QET offers its crash-recovery copies at the next start —
   the last three of each project, see **[FAQ](faq)**
-- Autosave is **off** by default: set an interval for *Sauvegarde automatique
-  des projets* in **Configuration → Configurer QElectroTech → Général**
+- Autosave is **off** by default: set an interval for *Automatic backup of projects* in **Settings → Configure QElectroTech → General**
 - Keep .qet files under version control
 - Regular manual backups recommended
 

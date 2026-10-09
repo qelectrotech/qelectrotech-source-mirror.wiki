@@ -44,21 +44,17 @@ bulk.
 
 ### Editing in the Selection properties panel
 
-The **Propriétés de la sélection** (*Selection properties*) panel, on the right
+The **Selection properties** panel, on the right
 of the editor, can show the selected wire's properties, so you can change them
 without opening the dialog. It is **off by default**. Turn it on in
-**Configuration → Configurer QElectroTech → Général → Apparence** (*Settings →
-Configure QElectroTech → General → Appearance*) with **Afficher les propriétés
-d'un conducteur sélectionné dans le panneau Propriétés de la sélection**
-(*Show the properties of a selected conductor in the Selection properties
-panel*).
+**Settings → Configure QElectroTech → General → Appearance** with **Show the properties of a selected conductor in the Selection properties panel**.
 
 With it on, select a wire, or click its number, and the panel shows the same
 fields as the dialog.
 
 - A change applies when you leave the field, press Enter or tick a box. Each
   change is one undo step.
-- **Appliquer les propriétés à l'ensemble des conducteurs de ce potentiel**
+- **Apply properties to all conductors of this potential**
   (*Apply properties to all conductors of this potential*), above the fields,
   sends each change to every wire of the same potential, as the dialog's box
   of the same name does. The panel remembers this box between sessions, unlike
@@ -71,7 +67,7 @@ fields as the dialog.
 Fixed on 1 October 2026 by
 [PR #1204](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1204).
 In builds made before that, pressing **Enter** in a text field of the panel
-(Function, Section...) could also untick the **Multifilaire** box around it:
+(Function, Section...) could also untick the **Multiline** box around it:
 the wire became single-line and gained phase, neutral and earth symbols. Any
 edit in the panel could also change a **dash size** of 1 to 2.
 
@@ -93,14 +89,14 @@ number, cable, section and the rest.
 What the fields show:
 
 - A **text field the wires do not agree on** (Function, Section, Cable,
-  Tension / protocol...) is blank, with the hint **Plusieurs valeurs**
+  Tension / protocol...) is blank, with the hint **Several values**
   (*Several values*). Type a value and every selected wire takes it, even if
   some already had it: on a 1.5 mm² wire and a 2.5 mm² wire, typing `1.5`
   in Section gives both 1.5 mm².
 - A text field they all agree on shows that value.
 - Every other field (colours, sizes, checkboxes, alignment) shows the value of
   the **first wire**: the one highest on the sheet, and of those the leftmost.
-- **Texte** (the wire number) is locked while several wires are selected,
+- **Text** (the wire number) is locked while several wires are selected,
   since the same number on all of them would make duplicates. To give a whole
   potential one number, select one of its wires and tick *Apply to all
   conductors of this potential*.
@@ -137,7 +133,7 @@ named in the last column.
 | **Text / number** | the wire number shown on the diagram | `num` |
 | **Formula** | the expression the number is derived from, for auto-numbering | `formula` |
 | **Function** | free text: what the wire is *for* | `function` |
-| **Tension / protocol** | free text: voltage or bus protocol, e.g. `24VDC`, `Profibus` | `tension_protocol` |
+| **Voltage / Protocol** | free text: voltage or bus protocol, e.g. `24VDC`, `Profibus` | `tension_protocol` |
 | **Wire colour** | free text **naming** the physical wire colour, e.g. `BN`, `bleu` — not the colour it is drawn in | `conductor_color` |
 | **Wire section** | free text: cross-section, e.g. `1.5mm²` | `conductor_section` |
 | **Cable** | free text | `cable` |
@@ -174,7 +170,7 @@ Conductors joined through elements form a **potential** — an equipotential net
 times along one potential.
 
 The setting that counts is the sheet's own, in the sheet's properties
-(*activer l'option un texte par potentiel*). Since
+(*Activate the option text by potential*). Since
 [PR #1191](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1191) (merged 2026-10-01) the drawing follows it as soon as you
 press OK: unticking shows the hidden wire texts, ticking hides the repeats.
 Before, nothing changed until each wire was edited or the project reopened,
@@ -201,15 +197,14 @@ This is the practical answer to "why is this field here". Blank fields become
 blank columns.
 
 **`--export-cables`** — the from-to wiring list, one row per conductor. The
-menu entry **Projet → Exporter le plan de câblage** (*Export the wiring
-diagram*) writes the same CSV file.
+menu entry **Project → Export the wiring diagram** writes the same CSV file.
 
 | Column | Comes from |
 |---|---|
 | Page | the sheet the conductor is on, as its number is shown on the sheet |
 | Component 1 / Terminal 1 | the element and terminal at one end |
 | Component 2 / Terminal 2 | the element and terminal at the other end |
-| Tension / Protocol | **Tension / protocol** |
+| Tension / Protocol | **Voltage / Protocol** |
 | Wire colour | **Wire colour** (the text field, not the drawn colour) |
 | Wire section | **Wire section** |
 | Function | **Function** |
@@ -236,14 +231,14 @@ builder.
 
 ### Seeing the list without exporting it
 
-**Project → Liste de câblage (base de données)** shows the same from-to list in
+**Project → Wiring list (database)** shows the same from-to list in
 a window, one row per conductor:
 
 | Column | |
 |---|---|
-| **Fil** | the wire number |
-| **Composant 1 / Borne 1** | the element and terminal at one end |
-| **Composant 2 / Borne 2** | the element and terminal at the other end |
+| **Wire** | the wire number |
+| **Component 1 / Terminal 1** | the element and terminal at one end |
+| **Component 2 / Terminal 2** | the element and terminal at the other end |
 | **Sheet** | where the conductor is |
 
 Rows are ordered by sheet, then by wire number — numeric wire numbers first in
@@ -291,7 +286,7 @@ most of the way:
 1. **Give each wire its cable name.** Double-click the wire to open its
    properties and type the name in the **cable** field, for example `W1`.
    The name is saved with the project.
-2. **Export the wiring list:** **Projet → Exporter le plan de câblage**
+2. **Export the wiring list:** **Project → Export the wiring diagram**
    (*Export the wiring diagram*), or on the command line:
 
    ```bash
@@ -317,7 +312,7 @@ today.
 A conductor routes itself between its two terminals. Drag any segment to shape
 it by hand, and that shape is saved with the project.
 
-**Ctrl+K — "Réinitialiser les conducteurs"** discards hand-routing on the
+**Ctrl+K — "Reset conductors"** discards hand-routing on the
 selected conductors and recalculates their paths automatically. It is the way
 out of a tangle, and it is not undoable by re-dragging — the original shape is
 gone.
@@ -337,7 +332,7 @@ the file saves normally from then on. The storage format is described in
 
 ## 7. Colouring quickly
 
-The **Couleur de conducteur** (*Conductor colour*) swatch on the **Schéma**
+The **Conductor color** swatch on the **Diagram**
 toolbar colours every selected conductor in one click:
 
 1. Select the conductors: one, several, or **Ctrl+A** for the whole sheet.
@@ -346,7 +341,7 @@ toolbar colours every selected conductor in one click:
 The menu lists the colours electricians name — Noir, Marron, Gris, Bleu,
 Vert, Rouge, Orange, Violet, Blanc (*black, brown, grey, blue, green, red,
 orange, violet, white*) — then the custom colours you picked this session under
-*Récemment utilisées*, then **Autre couleur…** for the full colour dialog.
+*Recently used*, then **Other color…** for the full colour dialog.
 
 What it does:
 
@@ -365,7 +360,7 @@ The swatch is greyed out when no sheet is open or the project is read-only.
 does nothing with several selected or none.
 
 **Double-click a colour to apply it.** In the colour dialog opened by **F2** or
-by *Autre couleur…*, a double-click on a colour picks it and closes the
+by *Other color…*, a double-click on a colour picks it and closes the
 dialog, as OK does; a single click still only selects it
 ([PR #1172](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1172), merged 2026-09-30). This works where QElectroTech uses
 Qt's own colour dialog — always on Windows. Where the desktop's own dialog is
@@ -387,8 +382,8 @@ that does not exist.
 
 | Setting | Where | What it does |
 |---|---|---|
-| **Création automatique de conducteur(s)** (*automatic conductor creation*) | **Projet** menu / toolbar | when you place an element whose terminals land on existing ones, wires them up for you |
-| **Coupure automatique de conducteur(s)** (*automatic conductor break*) | **Projet** menu / toolbar | placing an element on an existing conductor splits it and connects both halves |
+| **Automatic creation conductor (s)** | **Project** menu / toolbar | when you place an element whose terminals land on existing ones, wires them up for you |
+| **Automatic disconnection of conductor(s)** | **Project** menu / toolbar | placing an element on an existing conductor splits it and connects both halves |
 
 Both are per project, and both are toggles you can leave off.
 
@@ -409,16 +404,16 @@ exactly as before.
 
 ### Turning hops on
 
-**Projet → Propriétés du projet** (*Project properties*), page **Général**,
-the **Croisements de conducteurs** (*wire crossings*) list at the bottom:
+**Project → Project properties**, page **General**,
+the **Conductor crossings** list at the bottom:
 
 ![The Croisements de conducteurs list in the project properties, set to Saut sur les conducteurs horizontaux.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-wire-hops-setting.png)
 
 | Choice | What is drawn |
 |---|---|
-| **Sans saut** (*no hop*) — the default | crossings as plain lines |
-| **Saut sur les conducteurs horizontaux** | the horizontal wire arcs **over** the vertical one |
-| **Saut sur les conducteurs verticaux** | the vertical wire arcs **to the right of** the horizontal one |
+| **No hop** — the default | crossings as plain lines |
+| **Hop on horizontal conductors** | the horizontal wire arcs **over** the vertical one |
+| **Hop on vertical conductors** | the vertical wire arcs **to the right of** the horizontal one |
 
 You choose the orientation rather than "whichever wire was drawn last", so
 the whole project looks consistent. The setting belongs to the project: it
@@ -457,7 +452,6 @@ is saved in the `.qet` file and every sheet follows it, on any computer.
 - **[Terminal strips](terminal_strips)** — where conductors land on real terminals
 - **[Search & Replace](search_and_replace)** — changing many conductors at once
 - **[Showing and hiding kinds of items](showing_and_hiding_items)** — hiding
-  every wire number for a while (*Affichage ▸ Afficher ▸ Textes des
-  conducteurs*)
+  every wire number for a while (*Display ▸ Display ▸ Conductor texts*)
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest

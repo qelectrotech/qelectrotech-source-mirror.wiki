@@ -18,7 +18,7 @@ Research compiled for Quick Start Guide, User Manual, and FAQ pages.
 - **Interface** — Menus, toolbars, workspaces, panels, customization
 - **Preferences** — Display, appearance, project/element/text/grid/export settings
 - **Projects** — Create, open, save, properties, organization
-- **Folios** — Types (single-line, multiline, control), properties, title blocks
+- **Sheets** — Types (single-line, multiline, control), properties, title blocks
 - **Elements** — Types (simple, master, slave), properties, collections, editor
 - **Conductors** — Single-line, multiline, appearance, numbering
 - **Schema Work** — Add elements, draw conductors, text, shapes, select, copy/paste

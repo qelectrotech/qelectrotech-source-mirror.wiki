@@ -26,7 +26,7 @@ The first two were asked for in
 
 ## 1. Going to a cell
 
-Press **Ctrl+G** (*Édition → Atteindre un élément*). The same popup that finds
+Press **Ctrl+G** (*Edit → Navigate to an element*). The same popup that finds
 an element by its label also understands cell references:
 
 1. Type the cell, for example `B13`.
@@ -66,8 +66,8 @@ project renumber when you do.
 
 ### Columns that start at 0
 
-If *Configuration → Configurer QElectroTech → Général →
-Numéroter les colonnes de cartouche à partir de 0* is on, the first column is
+If *Settings → Configure QElectroTech → General →
+Number the title block columns from 0* is on, the first column is
 0, and that is how you type it: `B0` is the first cell of row B. The popup
 always reads cells the way your border draws them.
 
@@ -95,8 +95,7 @@ exactly, so typing `F1` lists the cell first and `-F1` after it.
 
 Zoom in on a large sheet and the border's column numbers and row letters
 scroll off the screen, so you can no longer tell which cell you are looking
-at. Turn on **Affichage → Garder les en-têtes visibles** (*View → Keep headers
-visible*) and two bars appear along the top and the left of the drawing area:
+at. Turn on **Display → Keep headers visible** and two bars appear along the top and the left of the drawing area:
 
 - The **top bar** repeats the column numbers, each one above its column.
 - The **side bar** repeats the row letters, each one beside its row.
@@ -127,7 +126,7 @@ or uncovers the edge of the view.
 | Size | Always the same thickness on screen, whatever the zoom — they do not grow as you zoom in |
 | Zoomed far out | When the cells get narrower than their numbers, only some labels are written: every 2nd, 5th, 10th… column (0, 5, 10, …) and every 2nd, 5th… row (A, F, K, …) |
 | Beyond the sheet | The bars are blank past the edge of the border |
-| Sheets with a header hidden | If a sheet's properties hide its row or column header (*Afficher les en-têtes* under *Lignes* or *Colonnes*), the matching bar is hidden on that sheet too |
+| Sheets with a header hidden | If a sheet's properties hide its row or column header (*Display headers* under *Rows* or *Columns*), the matching bar is hidden on that sheet too |
 | Dark colour scheme | The bars use the application's colours, so they follow a dark scheme |
 | Turning it on or off | The drawing area shrinks or grows by the bars' thickness; the drawing keeps its place on screen |
 | Windows 11 style | A shadow of the old labels could be left behind when zooming with the wheel. Fixed by [PR #1047](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1047) |
@@ -141,10 +140,10 @@ the sheet's own border, exactly as before.
 
 ### Limitations
 
-- After changing *Numéroter les colonnes de cartouche à partir de 0*, the bars
+- After changing *Number the title block columns from 0*, the bars
   show the new numbering at the next scroll or zoom.
 - With two QElectroTech windows open, the menu item turns the bars on or off
-  in the window it was used from only. (Afficher la grille behaves the same
+  in the window it was used from only. (Display the grid behaves the same
   way.)
 
 ---
@@ -152,8 +151,7 @@ the sheet's own border, exactly as before.
 ## 3. Showing the cell limits across the drawing
 
 The headers tell you *which* cell you are in; zoomed into the middle of a
-sheet they don't show *where it ends*. Turn on **Affichage → Afficher les
-limites des cases** (*View → Show the cell limits*) and a faint dashed line
+sheet they don't show *where it ends*. Turn on **Display → Show cell boundaries** and a faint dashed line
 is drawn across the drawing at every column and row limit — see both
 screenshots above.
 
@@ -175,16 +173,16 @@ Like the bars, the lines are part of the view, not the drawing: they are
 
 ### Zoom commands
 
-All of these are in the **Affichage** (*View*) menu, at the bottom. Every
+All of these are in the **Display** menu, at the bottom. Every
 shortcut can be changed in the shortcut editor.
 
 | Command | Default shortcut | What it does |
 |---|---|---|
-| **Zoom avant** / **Zoom arrière** (*Zoom in / out*) | your platform's standard zoom keys — usually **Ctrl++** / **Ctrl+−**, not the bare + and − keys | one step in or out, about 15 % |
-| **Zoom sur le contenu** (*Zoom on content*) | **Ctrl+8** | fits everything drawn on the sheet into the window, ignoring the sheet border — what other CAD programs call *zoom extents* |
-| **Zoom adapté** (*Fit*) | **Ctrl+9** | fits the sheet border into the window |
-| **Pas de zoom** (*No zoom*) | **Ctrl+0** | back to 100 % |
-| **Centrer sur le curseur** (*Centre on cursor*) | none — see below | brings the point under the mouse to the middle of the window, keeping the zoom |
+| **Zoom In** / **Zoom Out** | your platform's standard zoom keys — usually **Ctrl++** / **Ctrl+−**, not the bare + and − keys | one step in or out, about 15 % |
+| **Zoom content** | **Ctrl+8** | fits everything drawn on the sheet into the window, ignoring the sheet border — what other CAD programs call *zoom extents* |
+| **Fit in view** | **Ctrl+9** | fits the sheet border into the window |
+| **Reset zoom** | **Ctrl+0** | back to 100 % |
+| **Centre on the cursor** | none — see below | brings the point under the mouse to the middle of the window, keeping the zoom |
 
 The zoom keys and the mouse wheel zoom **around the mouse pointer**: the
 point under the pointer stays where it is while everything else grows or
@@ -198,12 +196,10 @@ pointer on the part you want, and zoom back in.
 | Mouse wheel | zoom in and out |
 | **Ctrl**+mouse wheel | scroll the sheet up and down, without zooming |
 | Middle button held and dragged | pan: the sheet follows the mouse |
-| **Mode Visualisation** (hand icon on the toolbar, or *Affichage → Mode Visualisation*) | the left button pans too; nothing can be selected or edited until you switch back to **Mode Selection** |
+| **Move** (hand icon on the toolbar, or *Display → Move*) | the left button pans too; nothing can be selected or edited until you switch back to **Select** |
 
 A trackpad sends its two-finger scroll as mouse-wheel turns, so with the
-settings above a two-finger swipe zooms. Tick **Utiliser les gestes du pavé
-tactile** (*Use trackpad gestures*) in *Configuration → Configurer
-QElectroTech → Général* and it changes to:
+settings above a two-finger swipe zooms. Tick **Use gestures touchpad** in *Settings → Configure QElectroTech → General* and it changes to:
 
 | Action | Result |
 |---|---|
@@ -211,12 +207,11 @@ QElectroTech → Général* and it changes to:
 | **Ctrl**+two-finger swipe | zoom in and out |
 
 The sheet stops scrolling at its border. To zoom out further than the whole
-sheet, tick **Autoriser le dézoom au delà du folio** (*Allow zooming out
-beyond the sheet*) on the same page.
+sheet, tick **Allow unzoom beyond the sheet** on the same page.
 
 ### Centre on cursor
 
-**Affichage → Centrer sur le curseur** scrolls the sheet so the point under
+**Display → Centre on the cursor** scrolls the sheet so the point under
 the mouse becomes the middle of the window. The zoom does not change. Point
 at the part of the drawing you want to look at next, press the key, and it
 comes to the middle; press it again somewhere else to keep going. It is the
@@ -226,10 +221,10 @@ comes to the middle; press it again somewhere else to keep going. It is the
 **It has no key until you give it one.** Most single letters are already
 used or would get in the way of typing, so it ships without one. To set one:
 
-1. *Configuration → Configurer QElectroTech*, page **Raccourcis**
+1. *Settings → Configure QElectroTech*, page **Shortcuts**
    (*Shortcuts* — see **[Preferences](preferences)** §4).
-2. Type `centrer` in the filter box and pick **Centrer sur le curseur**
-   under *Éditeur de schémas*.
+2. Type `centrer` in the filter box and pick **Centre on the cursor**
+   under *Diagram editors*.
 3. Give it a key — for example **C**. If another command already uses that
    key, the page tells you which one.
 
@@ -252,5 +247,5 @@ used or would get in the way of typing, so it ships without one. To set one:
 - **[Preferences reference](preferences)** — the other settings pages
 - **[3D mouse](3d_mouse)** — panning and zooming around a sheet with a SpaceMouse
 - **[Showing and hiding kinds of items](showing_and_hiding_items)** — the
-  other view setting in *Affichage*: hide texts, shapes, pictures, tables or
+  other view setting in *Display*: hide texts, shapes, pictures, tables or
   cross-references on every sheet

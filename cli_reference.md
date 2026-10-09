@@ -214,7 +214,7 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--export-dxf` | a directory, one DXF per sheet; add `--dxf-blocks` to write symbols as DXF blocks, `--dxf-attributes` to also make their texts block attributes — see **[DXF import & export](dxf)** |
 | `--export-bom` | CSV bill of materials (parts list); add `--no-slaves` to leave contact blocks and other slave symbols out, `--no-junctions` to leave junctions out — see **[Building a nomenclature query](nomenclature_query)** |
 | `--export-wiring` | CSV from-to wiring list, from the project database (columns below) |
-| `--export-cables` | CSV wiring list, built from the document XML; the same file as **Projet → Exporter le plan de câblage** (*Project → Export the wiring diagram*), with the wire's **Cable** as its last column — see **[Conductors](conductors)** |
+| `--export-cables` | CSV wiring list, built from the document XML; the same file as **Project → Export the wiring diagram**, with the wire's **Cable** as its last column — see **[Conductors](conductors)** |
 | `--export-wires` | CSV conductor numbers |
 | `--export-nets` | CSV electrical nets |
 | `--export-links` | CSV cross-references |
@@ -410,8 +410,7 @@ different thing: the folder for QElectroTech's own configuration files, such
 as saved text patterns and summary queries, not the settings.
 
 To copy your settings to another computer, or keep several sets of them, use
-**Configuration → Enregistrer la configuration sous...** (*Settings → Save
-settings as...*) and **Charger une configuration...** (*Load settings...*) —
+**Settings → Save settings as...** and **Load settings...** —
 see **[Saving and loading settings](settings_file)**.
 
 ---

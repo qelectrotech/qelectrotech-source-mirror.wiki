@@ -59,8 +59,7 @@ terminal with no element behind it.
 This is why a strip's terminal count can legitimately exceed the number of
 terminal elements in your sheets.
 
-Do not confuse these with the editor's **Bornes indépendantes** (*Independent
-terminals*) list, which is the opposite case: terminals **drawn on a sheet**
+Do not confuse these with the editor's **Independent terminals** list, which is the opposite case: terminals **drawn on a sheet**
 that are **not in any strip yet**. Moving those into a strip is covered in
 §2, *Moving drawn terminals into a strip*.
 
@@ -108,7 +107,7 @@ Type and function come from the terminal element's own definition — see
 > Release 0.100 has the button only.
 
 Every terminal element drawn on a sheet that is not yet in a strip is listed in
-the tree under **Bornes indépendantes** (*Independent terminals*). Click any one
+the tree under **Independent terminals**. Click any one
 of them and the right-hand side shows **all** of them in a table, with the
 move controls at the top right.
 
@@ -123,7 +122,7 @@ is greyed out.
 There are two ways to move terminals into a strip.
 
 **1. The button.** Select one or more rows in the table (Ctrl+click or
-Shift+click for several), choose the strip in **Déplacer dans** (*Move to*),
+Shift+click for several), choose the strip in **Move to**,
 and click the ✓ button next to it.
 
 **2. Drag and drop.** Drag the terminals onto a strip in the tree on the left:
@@ -131,7 +130,7 @@ and click the ✓ button next to it.
 | Drag from | What moves |
 |---|---|
 | the table | every selected row |
-| the tree, under *Bornes indépendantes* | the terminal you drag, one at a time |
+| the tree, under *Independent terminals* | the terminal you drag, one at a time |
 
 Drop them on the strip itself, or on any terminal already in that strip. They
 are added after the strip's existing terminals, and the strip is then
@@ -149,9 +148,9 @@ names the most basic one first.
 
 | Situation | Tooltip | What to do |
 |---|---|---|
-| The project has no strip yet | *Le projet n'a aucun bornier : créez-en un avec le bouton +* | create a strip with the **+** button at the top left of the manager |
-| You changed cells in the table (shown in yellow) and have not applied them | *Appliquez ou annulez les modifications en cours avant de déplacer* (*Apply or cancel the current changes before moving*) | click **Apply** or **Reset** at the bottom first |
-| No row of the table is selected | *Sélectionnez dans le tableau les bornes à déplacer* | select the rows to move |
+| The project has no strip yet | *The project has no terminal strip: create one with the + button* | create a strip with the **+** button at the top left of the manager |
+| You changed cells in the table (shown in yellow) and have not applied them | *Apply or cancel the current changes before moving* | click **Apply** or **Reset** at the bottom first |
+| No row of the table is selected | *Select the terminals to move in the table* | select the rows to move |
 
 A drop is refused, and nothing moves, in the same pending-changes case, and
 whenever it is not over a strip or one of its terminals. Moving reloads the
@@ -161,8 +160,8 @@ button and the drop wait for **Apply** or **Reset**.
 #### Not possible by dragging
 
 - taking terminals back out of a strip, or moving them from one strip to
-  another — the strip's own page has a **Déplacer dans** list for that, which
-  includes *Bornes indépendantes*;
+  another — the strip's own page has a **Move to** list for that, which
+  includes *Independent terminals*;
 - changing the order of terminals within a strip.
 
 ---

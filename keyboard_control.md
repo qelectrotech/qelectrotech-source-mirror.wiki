@@ -41,13 +41,13 @@ you press **Alt**):
 
 | Menu | Key |
 |---|---|
-| Fichier (File) | Alt+F |
-| Édition (Edit) | Alt+E |
-| Projet (Project) | Alt+P |
-| Affichage (View) | Alt+G |
-| Fenêtres (Windows) | Alt+N |
-| Configuration | Alt+C |
-| Aide (Help) | Alt+A |
+| File | Alt+F |
+| Edit | Alt+E |
+| Project | Alt+P |
+| Display | Alt+A |
+| Windows | Alt+N |
+| Settings | Alt+S |
+| Help | Alt+H |
 
 Once a menu is open: **↓/↑** moves between items, **→** opens a submenu,
 **←** or **Esc** closes one level, **Enter** activates the highlighted item.
@@ -92,8 +92,7 @@ canvas focused (click into it once, or Tab to it from another widget):
 | Find / Search & Replace | Ctrl+F |
 | Jump to an element on the current sheet: type part of its label or information, Enter selects it and scrolls to it. The same popup also goes to a cell such as `B13` or `4-B7` — see **[Finding your place on a sheet](navigating_folios)** | Ctrl+G |
 
-**Grid step size is configurable** — *Configuration → Configurer
-QElectroTech → Général* has both the normal arrow-key step and the
+**Grid step size is configurable** — *Settings → Configure QElectroTech → General* has both the normal arrow-key step and the
 Alt-modified fine step (1–30 and 1–9 respectively). If arrow-key movement
 feels too coarse or too fine, that's the page to change, not a code
 limitation.
@@ -113,15 +112,15 @@ asking whichever item has focus for its default one.
 
 ## Adding shapes and text to a diagram
 
-**Édition → Ajouter** is a submenu holding every drawing tool that used to
+**Edit → Add** is a submenu holding every drawing tool that used to
 be toolbar-only: text field, image, PDF (where compiled in), line,
 rectangle, ellipse, arc, polyline, curve, and terminal strip. Reach it with
 `Alt+E` then `→` to open the submenu, arrow keys to pick a tool, `Enter` to
-activate it. The automatic-conductor-break toggle sits in **Projet**,
+activate it. The automatic-conductor-break toggle sits in **Project**,
 beside the automatic-conductor setting it pairs with.
 
-**This gets you to the tool, not through it.** Activating "Ajouter une
-ligne" arms the tool the same way clicking its toolbar button would — but
+**This gets you to the tool, not through it.** Activating "Add a
+line" arms the tool the same way clicking its toolbar button would — but
 drawing the actual line still means clicking points on the canvas. Nothing
 here adds coordinate entry; it closes the "I can't even start this tool
 without a mouse" gap, not the "draw entirely by keyboard" one. See [What
@@ -164,8 +163,7 @@ Escape works too here).
    original — hold Ctrl and tap D a few times to lay out an evenly-spaced
    row or column.
 
-To change the spacing or direction later, **Édition → Configurer la
-duplication...** reopens the same dialog without duplicating anything
+To change the spacing or direction later, **Edit → Configure duplication...** reopens the same dialog without duplicating anything
 itself. There's no shortcut bound to it by default, so reach it through
 the menu (`Alt+E`, then arrow down to it) or bind one yourself on the
 Shortcuts page.
@@ -192,7 +190,7 @@ sits.
 
 ## The Collections panel
 
-The search field at the top (**Rechercher...**) filters the tree live as
+The search field at the top (**Search...**) filters the tree live as
 you type — it's a normal `QLineEdit`, reachable by Tab, and it matches
 elements' *display names*, not their filenames (searching `bobine3` won't
 find "Coil", searching `coil` will). Arrow keys move through the filtered
@@ -251,18 +249,17 @@ lists each command's own key next to it.
 
 ## Changing a shortcut
 
-*Configuration → Configurer QElectroTech → Raccourcis* lists every
+*Settings → Configure QElectroTech → Shortcuts* lists every
 registered shortcut in this app as a keyboard-navigable tree (arrow keys to
 move, Tab into a row's key-capture field, then just press the combination
-you want — no typing the key names out). **Tout réinitialiser** (*reset
-all*) clears every customisation back to the defaults in the tables above;
+you want — no typing the key names out). **Reset everything** clears every customisation back to the defaults in the tables above;
 each row also has its own reset. A conflict (two actions bound to the same
 combination) is flagged, not silently allowed, and the page's quick filter
 can narrow the list to conflicts only.
 
-Two helpers on the same page: **Rechercher par touche** (*search by key*) —
+Two helpers on the same page: **Search by key** —
 press a combination and the list shows only the command that uses it — and
-**Copier la liste**, which copies the list to paste into a spreadsheet as a
+**Copy list**, which copies the list to paste into a spreadsheet as a
 printed cheat sheet. Every command of the sheet editor's menus and toolbars
 is on the page, each with the **Menu** it lives in. More on
 **[Customising QElectroTech](customising)**.
@@ -272,7 +269,7 @@ is on the page, each with the **Menu** it lives in. More on
 Stated plainly rather than left for you to discover:
 
 - **Drawing** a line, rectangle, polygon or terminal — reaching the tool is
-  keyboard-driven (**Édition → Ajouter**, above), but placing its points on
+  keyboard-driven (**Edit → Add**, above), but placing its points on
   the canvas isn't, in a diagram or inside the Element Editor's own symbol
   canvas.
 - **Resizing** a shape via its handles, in either editor.

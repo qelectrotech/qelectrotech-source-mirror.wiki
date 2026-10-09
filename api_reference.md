@@ -15,7 +15,7 @@ How to drive QET from other programs, and what the XML files look like.
 | | |
 |---|---|
 | **A headless command line** | 14 verbs that open a project and export, inspect or rewrite it without a GUI. |
-| **JavaScript scripting** | `--run script.js project.qet`, or *Exécuter un script...* in the editor — read the model, export, edit with real undo. See **[JavaScript Scripting](scripting)**. |
+| **JavaScript scripting** | `--run script.js project.qet`, or *Run a script...* in the editor — read the model, export, edit with real undo. See **[JavaScript Scripting](scripting)**. |
 | **An AI-assistant server** | `misc/qet-mcp/qet_mcp.py`, which lets Claude, Copilot and others read, check and edit projects through that scripting engine. See **[MCP server](mcp_server)**. |
 | **XML files** | `.qet` and `.elmt` are plain XML you can read and write with any tool. |
 | **An external companion program** | `qet_tb_generator`, launched from a menu entry. |

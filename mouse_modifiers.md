@@ -49,7 +49,7 @@ dragging moves the element, because the label hands the event to its parent.
 Hold **Shift** as you press, and the label moves on its own.
 
 Hovering over an element's text says so too: the tooltip shows the text,
-then *Maintenir Maj et faire glisser pour déplacer ce texte seul* in the French
+then *Hold Shift and drag to move this text on its own* in the French
 interface, *Hold Shift and drag to move this text on its own* in the English
 one. Interfaces in other languages still show the older, shorter
 *&lt;Shift&gt; to move*.
@@ -60,17 +60,14 @@ Shift together are reserved by the sheet view (§1).
 
 ### The text grid
 
-Texts do not have to snap to the full sheet grid. **Affichage ▸ Grille des
-textes** (*View ▸ Text grid*), the **Textes 1:1** button on the **Affichage**
-(*View*) toolbar, and *Grille des textes déplacés à la souris* (*text grid
-for texts dragged with the mouse*) in *Configurer QElectroTech ▸ Général ▸
-Grille + Clavier* all set the same choice:
+Texts do not have to snap to the full sheet grid. **Display ▸ Text grid**, the **Textes 1:1** button on the **Display** toolbar, and *Grid for texts moved with the mouse* in *Configure QElectroTech ▸ General ▸
+Grid + Keyboard* all set the same choice:
 
 | Choice | A dragged text snaps to |
 |---|---|
 | **1:1** (default) | the sheet grid, as symbols do |
 | **1:2**, **1:5**, **1:10** | a half, a fifth or a tenth of a grid step |
-| **Désactivée** (*Off*) | the nearest unit, as with Ctrl |
+| **Disabled** | the nearest unit, as with Ctrl |
 
 Every step divides the sheet grid exactly, so texts on different symbols still
 line up with each other. The choice is a preference of your installation, not

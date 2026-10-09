@@ -1,24 +1,24 @@
 # Preferences reference
 
-*Configuration → Configurer QElectroTech* (*Configure QElectroTech*), in the
+*Settings → Configure QElectroTech*, in the
 *Configuration* menu of every window, opens these pages, listed down the
 left:
 
 | Page | What it sets | § |
 |---|---|---|
-| **Général** | interface, paths, startup, element and text defaults, grid and keyboard movement | 1 |
-| **Nouveau projet** | the defaults a new project and a new sheet start with | 2 |
-| **Export**, **Impression** | export and print defaults | 3 |
-| **Raccourcis** | the key for every command | 4 |
-| **Barre de raccourcis** | the commands the **S** shortcut bar shows | 3b |
-| **Barres d'outils** | toolbar icon size, text with the icons, locking | 4c |
-| **Souris 3D** | only in builds with 3D mouse support | 4b |
+| **General** | interface, paths, startup, element and text defaults, grid and keyboard movement | 1 |
+| **New project** | the defaults a new project and a new sheet start with | 2 |
+| **Export**, **Print** | export and print defaults | 3 |
+| **Shortcuts** | the key for every command | 4 |
+| **Shortcut bar** | the commands the **S** shortcut bar shows | 3b |
+| **Toolbars** | toolbar icon size, text with the icons, locking | 4c |
+| **3D mouse** | only in builds with 3D mouse support | 4b |
 
-Two more pages, **Gestes de la souris** (the gesture ring's own commands)
-and **Contenu des barres** (what each toolbar holds), are described on
+Two more pages, **Mouse gestures** (the gesture ring's own commands)
+and **Toolbar contents** (what each toolbar holds), are described on
 **[Customising QElectroTech](customising)** — see §4c.
 There is no separate "Display" or "Grid" category; those live inside
-*Général*. Everything about shortcuts, toolbars and gestures is gathered on
+*General*. Everything about shortcuts, toolbars and gestures is gathered on
 **[Customising QElectroTech](customising)**.
 
 A second, related dialog — **Project Properties** — reuses one of these
@@ -61,14 +61,14 @@ Three more options in this group come with the features on
 
 | Option | Default | Pull request |
 |---|---|---|
-| *Double-cliquer dans la collection ouvre l'éditeur d'élément au lieu de l'insérer* — double-click in Collections opens the editor instead of placing the symbol | off (double-click places) | [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
-| *Afficher les commandes près de la sélection* — a small command bar beside what you just clicked | **on** | [PR #1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
-| *Gestes de la souris avec le bouton droit* — right-drag runs a command from a ring | **on** | [PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
-| *Afficher les résultats de recherche sous forme de liste triée* — a Collections search shows one ranked list. Untick it for the filtered tree search of older versions. The Insert picker and the shortcut bar stay ranked either way | **on** | [PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083) |
+| *Double-clicking in the collection opens the element editor instead of inserting it* — double-click in Collections opens the editor instead of placing the symbol | off (double-click places) | [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
+| *Show commands near the selection* — a small command bar beside what you just clicked | **on** | [PR #1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
+| *Right-button mouse gestures* — right-drag runs a command from a ring | **on** | [PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
+| *Show search results as a sorted list* — a Collections search shows one ranked list. Untick it for the filtered tree search of older versions. The Insert picker and the shortcut bar stay ranked either way | **on** | [PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083) |
 
 The wires-per-terminal options — a master switch, the most wires per
 terminal, and one wire per folio report — are in this tab too, below
-*Afficher les propriétés d'un conducteur sélectionné…*
+*Show the properties of a selected conductor…*
 ([PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272));
 see **[Wires per terminal](wires_per_terminal)** §1.
 
@@ -88,12 +88,12 @@ see **[Wires per terminal](wires_per_terminal)** §1.
 
 ### Scripts and AI assistant
 
-On the *Projets* tab of *Général*, both **off by default**:
+On the *Projects* tab of *General*, both **off by default**:
 
 | Option | Does |
 |---|---|
-| *Autoriser l'exécution de scripts JavaScript (Projet > Exécuter un script, et --run)* (*allow running JavaScript scripts*) | lets scripts and script buttons run. A script runs with your rights; only run scripts you trust. See **[JavaScript Scripting](scripting)** |
-| *Autoriser un assistant IA à agir sur le projet ouvert (mode direct)* (*allow an AI assistant to act on the open project — live mode*) | lets a connected assistant work in the open window. Takes effect at the next start; unticking it cuts the connection at once. See **[Live mode](assistant_live_mode)** |
+| *Allow running JavaScript scripts (Project > Run a script, and --run)* (*allow running JavaScript scripts*) | lets scripts and script buttons run. A script runs with your rights; only run scripts you trust. See **[JavaScript Scripting](scripting)** |
+| *Allow an AI assistant to act on the open project (live mode)* | lets a connected assistant work in the open window. Takes effect at the next start; unticking it cuts the connection at once. See **[Live mode](assistant_live_mode)** |
 
 ### Element texts, independent texts, other texts
 
@@ -106,7 +106,7 @@ everything else, respectively.
 - Grid spacing (1–30)
 - Keyboard-nudge step (1–30) — how far arrow keys move a selection
 - Keyboard-nudge step with **Alt** held (1–9) — the fine-movement modifier
-- *Grille des textes déplacés à la souris* (text grid for dragged texts): 1:1,
+- *Grid for texts moved with the mouse*: 1:1,
   1:2, 1:5, 1:10 of the sheet grid, or off — see
   **[Mouse modifiers](mouse_modifiers)** §2
 
@@ -118,8 +118,8 @@ everything else, respectively.
 
 | Opened from | Title | Edits |
 |---|---|---|
-| *Configuration → Configurer QElectroTech* | **Nouveau projet** | the defaults every future new project starts with |
-| A project's own *Propriétés du projet* dialog | **Nouveau folio** | that one project's defaults |
+| *Settings → Configure QElectroTech* | **New project** | the defaults every future new project starts with |
+| A project's own *Project properties* dialog | **New sheet** | that one project's defaults |
 
 Five tabs, and this is the page behind everything documented in
 **[Project XML](project_XML)**'s `newdiagrams` block:
@@ -162,15 +162,14 @@ export), see **[DXF import & export](dxf)**.
 
 ---
 
-## 3b. Barre de raccourcis (shortcut bar)
+## 3b. Shortcut bar
 
 Chooses the commands the **S** shortcut bar shows, and so also the command
 bar beside a selection and the gesture ring (unless the gesture ring has been
-given a list of its own on **Gestes de la souris**). Pick the
-situation under *Contexte* — nothing selected, only wires, or anything else —
-then move commands between *Commandes disponibles* and *Dans la barre, dans
-l'ordre* with **Ajouter →** / **← Retirer**, and order them with **Monter** /
-**Descendre** or by dragging. **Valeurs par défaut** restores the defaults
+given a list of its own on **Mouse gestures**). Pick the
+situation under *Context* — nothing selected, only wires, or anything else —
+then move commands between *Available commands* and *In the bar, in order* with **Add →** / **← Remove**, and order them with **Move up** /
+**Move down** or by dragging. **Default values** restores the defaults
 for that situation. Stored in your settings, never in a project. See
 **[Drawing faster](drawing_faster)**.
 
@@ -178,20 +177,20 @@ for that situation. Stored in your settings, never in a project. See
 
 ## 4. Shortcuts
 
-*Raccourcis* lists every command that can have a key, grouped by where it
+*Shortcuts* lists every command that can have a key, grouped by where it
 applies, with three columns: **Action** (with its icon), **Menu** (where the
-command lives) and **Raccourci** (click it and press the new combination).
+command lives) and **Shortcut** (click it and press the new combination).
 Every command of the sheet editor's menus and toolbars is listed.
 
-- *Filtrer les raccourcis…* and *Toutes les catégories* narrow the list; the
+- *Filter shortcuts…* and *All categories* narrow the list; the
   second filter shows all commands, only those with a key, only those
   without, or **conflicts only** — the fast way to find two commands
   fighting over the same key.
-- **Rechercher par touche** (*search by key*): press a combination and the
+- **Search by key**: press a combination and the
   list shrinks to the command that uses it.
-- **Copier la liste** copies the rows shown, tab-separated, ready to paste
+- **Copy list** copies the rows shown, tab-separated, ready to paste
   into a spreadsheet as a cheat sheet.
-- **Tout réinitialiser** resets every key; the arrow at the end of a row
+- **Reset everything** resets every key; the arrow at the end of a row
   resets that one.
 
 A conflict is shown, not silently allowed. Details and a screenshot:
@@ -199,7 +198,7 @@ A conflict is shown, not silently allowed. Details and a screenshot:
 
 ---
 
-## 4b. Souris 3D (3D mouse)
+## 4b. 3D mouse
 
 Only in builds with 3D mouse support: pan and zoom speed, zoom by push/pull or
 twist, dead zone, inverting each direction, and binding the device's buttons
@@ -207,19 +206,19 @@ to commands. See **[3D mouse](3d_mouse)**.
 
 ---
 
-## 4c. Barres d'outils (toolbars)
+## 4c. Toolbars
 
-**Taille des icônes** (*Par défaut*, 16, 24, 32 or 48 px), **Boutons**
-(*Icône seule*, *Texte à côté de l'icône*, *Texte sous l'icône*) and
-**Verrouiller les barres d'outils**, for the sheet editor, the element
+**Icon size** (*Default*, 16, 24, 32 or 48 px), **Buttons**
+(*Icon only*, *Text beside the icon*, *Text under the icon*) and
+**Lock the toolbars**, for the sheet editor, the element
 editor and the title block editor. OK applies them to the windows already
 open. Showing and hiding a toolbar stays on a toolbar's right-click menu.
 
-**Contenu des barres** chooses
+**Toolbar contents** chooses
 the buttons on each sheet editor toolbar and adds toolbars of your own;
-**Gestes de la souris** gives the
+**Mouse gestures** gives the
 gesture ring its own commands and 4 or 8 directions; and
-*Configuration → Personnaliser…* shows all
+*Settings → Customize...* shows all
 of these pages as tabs of one window. See
 **[Customising QElectroTech](customising)**.
 
@@ -237,10 +236,9 @@ of these pages as tabs of one window. See
   layout.
 - **No dark-mode toggle distinct from "use system colours."** Theme follows
   the OS unless you opt out of that.
-- **The sheet background colour is not on any page.** It is the **Couleur de
-  fond du folio** (*Sheet background colour*) button on the **Affichage**
-  (*View*) toolbar: *Couleur système* (follow the system theme, dark on a dark
-  desktop), a list of fixed colours, recent choices, or *Autre couleur…*. It
+- **The sheet background colour is not on any page.** It is the **Sheet background color** button on the **Display**
+  (*View*) toolbar: *System color* (follow the system theme, dark on a dark
+  desktop), a list of fixed colours, recent choices, or *Other color…*. It
   applies to every open project and, since September 2026, is remembered
   between runs, recent choices included. It is kept in your settings, not in
   the project. See **[Printing and exporting](printing_and_export)** §4 for
@@ -248,12 +246,12 @@ of these pages as tabs of one window. See
 
 ## 6. Keeping your settings in a file
 
-From the **Configuration** menu, below *Configurer QElectroTech*:
+From the **Configuration** menu, below *Configure QElectroTech*:
 
 | Entry | Does |
 |---|---|
-| **Enregistrer la configuration sous...** (*Save configuration as*) | saves every setting to a `.conf` file |
-| **Charger une configuration...** (*Load configuration*) | replaces your settings with a saved file, then **closes QElectroTech**; start it again to use them |
+| **Save settings as...** | saves every setting to a `.conf` file |
+| **Load settings...** | replaces your settings with a saved file, then **closes QElectroTech**; start it again to use them |
 
 ![The Configuration menu: Afficher, Passer en mode plein écran, Configurer QElectroTech, then Enregistrer la configuration sous… and Charger une configuration…](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-configuration-menu.png)
 

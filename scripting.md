@@ -31,10 +31,8 @@ That was a deliberate choice, not the obvious one:
 ## Two ways to run a script
 
 **Scripting is off until you switch it on.** A script runs with your rights:
-it can read and change the project and write files. Tick *Autoriser
-l'exécution de scripts JavaScript* (*Allow running JavaScript scripts*) in
-**Configurer QElectroTech > Général > Projets** (*Settings > General >
-Projects*), or, for a run with nobody to tick a box (CI, a batch job), set the
+it can read and change the project and write files. Tick *Allow running JavaScript scripts* in
+**Configure QElectroTech > General > Projects**, or, for a run with nobody to tick a box (CI, a batch job), set the
 environment variable `QET_ENABLE_SCRIPTING=1`. With neither, running a script
 from the editor first asks whether to turn scripting on, and `--run` stops
 with exit code `3` and says how to turn it on.
@@ -57,8 +55,7 @@ qelectrotech --run export_after_revision.js "$1"
 
 ### Interactive — "Run Script..."
 
-**Projet → Scripts → Exécuter un script...** (*Project → Scripts → Run
-script*) opens a file picker (filtered to `*.js`) and runs the chosen script
+**Project → Scripts → Run a script...** opens a file picker (filtered to `*.js`) and runs the chosen script
 against the *currently open* project. Useful for one-off macros you don't want
 to wire into CI. The same menu holds stored scripts with their own button,
 icon and shortcut — see **[Script buttons](script_buttons)**. A run from the editor is
@@ -252,9 +249,9 @@ qet.setConductorDefault(folioIndex, property, value)   // -> false if refused
 qet.conductorDefault(folioIndex, property)             // -> "" if unknown
 ```
 
-The defaults in *Propriétés du folio* (*Sheet properties*): what wires drawn
+The defaults in *Sheet properties*: what wires drawn
 later on the sheet start from, and the sheet-wide option
-*activer l'option un texte par potentiel*, named `onetextperfolio`
+*Activate the option text by potential*, named `onetextperfolio`
 (`"true"` / `"false"`). The other property names are the ones
 `setConductorProperty()` takes. A `folioIndex` of `-1` means the project's
 defaults, which each sheet added later copies.
@@ -376,7 +373,7 @@ and [#1258](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1258
 ### The sheet's frame, and paper sizes
 
 The frame round a sheet is a grid of columns and rows (the
-*Propriétés du folio*, *Sheet properties*, dialog sets it):
+*Sheet properties*, *Sheet properties*, dialog sets it):
 
 ```js
 qet.folioBorder(folioIndex, property)          // -> the value as text

@@ -155,9 +155,8 @@ for example `N.1` and `N.2`.
 
 #### Turning the check off
 
-*Configuration → Configurer QElectroTech → Général → Editor →*
-**Vérifier les noms des bornes à l'enregistrement** (*Check terminal names
-when saving*). It is on by default. Unticked, neither the error nor the
+*Settings → Configure QElectroTech → General → Editor →*
+**Check terminal names when saving**. It is on by default. Unticked, neither the error nor the
 warning appears and every symbol saves as before.
 
 ![The Editor tab of the configuration dialog, with the "Vérifier les noms des bornes à l'enregistrement" checkbox ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/settings-check-terminal-names.png)
@@ -173,12 +172,12 @@ names.
 
 | Panel | What it gives you |
 |---|---|
-| **Parties** | every primitive in the element, as a list. Selecting in the list selects on the canvas and the other way round — the reliable way to reach a primitive buried under another one |
-| **Profondeur** | the stacking order. A filled shape drawn last hides what is under it; this is where you push it back |
+| **Parts** | every primitive in the element, as a list. Selecting in the list selects on the canvas and the other way round — the reliable way to reach a primitive buried under another one |
+| **Depth** | the stacking order. A filled shape drawn last hides what is under it; this is where you push it back |
 | Status bar | a live **X / Y readout** of the pointer, in the element's own coordinates |
 
 > **The parts list gives up past 200 primitives.** Above that it shows
-> *"Trop de primitives, liste non générée"* with the count instead of the list,
+> *"Too many primitives, list not generated"* with the count instead of the list,
 > because building it for a very complex element is slow. The element is fine
 > and still editable — only the list is withheld. The ceiling is the setting
 > `elementeditor/max-parts-element-editor-list`, so it can be raised if you
@@ -187,12 +186,11 @@ names.
 ### The background frame
 
 The canvas is an endless grid of dots, which gives nothing to judge how big a
-symbol will look on a real sheet. **Affichage ▸ Afficher le cadre de fond**
-(*View ▸ Show background frame*), also a button on the view toolbar, draws a
+symbol will look on a real sheet. **Display ▸ Show the background frame**, also a button on the view toolbar, draws a
 dashed frame centred on the symbol's origin, the size of a default sheet's
 drawing area: 1020 × 640.
 
-**Affichage ▸ Taille du cadre de fond...** (*Background frame size*) sets
+**Display ▸ Background frame size...** sets
 another width and height, for example the size of one cell or of the space a
 symbol usually gets. Both settings are remembered between sessions; the frame
 is off by default.
@@ -210,10 +208,10 @@ Since [PR #1164](https://github.com/qelectrotech/qelectrotech-source-mirror/pull
 
 | Action | What it does |
 |---|---|
-| **Importer un élément à redimensionner** | opens another `.elmt` and brings it in scaled by any X and Y factor, using the separate QET_ElementScaler program (asked for if it is not installed) — the way to build a variant of an existing symbol rather than redrawing it. To scale the element you have open and keep its terminals on the grid, see §8 |
-| **Importer un fichier dxf** | brings DXF geometry in as primitives — see **[DXF import & export](dxf)** |
-| **Exporter en SVG** | writes the element out as an SVG image, for documentation rather than for QElectroTech |
-| **Recharger l'élément** | re-reads the element from disk. If you have unsaved changes it warns first, and says plainly that reloading loses them |
+| **Import an element to resize** | opens another `.elmt` and brings it in scaled by any X and Y factor, using the separate QET_ElementScaler program (asked for if it is not installed) — the way to build a variant of an existing symbol rather than redrawing it. To scale the element you have open and keep its terminals on the grid, see §8 |
+| **Import a dxf file** | brings DXF geometry in as primitives — see **[DXF import & export](dxf)** |
+| **Export as SVG** | writes the element out as an SVG image, for documentation rather than for QElectroTech |
+| **Reload element** | re-reads the element from disk. If you have unsaved changes it warns first, and says plainly that reloading loses them |
 
 An element opened from a collection you cannot write to opens **read-only**:
 the title bar says so, and saving is refused. Use **Save as** to put a copy
@@ -244,7 +242,7 @@ The full list is on **[Mouse modifiers](mouse_modifiers)**.
 > before trying any of this against your own build. This section will drop
 > this notice once it does.
 
-**Édition → Mettre l'élément à l'échelle…** (*Edit → Scale element…*) scales
+**Edit → Scale the element...** scales
 every part at once by ×0.5 to ×4, offering only the factors that keep the
 terminals on the grid. Texts, terminal names and arrows scale with it, and
 one undo restores the element. Which factors you get, and why, is on

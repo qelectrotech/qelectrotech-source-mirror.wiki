@@ -226,8 +226,8 @@ stored symbols had no terminal uuid. How that is handled:
   rewrites its wires in the form that names terminals by uuid, which
   QElectroTech has read since 0.8.0.
 - A wire saved against a terminal uuid is reattached on opening to a
-  terminal with that uuid. Replacing a project's copy of a symbol ("Écraser
-  l'élément déjà intégé" — sic — when placing a changed version) keeps the old
+  terminal with that uuid. Replacing a project's copy of a symbol ("Overwrite
+  the already integrated element", when placing a changed version) keeps the old
   terminal uuids for terminals at the same place
   ([PR #1116](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1116)),
   and a wire that still cannot be reattached is listed in a warning when the

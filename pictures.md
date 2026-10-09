@@ -12,9 +12,9 @@ picture's own right-click menu, and what it costs in the saved file.
 
 ## 1. Inserting a picture
 
-1. Click **Ajouter une image** (*Add a picture*) on the **Ajouter** (*Add*)
-   toolbar. The same command is in **Édition ▸ Ajouter** (*Edit ▸ Add*) and
-   in the **Ajouter** submenu of the sheet's right-click menu.
+1. Click **Add a picture** on the **Add**
+   toolbar. The same command is in **Edit ▸ Add** and
+   in the **Add** submenu of the sheet's right-click menu.
 2. Pick a file: PNG, JPEG, BMP or SVG.
 3. Click on the sheet where the picture should go.
 
@@ -42,21 +42,20 @@ gestures for the current mode.
 
 ## 3. The properties panel
 
-Select a picture and the **Propriétés de la sélection** (*Selection
-properties*) panel shows:
+Select a picture and the **Selection properties** panel shows:
 
 | Field | Does |
 |---|---|
-| **Largeur** / **Hauteur** (*Width* / *Height*) | size as a percentage of the source image. The lock between them keeps the proportions; click it to size each on its own |
-| **Restaurer les proportions** | makes the height percentage match the width again, undoing a stretch |
+| **Width** / **Height** (*Width* / *Height*) | size as a percentage of the source image. The lock between them keeps the proportions; click it to size each on its own |
+| **Restore proportions** | makes the height percentage match the width again, undoing a stretch |
 | **Angle** | rotation, in degrees |
-| **Inclinaison X** / **Inclinaison Y** (*Skew X / Y*) | skew, in degrees |
-| **Libellé** (*Label*) | a caption under the picture — see below |
-| **Verrouiller la position** (*Lock position*) | stops the picture from being moved |
+| **X skew** / **Y skew** | skew, in degrees |
+| **Label** | a caption under the picture — see below |
+| **Lock Position** | stops the picture from being moved |
 
 ### The label
 
-Text typed in **Libellé** is drawn centred under the picture. It belongs to
+Text typed in **Label** is drawn centred under the picture. It belongs to
 the picture: it moves, copies, rotates and prints with it, and clicking the
 label selects the picture. It stays at normal sheet text size however large or
 small the picture is scaled, using the font set for sheet texts in the
@@ -76,16 +75,16 @@ Right-click a picture for its own commands, above the usual sheet ones:
 
 | Command | Does |
 |---|---|
-| **Remplacer l'image…** (*Replace picture*) | swaps in another file, keeping position, scale and rotation; any crop or transparent colours are cleared |
-| **Enregistrer l'image sous…** (*Save picture as*) | writes the picture as it looks on the sheet, crop and transparency applied, to PNG, JPEG, BMP or SVG |
-| **Enregistrer l'image d'origine sous…** (*Save original picture as*) | writes the picture as it was inserted, before any crop or transparency |
-| **Couleur transparente…** (*Transparent colour*) | picks one or more colours to make see-through, each with a tolerance — for a logo on a white background, say |
-| **Rogner…** (*Crop*) | keeps only a rectangle of the picture |
-| **Miroir horizontal** / **Miroir vertical** | flips the picture |
-| **Restaurer les proportions** | as in the properties panel |
+| **Replace the image...** | swaps in another file, keeping position, scale and rotation; any crop or transparent colours are cleared |
+| **Save image as...** | writes the picture as it looks on the sheet, crop and transparency applied, to PNG, JPEG, BMP or SVG |
+| **Save original image as...** | writes the picture as it was inserted, before any crop or transparency |
+| **Transparent color...** | picks one or more colours to make see-through, each with a tolerance — for a logo on a white background, say |
+| **Crop...** | keeps only a rectangle of the picture |
+| **Horizontal mirror** / **Vertical mirror** | flips the picture |
+| **Restore proportions** | as in the properties panel |
 
 Crop and transparency do not destroy the original: it stays in the project, so
-either can be changed again later, and **Enregistrer l'image d'origine sous…**
+either can be changed again later, and **Save original image as...**
 gets it back. JPEG and BMP cannot hold transparency; QElectroTech warns before
 saving a see-through picture to one of them.
 
@@ -131,7 +130,7 @@ A picture also appears in the project database's `image` table and in
 |---|---|
 | DXF export | pictures become outline boxes: see **[DXF import & export](dxf)** |
 | Label styling | the label uses the sheet text font; no per-label font, colour or position |
-| No link to the source file | changing the file on disk does not update the project; use **Remplacer l'image…** |
+| No link to the source file | changing the file on disk does not update the project; use **Replace the image...** |
 
 ---
 
@@ -142,6 +141,6 @@ A picture also appears in the project database's `image` table and in
 - **[Grouping items](grouping_items)** — keeping a picture with the symbols or
   texts it belongs to
 - **[Showing and hiding kinds of items](showing_and_hiding_items)** — hiding
-  every picture for a while (*Affichage ▸ Afficher ▸ Images*)
+  every picture for a while (*Display ▸ Display ▸ Pictures*)
 - **[Printing and exporting](printing_and_export)** — what reaches paper and PDF
 - **[The project database](project_database)** — the `image` table

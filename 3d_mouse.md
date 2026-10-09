@@ -42,7 +42,7 @@ read depends on the build:
 | Snap | spacenavd | the `spacenavd` daemon running |
 | Linux distribution packages, own builds | whatever the packager chose | see §7 |
 
-If the **Souris 3D** page is missing from the preferences (§3), your build does
+If the **3D mouse** page is missing from the preferences (§3), your build does
 not have 3D mouse support.
 
 On macOS, while QElectroTech is the front application, 3DxWare's own actions
@@ -52,19 +52,19 @@ are switched off in it, so the view does not move twice.
 
 ## 3. Settings
 
-**Configuration → Configurer QElectroTech** (*Settings → Configure QElectroTech*), page **Souris 3D** (*3D mouse*).
+**Settings → Configure QElectroTech**, page **3D mouse**.
 
 ### Mouvement (*Motion*)
 
 | Setting | Range | Default | Does |
 |---|---|---|---|
-| **Vitesse de déplacement** (*Pan speed*) | 10–400 % | 100 % | how fast the view pans |
-| **Vitesse du zoom** (*Zoom speed*) | 10–400 % | 100 % | how fast it zooms |
-| **Zoomer en** (*Zoom by*) | *Pousser / tirer le capuchon* (push/pull the cap), *Tourner le capuchon* (twist the cap) | push/pull | which movement zooms |
-| **Zone morte** (*Dead zone*) | 0–200 | 0 | movements smaller than this are ignored; raise it if the view drifts while you are not touching the device |
-| **Inverser le déplacement horizontal** | on/off | off | reverses left/right |
-| **Inverser le déplacement vertical** | on/off | off | reverses forward/back |
-| **Inverser le zoom** | on/off | off | reverses zoom in/out |
+| **Pan speed** | 10–400 % | 100 % | how fast the view pans |
+| **Zoom speed** | 10–400 % | 100 % | how fast it zooms |
+| **Zoom by** | *Push / pull the cap*, *Twist the cap* | push/pull | which movement zooms |
+| **Dead zone** | 0–200 | 0 | movements smaller than this are ignored; raise it if the view drifts while you are not touching the device |
+| **Reverse horizontal movement** | on/off | off | reverses left/right |
+| **Reverse vertical movement** | on/off | off | reverses forward/back |
+| **Reverse zoom** | on/off | off | reverses zoom in/out |
 
 The speed on screen does not depend on how often the driver sends updates, so
 the same setting feels the same on every system. An equal push and pull cancel
@@ -74,8 +74,8 @@ out exactly.
 
 A table of button number → command:
 
-1. Click **Ajouter une association** (*Add a binding*).
-2. Set **N° bouton** to the button's number.
+1. Click **Add a link**.
+2. Set **Button no** to the button's number.
 3. Pick the command under **Action**. The list holds every command that has a
    shortcut in QElectroTech, grouped by editor.
 4. Click **OK** to save.
@@ -98,10 +98,10 @@ to every project, and to both editors.
 
 | Symptom | Check |
 |---|---|
-| No **Souris 3D** page in the preferences | the build has no 3D mouse support: §2 |
+| No **3D mouse** page in the preferences | the build has no 3D mouse support: §2 |
 | Snap: the device does nothing | `spacenavd` is installed and running (`systemctl status spacenavd`) |
 | Flatpak: the device does nothing | your user can read the device: `ls -l /dev/hidraw*`. On many distributions these nodes are readable by root only, and a udev rule is needed (below) |
-| The view drifts on its own | raise **Zone morte** |
+| The view drifts on its own | raise **Dead zone** |
 | It moves the wrong way | the **Inverser…** settings |
 | A button does nothing | it is not bound yet, or bound to the wrong number: §3 |
 

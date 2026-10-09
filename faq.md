@@ -159,9 +159,8 @@ See **[User Manual → Export & Printing](user_manual#export--printing)** for ex
 **A:**
 - **File → Save** (Ctrl+S) — Save current changes
 - **File → Save As** — Save with new name
-- **Autosave:** off by default. Set an interval in minutes for *Sauvegarde
-  automatique des projets* in **Configuration → Configurer QElectroTech →
-  Général**, tab **Projets**; it applies from the next start. Crash-recovery
+- **Autosave:** off by default. Set an interval in minutes for *Automatic backup of projects* in **Settings → Configure QElectroTech →
+  General**, tab **Projects**; it applies from the next start. Crash-recovery
   copies are separate and always on — see "QET crashed" below
 - Projects save as `.qet` format
 
@@ -244,7 +243,7 @@ See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 **A:** Yes!
 1. **Select the wire** (click on it)
 2. **Drag the handles** on its segments to change the route
-3. **Édition → Réinitialiser les conducteurs** (Ctrl+K) throws the changes
+3. **Edit → Reset conductors** (Ctrl+K) throws the changes
    away and lets QElectroTech route the selected wires again
 
 ### Q: What does a crossed wire mean in QET?
@@ -259,7 +258,7 @@ See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 
 **A:** Tips to improve performance:
 1. **Reduce zoom level** if viewing entire diagram
-2. **Hide the grid** (Affichage → Afficher la grille)
+2. **Hide the grid** (Display → Display the grid)
 3. **Close unused panels** (View → Panels)
 4. **Split into multiple sheets** if diagram is very large (100+ elements)
 5. **Turn off selection handles** when not editing
@@ -289,9 +288,8 @@ It keeps **the last three copies** of each project, written in turn
 a copy was taken, that copy only replaces the oldest of the three, not your
 only one.
 
-At the next start after a crash, a window titled **Fichiers de restauration**
-(*Recovery files*) lists each project with a drop-down of its copies. The
-newest, marked *(la plus récente)* (*most recent*), is selected; pick an older
+At the next start after a crash, a window titled **Recovery files** lists each project with a drop-down of its copies. The
+newest, marked *(newest)* (*most recent*), is selected; pick an older
 one if the newest is the broken one. The copies you did not pick are deleted.
 
 ![The Fichiers de restauration window: one project listed, with a drop-down set to its newest copy, marked (la plus récente), and Cancel and OK buttons](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/faq-recovery-files.png)
@@ -300,8 +298,7 @@ A copy that cannot be read gives a warning instead of crashing QElectroTech
 again ([PR #1031](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1031)).
 
 This is separate from **autosave**, which saves the project itself on a timer
-and is off unless you set an interval for *Sauvegarde automatique des
-projets* (*Autosave projects*) in **Configurer QElectroTech > Général**.
+and is off unless you set an interval for *Automatic backup of projects* (*Autosave projects*) in **Configure QElectroTech > General**.
 
 ### Q: What does a crash report contain?
 

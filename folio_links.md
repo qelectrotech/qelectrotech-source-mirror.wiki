@@ -21,8 +21,8 @@ A sheet report is an ordinary element whose `link_type` is one of two values:
 
 | `link_type` | Editor label | Meaning |
 |---|---|---|
-| `next_report` | Renvoi de folio suivant | the wire continues **onward** from here |
-| `previous_report` | Renvoi de folio précédent | the wire **arrives** here from elsewhere |
+| `next_report` | Next sheet reference | the wire continues **onward** from here |
+| `previous_report` | Previous sheet reference | the wire **arrives** here from elsewhere |
 
 You place them like any other element, from the terminals and reports section of
 the collection, and connect a wire to each. At that point they are two unrelated
@@ -160,14 +160,14 @@ with no partner is a wire that goes nowhere.
 
 ## 7. Vocabulary
 
-| This page says | The code says | French UI |
+| This page says | The code says | The interface says |
 |---|---|---|
-| page | diagram | folio |
-| wire | conductor | conducteur |
-| link between pages | sheet report | renvoi de folio |
-| onward arrow | `next_report` | renvoi de folio suivant |
-| return arrow | `previous_report` | renvoi de folio précédent |
-| cross-reference | master / slave | référence croisée |
+| page | diagram | sheet |
+| wire | conductor | conductor |
+| link between pages | sheet report | sheet reference |
+| onward arrow | `next_report` | next sheet reference |
+| return arrow | `previous_report` | previous sheet reference |
+| cross-reference | master / slave | cross-reference |
 
 ---
 

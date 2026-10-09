@@ -24,8 +24,8 @@ to change. QElectroTech says so in a warning pop-up when you turn a rule on
 
 | § | Feature | Where | Pull request |
 |---|---|---|---|
-| 1 | [The limits, set for every project](#1-the-limits-set-for-every-project), and the master switch | *Configurer QElectroTech* › *Général* | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
-| 2 | [A project's own limits](#2-a-projects-own-limits) | *Propriétés du projet* | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
+| 1 | [The limits, set for every project](#1-the-limits-set-for-every-project), and the master switch | *Configure QElectroTech* › *General* | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
+| 2 | [A project's own limits](#2-a-projects-own-limits) | *Project properties* | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
 | 3 | [What is refused, and what is not](#3-what-is-refused-and-what-is-not) | while drawing | [#1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272) |
 | 4 | [Chains instead of stars](#4-chains-instead-of-stars) | polygon wiring, deleting a symbol | [#1273](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1273) |
 | 5 | [Counting with an AI assistant](#5-counting-with-an-ai-assistant) | `qet_check` | [#1271](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1271) |
@@ -37,16 +37,16 @@ the translations are updated, with an English gloss in italics.
 
 ## 1. The limits, set for every project
 
-**Configuration → Configurer QElectroTech**, page **Général**, tab
-**Apparence**:
+**Settings → Configure QElectroTech**, page **General**, tab
+**Appearance**:
 
 ![The wires-per-terminal options in the preferences: the master switch ticked, the most wires per terminal set to 4, one wire per folio report unticked.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-settings-general.png)
 
 | Option | Default | What it does |
 |---|---|---|
-| **Appliquer les règles de conducteurs par borne des projets** (*apply the projects' wires-per-terminal rules*) — the master switch | ticked | unticked, **every** rule on this page is off in **every** project, whatever the project says. The other options grey out |
-| **Nombre maximal de conducteurs par borne** (*most wires per terminal*) | **Sans limite** (*no limit*) | a new wire that would give a terminal more than this is refused. 4 is two double ferrules, one either side of the screw |
-| **Un seul conducteur par renvoi de folio** (*one wire per folio report*) | unticked | a folio report takes one wire, whatever the limit above |
+| **Apply the projects' conductors-per-terminal rules** — the master switch | ticked | unticked, **every** rule on this page is off in **every** project, whatever the project says. The other options grey out |
+| **Maximum conductors per terminal** | **No limit** | a new wire that would give a terminal more than this is refused. 4 is two double ferrules, one either side of the screw |
+| **Only one conductor per sheet reference** | unticked | a folio report takes one wire, whatever the limit above |
 
 These values are kept with your other QElectroTech settings, on this
 computer, and apply to every project that does not set its own (§2).
@@ -56,19 +56,18 @@ Changing them takes effect at once, in projects already open too.
 
 ## 2. A project's own limits
 
-**Projet → Propriétés du projet** (*Project properties*), page **Général**,
-the **Conducteurs par borne** (*wires per terminal*) group:
+**Project → Project properties**, page **General**,
+the **Conductors per terminal** group:
 
 ![The Conducteurs par borne group in the project properties, with Utiliser les réglages de l'application unticked: this project's own limit of 2.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-project-properties.png)
 
-- **Utiliser les réglages de l'application** (*use the application's
-  settings*) is ticked by default. The fields below then show the values
+- **Use the application settings** is ticked by default. The fields below then show the values
   from §1, greyed: that is what this project follows.
 - **Untick it** to give this project its own values. They start from the
   application's, become editable, and are **saved in the project file**, so
   the project keeps them on any computer — useful when a drawing must follow
   a customer's rule whatever the preferences of whoever opens it.
-- A project's own **Sans limite** beats an application limit: tick the box
+- A project's own **No limit** beats an application limit: tick the box
   off and set no limit for, say, a single-line diagram where one drawn wire
   stands for several.
 - With the master switch (§1) off, the whole group greys out with a note,

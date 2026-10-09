@@ -5,8 +5,8 @@ with a frame drawn round it, a block of symbols with the notes that explain
 them. Without groups they have to be selected piece by piece every time they
 move or are copied, and it is easy to leave one behind.
 
-**Grouper** (*Group*) ties selected items together so that they select,
-move, copy and delete as one. **Dégrouper** (*Ungroup*) undoes it. This was
+**Group** ties selected items together so that they select,
+move, copy and delete as one. **Ungroup** undoes it. This was
 asked for in [issue #349](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/349)
 and on the forum ([#2467](https://qelectrotech.org/forum/viewtopic.php?id=2467),
 [#356](https://qelectrotech.org/forum/viewtopic.php?id=356)), and proposed in
@@ -24,11 +24,11 @@ translations are updated, with an English gloss in italics.
    - free texts,
    - shapes (lines, rectangles, ellipses, polygons),
    - pictures.
-2. Choose **Édition ▸ Grouper ▸ Grouper** (*Edit ▸ Group ▸ Group*). It is
+2. Choose **Edit ▸ Group ▸ Group**. It is
    also in the right-click menu of the selection, and in command search
    (**Ctrl+Shift+M**, type "grouper").
 
-**Grouper** is greyed out when the selection is fewer than two items, or is
+**Group** is greyed out when the selection is fewer than two items, or is
 already exactly one group.
 
 **Wires are never part of a group.** They are drawn between symbols, so they
@@ -46,13 +46,13 @@ follow their symbols when the group moves, exactly as they do today.
 | **Ctrl**+click a member of a selected group | the whole group leaves the selection, as a single item would |
 | **Ctrl**+click a member of an unselected group | the whole group joins the selection |
 | Copy, cut, **Delete** | act on the whole group |
-| **Shift+Space**, **Pivoter le groupe** (*rotate as group*) | the whole group turns 90° round its centre, keeping its layout |
-| **Space**, **Pivoter** (*rotate*), with only the group selected | the same: the group turns as one piece (§3) |
+| **Shift+Space**, **Rotate the group** | the whole group turns 90° round its centre, keeping its layout |
+| **Space**, **Rotate**, with only the group selected | the same: the group turns as one piece (§3) |
 | Paste | the copy is a new group of its own, separate from the original |
 | Duplicate a sheet | each group on it becomes a new group on the copy |
 
 **Grouping groups merges them.** Select a group and another item (or
-another group) and choose **Grouper**: the result is one group holding all of
+another group) and choose **Group**: the result is one group holding all of
 them. There are no groups inside groups.
 
 ## 3. Editing one member, rotating a group, locked members
@@ -72,9 +72,8 @@ selected group moves the whole group.
 
 ### Rotating a group as one piece
 
-With a whole group selected (and nothing else), **Space**, **Pivoter**
-(*rotate*) turns the group 90° round its centre, keeping its layout —
-exactly what **Shift+Space**, **Pivoter le groupe** (*rotate as group*), does.
+With a whole group selected (and nothing else), **Space**, **Rotate** turns the group 90° round its centre, keeping its layout —
+exactly what **Shift+Space**, **Rotate the group**, does.
 
 Any other selection rotates as before, each item where it stands: several
 items that are not one group, a group together with other items, or a single
@@ -84,24 +83,21 @@ count as "other items" — they follow their symbols.
 ### A group with a locked member
 
 If one member of a group has its position locked, **the whole group stays
-put**, whichever member you drag, and the status bar says why: *Ce groupe ne
-peut pas être déplacé : la position d'un de ses éléments est verrouillée.*
-(*This group cannot be moved: the position of one of its items is locked.*)
-The arrow keys and the **Aligner** commands follow the same rule. To move the
+put**, whichever member you drag, and the status bar says why: *This group cannot be moved: the position of one of its elements is locked.*
+The arrow keys and the **Align** commands follow the same rule. To move the
 group, unlock the item or ungroup.
 
 ## 4. Ungrouping
 
-Select a group, or any member of it, and choose **Édition ▸ Grouper ▸
-Dégrouper** (*Edit ▸ Group ▸ Ungroup*), also in the right-click menu and command search. Every
+Select a group, or any member of it, and choose **Edit ▸ Group ▸
+Ungroup**, also in the right-click menu and command search. Every
 member becomes a separate item again, and nothing moves.
 
-Both commands are undoable. Undoing **Dégrouper** restores exactly the groups
+Both commands are undoable. Undoing **Ungroup** restores exactly the groups
 there were before, not new ones.
 
 Neither command has a default shortcut (**Ctrl+G** is already *go to
-element*). You can assign one under **Configurer QElectroTech ▸ Raccourcis**
-(*Settings ▸ Shortcuts*), in the *Éditeur de schémas* group.
+element*). You can assign one under **Configure QElectroTech ▸ Shortcuts**, in the *Diagram editors* group.
 
 ## 5. In the project file
 
@@ -124,12 +120,12 @@ find which items belong together. See
 Planned in [discussion #1070](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1070),
 not built:
 
-- **Distribute** (spacing items evenly). The **Aligner** commands already
+- **Distribute** (spacing items evenly). The **Align** commands already
   treat a group as one item, see [Aligning items](aligning_items).
 - **Nested groups.**
 - **Groups in the symbol editor** ([element editor](element_editor)).
 
-**Grouper les textes sélectionnés** (*group the selected texts*), which
+**Group selected texts**, which
 groups the texts of one symbol, is a different, older feature and is not
 affected.
 
@@ -139,7 +135,7 @@ affected.
 
 - **[Aligning items](aligning_items)** — putting symbols back on the grid
 - **[Templates](templates)** — saving a set of items for reuse: select them
-  and use **Créer un template** in the right-click menu
+  and use **Create a template** in the right-click menu
 - **[Mouse modifiers](mouse_modifiers)** — what Ctrl and Shift change while
   you select and drag
 - **[The project database](project_database)** — the tables a query or script

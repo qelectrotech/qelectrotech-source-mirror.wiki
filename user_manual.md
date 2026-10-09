@@ -146,11 +146,11 @@ conductor and title-block settings — again, no dialog or type choice.
 - **File → Save As** — Save with new name
 - Every 20 minutes QET writes a **crash-recovery copy** of each project that
   changed, keeping the last three. If QET closes unexpectedly, the next start
-  offers them in a *Fichiers de restauration* window — see
+  offers them in a *Recovery files* window — see
   **[FAQ](faq)**, "QET crashed — how do I get my work back?".
 - Separately, **autosave** saves the project itself on a timer. It is off
-  until you set an interval for *Sauvegarde automatique des projets* in
-  **Configuration → Configurer QElectroTech → Général**, tab **Projets**.
+  until you set an interval for *Automatic backup of projects* in
+  **Settings → Configure QElectroTech → General**, tab **Projects**.
 
 **File Format:**
 - QElectroTech projects are saved as `.qet` files
@@ -204,8 +204,7 @@ tree or use the search box.
 - Or drag a selection box around multiple elements
 
 **Select All:**
-- **Édition → Sélection → Tout sélectionner** (*Edit → Select → Select
-  all*), or **Ctrl+A**
+- **Edit → Selection → Select All**, or **Ctrl+A**
 
 ### Moving & Positioning Elements
 
@@ -222,12 +221,12 @@ tree or use the search box.
 **Snap to Grid:**
 - Elements snap to the grid while you drag; there is no switch to turn that
   off, only Ctrl for one drag
-- **Affichage → Afficher la grille** (*View → Show grid*) only shows or hides
+- **Display → Display the grid** only shows or hides
   the dots
-- Items already off the grid: **Édition → Aligner → Aligner sur la grille**
+- Items already off the grid: **Edit → Align → Align to grid**
   puts them back (see **[Aligning items](aligning_items)**)
-- Adjust grid size: **Configuration → Configurer QElectroTech → Général**, tab
-  **Grille + Clavier**
+- Adjust grid size: **Settings → Configure QElectroTech → General**, tab
+  **Grid + Keyboard**
 
 ### Duplicating Elements
 
@@ -239,11 +238,11 @@ tree or use the search box.
 
 **Quick Duplicate:**
 1. Select element(s)
-2. **Ctrl+D**, or **Édition → Dupliquer** (*Edit → Duplicate*)
+2. **Ctrl+D**, or **Edit → Duplicate**
 3. The first time, a small dialog asks for a spacing in grid steps and a
    direction; the copy lands at that offset. Later presses reuse it without
    asking, each from the copy just made, so tapping Ctrl+D lays out an
-   evenly spaced row. **Édition → Configurer la duplication...** changes the
+   evenly spaced row. **Edit → Configure duplication...** changes the
    spacing or direction
 
 ### Rotating
@@ -286,7 +285,7 @@ A **conductor** is an electrical connection between elements (the wires/lines).
 **Wire Routing:**
 - Automatic routing creates orthogonal (right-angle) paths
 - Select a wire and drag the handles on its segments to change its path
-- **Édition → Réinitialiser les conducteurs** (Ctrl+K) puts the automatic
+- **Edit → Reset conductors** (Ctrl+K) puts the automatic
   route back
 - Release away from a terminal and no wire is created
 
@@ -303,21 +302,20 @@ A **conductor** is an electrical connection between elements (the wires/lines).
 **Wires only connect at terminals** — two wires crossing on the canvas
 don't join unless they actually meet at a terminal. A project can draw a
 small hop where wires cross, so a crossing cannot be mistaken for a
-connection (**Projet → Propriétés du projet**, *Croisements de
-conducteurs*) — see **[Conductors](conductors)** §9.
+connection (**Project → Project properties**, *Conductor crossings*) — see **[Conductors](conductors)** §9.
 
 ### Wire Properties
 
 **Double-click a wire** to open its properties dialog: colour, line style,
 thickness, function, section, cable, number (label) and the rest — see
 **[Conductors](conductors)** §3 for every field. **F2** opens the colour
-picker for one selected wire, and the **Couleur de conducteur** swatch on the
-*Schéma* toolbar colours every selected wire at once.
+picker for one selected wire, and the **Conductor color** swatch on the
+*Diagram* toolbar colours every selected wire at once.
 
-The **Propriétés de la sélection** (*Selection properties*) panel can show the
+The **Selection properties** panel can show the
 same fields for the selected wire — and edit **several wires at once** —
-once you tick the option in **Configuration → Configurer QElectroTech →
-Général → Apparence**. See **[Conductors](conductors)** §2.
+once you tick the option in **Settings → Configure QElectroTech →
+General → Appearance**. See **[Conductors](conductors)** §2.
 
 ---
 
@@ -412,28 +410,26 @@ the element editor have no width yet, so no handles. Since
 ### Selection & Organization
 
 **Select All Objects:**
-- **Édition → Sélection → Tout sélectionner** (Ctrl+A)
+- **Edit → Selection → Select All** (Ctrl+A)
 
 **Select by Type:**
-- **Édition → Sélection** (*Edit → Select*) also holds *Désélectionner
-  tout*, *Inverser la sélection*, *Sélectionner tous les conducteurs* and
-  *Sélectionner tous les champs de texte*
+- **Edit → Selection** also holds *Select none*, *Invert selection*, *Select all conductors* and
+  *Select all text fields*
 
 **Multi-Select Tips:**
 - Hold **Ctrl** and click to add to or remove from the selection
 - Drag box to select all within box
 
-**Groups:** **Édition → Grouper → Grouper** ties selected items together so
+**Groups:** **Edit → Group → Group** ties selected items together so
 they select and move as one — see **[Grouping items](grouping_items)**.
 
 ### Alignment
 
 **Align Objects:**
 1. Select two or more objects
-2. **Édition → Aligner** (*Edit → Align*), or the same submenu in the
+2. **Edit → Align**, or the same submenu in the
    right-click menu
-3. Choose: left, centre, right, top, middle, bottom — or **Aligner sur la
-   grille** to put items back on the grid
+3. Choose: left, centre, right, top, middle, bottom — or **Align to grid** to put items back on the grid
 
 There is no *Distribute* command yet. See **[Aligning items](aligning_items)**.
 
@@ -441,8 +437,8 @@ There is no *Distribute* command yet. See **[Aligning items](aligning_items)**.
 
 **Grid Settings:**
 - Items snap to the grid while dragged; hold **Ctrl** for one free drag
-- **Affichage → Afficher la grille** shows or hides the dots
-- **Affichage → Grille des textes** sets a finer snap for dragged texts
+- **Display → Display the grid** shows or hides the dots
+- **Display → Text grid** sets a finer snap for dragged texts
 - Default grid size is set on the **General** preferences page — see
   **[Preferences reference](preferences)** and
   **[Grid size and element size](grid_and_element_size)**
@@ -451,12 +447,12 @@ There is no *Distribute* command yet. See **[Aligning items](aligning_items)**.
 
 **Undo:**
 - **Ctrl+Z** (or Cmd+Z on Mac)
-- **Édition → Annuler** (*Edit → Undo*) from menu
+- **Edit → Undo** from menu
 - Undo multiple steps repeatedly
 
 **Redo:**
 - **Ctrl+Y** (or Cmd+Shift+Z on Mac)
-- **Édition → Refaire** (*Edit → Redo*) from menu
+- **Edit → Redo** from menu
 - Redo multiple steps repeatedly
 
 ### Zoom & Pan
@@ -465,14 +461,14 @@ There is no *Distribute* command yet. See **[Aligning items](aligning_items)**.
 - **Scroll wheel:** Up to zoom in, down to zoom out, around the mouse pointer
 - **Ctrl++ / Ctrl+−** (your platform's standard zoom keys): Magnify or reduce
   — the bare + and − keys do nothing
-- **Affichage → Zoom sur le contenu** (Ctrl+8): fit everything drawn
-- **Affichage → Zoom adapté** (Ctrl+9): fit the sheet border
-- **Affichage → Pas de zoom** (Ctrl+0): back to 100 %
+- **Display → Zoom content** (Ctrl+8): fit everything drawn
+- **Display → Fit in view** (Ctrl+9): fit the sheet border
+- **Display → Reset zoom** (Ctrl+0): back to 100 %
 
 **Pan (Move View):**
 - **Middle mouse button:** Click and drag to pan
 - **Ctrl+Scroll:** Scroll up and down without zooming
-- **Mode Visualisation** (hand icon): the left button pans too, nothing can be
+- **Move** (hand icon): the left button pans too, nothing can be
   edited
 
 Arrow keys move the *selection*, not the view. Trackpad settings and the
@@ -539,8 +535,7 @@ duplicate rows on large jobs.
 
 ## Preferences & Settings
 
-*Configuration → Configurer QElectroTech* (*Settings → Configure
-QElectroTech*) opens **five** pages: **General**, **New project**,
+*Settings → Configure QElectroTech* opens **five** pages: **General**, **New project**,
 **Export**, **Print** and **Shortcuts**. There is no separate "Display" or
 "Grid" category — both live inside General. See **[Preferences reference](preferences)** for what each
 page actually controls.

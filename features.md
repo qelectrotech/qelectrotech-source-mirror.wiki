@@ -69,7 +69,7 @@ Beyond electrical diagrams, QET handles:
 - **Grid & snap-to-grid** — Precise, organized positioning
 - **Keyboard shortcuts** — Power-user navigation; every command can have a key, and you can look a key up — see [Customising QElectroTech](customising)
 - **Toolbars your way** — icon size, text under the icons, locked toolbars; choosing each toolbar's buttons and a Customise window are in review — see [Customising QElectroTech](customising)
-- **Show / hide kinds of items** — *Affichage ▸ Afficher* hides symbol texts, wire texts, text fields, shapes, pictures, tables or cross-references on every sheet, and leaves them out of printing and export — see [Showing and hiding kinds of items](showing_and_hiding_items)
+- **Show / hide kinds of items** — *Display ▸ Display* hides symbol texts, wire texts, text fields, shapes, pictures, tables or cross-references on every sheet, and leaves them out of printing and export — see [Showing and hiding kinds of items](showing_and_hiding_items)
 
 ---
 

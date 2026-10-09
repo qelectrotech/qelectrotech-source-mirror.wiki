@@ -20,7 +20,7 @@ The Elements panel has two tabs:
 | Tab | Shows |
 |---|---|
 | **Collections** | the element tree — common, custom, company, and anything embedded in the current project |
-| **Modèles** (*Templates*) | reusable diagram fragments ("macros"), separate from single elements — see **[Templates](templates)** |
+| **Templates** | reusable diagram fragments ("macros"), separate from single elements — see **[Templates](templates)** |
 
 A macro is a saved chunk of diagram content — elements, conductors, whatever
 was selected — placed back as a group. It is a distinct mechanism from an
@@ -39,10 +39,7 @@ There are two ways to put a symbol or a template on the sheet:
   **[Drawing faster](drawing_faster)**.
 
 Before 27 September 2026 a double-click opened the symbol in the element
-editor instead. To get that back, tick *Double-cliquer dans la collection
-ouvre l'éditeur d'élément au lieu de l'insérer* (*Double-clicking in the
-collection opens the element editor instead of inserting*) in **Configurer
-QElectroTech > Général**, tab **Apparence**. Either way, **Éditer l'élément**
+editor instead. To get that back, tick *Double-clicking in the collection opens the element editor instead of inserting it* in **Configure QElectroTech > General**, tab **Appearance**. Either way, **Edit element**
 in the right-click menu always opens the editor.
 
 ### Searching
@@ -53,9 +50,8 @@ A search shows one flat list, best match first, instead of the filtered
 tree. **Down** moves from the search box into the list; **double-click** or
 **Enter** on a result places it, as above.
 
-Prefer the filtered tree? Untick *Afficher les résultats de recherche sous
-forme de liste triée* (*Show search results as a ranked list*) in
-**Configurer QElectroTech > Général** ([PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083)). The search then
+Prefer the filtered tree? Untick *Show search results as a sorted list* in
+**Configure QElectroTech > General** ([PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083)). The search then
 filters the tree as it did before, with the tree's own keyboard navigation.
 
 ![Searching 'diode' two ways: on the left the ranked list (Diode, diode-tube, Diode bridge…), on the right the filtered tree, opened down to Electric > All-pole > Electronics and semiconductors > Diode](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/collections-search-list-vs-tree.png)
@@ -87,17 +83,17 @@ Right-click in the tree for:
 
 | Action | Does |
 |---|---|
-| **Nouveau dossier** (*New folder*) | creates a sub-folder — only where the collection is writable |
-| **Nouvel élément** (*New element*) | starts the **[new-element wizard](element_editor)** in that folder |
-| **Importer une pièce EPLAN (.edz)…** | imports an EPLAN part into that folder — see **[EDZ import](edz_import)** |
-| **Éditer l'élément** (*Edit the element*) | opens it in the element editor (not offered for a template) |
-| **Éditer le dossier** (*Edit the folder*) | rename it |
-| **Supprimer l'élément** (*Delete the element*) | asks for confirmation, then removes the file — **not undoable** |
-| **Supprimer le dossier** (*Delete the folder*) | asks for confirmation, then removes the folder and everything in it — **not undoable** |
-| **Ouvrir le dossier correspondant** (*Open the corresponding folder*) | reveals the location in your OS file manager |
-| **Recharger les collections** (*Reload collections*) | re-reads the collection tree from disk — useful after editing files outside QET |
-| **Afficher uniquement ce dossier** / **Afficher tous les dossiers** (*Show only this folder / Show all folders*) | a "solo" filter, to focus the tree on one branch |
-| **Propriété du dossier** (*Folder properties*) | filesystem path, plus a count of elements and sub-folders it holds |
+| **New folder** | creates a sub-folder — only where the collection is writable |
+| **New element** | starts the **[new-element wizard](element_editor)** in that folder |
+| **Import an EPLAN part (.edz)…** | imports an EPLAN part into that folder — see **[EDZ import](edz_import)** |
+| **Edit element** | opens it in the element editor (not offered for a template) |
+| **Edit folder** | rename it |
+| **Delete element** | asks for confirmation, then removes the file — **not undoable** |
+| **Delete folder** | asks for confirmation, then removes the folder and everything in it — **not undoable** |
+| **Open the underlying folder** | reveals the location in your OS file manager |
+| **Reload collections** | re-reads the collection tree from disk — useful after editing files outside QET |
+| **Show only this folder** / **Show All Folders** | a "solo" filter, to focus the tree on one branch |
+| **Folder properties** | filesystem path, plus a count of elements and sub-folders it holds |
 
 **Drag and drop always copies, never moves.** Checked directly:
 `ElementCollectionHandler` has a `copy()` method and no `move()` at all, and
@@ -135,7 +131,7 @@ without waiting on a "favourites" feature that doesn't exist yet:
    original in the common collection is untouched, so you're never at risk
    of breaking the shared library while building your own shortcut to it.
 4. Repeat for every device you reach for often. From then on, they're one
-   level deep under **Collection utilisateur**, in an order you chose.
+   level deep under **User Collection**, in an order you chose.
 
 This user collection is also the palette of
 the **Insert** element picker, which shows it as a grid at the cursor —
@@ -168,8 +164,7 @@ the recipient has no such collection.
 ### Cabinet thumbnails
 
 To lay out a cabinet you need a block for each device that says what it is.
-Select symbols on a sheet, right-click, and choose **Générer une vignette
-d'armoire** (*Generate cabinet thumbnail*). Every selected symbol that has
+Select symbols on a sheet, right-click, and choose **Make a cabinet thumbnail**. Every selected symbol that has
 both a **manufacturer** and a **manufacturer reference** in its information
 gets a thumbnail: a 120 × 30 frame showing those two values. The thumbnails go
 into a **Cabinet thumbnails** folder of the project's embedded collection,
@@ -207,7 +202,7 @@ A project accumulates embedded copies: every element you place is stored inside
 the `.qet` file, and deleting the element from a sheet does not remove the
 stored definition. Over a long project that adds up.
 
-**Project → Nettoyer le projet** offers three checkboxes, **all ticked by
+**Project → Clean the project** offers three checkboxes, **all ticked by
 default**:
 
 | Option | Removes |

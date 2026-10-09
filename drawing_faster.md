@@ -27,7 +27,7 @@ and were built as a series of small pull requests, one per feature.
 | 4 | [Element picker at the cursor](#4-the-element-picker-insert) | **Insert** | [#1052](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1052) |
 | 5 | [Shortcut bar](#5-the-shortcut-bar-s) | **S** | [#1053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1053) |
 | 6 | [Customising the shortcut bar in place](#6-customising-the-shortcut-bar) | "…" on the bar | [#1054](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1054) |
-| 6 | [Your own symbols on the bar, and its width](#putting-your-own-symbols-on-the-bar) | *Éléments* in the edit window; the bar's corner grip | [#1060](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1060) |
+| 6 | [Your own symbols on the bar, and its width](#putting-your-own-symbols-on-the-bar) | *Elements* in the edit window; the bar's corner grip | [#1060](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1060) |
 | 7 | [Commands beside the selection](#7-commands-beside-the-selection) | Click something | [#1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
 | 8 | [Repeat the last command](#8-enter-repeats-the-last-command) | **Enter** on the sheet | [#1056](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1056) |
 | 9 | [Command search](#9-command-search-ctrlshiftm) | **Ctrl+Shift+M** | [#1049](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1049) |
@@ -47,7 +47,7 @@ it down. You stay in placing mode, so each further click places another copy.
 
 ![A fuse attached to the cursor after a double-click in Collections, with its alignment guide](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-placing.png)
 
-**A** (*Édition → Insérer le dernier élément*, "insert last element") starts
+**A** (*Edit → Insert the last element*) starts
 placing the last symbol you placed again — however you placed it: dragged,
 double-clicked, from the picker or from the shortcut bar. It is disabled
 until you have placed something in this session.
@@ -58,9 +58,7 @@ Double-clicking a symbol in Collections **used to open it in the element
 editor**. It now places it. Editing a symbol stays on the Collections
 right-click menu, and a preference brings the old behaviour back:
 
-*Configuration → Configurer QElectroTech → Général → Apparence →* **Double-cliquer dans
-la collection ouvre l'éditeur d'élément au lieu de l'insérer** (*double-click
-in the collection opens the element editor instead of inserting*).
+*Settings → Configure QElectroTech → General → Appearance →* **Double-clicking in the collection opens the element editor instead of inserting it**.
 
 With no sheet open, or on a read-only project, double-click still opens the
 editor, since there is nowhere to place.
@@ -73,12 +71,12 @@ Right-click an empty spot on a sheet. The menu puts drawing first:
 
 | Entry | Does | Since |
 |---|---|---|
-| **Coller ici** (*paste here*) | pastes the clipboard at the spot you right-clicked | merged |
-| **Insérer le dernier élément** (*insert last element*) | starts placing the last symbol again, as **A** does; shown once something has been placed | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
-| **Renvoi de folio ▸** (*sheet reference*) | places a sheet report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
-| **Ajouter ▸** (*add*) | text, image, PDF, line, rectangle, ellipse, arc, polyline, curve, terminal strip | merged ([#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041)) |
-| **Propriétés du folio** (*sheet properties*) | the sheet's properties dialog | merged |
-| **Lignes et colonnes ▸** (*rows and columns*) | add or remove a row or a column | merged — moved one level down by #1041 |
+| **Paste Here** | pastes the clipboard at the spot you right-clicked | merged |
+| **Insert the last element** | starts placing the last symbol again, as **A** does; shown once something has been placed | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| **Sheet reference ▸** | places a sheet report arrow where you right-clicked | [#1050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1050) |
+| **Add ▸** | text, image, PDF, line, rectangle, ellipse, arc, polyline, curve, terminal strip | merged ([#1041](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1041)) |
+| **Sheet properties** | the sheet's properties dialog | merged |
+| **Rows and columns ▸** | add or remove a row or a column | merged — moved one level down by #1041 |
 
 ![The sheet's right-click menu with the Renvoi de folio submenu open: Coming arrow, Going arrow, Next sheet](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-folio-menu.png)
 
@@ -128,8 +126,7 @@ symbols' **displayed names** in your language, not their file names.
 
 ## 4. The element picker (Insert)
 
-Press **Insert** with the mouse over the sheet (*Édition → Insérer un
-élément…*). A small window opens at the cursor:
+Press **Insert** with the mouse over the sheet (*Edit → Insert an element…*). A small window opens at the cursor:
 
 - With the search box empty it shows your **palette**: a grid of the symbols
   you use most.
@@ -141,7 +138,7 @@ Press **Insert** with the mouse over the sheet (*Édition → Insérer un
 
 ### Setting up your palette
 
-The palette is simply **your user collection** (*Collection utilisateur* in
+The palette is simply **your user collection** (*User Collection* in
 the Collections panel). Whatever you put there — by dragging symbols into it
 from the QET collection, or with the folder tools described in
 **[Managing collections](collection_browser)** — shows in the grid, in
@@ -155,7 +152,7 @@ same way as any collection, and there is nothing extra to back up.
 
 ## 5. The shortcut bar (S)
 
-Press **S** with the mouse over the sheet (*Édition → Barre de raccourcis*).
+Press **S** with the mouse over the sheet (*Edit → Shortcut bar*).
 The element picker opens at the cursor with **a row of command buttons on
 top**, chosen for what is selected — the same idea as SolidWorks' S key.
 
@@ -186,10 +183,10 @@ The first two buttons for a selection are easy to confuse:
 
 | Button | Menu name | What it turns | How far |
 |---|---|---|---|
-| Rotate | *Pivoter* (Space) | the selected symbols, pictures and texts, each in place | 90° per click |
-| Orient texts | *Orienter les textes* (Ctrl+Space) | only the selected **texts** and text groups — free texts, symbol texts, wire texts | to an exact angle you type |
+| Rotate | *Rotate* (Space) | the selected symbols, pictures and texts, each in place | 90° per click |
+| Orient texts | *Choose texts orientation* (Ctrl+Space) | only the selected **texts** and text groups — free texts, symbol texts, wire texts | to an exact angle you type |
 
-*Orienter les textes* is greyed out unless at least one text or text group is
+*Choose texts orientation* is greyed out unless at least one text or text group is
 selected: selecting a symbol does not select its texts. Click the text itself
 (Ctrl+click to add more), then press the button. A dialog asks for the angle:
 type it, or click one of the eight handles around the circle, then **OK**.
@@ -205,12 +202,9 @@ Like every edit, orienting texts can be undone with Ctrl+Z.
 
 ### Choosing the commands
 
-*Configuration → Configurer QElectroTech →* **Barre de raccourcis**
-(*shortcut bar*): pick the selection type under *Contexte*, then move commands between
-*Commandes disponibles* (*available*) and *Dans la barre, dans l'ordre* (*on
-the bar, in order*) with **Ajouter →** and **← Retirer**, and reorder them
-with **Monter** / **Descendre** or by dragging. **Valeurs par défaut**
-(*defaults*) restores them. Any command QElectroTech knows can go on the bar.
+*Settings → Configure QElectroTech →* **Shortcut bar**: pick the selection type under *Context*, then move commands between
+*Available commands* and *In the bar, in order* with **Add →** and **← Remove**, and reorder them
+with **Move up** / **Move down** or by dragging. **Defaults** restores them. Any command QElectroTech knows can go on the bar.
 
 These choices are stored in your QElectroTech settings, never in a project,
 and are not part of undo.
@@ -226,12 +220,12 @@ in the bar's place:
 
 | To… | Do |
 |---|---|
-| add a command | drag it from *Autres commandes* (*other commands*) onto the bar |
+| add a command | drag it from *Other commands* onto the bar |
 | remove one | drag it off the bar, or double-click it |
 | reorder | drag it along the bar |
-| go back to the defaults | **Valeurs par défaut** |
-| save | **Terminé** (*done*) — the bar reopens showing the result |
-| leave unchanged | **Annuler**, Escape, or close the window |
+| go back to the defaults | **Default values** |
+| save | **Done** — the bar reopens showing the result |
+| leave unchanged | **Cancel**, Escape, or close the window |
 
 It edits the list for the kind of selection the bar was opened on (nothing,
 wires, or anything else). The palette below is not edited here; it is your
@@ -247,7 +241,7 @@ one click.
 ![The shortcut bar with its eight commands on the first row and five pinned symbols on the second: fuse, coil, contact, lamp, three-phase motor](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar-pinned.png)
 
 Open the edit window (**…** on the bar with nothing selected). Beside
-*Autres commandes* there is an **Éléments** (*elements*) column with a search
+*Other commands* there is an **Elements** column with a search
 box. Type at least three letters of a symbol's name; the matches appear with
 their icons, best first, as in the Collections search (§3).
 
@@ -255,11 +249,11 @@ their icons, best first, as in the Collections search (§3).
 
 | To… | Do |
 |---|---|
-| pin a symbol | drag it from the *Éléments* list onto the bar, or double-click it |
+| pin a symbol | drag it from the *Elements* list onto the bar, or double-click it |
 | pin the best match quickly | type its name and press **Enter** — the window stays open for the next one |
 | move it along the bar | drag it, like a command |
-| unpin it | double-click it on the bar, or drag it off the bar onto *Autres commandes* |
-| keep the changes | **Terminé**, as for commands |
+| unpin it | double-click it on the bar, or drag it off the bar onto *Other commands* |
+| keep the changes | **Done**, as for commands |
 
 Then, on the bar, **click a symbol's icon to start placing it** — the same
 as choosing it in the element picker. Hover an icon for the symbol's name.
@@ -275,17 +269,16 @@ Good to know:
   symbols from the QET, company and user collections, which exist in every
   project. A pinned symbol that is later deleted from its collection simply
   disappears from the bar.
-- The **Barre de raccourcis** preferences page (§5) lists pinned symbols
-  by name among the commands, so you can reorder them there; **← Retirer**
+- The **Shortcut bar** preferences page (§5) lists pinned symbols
+  by name among the commands, so you can reorder them there; **← Remove**
   unpins one.
-- After **Terminé**, the bar reopens **at the mouse pointer**, not where the
+- After **Done**, the bar reopens **at the mouse pointer**, not where the
   edit window was. The edit window remembers the size you leave it at.
 
 ### Making the bar narrower
 
 A bar with many commands and symbols gets long. Drag the small **grip in
-the bar's bottom-right corner** (*Glisser pour changer la largeur de la
-barre*) to the left: the icons wrap onto more rows as the bar narrows, and
+the bar's bottom-right corner** (*Drag to change the width of the bar*) to the left: the icons wrap onto more rows as the bar narrows, and
 the bar grows downwards to fit. The width is remembered — the bar opens at
 that width from then on. Until you drag the grip, all icons stay on one row.
 
@@ -308,14 +301,12 @@ placing a symbol or running a drawing tool, or on a read-only sheet.
 
 **Giving the ring its own commands.** Once
 [PR #1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364) merges
-(pending), *Configurer QElectroTech → Gestes de la souris* lets you choose
+(pending), *Configure QElectroTech → Mouse gestures* lets you choose
 the ring's commands separately from the shortcut bar, put each in the
 direction you want, and switch to a four-direction ring with bigger wedges.
 See **[Customising QElectroTech](customising)** §4.
 
-**It is on by default.** Turn it off with *Configuration → Configurer
-QElectroTech → Général → Apparence →* **Afficher les commandes près de la sélection**
-(*show the commands near the selection*).
+**It is on by default.** Turn it off with *Settings → Configure QElectroTech → General → Appearance →* **Show commands near the selection**.
 
 ---
 
@@ -327,12 +318,12 @@ Place a fuse, Escape, Enter — you are placing another fuse.
 
 What counts as "the last command":
 
-- the last tool from *Ajouter* (text, line, rectangle, ellipse, polyline,
+- the last tool from *Add* (text, line, rectangle, ellipse, polyline,
   curve, image, PDF, terminal strip), however you started it, or
 - the last symbol placement, however you started it (drag, double-click,
   picker, shortcut bar, right-click menu).
 
-The Édition menu shows what Enter will repeat, as **Répéter : …**
+The Edit menu shows what Enter will repeat, as **Repeat: …**
 (*repeat*):
 
 ![The Édition menu with the new entries: Insérer le dernier élément (A), Insérer un élément… (Ins), Barre de raccourcis (S), Répéter : insérer « Fuse », Rechercher une commande… (Ctrl+Shift+M)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-edit-menu.png)
@@ -347,7 +338,7 @@ you can give it one in the Shortcuts preferences.
 
 ## 9. Command search (Ctrl+Shift+M)
 
-Press **Ctrl+Shift+M** (*Édition → Rechercher une commande…*), type part of
+Press **Ctrl+Shift+M** (*Edit → Search for a command…*), type part of
 any command's name, and press **Enter** to run it — like SolidWorks' *Search
 Commands* or the command palette of many editors. Useful for the command you
 know exists but can't find in the menus.
@@ -358,15 +349,15 @@ know exists but can't find in the menus.
   the same list as the Shortcuts preferences page — by the name shown in
   your language.
 - Accents, case and the menu underline marker are ignored: `ellip`, `Ellip`
-  and `éllip` all find *Ajouter une ellipse*.
+  and `éllip` all find *Add an ellipse*.
 - Best matches first: names that start with your text, then names with a
   word starting with it, then names containing it.
-- A command that can't run right now (for example *Couper* with nothing
+- A command that can't run right now (for example *Cut* with nothing
   selected) is listed greyed out and does nothing.
 - Each command's own shortcut is shown next to it, so the search doubles as
   a way to learn the keys.
 
-The drawing tools (*Ajouter un rectangle*, *Ajouter une ellipse*…) are
+The drawing tools (*Add a rectangle*, *Add an ellipse*…) are
 found too; they were given shortcut entries for the purpose, with no key
 assigned — which also means you can now give them keys in the Shortcuts
 preferences.
@@ -391,9 +382,7 @@ A **plain right-click still opens the menu** — it opens when you release the
 button rather than when you press it. A right-click while placing a symbol
 still cancels the placement.
 
-**It is on by default.** Turn it off with *Configuration → Configurer
-QElectroTech → Général → Apparence →* **Gestes de la souris avec le bouton droit**
-(*right-button mouse gestures*); right-click then behaves exactly as before.
+**It is on by default.** Turn it off with *Settings → Configure QElectroTech → General → Appearance →* **Right-button mouse gestures**; right-click then behaves exactly as before.
 
 ---
 
@@ -408,8 +397,8 @@ QElectroTech → Général → Apparence →* **Gestes de la souris avec le bout
 | **Ctrl+Shift+M** | command search | 9 |
 | Right-drag | gesture ring | 10 |
 
-Every key can be changed in *Configuration → Configurer QElectroTech →
-Raccourcis* (*shortcuts*) (see **[Customising QElectroTech](customising)**). None of these keys
+Every key can be changed in *Settings → Configure QElectroTech →
+Shortcuts* (see **[Customising QElectroTech](customising)**). None of these keys
 did anything on the sheet before; the element editor and title block editor
 are separate windows with their own keys.
 

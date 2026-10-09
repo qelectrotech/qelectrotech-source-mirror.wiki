@@ -45,10 +45,10 @@ sudo pacman -S qelectrotech
 ## Step 2: Launch & Create Your First Project
 
 1. **Open QElectroTech** — The application will launch with a welcome screen
-2. Click **Fichier → Nouveau** (*File → New*, Ctrl+N)
+2. Click **File → New** (*File → New*, Ctrl+N)
 3. QElectroTech opens a new project with one blank sheet (folio), ready for
    work. The sheet's size, title block and grid are set later in its
-   properties (**Édition → Propriétés du folio**, Ctrl+L)
+   properties (**Edit → Sheet properties**, Ctrl+L)
 
 ---
 
@@ -63,9 +63,9 @@ Your workspace has several key areas:
 
 ### Key Toolbar Buttons
 
-- **Mode Selection** (arrow) — select and move items
-- **Mode Visualisation** (hand) — pan without selecting anything
-- **Ajouter** (*Add*) toolbar — text field, picture, line, rectangle, ellipse,
+- **Select** (arrow) — select and move items
+- **Move** (hand) — pan without selecting anything
+- **Add** toolbar — text field, picture, line, rectangle, ellipse,
   arc, polyline and other drawing tools
 - **Zoom controls** — enlarge/shrink view
 
@@ -160,7 +160,7 @@ You now have a basic electrical diagram showing:
 - Browse **[Features](features)** to see what else QET can do
 
 **Create More:**
-- Add more sheets (pages) to your project via **Projet → Ajouter un folio**
+- Add more sheets (pages) to your project via **Project → Add a sheet**
   (*Project → Add a sheet*)
 - Create multi-page electrical schematics
 - Export to PDF, PNG, or SVG
@@ -168,7 +168,7 @@ You now have a basic electrical diagram showing:
 **Customize:**
 - Change wire colors and styles (right-click wire → properties)
 - Adjust element properties
-- Line items up with **Édition → Aligner** (see
+- Line items up with **Edit → Align** (see
   **[Aligning items](aligning_items)**)
 
 **Share & Collaborate:**

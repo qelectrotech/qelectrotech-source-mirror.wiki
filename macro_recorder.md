@@ -44,23 +44,22 @@ QElectroTech answers. So the recording is saved where the assistant's
 
 1. Open the project and select what the task starts from (the selection is
    recorded too).
-2. **Projet > Scripts > Enregistrer une macro** (*Project > Scripts > Record a
-   macro*). It is also a command in command search (**Ctrl+Shift+M**) and on
+2. **Project > Scripts > Record a macro**. It is also a command in command search (**Ctrl+Shift+M**) and on
    the **S** shortcut bar if you add it.
-3. Do the task. The status bar shows *● Enregistrement : N étape(s)*
-   (*Recording: N steps*) with an **Arrêter** (*Stop*) button.
-4. Stop: **Arrêter**, or the same menu entry, which is ticked while recording.
+3. Do the task. The status bar shows *● Recording: N steps*
+   (*Recording: N steps*) with an **Stop** button.
+4. Stop: **Stop**, or the same menu entry, which is ticked while recording.
 
 ![The status bar while recording: a red dot, 'Enregistrement : 1 étape(s)', and the Arrêter button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/macro-recorder-status.png)
 
-A box, *Macro enregistrée* (*Macro recorded*), gives the recording's name
-(*Macro du 02/10/2026 14:30*), its number of steps and its folder:
+A box, *Macro recorded*, gives the recording's name
+(*Macro of 02/10/2026 14:30*), its number of steps and its folder:
 
 | Button | Does |
 |---|---|
-| *Copier la demande pour l'assistant* (*Copy the request for the assistant*) | copies a ready-made request to paste into the assistant's chat |
-| *Ouvrir le dossier* (*Open the folder*) | opens the recording's folder |
-| *Fermer* (*Close*) | closes the box; the recording stays saved |
+| *Copy the request for the assistant* | copies a ready-made request to paste into the assistant's chat |
+| *Open the folder* | opens the recording's folder |
+| *Close* | closes the box; the recording stays saved |
 
 ![The Macro enregistrée box: the recording's name and step count, the folder it was saved in, and the buttons Ouvrir le dossier, Fermer and Copier la demande pour l'assistant](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/macro-recorder-box.png)
 
@@ -69,7 +68,7 @@ does — see below.
 
 ### What counts as a step
 
-Every entry the task adds to the undo history (*Annulations*, *Undo* panel) is
+Every entry the task adds to the undo history (*Undo*, *Undo* panel) is
 one step: its name as the Undo panel shows it, which sheet, what
 was selected after it, and the sheet as it was after it. Because steps come
 from the undo history, any command QElectroTech has is recorded with nothing
@@ -137,9 +136,9 @@ the line that failed.
 ## Worked example
 
 1. Select the two coils on a sheet.
-2. **Projet > Scripts > Enregistrer une macro**.
+2. **Project > Scripts > Record a macro**.
 3. Rotate the selection twice (Space, Space).
-4. **Arrêter** → *Copier la demande pour l'assistant* → paste into the chat.
+4. **Stop** → *Copy the request for the assistant* → paste into the chat.
 5. The assistant reads 2 steps, writes "rotate every selected symbol by 180°",
    and `qet_recording_check` reports a match. A first try at 90° would be
    reported a quarter turn off.

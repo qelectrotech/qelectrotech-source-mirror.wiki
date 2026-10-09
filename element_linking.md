@@ -26,16 +26,16 @@ rely on today.
             width="200" height="70" hotspot_x="100" hotspot_y="35">
 ```
 
-| `link_type` | Editor label (FR) | What it means |
+| `link_type` | Editor label | What it means |
 |---|---|---|
 | `simple` | Simple | Ordinary element. **The default** — an unknown or missing value falls back to this. |
-| `master` | Maître | Owns a cross-reference: coils, protections, switches, PLC modules. |
-| `slave` | Esclave | A contact that attaches to a master and is listed in its cross-reference. |
-| `next_report` | Renvoi de folio suivant | Sheet report, forward. |
-| `previous_report` | Renvoi de folio précédent | Sheet report, backward. |
-| `terminal` | Bornier | A terminal-strip terminal. |
-| `thumbnail` | Vignette | Thumbnail element. |
-| `conductor_definition` | Définition de conducteur | Conductor definition. |
+| `master` | Master | Owns a cross-reference: coils, protections, switches, PLC modules. |
+| `slave` | Slave | A contact that attaches to a master and is listed in its cross-reference. |
+| `next_report` | Next sheet reference | Sheet report, forward. |
+| `previous_report` | Previous sheet reference | Sheet report, backward. |
+| `terminal` | Terminal block | A terminal-strip terminal. |
+| `thumbnail` | Thumbnail | Thumbnail element. |
+| `conductor_definition` | Conductor definition | Conductor definition. |
 
 Anything QET does not recognise silently becomes `simple` (with a warning on
 stderr). There is no validation error, so a typo in a hand-edited `.elmt` file
@@ -131,12 +131,11 @@ sheets. When the master declares contact groups, it can show **all** of them
 instead, before any slave is placed, so you can see which contacts are still
 free.
 
-Turn it on in the **Cross-references** tab (*Références croisées*) of a
-project's properties, or of *Configurer QElectroTech ▸ Nouveau projet* for future projects
+Turn it on in the **Cross-references** tab (*Cross-references*) of a
+project's properties, or of *Configure QElectroTech ▸ New project* for future projects
 (see **[Preferences reference](preferences)** §2). Pick the element type, keep
-**Afficher en contacts** (*Show as contacts*) selected, and tick **Afficher tous
-les esclaves définis par le maître** (*Show all slaves defined by the master*).
-The checkbox is greyed out while *Afficher en croix* (*Show as cross*) is
+**View contacts** selected, and tick **Show all slaves defined by the master**.
+The checkbox is greyed out while *View cross* is
 selected, and hidden for PLC masters, which always draw their I/O table.
 
 With it on:
@@ -158,10 +157,7 @@ a new element using it is breaking new ground rather than following a pattern.
 
 ### Cross-references at the bottom of the sheet: stacking
 
-In the same **Références croisées** (*Cross-references*) tab, **Positionner :**
-(*position*) chooses where a master's cross-reference is drawn: **Sous le
-label de l'élément** (*under the element's label*) or **En bas de page** (*at
-the bottom of the page*).
+In the same **Cross-references** tab, **Positioning :** chooses where a master's cross-reference is drawn: **Under the label of the element** or **Footer**.
 
 At the bottom of the page, two coils in the same column used to draw their
 cross-references on the same spot, so the texts printed over each other —
@@ -171,12 +167,11 @@ the other, in the same order as the elements on the sheet. References whose
 texts do not overlap stay on the bottom row; frames, lines or empty margins
 that merely touch do not count.
 
-This is the checkbox **Empiler les références dont les textes se
-chevauchent** (*stack references whose texts overlap*), one per element type
+This is the checkbox **Stack references whose texts overlap**, one per element type
 (coil, protective device, switch / button), in the project's properties and
-in *Configuration ▸ Configurer QElectroTech ▸ Nouveau projet*. It is **ticked by default**. Untick it and
+in *Settings ▸ Configure QElectroTech ▸ New project*. It is **ticked by default**. Untick it and
 references are placed exactly as before, overlapping or not. It is greyed out
-with **Sous le label de l'élément**, and not shown for PLC masters.
+with **Under the label of the element**, and not shown for PLC masters.
 
 | | |
 |---|---|
@@ -206,11 +201,10 @@ All three keys are always written for a slave.
 | `state` | `NO`, `NC`, `SW`, `Other` | Normally open / normally closed / changeover / other. Falls back to `NO`. |
 | `number` | integer | How many contacts this one element represents. |
 
-Editor labels: *Simple*, *Puissance*, *Temporisé travail*, *Temporisé repos*,
-*Temporisé travail & repos* for `type`; *Normalement ouvert*, *Normalement
-fermé*, *Inverseur*, *Other* for `state`.
+Editor labels: *Simple*, *Power switch*, *Switch-on delayed*, *Switch-off delayed*,
+*Switch-on and off delayed* for `type`; *Switch normally open*, *Switch normally closed*, *switch*, *Other* for `state`.
 
-The editor's state list carries one extra entry, *Esclave PLC*, which is not a
+The editor's state list carries one extra entry, *PLC slave*, which is not a
 state at all — picking it sets `type = plc` and `state = Other`, and disables
 the type list. That is why `plc` appears in the `type` vocabulary but never in
 the `state` vocabulary.
@@ -229,10 +223,10 @@ see the `max_slaves` note above.
 </kindInformations>
 ```
 
-| Key | Values | Editor labels (FR) |
+| Key | Values | Editor labels |
 |---|---|---|
-| `type` | `generic`, `fuse`, `sectional`, `diode`, `ground` | Générique, Fusible, Séctionnable, Diode, Terre |
-| `function` | `generic`, `phase`, `neutral` | Générique, Phase, Neutre |
+| `type` | `generic`, `fuse`, `sectional`, `diode`, `ground` | Generic, Fuse, Sectionable, Diode, Ground |
+| `function` | `generic`, `phase`, `neutral` | Generic, Phase, Neutral |
 
 Both fall back to `generic`.
 
@@ -300,7 +294,7 @@ examples uses them.
 
 Copy and paste a coil **together with** its contacts (or a PLC master with its
 slave I/O), or duplicate a whole sheet from the project panel's right-click
-**Copier et coller** (*Copy and paste*), and the copies are linked **to each
+**Copy and paste**, and the copies are linked **to each
 other**, as the originals are. The originals keep their own links, and no copy
 links back to an original. Before
 [PR #997](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/997) (merged 2026-09-23) every copy arrived unlinked.

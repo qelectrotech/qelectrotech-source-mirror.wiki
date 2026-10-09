@@ -325,7 +325,7 @@ operations line symbols up
 |---|---|---|
 | `place_element` | `folio`, `path`, `terminal`, `next_to`, `next_to_terminal`; optional `side` (`below`, `above`, `right`, `left`; default: the way `next_to_terminal` faces), `gap` (default 40 px, terminal to terminal), `angle` (a rotation applied first) | adds a symbol with its `terminal` in line with `next_to`'s terminal, and returns its uuid like `add_element`. Notes when that terminal faces the wrong way, so the wire would bend |
 | `align_terminal` | `folio`, `element`, `terminal`, `to`, `to_terminal` | moves a placed symbol across, so its terminal is in line with the other one |
-| `align_elements` | `folio`, `elements`, `edge` (`left`, `center`, `right`, `top`, `middle`, `bottom`); optional `to` | lines up the symbols' boxes, as *Édition > Aligner* does; with `to`, on that symbol |
+| `align_elements` | `folio`, `elements`, `edge` (`left`, `center`, `right`, `top`, `middle`, `bottom`); optional `to` | lines up the symbols' boxes, as *Edit > Align* does; with `to`, on that symbol |
 | `distribute_elements` | `folio`, `elements`, `axis` (`horizontal`, `vertical`); optional `pitch` | spaces the symbols' origins evenly, or `pitch` apart |
 
 `place_element` and `align_terminal` need a QElectroTech with
@@ -513,8 +513,8 @@ Across the shipped examples: 3190 conductors, not one with a cable value.
   terminal, as long as one of the conductor's two terminals carries only it.
 - **A sheet's wire defaults: `set_conductor_default`.**
 
-  Sets one of the defaults in *Propriétés du folio* (*Sheet properties*).
-  `onetextperfolio` is the option *activer l'option un texte par potentiel*:
+  Sets one of the defaults in *Sheet properties*.
+  `onetextperfolio` is the option *Activate the option text by potential*:
   `"true"` draws one wire number per potential on that sheet instead of one
   per wire. Any `set_conductor` property is accepted too, as the starting
   value for wires drawn later on that sheet.

@@ -117,8 +117,7 @@ This page is about the wiki. QElectroTech itself is translated separately.
 
 ### Changing it
 
-**Configuration → Configurer QElectroTech → Général** (*Settings → Configure
-QElectroTech → General*), tab **Langues** (*Languages*). The change is applied
+**Configuration → Configure QElectroTech → General**, tab **Languages**. The change is applied
 the next time QElectroTech starts.
 
 ### "Sheet" and "folio" are the same thing
@@ -139,7 +138,7 @@ Options added since then can show in French until they are translated.
 
 ### Brazilian Portuguese
 
-The Brazilian Portuguese translation (**Brézilien**, *Brazilian*, in the language list) was
+The Brazilian Portuguese translation (**Brazilian**, *Brazilian*, in the language list) was
 updated on 30 September 2026
 ([PR #1189](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1189)),
 from a corrected file posted on
@@ -215,7 +214,7 @@ Translations are done by community members who understand both the language and 
 ### By Language
 
 - 🇬🇧 **English** → [Home](Home)
-- 🇫🇷 **Français** → [Accueil](Home-FR)
+- 🇫🇷 **French** → [Accueil](Home-FR)
 - 🇩🇪 **Deutsch** → [Startseite](Home) (Coming soon)
 
 ### Popular Pages

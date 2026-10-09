@@ -31,8 +31,7 @@ the translations are updated, with an English gloss in italics.
 ## Why this exists
 
 **[JavaScript Scripting](scripting)** already lets a script read a project,
-edit it with real undo, and export it. But from the editor, *Exécuter un
-script…* (*Run script*) asks for a file every time, and a script cannot tell
+edit it with real undo, and export it. But from the editor, *Run a script...* asks for a file every time, and a script cannot tell
 which sheet you are looking at. So a repeated task — put a revision note on
 this sheet, renumber the selected wires, rotate the selected coils — stays a
 chore. Script buttons make a script a command like any other.
@@ -42,9 +41,7 @@ chore. Script buttons make a script a command like any other.
 Scripts are **off by default**
 ([PR #984](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/984)).
 A script runs with your rights: it can read and change the open project and
-write files. The setting is in **Configurer QElectroTech > Général > Projets** (*Settings
-> General > Projects*): *Autoriser l'exécution de scripts JavaScript (Projet >
-Exécuter un script, et --run)* (*Allow running JavaScript scripts*). If it is off, the first time you press a script button
+write files. The setting is in **Configure QElectroTech > General > Projects**: *Allow running JavaScript scripts (Project > Run a script, and --run)* (*Allow running JavaScript scripts*). If it is off, the first time you press a script button
 QElectroTech asks whether to turn it on. Nothing on this page gets around that
 switch.
 
@@ -62,8 +59,7 @@ data folder:
 | macOS | `~/Library/Application Support/QElectroTech/QElectroTech/scripts/` |
 
 If you start QElectroTech with `--data-dir`, the folder moves with it.
-**Projet > Scripts > Ouvrir le dossier des scripts** (*Project > Scripts >
-Open the scripts folder*) opens it, creating it if needed.
+**Project > Scripts > Open the scripts folder** opens it, creating it if needed.
 
 QElectroTech watches the folder. Drop a script in and its button appears
 straight away; delete it and the button, its menu entry and its shortcut go.
@@ -109,7 +105,7 @@ Without an open project every script button is greyed out.
 
 **A wrong header is refused, not ignored.** An unknown key (`@shortcutt`), a
 missing `@name`, an unknown `@context` or an `@api` other than `1` means no
-button. The file is listed greyed in **Projet > Scripts** as *Ignoré :
+button. The file is listed greyed in **Project > Scripts** as *Ignored:
 broken.js: unknown header key @shortcutt* (*Ignored*), so you can see which
 line is wrong. A misspelt shortcut that silently did nothing would be harder
 to find.
@@ -128,20 +124,20 @@ ways:
 
 | Where | How |
 |---|---|
-| **Projet > Scripts** (*Project > Scripts*) | one entry per script, with its icon |
+| **Project > Scripts** | one entry per script, with its icon |
 | the **Scripts** toolbar | one button per script. Hidden while the folder has no script, shown once the first one arrives |
 | its keyboard shortcut | `@shortcut`, or one you set in the shortcut settings |
 | the **S** shortcut bar | add it with "…" → Customise, like any command (see [Drawing faster](drawing_faster)) |
 | command search, **Ctrl+Shift+M** | type the script's name |
 
-Below the scripts, the **Projet > Scripts** menu holds:
+Below the scripts, the **Project > Scripts** menu holds:
 
 | Entry | Does |
 |---|---|
-| *Enregistrer une macro* (*Record a macro*) | see **[Macro recorder](macro_recorder)** (PR #1227) |
-| *Gérer les scripts…* (*Manage scripts*) | the script manager, below |
-| *Exécuter un script...* (*Run script*) | run any `.js` file once, as before — it moves here from the *Projet* menu |
-| *Ouvrir le dossier des scripts* | open the scripts folder |
+| *Record a macro* | see **[Macro recorder](macro_recorder)** (PR #1227) |
+| *Manage scripts…* | the script manager, below |
+| *Run a script...* | run any `.js` file once, as before — it moves here from the *Project* menu |
+| *Open the scripts folder* | open the scripts folder |
 
 ![The Scripts toolbar after the arrange buttons: one script with an SVG page icon, one with an orange initials tile reading HL](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-toolbar.png)
 
@@ -149,7 +145,7 @@ Below the scripts, the **Projet > Scripts** menu holds:
 
 A script run from the editor is **one undo step**, named *Script : &lt;name&gt;*.
 A button that adds twenty items is undone with one Ctrl+Z, not twenty. This
-also applies to *Exécuter un script…*. A script that changes nothing leaves no
+also applies to *Run a script...*. A script that changes nothing leaves no
 empty step behind. Headless `--run` keeps one step per call, as before.
 
 ### Which sheet the script works on
@@ -163,16 +159,16 @@ window. It returns `-1` if the project has no sheet.
 
 ## The script manager
 
-**Projet > Scripts > Gérer les scripts…** (*Manage scripts*) lists your
+**Project > Scripts > Manage scripts…** lists your
 scripts with their icons on the left, and edits the selected one on the right.
 
 | Field | Header line it writes |
 |---|---|
-| *Nom :* (*Name*) | `@name` |
-| *Icône :* (*Icon*) | `@icon`. Leave it empty for the initials tile, type `builtin:<name>` for a theme icon, or click the preview to choose an SVG or PNG — the file is copied into the scripts folder |
-| *Info-bulle :* (*Tooltip*) | `@tooltip` |
-| *Raccourci :* (*Shortcut*) | `@shortcut` |
-| *Actif :* (*Active*) | `@context`: *Toujours* (*Always*), *Avec une sélection* (*With a selection*), *Avec un conducteur sélectionné* (*With a wire selected*) |
+| *Name:* | `@name` |
+| *Icon:* | `@icon`. Leave it empty for the initials tile, type `builtin:<name>` for a theme icon, or click the preview to choose an SVG or PNG — the file is copied into the scripts folder |
+| *Tooltip:* | `@tooltip` |
+| *Shortcut:* | `@shortcut` |
+| *Enabled:* | `@context`: *Always*, *With a selection*, *With a conductor selected* |
 
 Below the fields is the script's text, a plain text editor.
 
@@ -180,15 +176,15 @@ Below the fields is the script's text, a plain text editor.
 
 | Button | Does |
 |---|---|
-| *Nouveau* (*New*) | starts a script called *Nouveau script* from a template |
-| *Enregistrer* (*Save*) | writes the file; the button appears or updates |
-| *Tester* (*Test*) | saves, then runs it on the current project. Ctrl+Z takes it back |
-| *Supprimer* (*Delete*) | asks, then deletes the file, and its icon if no other script uses it |
-| *Ouvrir le dossier* | opens the scripts folder |
-| *Fermer* (*Close*) | asks whether to save first if the script was changed |
+| *New* | starts a script called *New script* from a template |
+| *Save* | writes the file; the button appears or updates |
+| *Test* | saves, then runs it on the current project. Ctrl+Z takes it back |
+| *Delete* | asks, then deletes the file, and its icon if no other script uses it |
+| *Open the folder* | opens the scripts folder |
+| *Close* | asks whether to save first if the script was changed |
 
 A script whose header is wrong is listed with the reason (*Pas de bouton :
-…*, *No button*), and *Enregistrer* refuses to save a header that would give
+…*, *No button*), and *Save* refuses to save a header that would give
 no button, with the reason under the editor.
 
 The manager only writes files. The folder does the rest, so the manager, a
@@ -249,7 +245,7 @@ it to the assistant, without the live-mode token.
 
 ## Worked example: a button by hand
 
-1. **Projet > Scripts > Ouvrir le dossier des scripts**.
+1. **Project > Scripts > Open the scripts folder**.
 2. Save this as `rotate-selected.js` there:
 
    ```js

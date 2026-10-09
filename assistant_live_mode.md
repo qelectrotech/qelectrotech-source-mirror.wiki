@@ -17,7 +17,7 @@ it, refuse it, undo it, or carry on by hand.
 > | [#1225](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1225) | the `qet_live_*` MCP tools | [#1224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1224) |
 > | [#1312](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1312) | create, open and switch projects | #1225 |
 > | [#1313](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1313) | printing, save and close, the change list, the layout check | #1312 |
-> | [#1314](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1314) | *Ne plus demander au démarrage*, and ask-first remembered across restarts | #1222 |
+> | [#1314](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1314) | *Don't ask again at start*, and ask-first remembered across restarts | #1222 |
 > | [#1316](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1316) | the optional timing log | #1225 |
 >
 > The project, printing and memory changes merged on 5 October 2026.
@@ -49,32 +49,25 @@ The tools are kept apart so one can never be taken for the other.
 
 1. **The MCP server** is started with `QET_ENABLE_SCRIPTING=1`, as for the
    editing tools (see [Scripting gate](mcp_server#scripting-gate)).
-2. **The setting.** In **Configurer QElectroTech > Général > Projets**
-   (*Settings > General > Projects*): *Autoriser un assistant IA à agir sur le projet ouvert (mode
-   direct)* (*Allow an AI assistant to act on the open project (live mode)*).
+2. **The setting.** In **Configure QElectroTech > General > Projects**
+   (*Settings > General > Projects*): *Allow an AI assistant to act on the open project (live mode)*.
    Off by default. It takes effect at the next start; unticking it cuts the
    connection at once.
 3. **The warning, at start.** While the setting is on, each time
    QElectroTech starts it shows, before anything can connect:
 
-   > *Le mode direct est activé : un assistant IA connecté pourra exécuter des
-   > scripts sur le projet ouvert. Chaque action s'annule d'un Ctrl+Z, et le
-   > bouton « Arrêter » de la barre d'état coupe la connexion. Ce réglage se
-   > trouve dans Configurer QElectroTech > Général > Projets.*
-   >
-   > (*Live mode is on: a connected AI assistant will be able to run scripts on
-   > the open project. Each action is undone with Ctrl+Z, and the "Stop" button
-   > on the status bar cuts the connection. This setting is in Settings >
-   > General > Projects.*)
+   > *Live mode is on: a connected AI assistant will be able to run scripts on
+   > the open project. Each action is undone with one Ctrl+Z, and the “Stop”
+   > button in the status bar closes the connection. This setting is in
+   > Configure QElectroTech > General > Projects.*
 
    | Button | Does |
    |---|---|
-   | *Continuer* (*Continue*) | opens the connection for this session |
-   | *Pas pour cette session* (*Not this session*) | stays closed until the next start |
-   | *Désactiver* (*Turn off*) | stays closed and turns the setting off |
+   | *Continue* | opens the connection for this session |
+   | *Not this session* | stays closed until the next start |
+   | *Disable* | stays closed and turns the setting off |
 
-   Below the buttons, *Ne plus demander au démarrage* (*Don't ask again at
-   start*): ticked when you press *Continuer*, live mode then opens at every
+   Below the buttons, *Don't ask again at start*: ticked when you press *Continue*, live mode then opens at every
    start without the warning. Unticking the setting and ticking it again
    brings the warning back, so "don't ask again" never outlives the choice it
    was made for. Without that box ticked, a setting you forgot about can
@@ -93,12 +86,11 @@ switches is missing.
 
 ### The status bar
 
-Shows *Mode direct : en attente d'un assistant* (*Live mode: waiting for an
-assistant*) or *Mode direct : assistant connecté* (*assistant connected*), then
+Shows *Live mode: waiting for an assistant* or *Live mode: assistant connected*, then
 the last thing it did, with ✓ or ✗ and the time. Hover it for the error, if
 there was one.
 
-**Arrêter** (*Stop*) beside it cuts the connection for the rest of the session.
+**Stop** beside it cuts the connection for the rest of the session.
 
 ### The Assistant panel
 
@@ -109,17 +101,15 @@ script logged, and the script itself.
 
 ![The Assistant panel during a test session (ask-first unticked): a list of timed actions with ticks and crosses — screenshot, undo_last refused, show_folio, a refused diagrameditor.delete_selection, zoom_fit — and below it the status bar reading 'Mode direct : ✓ screenshot à 10:36:25' with the Arrêter button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-dock.png)
 
-At the top: *Demander avant d'exécuter un script écrit par l'assistant* (*Ask
-before running a script the assistant wrote*), ticked unless you chose
+At the top: *Ask before running a script the assistant wrote*, ticked unless you chose
 otherwise; QElectroTech remembers it across restarts. While it is ticked, a script the assistant wrote on the spot is shown to you first,
-in a box titled *L'assistant veut exécuter un script* (*The assistant wants to
-run a script*):
+in a box titled *The assistant wants to run a script*:
 
 | Button | Does |
 |---|---|
-| *Exécuter* (*Run*) | runs it |
-| *Refuser* (*Refuse*) | nothing happens; the assistant is told you refused |
-| *Toujours* (*Always*) | runs it and stops asking: the box above is unticked, and stays so after a restart until you tick it again |
+| *Run* | runs it |
+| *Decline* | nothing happens; the assistant is told you refused |
+| *Always* | runs it and stops asking: the box above is unticked, and stays so after a restart until you tick it again |
 
 ![The ask-first box: « Note de révision » sur le projet ouvert, the assistant's three-line script that adds a Rév. A note on the sheet on screen, and the buttons Toujours, Refuser and Exécuter](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-ask-first.png)
 
@@ -163,7 +153,7 @@ creates or switches to becomes the *current* project, and every later
 
 | Tool | Does | Needs `QET_ENABLE_SCRIPTING=1` |
 |---|---|---|
-| `qet_live_new_project` | a new project, as *Fichier > Nouveau* (*File > New*) makes one, with your defaults for new sheets; optional title, number of sheets (1–100), and a file to save it to at once | yes |
+| `qet_live_new_project` | a new project, as *File > New* makes one, with your defaults for new sheets; optional title, number of sheets (1–100), and a file to save it to at once | yes |
 | `qet_live_open_project` | opens a saved `.qet` (full path), with no file dialog; one already open is just made current | no |
 | `qet_live_switch_project` | makes another open project current, by its place in `qet_live_status`'s list or by its file | no |
 | `qet_live_save_project` | saves the current project to its file, or to a new file, which then becomes its file | yes |
@@ -177,9 +167,9 @@ What protects your work:
   there.
 - **Closing never discards changes.** The assistant has to save first.
 - **Printing asks you, every time**, because paper cannot be taken back. A box
-  titled *Impression* (*Printing*) says *L'assistant veut imprimer N folio(s)
+  titled *Print* says *L'assistant veut imprimer N folio(s)
   de « project » sur « printer »* (*The assistant wants to print N sheets of
-  "project" on "printer"*), with **Imprimer** (*Print*) and **Annuler**
+  "project" on "printer"*), with **Print** and **Cancel**
   (*Cancel*). Cancel, and the assistant is told you refused. Printing to a PDF
   file does not ask. Sheets print as a PDF export draws them: no grid, no
   terminal markers.
@@ -215,10 +205,10 @@ can undo, and it saves and prints with the tools above.
 
 ## How the assistant finds QElectroTech
 
-When you press *Continuer*, QElectroTech adds the connection's name and a
+When you press *Continue*, QElectroTech adds the connection's name and a
 random token to `qet-assistant.json` (see
 [script buttons](script_buttons#qet-assistantjson)), readable only by you, and
-removes them on *Arrêter* or when it closes. The MCP server reads them from
+removes them on *Stop* or when it closes. The MCP server reads them from
 there; a connection without the token is closed.
 
 The token keeps out other users of the computer and stale connections. A
@@ -240,17 +230,17 @@ and one Ctrl+Z per action. If you do not need it, leave the setting off.
 
 ## A session, start to finish
 
-1. Tick the live setting, restart QElectroTech, press *Continuer*. The status
+1. Tick the live setting, restart QElectroTech, press *Continue*. The status
    bar says *en attente d'un assistant*; the Assistant panel opens.
 2. Open your project. In the assistant's chat: *"number the wires on the sheet
    I'm looking at, starting at 100"*.
 3. The assistant calls `qet_live_status`, sees the project and sheet, and may
    take a `qet_live_screenshot`.
 4. It writes a script and sends it with `qet_live_run_script`. The ask-first
-   box shows it; you press *Exécuter*.
-5. The wires are numbered; the panel shows *Assistant : …* with ✓.
+   box shows it; you press *Run*.
+5. The wires are numbered; the panel shows *Assistant:...* with ✓.
    Not what you wanted? Ctrl+Z.
-6. **Arrêter** when you are done.
+6. **Stop** when you are done.
 
 ---
 

@@ -32,8 +32,7 @@ inches). Seven settings control it, all under `QSettings` key prefix
 | Y fine-nudge step | `key_fine_Ygrid` | 1 | ↑ / ↓ step while the fine-movement modifier is held |
 | Text grid | `text_grid_divisor` | 1 | dragged texts snap to the grid divided by this: 1, 2, 5 or 10; 0 turns the snap off |
 
-All seven are exposed on the General page of *Configuration → Configurer
-QElectroTech* (see
+All seven are exposed on the General page of *Settings → Configure QElectroTech* (see
 **[Preferences reference](preferences)** §1, "Grid and keyboard movement").
 The in-app spin boxes cap X/Y grid spacing at 1–30; there is no upper cap in
 the underlying setting itself, only in that dialog.
@@ -129,7 +128,7 @@ its terminals off the grid, see §4.
 > before trying any of this against your own build. This section will drop
 > this notice once it does.
 
-In the element editor, **Édition → Mettre l'élément à l'échelle…**
+In the element editor, **Edit → Scale the element...**
 (*Edit → Scale element…*, the last item of the menu) scales the whole
 element by one factor. It only offers the factors that keep every terminal
 on the 10-unit grid, so wires to the scaled element stay straight.
@@ -166,24 +165,22 @@ to 10.
 | lines, rectangles, circles, ellipses, arcs, polygons | size and position × factor, the same as dragging the selection handles |
 | arrows and other line ends | their length × factor |
 | terminals | position × factor; a terminal's displayed name moves out with it (its offset × factor, its font as for texts) |
-| texts and dynamic text fields | position × factor; with **Mettre aussi les textes à l'échelle** (*scale texts too*, ticked by default) the font size too, rounded to a whole point and never below 4 pt |
+| texts and dynamic text fields | position × factor; with **Also scale the texts** (*scale texts too*, ticked by default) the font size too, rounded to a whole point and never below 4 pt |
 | line thickness | unchanged — thickness is chosen from a short list of styles, not set as a size |
 
-**Undo.** The whole change is one step in the undo list (*mise à l'échelle
-de l'élément*); one Ctrl+Z puts every part back.
+**Undo.** The whole change is one step in the undo list (*scale the element*); one Ctrl+Z puts every part back.
 
 **Projects that already use the element.** A project keeps its own copy of
 each element, so nothing changes in a project until you update the element
 there. Terminals keep their uuid when scaled. After updating, check the
 wires to that element, since its terminals are now somewhere else.
 
-**Compared with *Importer un élément à redimensionner*.** The element
-editor's *Fichier* menu already has *Importer un élément à redimensionner*
-(*import an element to resize*). That runs plc-user's separate
+**Compared with *Import an element to resize*.** The element
+editor's *File* menu already has *Import an element to resize*. That runs plc-user's separate
 [QET_ElementScaler](https://github.com/plc-user/QET_ElementScaler) program,
 which you install first. It takes any X and Y factor, with no grid check,
 and brings in another `.elmt` file. Use it for free or uneven scaling. Use
-*Mettre l'élément à l'échelle…* to scale the element you have open while
+*Scale the element...* to scale the element you have open while
 keeping its wires straight.
 
 ## See also

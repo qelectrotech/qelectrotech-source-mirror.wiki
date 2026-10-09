@@ -1,4 +1,4 @@
-# Templates (the "Modèles" tab)
+# Templates
 
 A **template** is a saved chunk of a sheet — the elements you had selected,
 with their own symbol definitions travelling inside the file — that you can
@@ -21,21 +21,21 @@ symbol; a template is an arrangement of them.
 
 1. On a sheet, select the items you want to keep. Anything you can select
    works — elements, conductors, texts, images.
-2. **Right-click the selection → "Créer un template"**. The entry only appears
+2. **Right-click the selection → "Create a template"**. The entry only appears
    when something is selected; right-clicking empty space gives you the sheet
    menu instead (properties, add/remove row or column).
-3. A dialog, *"Enregistrer un template"*, asks where to put it. Pick the
-   collection in the tree, type a name in **"Nom du nouveau template"**, and
+3. A dialog, *"Save a template"*, asks where to put it. Pick the
+   collection in the tree, type a name in **"Name of the new template"**, and
    press **Save**.
-4. A message box, *Modèle enregistré* (*template saved*), confirms the full
-   path it was written to. The new template shows in the **Modèles** tab at
+4. A message box, *Registered template*, confirms the full
+   path it was written to. The new template shows in the **Templates** tab at
    once; builds from before 30 September 2026 only listed it after
    reloading the collections or restarting.
 
 The `.qetmak` extension is added for you, and is hidden again when the
 template is listed in the panel.
 
-> The tab is called **Modèles** but the collection inside it is called
+> The tab is called **Templates** but the collection inside it is called
 > **Macros** — the two names mean the same thing. It is the user templates
 > folder described below.
 
@@ -43,7 +43,7 @@ template is listed in the panel.
 
 ## 2. Placing a template
 
-Open the **Modèles** tab of the elements panel (beside **Collections**),
+Open the **Templates** tab of the elements panel (beside **Collections**),
 then either:
 
 - **double-click the template**: the preview appears at the mouse pointer if
@@ -72,7 +72,7 @@ What does **not** place a template:
 | Action | Result |
 |---|---|
 | Single click on the name | selects the row, nothing else |
-| Double click, with *Double-cliquer dans la collection ouvre l'éditeur d'élément au lieu de l'insérer* ticked | nothing: that preference makes a double-click open the element editor, and a template has no editor. See **[Managing collections](collection_browser)** |
+| Double click, with *Double-clicking in the collection opens the element editor instead of inserting it* ticked | nothing: that preference makes a double-click open the element editor, and a template has no editor. See **[Managing collections](collection_browser)** |
 | Right-click menu on the template | offers delete (and folder management), never "insert" |
 
 ---
@@ -150,7 +150,7 @@ definition.
 | Survives closing the project | yes | yes | no, clipboard only |
 | Reusable across projects | yes | yes | only while both are open |
 | Carries symbol definitions with it | yes | n/a | no |
-| Placed by | double-click or drag from the Modèles tab | double-click or drag from the Collections tab | Ctrl+V |
+| Placed by | double-click or drag from the Templates tab | double-click or drag from the Collections tab | Ctrl+V |
 | Edited after saving | re-create it from a new selection | element editor | n/a |
 
 There is no template editor: to change a template, place it, adjust it on a
@@ -161,7 +161,7 @@ sheet, and save a new template over the old name.
 ## 6. Limitations
 
 - **No menu or keyboard route to place one.** Double-click or drag it from
-  the Modèles tab. **A** (*Insérer le dernier élément*) and Enter repeat the
+  the Templates tab. **A** (*Insert the last element*) and Enter repeat the
   last placed symbol, never a template.
 - **Templates cannot be edited in place.** Re-create them from a corrected
   selection.
@@ -204,7 +204,7 @@ path, or copy the `.qetmak` files into the default folder above.
 
 ## See also
 
-- **[Managing collections](collection_browser)** — the panel the Modèles tab
+- **[Managing collections](collection_browser)** — the panel the Templates tab
   lives in, and how folders and writability work
 - **[Using the element editor](element_editor)** — for building the single
   symbols a template is assembled from

@@ -3,7 +3,7 @@
 Nomenclature (BOM) and sheet-summary tables aren't fixed layouts — each one
 is backed by a query you build interactively, over the same views
 **[The project database](project_database)** documents. The same builder
-also drives **Projet → Exporter au format CSV**, for a report you want as a
+also drives **Project → Export to CSV**, for a report you want as a
 file rather than a table on a sheet.
 
 Source: `sources/dataBase/ui/elementquerywidget.{cpp,h}` (nomenclature),
@@ -52,22 +52,22 @@ The first two need no value and disable the text box; the rest take one.
 
 ### Which kinds of element are listed
 
-The **Type d'éléments** (*kind of elements*) box of the nomenclature builder
+The **Type of elements** box of the nomenclature builder
 has one tick per kind:
 
 | Tick | Lists |
 |---|---|
-| **Tous** (*all*) | every kind below |
+| **all** | every kind below |
 | **Simples** | plain symbols |
-| **Borniers** | terminals |
-| **Organes de protection** | protective devices |
-| **Contacteurs et relais** | contactors and relays |
-| **Vignettes** | thumbnails |
-| **Boutons et commutateurs** | push buttons and switches |
-| **Automates (MAE/SPS)** | PLCs |
-| **Contacts esclaves** | contact blocks: the slave elements linked to a coil or other master (see **[Linking elements](element_linking)**) |
+| **Terminal blocks** | terminals |
+| **Protection devices** | protective devices |
+| **Contactors and relays** | contactors and relays |
+| **Thumbnails** | thumbnails |
+| **Buttons and switches** | push buttons and switches |
+| **PLCs (MAE/SPS)** | PLCs |
+| **Slave contacts** | contact blocks: the slave elements linked to a coil or other master (see **[Linking elements](element_linking)**) |
 
-**Contacts esclaves** is unticked by default in a nomenclature table placed on
+**Slave contacts** is unticked by default in a nomenclature table placed on
 a sheet, so tables keep the rows they had. In the CSV export (§7) it is ticked
 by default, so each contact block, which usually has its own order code, gets
 a row of its own — the same rows as `--export-bom` on the command line. Untick
@@ -124,12 +124,12 @@ inside a project file, which runs when the project opens.
 
 ## 7. Live preview, and the CSV export's own options
 
-**Projet → Exporter au format CSV** opens this same column/filter/SQL
+**Project → Export to CSV** opens this same column/filter/SQL
 builder inside a dedicated export dialog, with a **Preview** button below
 it: run the current query and see the actual result in a table before
 deciding to save it as a CSV file. This is the export path specifically —
-inserting a table onto a sheet (**Projet → Ajouter une nomenclature** /
-**Ajouter un sommaire**) uses the same builder widget but doesn't have a
+inserting a table onto a sheet (**Project → Add a nomenclature** /
+**Add a summary**) uses the same builder widget but doesn't have a
 separate preview step, since the table itself *is* the live result once
 placed.
 
@@ -137,8 +137,8 @@ Above the builder, the export dialog has two ticks of its own:
 
 | Option | Default | Does |
 |---|---|---|
-| **Formater en tant que liste de materiel** (*format as a bill of materials*) | unticked | groups the rows by designation and adds a count column, so each part appears once with its quantity |
-| **Laisser de côté les jonctions** (*leave out the junctions*) | unticked | drops the rows of **junctions**: terminal-type elements with no label, no designation, no manufacturer and no manufacturer reference — the splice, corner and cross symbols some people draw where wires branch. A terminal block with a label or a part number stays |
+| **Format as a part list** | unticked | groups the rows by designation and adds a count column, so each part appears once with its quantity |
+| **Leave out junctions** | unticked | drops the rows of **junctions**: terminal-type elements with no label, no designation, no manufacturer and no manufacturer reference — the splice, corner and cross symbols some people draw where wires branch. A terminal block with a label or a part number stays |
 
 With junctions drawn as symbols, they can be most of a parts list: on one
 reporter's cabinet, 109 of 151 rows were empty junction rows
@@ -155,8 +155,8 @@ Saved reports (§5 above) live in `nomenclature.json`, in this install's own
 config directory — there's no built-in way for someone else to see a report
 you've saved, until now:
 
-- **Exporter...** writes every saved report to a `.json` file you choose.
-- **Importer...** reads one of those files back in, merging its reports
+- **Export...** writes every saved report to a `.json` file you choose.
+- **Import...** reads one of those files back in, merging its reports
   into your own `nomenclature.json`. A name that already exists locally
   isn't overwritten silently — you're asked, per report, whether to
   replace it.

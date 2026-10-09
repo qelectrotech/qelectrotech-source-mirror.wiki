@@ -19,8 +19,8 @@ Added in [PR #1202](https://github.com/qelectrotech/qelectrotech-source-mirror/p
 
 ![The drawing toolbar: line, rectangle, ellipse, the new arc button, polyline](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-arc-toolbar.png)
 
-The **Ajouter un arc** (*add an arc*) button sits on the drawing toolbar
-between the ellipse and the polyline. It is also in **Édition → Ajouter**, and
+The **Add an arc** button sits on the drawing toolbar
+between the ellipse and the polyline. It is also in **Edit → Add**, and
 in the command search (`Ctrl+Shift+M`, type `arc`).
 
 1. Click where one end of the arc should be.
@@ -89,9 +89,9 @@ arc between two fixed points. For that, use the Arc tool.
 
 ## 3. A dashed arc
 
-Select the arc, open **Propriétés de la sélection** (*selection properties*),
-and under **Trait** (*line*) set **Type** to **Tiret** (*dash*) or
-**Pointillé** (*dotted*). The thickness and colour are on the same panel.
+Select the arc, open **Selection properties**,
+and under **Line** set **Type** to **Dashed** or
+**Dotted**. The thickness and colour are on the same panel.
 
 Because a new arc copies the last shape's line style, the next arcs you draw
 come out dashed too, until you change it back.
@@ -117,9 +117,9 @@ you choose, which is the usual way to draw a cable or pipe run that bends.
 
 ![Left: a corner, two crossing lines, and two lines with a gap between them. Right: the same after a fillet on each, with the radius dialog.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-fillet-before-after.png)
 
-1. Choose **Ajouter un congé** (*add a fillet*): in **Édition → Ajouter**, on
+1. Choose **Add a fillet**: in **Edit → Add**, on
    the drawing toolbar (behind its » arrow when the window is narrow), or
-   from the command search (`Ctrl+Shift+M`, type `congé`).
+   from the command search (`Ctrl+Shift+M`, type `fillet`).
 2. Click the two lines one after the other — **or** click once where they
    meet or cross.
 3. A small dialog asks for the **radius**. Type it and press **Enter**.
@@ -137,8 +137,7 @@ What happens to the lines:
 | cross each other | each keeps the part **on the side you clicked**; the other part is cut off. A single click on the crossing keeps the longer part of each |
 | do not reach each other | both are **extended** to meet the curve |
 
-The radius is in the same units as the sizes in **Propriétés de la
-sélection**, and the dialog starts with the last radius you used. The curve
+The radius is in the same units as the sizes in **Selection properties**, and the dialog starts with the last radius you used. The curve
 takes the line style of the first line you clicked. One Ctrl+Z undoes the
 whole fillet: both lines go back and the curve goes away.
 

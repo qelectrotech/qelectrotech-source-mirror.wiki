@@ -27,8 +27,7 @@ option, is on the [MCP server](mcp_server) page.
      (MCP)", on by default). The Windows installer can also add Python for
      it: tick "Python for the AI assistant" and step 1 is done
      (`mcp\python\python.exe`).
-   * **With those builds, *Aide → Connecter un assistant IA…*** (*Help →
-     Connect an AI assistant*) writes the setup text below for you, with this
+   * **With those builds, *Help → Connect an AI assistant...*** writes the setup text below for you, with this
      installation's paths filled in: choose the assistant and the folder,
      then click Copy.
    * **With an older version**, download the file:
@@ -256,7 +255,7 @@ so Windows users need not install Python themselves. The command becomes
 
 ### Help → Connect an AI assistant
 
-**Aide → Connecter un assistant IA...** (*Help → Connect an AI assistant*)
+**Help → Connect an AI assistant...**
 writes the setup for your assistant with this installation's paths filled
 in:
 
@@ -264,19 +263,19 @@ in:
 
 1. Pick the assistant: Claude Desktop, Claude Code, GitHub Copilot (VS
    Code), Cursor, Gemini CLI, Codex CLI or LM Studio.
-2. Pick the folder of drawings it may use (*Dossier accessible*).
-3. Tick *Autoriser l'assistant à modifier les schémas* only if it may edit
+2. Pick the folder of drawings it may use (*Folder it can use*).
+3. Tick *Allow the assistant to edit diagrams* only if it may edit
    them. It is unticked by default.
-4. **Copier** (*Copy*), and paste where the dialog says. The dialog writes
+4. **Copy**, and paste where the dialog says. The dialog writes
    nothing and starts nothing itself.
 
 It also tells you, in bold, when something is missing:
 
 | Message | Meaning |
 |---|---|
-| *Le serveur MCP n'est pas installé avec cette version* | this QElectroTech was installed without the server: use the download above |
+| *The MCP server is not installed with this version* | this QElectroTech was installed without the server: use the download above |
 | *Python est introuvable sur cet ordinateur* | the Python the setup names is not there. On Windows, run the QElectroTech installer again and tick *Python pour l'assistant IA*, or install Python; elsewhere, install Python 3 from your system's packages |
-| *Python n'est peut-être pas installé* (Windows) | only the Microsoft Store shortcut answers to `python`, which opens the Store instead of running the server |
+| *Python may not be installed* (Windows) | only the Microsoft Store shortcut answers to `python`, which opens the Store instead of running the server |
 
 ## Buttons, live mode, recordings
 
@@ -312,8 +311,7 @@ with `qet.setHouseStyle()`. Two ways:
   style to: …"*. It sends a one-line script, which the ask-first box shows you
   before it runs.
 - **Run a script yourself**: save something like this as `house-style.js` and
-  run it with **Projet > Scripts > Exécuter un script...** (*Project > Scripts
-  > Run script*):
+  run it with **Project > Scripts > Run a script...**:
 
   ```js
   qet.setHouseStyle([
