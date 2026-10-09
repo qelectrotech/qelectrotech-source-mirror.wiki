@@ -260,4 +260,5 @@ See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)** · **[DXF import & export](dxf)** ·
 **[Variables & formulas](variables)** · **[Mouse modifiers](mouse_modifiers)** ·
 **[Managing collections](collection_browser)** ·
-**[Grid size and element size](grid_and_element_size)**
+**[Grid size and element size](grid_and_element_size)** ·
+**[Generic devices](generic_devices)** — a box symbol without the editor

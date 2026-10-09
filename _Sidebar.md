@@ -34,6 +34,8 @@
 
 **[Using the element editor](element_editor)** — drawing tools, saving, checks
 
+**[Generic devices](generic_devices)** — a quick box symbol with terminals on any side, made by a wizard (pending)
+
 **[Grid size and element size](grid_and_element_size)** — why symbols aren't all the same scale, and scaling one without leaving the grid
 
 **[Preferences reference](preferences)** — what each settings page does
