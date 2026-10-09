@@ -175,7 +175,7 @@ ready to drag onto a cabinet layout sheet.
 - The entry is hidden when no selected symbol has both values.
 - Like anything embedded, the thumbnails travel inside the `.qet` file.
 
-![A selection's right-click menu with Générer une vignette d'armoire below Créer un template](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cabinet-thumbnail-menu.png)
+![A selection's right-click menu with Make a cabinet thumbnail below Create a template](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cabinet-thumbnail-menu.png)
 
 ![Three coils KM1, KM2 and KM3 on a sheet, with a thumbnail placed below each: frames reading Schneider Electric LC1D09BD, Schneider Electric LC1D18BD and Siemens 3RT2015-1BB41; on the right, the same three in the project's Cabinet thumbnails folder](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cabinet-thumbnails-placed.png)
 
@@ -202,7 +202,7 @@ A project accumulates embedded copies: every element you place is stored inside
 the `.qet` file, and deleting the element from a sheet does not remove the
 stored definition. Over a long project that adds up.
 
-**Project → Clean the project** offers three checkboxes, **all ticked by
+**Project → Clean project** offers three checkboxes, **all ticked by
 default**:
 
 | Option | Removes |

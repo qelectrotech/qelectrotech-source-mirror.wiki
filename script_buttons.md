@@ -110,7 +110,7 @@ broken.js: unknown header key @shortcutt* (*Ignored*), so you can see which
 line is wrong. A misspelt shortcut that silently did nothing would be harder
 to find.
 
-![The Projet > Scripts menu: a stored script with its icon, then a greyed entry 'Ignoré : broken.js: unknown header key @shortcutt', then Gérer les scripts, Exécuter un script and Ouvrir le dossier des scripts (captured before the macro recorder entry was added)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-menu.png)
+![The Project > Scripts menu: a stored script with its icon, then a greyed entry 'Ignored: broken.js: unknown header key @shortcutt', then Record a macro, Manage scripts, Run a script and Open the scripts folder](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-menu.png)
 
 A file name becomes the script's id: `add-revision-note.js` is
 `diagrameditor.script.add-revision-note` in the shortcut settings.
@@ -172,7 +172,7 @@ scripts with their icons on the left, and edits the selected one on the right.
 
 Below the fields is the script's text, a plain text editor.
 
-![The Gérer les scripts window: three scripts listed with their icons on the left; on the right the Nom, Icône (pick.svg, with a blue triangle preview), Info-bulle, Raccourci and Actif fields, the script text, and the Nouveau, Supprimer, Tester, Enregistrer, Ouvrir le dossier and Fermer buttons](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-manager.png)
+![The Manage scripts window: three scripts listed with their icons on the left; on the right the Name, Icon (pick.svg, with a blue triangle preview), Tooltip, Shortcut and Enabled fields, the script text, and the New, Delete, Test, Save, Open the folder and Close buttons](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/script-buttons-manager.png)
 
 | Button | Does |
 |---|---|

@@ -115,7 +115,7 @@ The **fillet** tool rounds the corner between two drawn lines, like the sketch
 fillet in a CAD program. It turns a sharp corner into a curve of the radius
 you choose, which is the usual way to draw a cable or pipe run that bends.
 
-![Left: a corner, two crossing lines, and two lines with a gap between them. Right: the same after a fillet on each, with the radius dialog.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-fillet-before-after.png)
+![Left: a corner, two crossing lines, and two lines with a gap between them. Right: the same after a fillet on each, with the Radius dialog.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-fillet-before-after.png)
 
 1. Choose **Add a fillet**: in **Edit → Add**, on
    the drawing toolbar (behind its » arrow when the window is narrow), or

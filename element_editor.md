@@ -136,7 +136,7 @@ itself."*
 | Two or more terminals share a name | **error** — the save is blocked, and the terminals involved are selected so you can find them |
 | One or more terminals have no name | **warning** — the save goes ahead. Sheet reports, conductor definitions and thumbnails are not checked |
 
-![The error dialog when saving a Shelly Pro 2PM with three terminals named N: "Plusieurs bornes portent le même nom : N ×3", with the fix "Donner un nom unique à chaque borne, par exemple N.1 et N.2"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-duplicate-terminal-names.png)
+![The error dialog when saving a Shelly Pro 2PM with three terminals named N: "Several terminals have the same name: N ×3", with the fix "Give each terminal a unique name, for example N.1 and N.2"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-duplicate-terminal-names.png)
 
 How names are compared:
 
@@ -151,7 +151,7 @@ insufficient to tell terminals apart, you assign your own designations and
 explain them. Give each one a distinct name that keeps the printed marking,
 for example `N.1` and `N.2`.
 
-![The warning dialog for a feed-through terminal whose two terminals have no name: "2 borne(s) sans nom"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-unnamed-terminals.png)
+![The warning dialog for a feed-through terminal whose two terminals have no name: "2 terminals without a name"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-unnamed-terminals.png)
 
 #### Turning the check off
 
@@ -159,7 +159,7 @@ for example `N.1` and `N.2`.
 **Check terminal names when saving**. It is on by default. Unticked, neither the error nor the
 warning appears and every symbol saves as before.
 
-![The Editor tab of the configuration dialog, with the "Vérifier les noms des bornes à l'enregistrement" checkbox ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/settings-check-terminal-names.png)
+![The Editor tab of the configuration dialog, with the "Check terminal names when saving" checkbox ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/settings-check-terminal-names.png)
 
 The setting belongs to your QElectroTech installation, not to the symbol or
 the project. The command-line check (`--check-elements`, see
@@ -195,7 +195,7 @@ another width and height, for example the size of one cell or of the space a
 symbol usually gets. Both settings are remembered between sessions; the frame
 is off by default.
 
-![The symbol editor with a relay symbol in the middle of a large dashed blue frame; the frame toggle is checked on the toolbar](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-background-frame.png)
+![The symbol editor with a solid-state relay symbol in the middle of a large dashed blue frame; the frame toggle is checked on the toolbar](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-background-frame.png)
 
 The frame is only drawn on screen. It is not saved in the symbol, and it does
 not appear in an SVG export.

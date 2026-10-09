@@ -59,7 +59,7 @@ Changing them takes effect at once, in projects already open too.
 **Project → Project properties**, page **General**,
 the **Conductors per terminal** group:
 
-![The Conducteurs par borne group in the project properties, with Utiliser les réglages de l'application unticked: this project's own limit of 2.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-project-properties.png)
+![The Conductors per terminal group in the project properties, with Use the application settings unticked: this project's own limit of 2.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-project-properties.png)
 
 - **Use the application settings** is ticked by default. The fields below then show the values
   from §1, greyed: that is what this project follows.
@@ -83,10 +83,7 @@ report. While you drag, the terminal shows in red, as for any connection
 QElectroTech refuses. When you let go, nothing is drawn and a tooltip says
 why:
 
-![The tooltip shown when a wire is refused: Cette borne a déjà 3 conducteur(s), la limite du projet. Ajoutez une borne pour raccorder un conducteur de plus.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-refused-tooltip.png)
-
-(*This terminal already has 3 wire(s), the project's limit. Add a terminal to
-connect one more wire.*)
+![The tooltip shown when a wire is refused: This terminal already has 2 conductors, the project's limit. Add a terminal to connect one more conductor.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/wires-per-terminal-refused-tooltip.png)
 
 The limit applies to **both** ends: dragging *from* a full terminal is
 refused too.

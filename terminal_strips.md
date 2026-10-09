@@ -111,7 +111,7 @@ the tree under **Independent terminals**. Click any one
 of them and the right-hand side shows **all** of them in a table, with the
 move controls at the top right.
 
-![The terminal strip manager with X2:10 selected in the tree under Bornes indépendantes. The table on the right lists the free terminals, none of its rows is selected, and the Déplacer dans list and its ✓ button are greyed out.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-free-terminals.png)
+![The terminal strip manager with X2:10 selected in the tree under Independent terminals. The table on the right lists the free terminals, none of its rows is selected, and the Move to list and its ✓ button are greyed out](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-free-terminals.png)
 
 **Selecting a terminal in the tree does not select it in the table.** The tree
 item you click only opens this page. Both ways of moving work on what is

@@ -407,7 +407,7 @@ exactly as before.
 **Project → Project properties**, page **General**,
 the **Conductor crossings** list at the bottom:
 
-![The Croisements de conducteurs list in the project properties, set to Saut sur les conducteurs horizontaux.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-wire-hops-setting.png)
+![The Conductor crossings list in the project properties, set to Hop on horizontal conductors.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-wire-hops-setting.png)
 
 | Choice | What is drawn |
 |---|---|

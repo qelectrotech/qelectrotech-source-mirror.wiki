@@ -50,7 +50,7 @@ QElectroTech answers. So the recording is saved where the assistant's
    (*Recording: N steps*) with an **Stop** button.
 4. Stop: **Stop**, or the same menu entry, which is ticked while recording.
 
-![The status bar while recording: a red dot, 'Enregistrement : 1 étape(s)', and the Arrêter button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/macro-recorder-status.png)
+![The status bar while recording: a red dot, 'Recording: 2 steps', and the Stop button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/macro-recorder-status.png)
 
 A box, *Macro recorded*, gives the recording's name
 (*Macro of 02/10/2026 14:30*), its number of steps and its folder:
@@ -61,7 +61,7 @@ A box, *Macro recorded*, gives the recording's name
 | *Open the folder* | opens the recording's folder |
 | *Close* | closes the box; the recording stays saved |
 
-![The Macro enregistrée box: the recording's name and step count, the folder it was saved in, and the buttons Ouvrir le dossier, Fermer and Copier la demande pour l'assistant](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/macro-recorder-box.png)
+![The Macro recorded box: the recording's name and step count, the folder it was saved in, and the buttons Open the folder, Close and Copy the request for the assistant](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/macro-recorder-box.png)
 
 Recording needs no setting: it only writes files. Turning it into a script
 does — see below.

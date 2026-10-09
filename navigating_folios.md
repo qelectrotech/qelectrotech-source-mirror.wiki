@@ -223,7 +223,7 @@ used or would get in the way of typing, so it ships without one. To set one:
 
 1. *Settings → Configure QElectroTech*, page **Shortcuts**
    (*Shortcuts* — see **[Preferences](preferences)** §4).
-2. Type `centrer` in the filter box and pick **Centre on the cursor**
+2. Type `centre` in the filter box and pick **Centre on the cursor**
    under *Diagram editors*.
 3. Give it a key — for example **C**. If another command already uses that
    key, the page tells you which one.

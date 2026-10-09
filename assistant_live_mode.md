@@ -73,7 +73,7 @@ The tools are kept apart so one can never be taken for the other.
    was made for. Without that box ticked, a setting you forgot about can
    never leave the door open silently.
 
-   ![The startup warning: live mode is on, each action is undone with Ctrl+Z, the Arrêter button cuts the connection, the setting is in Configurer QElectroTech > Général > Projets; the box Ne plus demander au démarrage; buttons Désactiver, Pas pour cette session and Continuer](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-warning.png)
+   ![The startup warning: live mode is on, each action is undone with one Ctrl+Z, the Stop button in the status bar closes the connection, the setting is in Configure QElectroTech > General > Projects; the box Don't ask again at start; buttons Turn off, Not this session and Continue](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-warning.png)
 
 With the setting off, QElectroTech opens nothing at all and behaves exactly as
 it does without this feature; the `qet_live_*` tools answer that live mode is
@@ -99,7 +99,7 @@ lists every action, newest first: the time, ✓ or ✗, and its undo step's name
 Hover an entry, or double-click it, for the details: the error, what the
 script logged, and the script itself.
 
-![The Assistant panel during a test session (ask-first unticked): a list of timed actions with ticks and crosses — screenshot, undo_last refused, show_folio, a refused diagrameditor.delete_selection, zoom_fit — and below it the status bar reading 'Mode direct : ✓ screenshot à 10:36:25' with the Arrêter button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-dock.png)
+![The Assistant panel during a test session (ask-first unticked): a list of timed actions with ticks and crosses — screenshot, undo_last refused, undo_last, Assistant: Revision note, show_folio refused, show_folio, a refused diagrameditor.delete_selection — and the status bar reading Live mode: ✓ screenshot at the time, with the Stop button](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-dock.png)
 
 At the top: *Ask before running a script the assistant wrote*, ticked unless you chose
 otherwise; QElectroTech remembers it across restarts. While it is ticked, a script the assistant wrote on the spot is shown to you first,
@@ -111,7 +111,7 @@ in a box titled *The assistant wants to run a script*:
 | *Decline* | nothing happens; the assistant is told you refused |
 | *Always* | runs it and stops asking: the box above is unticked, and stays so after a restart until you tick it again |
 
-![The ask-first box: « Note de révision » sur le projet ouvert, the assistant's three-line script that adds a Rév. A note on the sheet on screen, and the buttons Toujours, Refuser and Exécuter](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-ask-first.png)
+![The ask-first box: "Revision note" on the open project, the assistant's three-line script that adds a Rev. A note on the sheet on screen, and the buttons Always, Decline and Run](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/live-mode-ask-first.png)
 
 Stored scripts — the **[script buttons](script_buttons)** you already have —
 run without asking: you put them there.

@@ -21,7 +21,7 @@ Open **Display ▸ Display**. Each kind of item has a tick; all are ticked
 to start with. Untick one and every item of that kind disappears from every
 sheet of every open project. Tick it again and they all come back.
 
-![The Affichage menu with its Afficher submenu open: Textes des éléments, Textes des conducteurs, Champs de texte, Formes, Images, Tableaux and Références croisées, all ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/show-hide-menu.png)
+![The Display menu with its Show submenu open: Element texts, Conductor texts, Text fields, Shapes, Pictures, Tables and Cross-references, all ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/show-hide-menu.png)
 
 | Tick | *English* | Hides |
 |---|---|---|
@@ -37,7 +37,7 @@ sheet of every open project. Tick it again and they all come back.
 itself (in the element editor), rather than as one of its editable texts,
 stays too: it belongs to the symbol's drawing.
 
-![Left: part of a control circuit with its labels, terminal numbers and wire numbers. Right: the same with Textes des éléments and Textes des conducteurs unticked — only the symbols and wires are left.](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/show-hide-before-after.png)
+![Left: part of a control circuit with its labels, terminal numbers and wire numbers. Right: the same with Element texts and Conductor texts unticked — only the symbols and wires are left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/show-hide-before-after.png)
 
 ## 2. The status bar keeps count
 

@@ -35,7 +35,7 @@ every command that can have a key, grouped by where it applies (*General*,
 *Diagram editors* for the sheet editor, *Depth* for the depth
 commands, and so on).
 
-![The Raccourcis page with Ctrl+S typed in Rechercher par touche: only Enregistrer is left, in the Fichier menu](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-shortcuts-key-search.png)
+![The Shortcuts page with Ctrl+S typed in Search by key: only Save is left, in the File menu](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-shortcuts-key-search.png)
 
 | Column or control | What it does |
 |---|---|
@@ -98,7 +98,7 @@ goes behind the **»** button at the end of a toolbar.
 
 *Settings → Configure QElectroTech → Toolbar contents* chooses the buttons on each toolbar of the sheet editor.
 
-![The Contenu des barres page: the Outils toolbar cut down to Copier, Coller, a separator and Zoom adapté; the list of available commands on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-toolbar-contents.png)
+![The Toolbar contents page: the Tools toolbar cut down to Copy, Paste, a separator and Fit in view; the list of available commands on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-toolbar-contents.png)
 
 1. Pick the toolbar under **Toolbar** (*Tools*, *Display*,
    *Diagram*, *Add*, *Depth*, or one of your own).
@@ -117,7 +117,7 @@ goes behind the **»** button at the end of a toolbar.
 | **Delete the bar** | deletes one of your own toolbars (the five built-in ones cannot be deleted, only emptied) |
 | **Default values** | gives the shown toolbar its original buttons back; your own toolbar is emptied |
 
-![The main toolbar reduced to copy, paste and zoom, and a toolbar of one's own at the end of the row with the wire colour, line and rectangle buttons](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-toolbar-result.png)
+![The main toolbar reduced to copy, paste and fit in view, and a toolbar of one's own at the end of the row with Conductor color, line and rectangle](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-toolbar-result.png)
 
 **What you can put on a toolbar:** every sheet editor command listed in
 *Shortcuts* (§1), the depth commands, and your stored scripts
@@ -152,7 +152,7 @@ the ring its own commands, and a choice of four or eight directions.
 
 *Settings → Configure QElectroTech → Mouse gestures*:
 
-![The Gestes de la souris page: 4 directions, the ring for an empty sheet with Zoom avant at the top highlighted, the list of available commands on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-gestures-page.png)
+![The Mouse gestures page: 4 directions, the ring for an empty sheet with Zoom In at the top highlighted, the list of available commands on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-gestures-page.png)
 
 | Control | Does |
 |---|---|
@@ -168,7 +168,7 @@ you change. A direction can be empty — dragging that way runs nothing. A
 command already on the ring moves when you place it again, so it is never
 there twice.
 
-![A four-direction ring on a sheet: zoom in at the top, Tout sélectionner on the right highlighted, zoom out at the bottom, zoom fit on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-gestures-ring4.png)
+![A four-direction ring on a sheet: zoom in at the top, Select All on the right highlighted, zoom out at the bottom, fit in view on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-gestures-ring4.png)
 
 **Until you change a context's ring, it keeps following the shortcut bar**,
 exactly as before: the first four or eight of the bar's commands, clockwise
@@ -191,7 +191,7 @@ into one window, one tab each, in the order SolidWorks uses:
 | **Shortcuts** | §1 |
 | **Mouse gestures** | §4 |
 
-![The Personnaliser window, Barres d'outils tab open](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-window.png)
+![The Customize window, Toolbars tab open](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-window.png)
 
 It opens three ways: the *Configuration* menu, **right-clicking any toolbar**
 (it is the last entry, under the list of toolbars and panels), and command

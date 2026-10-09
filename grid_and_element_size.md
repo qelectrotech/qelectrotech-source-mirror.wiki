@@ -127,7 +127,7 @@ In the element editor, **Edit → Scale the element...**
 element by one factor. It only offers the factors that keep every terminal
 on the 10-unit grid, so wires to the scaled element stay straight.
 
-![The scale dialog for an element whose terminals are 10 units from the hotspot: ×2 is selected, Scale texts too is ticked, and a note says only factors that keep the terminals on the grid are offered](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-scale-dialog.png)
+![The scale dialog for an element whose terminals are 10 units from the hotspot: ×2 is selected, Also scale the texts is ticked, and a note says only factors that keep the terminals on the grid are offered](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-scale-dialog.png)
 
 **How the factors are chosen.** The candidates are ×0.5, ×1.5, ×2, ×2.5,
 ×3 and ×4. The element is scaled about its hotspot, so a terminal at

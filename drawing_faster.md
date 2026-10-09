@@ -78,7 +78,7 @@ Right-click an empty spot on a sheet. The menu puts drawing first:
 | **Sheet properties** | the sheet's properties dialog | merged |
 | **Rows and columns ▸** | add or remove a row or a column | merged — moved one level down by #1041 |
 
-![The sheet's right-click menu with the Renvoi de folio submenu open: Coming arrow, Going arrow, Next sheet](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-folio-menu.png)
+![The sheet's right-click menu with the Sheet reference submenu open: Coming arrow, Going arrow](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-folio-menu.png)
 
 ### Which arrows "Renvoi de folio" lists
 
@@ -175,7 +175,7 @@ Hover a button for its tooltip: the command's name, its keyboard shortcut if
 it has one, and on a second line what it does — the same sentence the status
 bar shows for that command in the menus.
 
-![Tooltip over the orient-texts button: "Orienter les textes (Ctrl+Space)" over "Pivote les textes sélectionnés à un angle précis"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar-tooltip.png)
+![Tooltip over the orient-texts button: "Choose texts orientation (Ctrl+Space)" over "Rotate selected texts to a specific angle"](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar-tooltip.png)
 
 ### Rotate or orient texts?
 
@@ -216,7 +216,7 @@ and are not part of undo.
 Click **…** at the right end of the bar's command row. An edit window opens
 in the bar's place:
 
-![The edit window: the bar's commands on top, all other commands listed below, and Valeurs par défaut, Annuler, Terminé](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar-customise.png)
+![The edit window: the bar's commands on top, the other commands and the Elements search below, and the buttons Default values, Undo and Done](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar-customise.png)
 
 | To… | Do |
 |---|---|
@@ -225,7 +225,7 @@ in the bar's place:
 | reorder | drag it along the bar |
 | go back to the defaults | **Default values** |
 | save | **Done** — the bar reopens showing the result |
-| leave unchanged | **Cancel**, Escape, or close the window |
+| leave unchanged | **Undo**, Escape, or close the window |
 
 It edits the list for the kind of selection the bar was opened on (nothing,
 wires, or anything else). The palette below is not edited here; it is your
@@ -245,7 +245,7 @@ Open the edit window (**…** on the bar with nothing selected). Beside
 box. Type at least three letters of a symbol's name; the matches appear with
 their icons, best first, as in the Collections search (§3).
 
-![The edit window with "diode" typed in the Éléments search: Diode, diode-tube, Diode bridge, Photodiode… listed, and the five pinned symbols at the end of the bar row](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar-pin-search.png)
+![The edit window with "diode" typed in the Elements search: Diode, diode-tube, Diode bridge, Photodiode… listed, and the five pinned symbols at the end of the bar row](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-shortcut-bar-pin-search.png)
 
 | To… | Do |
 |---|---|
@@ -326,7 +326,7 @@ What counts as "the last command":
 The Edit menu shows what Enter will repeat, as **Repeat: …**
 (*repeat*):
 
-![The Édition menu with the new entries: Insérer le dernier élément (A), Insérer un élément… (Ins), Barre de raccourcis (S), Répéter : insérer « Fuse », Rechercher une commande… (Ctrl+Shift+M)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-edit-menu.png)
+![The Edit menu with the new entries: Insert the last element (A), Insert an element… (Ins), Shortcut bar (S), Repeat: insert "Fuse", Search for a command… (Ctrl+Shift+M)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-edit-menu.png)
 
 Enter only repeats when **nothing else is using it**: not while a drawing
 tool or a paste is in progress (Enter finishes those, as before), not while
@@ -343,7 +343,7 @@ any command's name, and press **Enter** to run it — like SolidWorks' *Search
 Commands* or the command palette of many editors. Useful for the command you
 know exists but can't find in the menus.
 
-![Typing "ajout" lists every Ajouter command: text field, sheet, PDF, terminal strip, rectangle, curve, ellipse, image, line, polyline](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-command-search.png)
+![Typing "add" lists every Add command: column, curve, fillet, nomenclature, PDF, picture, polygon, rectangle, sheet, summary, terminal plan, text field…](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-command-search.png)
 
 - It searches **every command of this window** that has a shortcut entry —
   the same list as the Shortcuts preferences page — by the name shown in
@@ -371,7 +371,7 @@ eight commands appears around the point where you pressed. Drag toward one —
 its slice lights up and its name shows below — and release to run it.
 Drag back to the middle before releasing to run nothing.
 
-![The gesture ring, with Ajouter un champ de texte highlighted to the right](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-gesture.png)
+![The gesture ring, with Add a textfield highlighted to the right](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-gesture.png)
 
 The eight commands are the first eight of the shortcut bar's list for the
 current selection (§5), clockwise from the top, so a gesture becomes muscle

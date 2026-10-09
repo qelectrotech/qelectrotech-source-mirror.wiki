@@ -253,7 +253,7 @@ From the **Configuration** menu, below *Configure QElectroTech*:
 | **Save settings as...** | saves every setting to a `.conf` file |
 | **Load settings...** | replaces your settings with a saved file, then **closes QElectroTech**; start it again to use them |
 
-![The Configuration menu: Afficher, Passer en mode plein écran, Configurer QElectroTech, then Enregistrer la configuration sous… and Charger une configuration…](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-configuration-menu.png)
+![The Settings menu: Display, FullScreen Mode, Configure QElectroTech, Customize…, then Save settings as… and Load settings…](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-configuration-menu.png)
 
 Use it to keep one set of settings per customer or drawing standard, to move
 your settings to another computer, or to keep a copy before trying something.

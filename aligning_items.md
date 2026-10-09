@@ -92,11 +92,11 @@ Items already on the grid stay exactly where they are.
 ### Using it
 
 1. Select **two or more** items: symbols, pictures, free texts, shapes or groups.
-2. Choose one of the six commands under **Edit ▸ Align**, the same submenu as Snap to grid. It is also in the right-click
+2. Choose one of the six commands under **Edit ▸ Align**, the same submenu as **Align to grid** (Snap to grid, above). It is also in the right-click
    menu of the selection, and in command search (**Ctrl+Shift+M**, type
-   "aligner" or "centrer").
+   "align" or "centre").
 
-![The Aligner submenu: Aligner sur la grille, then Aligner à gauche, Centrer horizontalement, Aligner à droite, then Aligner en haut, Centrer verticalement, Aligner en bas](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-submenu.png)
+![The Align submenu: Align to grid, then Align left, Centre horizontally, Align right, then Align top, Centre vertically, Align bottom](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-submenu.png)
 
 | Command | Lines the items up on |
 |---|---|
@@ -111,13 +111,13 @@ Each of these commands, and *Align to grid*, has its own icon in the
 menu, the right-click menu, command search and the shortcut bar
 ([PR #1153](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1153), merged 2026-09-29).
 
-![Command search for 'align' and 'centrer' in light and dark palettes, each Align command with its icon](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-icons-command-search.png)
+![Command search for 'align' and 'centre' in light and dark palettes, each Align command with its icon](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-icons-command-search.png)
 
 With a single item selected the six commands are greyed out; only Snap to
 grid is available. A single group counts as one item, however many things
 are in it.
 
-![Left: the steps of a grafcet knocked out of line, with bent wires. Right: the same steps after Centrer horizontalement, in one straight column with straight wires](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-centre-before-after.png)
+![Left: the steps of a grafcet knocked out of line, with bent wires. Right: the same steps after Centre horizontally, in one straight column with straight wires](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-centre-before-after.png)
 
 The status bar says what happened:
 

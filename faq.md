@@ -292,7 +292,7 @@ At the next start after a crash, a window titled **Recovery files** lists each p
 newest, marked *(newest)* (*most recent*), is selected; pick an older
 one if the newest is the broken one. The copies you did not pick are deleted.
 
-![The Fichiers de restauration window: one project listed, with a drop-down set to its newest copy, marked (la plus récente), and Cancel and OK buttons](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/faq-recovery-files.png)
+![The Recovery files window: one project listed, with a drop-down set to its newest copy, marked (newest), and Cancel and OK buttons](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/faq-recovery-files.png)
 
 A copy that cannot be read gives a warning instead of crashing QElectroTech
 again ([PR #1031](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1031)).
