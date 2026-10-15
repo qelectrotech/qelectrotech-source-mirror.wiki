@@ -296,6 +296,8 @@ in the **Edit** menu, and a key only works for a command that is in a menu or
 on a toolbar. Use the right-click menu, or put the two commands on a toolbar
 (*Settings → Configure QElectroTech → Toolbar contents*, see
 **[Customising](customising)** §3), which also makes M and F work.
+The fix, [PR #1486](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1486), puts them in the Edit menu; this paragraph goes once it
+merges.
 
 ![The same motor circuit breaker QM1 three times: as drawn, after Horizontal mirror (the coil and label on the left, the control knob on the right), and after Vertical mirror (the control box above the contacts)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/mirror-before-after.png)
 

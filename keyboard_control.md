@@ -97,7 +97,8 @@ canvas focused (click into it once, or Tab to it from another widget):
 **M and F (mirror) only work once the two commands are on a toolbar.** In
 development builds as of 15 October 2026 *Horizontal mirror* and *Vertical
 mirror* are in the selection's right-click menu but not in the **Edit** menu,
-and a key does nothing for a command that is in neither a menu nor a toolbar.
+and a key does nothing for a command that is in neither a menu nor a toolbar
+(fixed by [PR #1486](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1486), not merged yet).
 Add them to a toolbar under *Settings → Configure QElectroTech → Toolbar
 contents* (see **[Customising](customising)**, §3) and M and F work; see
 **[User manual](user_manual)**, *Mirroring*.
