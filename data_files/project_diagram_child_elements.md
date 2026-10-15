@@ -16,6 +16,10 @@ attribute : none
    * name -- display name
    * uuid -- unique id of this instance
    * orientation -- `0`..`3`, quarter turns
+   * mirror -- `horizontal`, `vertical` or `both`, only on an element
+     mirrored on the sheet (M / F). The mirror is about the element's own
+     axes, before its rotation. Absent means not mirrored. Since
+     [PR #1354](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1354)
    * prefix -- label prefix, e.g. `K`
    * freezeLabel -- `true` / `false`
  * each `<element>` in turn contains `<terminals>`, `<inputs>`,

@@ -299,9 +299,7 @@ It fades as the mouse moves away and disappears beyond about 200 pixels, or
 at the next key press. It does **not** appear after dragging something, while
 placing a symbol or running a drawing tool, or on a read-only sheet.
 
-**Giving the ring its own commands.** Once
-[PR #1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364) merges
-(pending), *Configure QElectroTech → Mouse gestures* lets you choose
+**Giving the ring its own commands.** *Configure QElectroTech → Mouse gestures* lets you choose
 the ring's commands separately from the shortcut bar, put each in the
 direction you want, and switch to a four-direction ring with bigger wedges.
 See **[Customising QElectroTech](customising)** §4.

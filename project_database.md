@@ -1,14 +1,30 @@
 # The project database
 
-QElectroTech builds an SQLite database of every project you open. It is worth
-being precise about what that database is, because the name invites an
-assumption that is not true:
+QElectroTech builds an SQLite database of every project you open. Since
+October 2026 there are two databases with "project" in their name, and it is
+worth being precise about which is which:
 
-> **The project database is a derived, in-memory cache.** It is rebuilt from
-> the `.qet` XML every time the project is opened, and it is never written back
-> to the project file. The XML is the only thing that persists.
+| | The working database (this page) | `project.sqlite` inside a `.qetz` |
+|---|---|---|
+| Where | in memory, while the project is open | in the project file |
+| Built from | the project file, every time it is opened | written on every save |
+| Holds | everything the reports need: symbols, terminals, wires, links, folio title blocks, shapes, texts, pictures, plus four views | the project's engineering data only, each fact once |
+| Read by | parts lists, summary tables, the wiring list, `--export-bom`, `--export-wiring`, scripts' `qet.query()` | QElectroTech, when it opens the file; any SQLite tool |
+| Written to disk | never (except by an explicit export, §6) | yes |
 
-Everything else on this page follows from that one sentence.
+> **The working database is still built, not stored.** It is filled from the
+> project file every time the project is opened and dropped when it closes.
+> What changed is the file: a `.qetz` keeps the engineering data in its own
+> database, and the working database is filled from that. The `.qetz`, its
+> database and how to read it are on **[Project files](project_files)**.
+
+Since lazy folios
+([PR #1468](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1468),
+merged 13 October 2026) the working database is also **where an open
+project keeps its engineering data**: a symbol's information, a folio's
+title block and a wire's properties are stored in it, and the symbols,
+folios and wires read them from there. That is what lets QElectroTech number,
+list and edit a folio it has not built yet (§2).
 
 Source: `sources/dataBase/projectdatabase.{h,cpp}`.
 
@@ -33,8 +49,7 @@ queries, and uses it for the things that are naturally queries:
 | Sheet summary tables | `project_summary_view` |
 | Scripting's `qet.query()` | any table or view |
 
-None of these are storage. Every one of them is a *report* about data that
-already exists in the XML.
+Every one of them is a *report*: it reads the database and never writes it.
 
 ---
 
@@ -44,11 +59,13 @@ already exists in the XML.
 QETProject constructed
     └── projectDataBase constructed  →  createDataBase()
                                          ├── open an anonymous SQLite connection
-                                         ├── CREATE TABLE × 9, CREATE VIEW × 4
+                                         ├── CREATE TABLE × 13, CREATE VIEW × 4
                                          └── updateDB()
-project XML read
+project file read (.qet, or .qetz put back together from its parts)
+    └── symbol information, title blocks and wire properties filled
+        from the document, before any folio is built
     └── updateDB()   ← full repopulate, once, after everything is loaded
-                       (read from the .qet document since PR #1142, see below)
+                       (read from the document since PR #1142, see below)
 user edits the diagram
     └── addElement / removeElement / elementInfoChanged
         addDiagram  / removeDiagram / diagramInfoChanged / diagramOrderChanged
@@ -65,8 +82,9 @@ runs at the end, rather than one insert per object as the scene is built.
 
 Three PRAGMAs are set immediately after opening — `temp_store = MEMORY`,
 `journal_mode = MEMORY`, `synchronous = OFF`. Those settings would be reckless
-for a database you cared about keeping. They are correct here precisely because
-losing the whole thing costs nothing: it is rebuilt on the next open.
+for a database you cared about keeping. They are correct here because what
+lasts is the project file: the working database is rebuilt from it on the
+next open.
 
 `QETProject::readProjectXml()` logs how long each load phase took, the database
 rebuild among them, so the cost on a given project can be read straight from
@@ -90,28 +108,93 @@ step towards opening a big project without building every sheet up front
   uuids, or wires with a frozen formula text — falls back to the old way and
   says why in the log.
 - `QET_DATABASE_FROM_FOLIOS=1` in the environment forces the old way.
-- **Not moved yet:** shapes, free texts and pictures still come from the built
-  sheets (text sizes need fonts). Opening is not faster yet.
+- **Not moved:** shapes, free texts and pictures still come from the built
+  sheets (text sizes need fonts).
 
-The incremental updates while you edit are unchanged.
+### Folios not built yet
+
+This is what made **lazy folios** possible
+([PR #1468](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1468),
+on by default since #1472): a project whose file can fill the database opens
+without building its folios, and builds each one when it is first shown —
+see **[Project files](project_files)** §6. While some folios are not built:
+
+- numbering, the searches for symbols to link, the list of unused symbols,
+  the wiring list export, and changing a symbol's information or a folio's
+  title, author or revision work from the database;
+- a query that names `shape`, `independent_text`, `image` or
+  `drawing_item_view` builds every folio first, because those rows need the
+  built items, and so does exporting the database (§6);
+- a file that cannot fill the database from the document builds every folio
+  as it opens, and the log says why (*Project opened with every folio
+  built: a folio has no saved uuid*).
+
+### Kept current while you edit
+
+The tables follow your edits one by one. Since
+[PR #1445](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1445)
+(merged 10 October 2026) that includes three edits that used to leave rows
+out of date until the next full rebuild: adding, removing or moving a folio
+(later folios kept their old position), moving a symbol (`element.pos` kept
+the first cell), and deleting a wire (its terminals stayed in the terminal
+table). Parts lists, the wiring list and the exports always rebuilt before
+reading and saw no change; scripts and tables placed on folios now get
+current rows. Labels and wire numbers made from folio formulas (`%id`) are
+still only updated when the project is opened again.
 
 ---
 
 ## 3. Schema
 
-Nine tables:
+Thirteen tables:
 
 | Table | Key | Notes |
 |---|---|---|
 | `diagram` | `uuid` | plus `pos`, the sheet order |
-| `element` | `uuid` | `diagram_uuid`, `pos`, `type`, `sub_type` |
+| `element` | `uuid` | `diagram_uuid`, `pos`, `type`, `sub_type`, `group_uuid` (the item group it is in), `definition` (the symbol file it uses), `sequence` (its sequential numbers) |
 | `diagram_info` | `diagram_uuid` | one column per `QETInformation::diagramInfoKeys()` — 9 today |
 | `element_info` | `element_uuid` | one column per `QETInformation::elementInfoKeys()` — 57 today |
+| `element_information` | (`element_uuid`, `ord`) | every piece of a symbol's information, in order: `name`, `value`, `show` |
+| `folio_titleblock` | (`diagram_uuid`, `ord`) | every title block property of a folio, then its custom fields as `custom:<name>`: `name`, `value`, `show` |
+| `conductor_properties` | (`conductor_uuid`, `name`) | a wire's properties as its saved attributes |
+| `link` | (`element_uuid`, `linked_uuid`) | cross-reference links, see below |
 | `terminal` | **(`uuid`, `element_uuid`)** | see §4 |
 | `conductor` | `uuid` | both endpoints as (terminal uuid, element uuid) pairs |
 | `shape` | `uuid` | lines, rectangles, ellipses, polygons: `type`, `color`, `fill` |
 | `independent_text` | `uuid` | free texts on a sheet: `text`, `rotation` |
 | `image` | `uuid` | pictures: `pixel_width`, `pixel_height` of the source image |
+
+`element_info` and `element_information` look alike but do different jobs.
+`element_info` has one column per known key, is rebuilt in full and is what
+the views read. `element_information`, `folio_titleblock` and
+`conductor_properties` are the stores an open project keeps its data in
+(added with lazy folios, #1468): they hold every key, including ones
+QElectroTech has no column for, and they change with each edit.
+
+### The link table
+
+Added in [PR #1442](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1442)
+(merged 10 October 2026): one row for each symbol and each symbol it is
+linked to — a coil and each of its contacts, a pair of folio report arrows —
+**from both sides**, so a coil with three contacts gives six rows.
+`group_index` is the contact group the coil uses for that contact (empty when
+none is assigned). It is filled from the file like the other tables, and a
+link made or undone later is written on the next read.
+
+```sql
+-- where each coil's contacts are: the contact's sheet (diagram.pos) and cell
+SELECT k.label AS coil, d.pos AS sheet_pos, e.pos AS cell
+  FROM link l
+  JOIN element c      ON c.uuid = l.element_uuid
+  JOIN element_info k ON k.element_uuid = c.uuid
+  JOIN element e      ON e.uuid = l.linked_uuid
+  JOIN diagram d      ON d.uuid = e.diagram_uuid
+ WHERE c.type = 'master'
+ ORDER BY coil, sheet_pos, cell;
+```
+
+A contact's own `label` in `element_info` is often empty (it is in every
+contact of the `industrial.qet` example), so start from the coil, as here.
 
 The last three share their first columns: `uuid`, `diagram_uuid`, `pos` (the
 sheet cell of the item's top-left corner, as for `element`), and `x`, `y`,
@@ -130,8 +213,9 @@ SELECT kind, folio, pos, description FROM drawing_item_view ORDER BY folio, pos;
 Note what the column lists mean: **the schema is generated from
 `elementInfoKeys()` at runtime.** Adding an element information field adds a
 column automatically, with no migration and no schema version — because there
-is no existing database to migrate. This is the single biggest practical
-consequence of the cache being derived.
+is no existing database to migrate. The database inside a `.qetz` is the
+opposite: it has a format number and version rules, described on
+**[Project files](project_files)**.
 
 ### The filter lives in the view, not the table
 
@@ -246,44 +330,46 @@ not be keyed at all, counted from the live scene rather than the database —
 what lets a wiring list say "N wires are missing, and here is why" instead of
 presenting a short list as if it were complete.
 
-**This was the constraint on any future persistence work.** While the
-database is derived, a terminal whose identity is guessed from geometry costs
-a cache miss; kept on disk, a guess moves whenever the terminal does. Writing
-the identity into the project (#1118) turns the guess into a fact the file
-keeps, which is what persisting anything keyed on terminals needs.
+**This was the constraint on persisting anything.** While the database is
+derived, a terminal whose identity is guessed from geometry costs a cache
+miss; kept on disk, a guess moves whenever the terminal does. Writing the
+identity into the project (#1118) turned the guess into a fact the file
+keeps. The `.qetz` database keys its rows the same way: by each item's own
+uuid, never by its position.
 
 ---
 
-## 5. What follows from "derived"
+## 5. What follows from "built on open"
 
-| Because it is derived… | …this is true |
+| Because the working database is built on open… | …this is true |
 |---|---|
-| Rebuilt on every open | No schema version, no migrations, ever |
-| Never written to `.qet` | A wrong row costs nothing — reopen and it is gone |
-| XML is authoritative | The database cannot disagree with the drawing; if it does, the database is wrong |
+| Rebuilt on every open | No schema version, no migrations |
+| Never written to the project file | A wrong row costs nothing — reopen and it is gone |
+| The file is what lasts | Only what a save writes into the file (`.qet` XML, or the `.qetz` folio files and `project.sqlite`) is there next time |
 | Discarded on close | `synchronous = OFF` and friends are safe |
 | Lives in one process | It is not shared, not concurrent, and not a multi-user store |
 
 And the flip side, equally true:
 
-| Because it is derived… | …this is also true |
+| Because it is built on open… | …this is also true |
 |---|---|
-| Nothing survives close | Anything the database alone knows is lost |
-| Rebuilt in full on open | Opening cost grows with project size |
-| Not in the file | Two people cannot query the same project database |
+| Nothing survives close but what is saved | Anything the file format cannot hold is lost |
+| Two people opening one file get two databases | It is not a shared store; the `.qetz` is still one file one person saves |
 
 ---
 
 ## 6. Seeing it for yourself
 
-Builds compiled with `QET_EXPORT_PROJECT_DB` get a menu entry, *Export the
-project's internal database*, which copies the live database to a `.sqlite`
-file using SQLite's backup API. The CMake option defaults to `OFF`, but the
+Builds compiled with `QET_EXPORT_PROJECT_DB` get a menu entry, **Project →
+Export the internal project database**, which copies the working database to
+a `.sqlite` file using SQLite's backup API. It builds every folio first. The CMake option defaults to `OFF`, but the
 official Windows, macOS, Flatpak and Snap packaging all turn it **ON** — so on
 a released build the entry is normally there.
 
 The exported file is a **snapshot for inspection**. Editing it changes nothing:
-nothing ever reads it back.
+nothing ever reads it back. It is not the same as the `project.sqlite` inside
+a `.qetz`, which has other tables and no views; to read that one, unzip it —
+see **[Project files](project_files)** §5.
 
 ```bash
 sqlite3 myproject.sqlite ".schema"
@@ -295,17 +381,13 @@ sqlite3 myproject.sqlite "SELECT label, designation FROM element_nomenclature_vi
 ## 7. What it is not
 
 It is not the project file, not a shared database a team connects to, and not
-the component-database-plus-drawing-view architecture of tools like EPLAN. A
-project is still one XML file; the database is a query index over it that lives
-as long as the window is open.
+the component-database-plus-drawing-view architecture of tools like EPLAN. The
+working database lives as long as the window is open; a `.qetz` is still one
+file that one person opens and saves.
 
-Whether it *should* stay that way is a live question — see the
-[Vision](vision) page and the
-[Development Roadmap](development_roadmap). Any move toward persisting it is a
-change to the file format, with the terminal-identity problem in §4 as its
-first real obstacle.
-
-Until such a decision is taken, there is a rule of thumb worth following when
-adding features: **do not create state that only the XML knows about, and do
-not create state that only the database knows about.** The first makes the
-cache incomplete; the second cannot survive a close.
+A rule of thumb for anyone adding features: **when you add data a project
+keeps, add it to both the file and the database.** State only the file knows
+leaves the reports incomplete and forces folios to be built to answer; state
+only the working database knows is lost when the project closes. The
+direction behind this is on the [Vision](vision) page and the
+[Development Roadmap](development_roadmap).

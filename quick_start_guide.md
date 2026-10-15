@@ -140,8 +140,12 @@ double-click it for its properties.
 1. Click **File → Save** (or press Ctrl+S)
 2. **Choose a location** on your computer
 3. **Enter a filename** (e.g., "my_first_circuit")
-4. QElectroTech saves your project as a `.qet` file
+4. QElectroTech saves your project as a `.qetz` file, a zipped project
 5. Your file is saved and can be reopened anytime
+
+To give the project to someone using QElectroTech 0.200.0 or older, use
+**File → Save a copy for an older QElectroTech**, which writes a `.qet`. See
+**[Project files](project_files)**.
 
 ---
 
@@ -173,7 +177,7 @@ You now have a basic electrical diagram showing:
 
 **Share & Collaborate:**
 - Export diagrams as PDF or PNG to share
-- Save .qet files to share with colleagues
+- Send the `.qetz` file to colleagues (or a `.qet` copy for older versions)
 - Use version control (Git) for team projects
 
 ---

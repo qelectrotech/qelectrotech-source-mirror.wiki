@@ -34,7 +34,7 @@
 
 **[Using the element editor](element_editor)** — drawing tools, saving, checks
 
-**[Generic devices](generic_devices)** — a quick box symbol with terminals on any side, made by a wizard (pending)
+**[Generic devices](generic_devices)** — a quick box symbol with terminals on any side, made by a wizard
 
 **[Grid size and element size](grid_and_element_size)** — why symbols aren't all the same scale, and scaling one without leaving the grid
 
@@ -62,7 +62,7 @@
 
 **[Drawing faster](drawing_faster)** — place without dragging, the S shortcut bar, command search, gestures
 
-**[Customising QElectroTech](customising)** — keys, toolbar size and contents, the gesture ring (partly pending)
+**[Customising QElectroTech](customising)** — keys, toolbar size and contents, the gesture ring
 
 **[Managing collections](collection_browser)** — folders, writability, building your own shortlist
 
@@ -86,7 +86,9 @@
 
 **[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers
 
-**[The project database](project_database)** — the in-memory SQLite cache
+**[Project files](project_files)** — `.qetz` (zipped, the default) and `.qet`, what is inside, opening big projects faster
+
+**[The project database](project_database)** — the working SQLite database built when a project opens
 
 </details>
 

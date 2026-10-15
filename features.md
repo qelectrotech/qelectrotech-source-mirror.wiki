@@ -59,16 +59,19 @@ Beyond electrical diagrams, QET handles:
 - **Free text** — Add notes and descriptions anywhere
 - **Dynamic text fields** — Auto-populate with project data (%date, %author, etc.)
 - **Customizable fonts** — Font, size, color, rotation, alignment
+- **Readable texts on turned symbols** — keep the texts drawn in a rotated symbol horizontal (project option) — see [User manual](user_manual)
 
 ### Essential Editing Tools
 
 - **Full undo/redo** — Unlimited steps, with keyboard shortcuts
 - **Copy/paste/duplicate** — Reuse elements and sections
 - **Multi-select** — Edit multiple objects at once
+- **Mirror symbols on a sheet** — flip a placed symbol left to right or top to bottom without changing the symbol itself — see [User manual](user_manual)
+- **Paste element information** — copy one symbol's label, manufacturer and part number onto others when swapping a symbol — see [User manual](user_manual)
 - **Alignment & distribution** — Professional-looking layouts
 - **Grid & snap-to-grid** — Precise, organized positioning
 - **Keyboard shortcuts** — Power-user navigation; every command can have a key, and you can look a key up — see [Customising QElectroTech](customising)
-- **Toolbars your way** — icon size, text under the icons, locked toolbars; choosing each toolbar's buttons and a Customise window are in review — see [Customising QElectroTech](customising)
+- **Toolbars your way** — icon size, text under the icons, locked toolbars, each toolbar's buttons, and one **Customize…** window for toolbars, keys and mouse gestures — see [Customising QElectroTech](customising)
 - **Show / hide kinds of items** — *Display ▸ Display* hides symbol texts, wire texts, text fields, shapes, pictures, tables or cross-references on every sheet, and leaves them out of printing and export — see [Showing and hiding kinds of items](showing_and_hiding_items)
 
 ---
@@ -95,7 +98,8 @@ Beyond electrical diagrams, QET handles:
 
 ### Configurable Pages & Title Blocks
 
-- **Customizable sheets** — Set headers, columns, rows per page
+- **Customizable sheets** — Set headers, columns, rows per page, or pick a paper size (A0–A5, landscape or portrait) to set them in one click — see [Printing and exporting](printing_and_export)
+- **[Pictures](pictures)** — drop photos and logos from the file manager onto a sheet, crop them on the sheet, and keep their colours in the dark theme
 - **Embedded titleblock editor** — Add project info, author, date
 - **Custom variables** — Store project metadata
 - **Page styles** — Define look and feel
@@ -107,7 +111,7 @@ Beyond electrical diagrams, QET handles:
 - **CSV export** — Export element data for parts lists, BOM
 - **Nomenclature tables** — Configurable output formats
 - **Conductor numbering** — Export for wiring list printers
-- **SQLite database** — Backend for project metadata
+- **SQLite database** — a working database of each open project for parts lists and reports, and the engineering data inside every `.qetz` file ([The project database](project_database), [Project files](project_files))
 - **[Search & Replace](search_and_replace)** — bulk-set properties across a project (not text find/replace)
 - **Auto-numbering** — Intelligent conductor and element numbering
 
@@ -139,6 +143,7 @@ Beyond electrical diagrams, QET handles:
 
 - **PDF** — Professional documents for sharing, archiving, printing
 - **SVG** — Vector format, editable in other design tools
+- **Smaller SVGs with photos** — the *SVG: smaller pictures* option (or `--svg-small-pictures`) stores each picture at four times its size on the sheet instead of full resolution — see [Printing and exporting](printing_and_export)
 - **PNG/JPG/BMP** — Raster formats for web and documents
 - **[DXF](dxf)** — CAD format for collaboration with CAD tools (export, and separate DXF-to-symbol import); symbols can be written as DXF blocks, with their texts and part data as block attributes
 - **The same PDF every time** — with `SOURCE_DATE_EPOCH` set, `--export-pdf` writes a byte-identical file for an unchanged project — see [Printing and exporting](printing_and_export)
@@ -151,6 +156,7 @@ Beyond electrical diagrams, QET handles:
 - **Scale control** — Fit to page or print at actual size
 - **Multi-page support** — Automatically split large diagrams
 - **Color & B&W options** — Control output appearance
+- **Mixed portrait and landscape PDFs** — the PDF export gives each sheet a page in its own orientation — see [Printing and exporting](printing_and_export)
 
 ---
 
@@ -172,7 +178,7 @@ Beyond electrical diagrams, QET handles:
 
 ### Team Collaboration
 
-- **Portable .qet files** — Email or share easily
+- **Portable project files** — `.qetz` (zipped, compact, the default) or `.qet` (XML); email or share easily — see [Project files](project_files)
 - **Version control integration** — Works with Git, SVN
 - **File sharing** — Network drives, cloud storage compatible
 - **Import/merge** — Combine work from multiple contributors
@@ -207,6 +213,7 @@ Beyond electrical diagrams, QET handles:
 - **Efficient rendering** — Smooth performance with 100+ elements
 - **Responsive interface** — No lag during editing
 - **Fast zoom** — Instant magnification and fit-to-view
+- **Big projects open fast** — folios are built when first shown, and photos are decoded in parallel — see [Project files](project_files)
 - **Quick saves** — Fast file I/O even for large projects
 - **Memory efficient** — Optimized for modern computers
 
@@ -234,8 +241,8 @@ Beyond electrical diagrams, QET handles:
 - **Headless command line** — Export PDF, images, BOM, wiring lists, nets and
   cross-references without opening a window
 - **Batch operations** — Loop the CLI over many projects, with real exit codes
-- **Open XML formats** — `.qet` and `.elmt` are plain XML, so external tools can
-  read and write them
+- **Open formats** — `.qet` and `.elmt` are plain XML, and a `.qetz` is a zip
+  holding that XML plus an SQLite database, so external tools can read and write them
 - **Integration** — Combine with other tools
 - **JavaScript scripting** — `--run` a script against a project, or store it as a button with an icon in the menu and toolbar; off until you allow it — see [JavaScript Scripting](scripting) and [Script buttons](script_buttons)
 - **AI assistants** — an assistant can place symbols so wires come out straight, route wires around symbols, score how tidy a drawing is, size sheets for A0–A5, Letter, Legal or Tabloid paper, and follow your own house style. In live mode it works in your open window and can create, open, save, close and print projects, asking before it prints. See [MCP server](mcp_server), [Live mode](assistant_live_mode) and [Connecting an AI assistant](ai_assistants#your-house-style)

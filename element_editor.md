@@ -65,6 +65,13 @@ afterward in the terminal's own properties, not while placing it — see
 Give every terminal a **name** in its properties too, and never the same name
 twice in one symbol — see §5, *Terminal names*.
 
+On a *Terminal block* element, each terminal also has a **Potential** field,
+below *Type*. It only matters when the element's **Function separation** box
+is ticked (**Edit → Edit element properties**, group *Terminal block
+element*): terminals with the same value then stay connected to each other and
+the rest are kept apart. See **[Conductors](conductors)**, *Potentials through
+a terminal block*.
+
 ---
 
 ## 3. Width, height and hotspot are computed, not typed
@@ -253,6 +260,14 @@ one undo restores the element. Which factors you get, and why, is on
 - **Line style** (weight, colour, dash pattern) is set per-primitive from its
   own properties panel, not the toolbar.
 - **Grid and snap** work the same way as the diagram editor.
+- **Mirroring here changes the symbol** for every use of it. To mirror only
+  one placed element, use M or F on the sheet instead (see
+  **[User manual](user_manual)**, *Mirroring*).
+- **Right-aligned or centred static texts written by a program.** A static
+  text with `anchor="alignment"` in the `.elmt` file is placed by its right
+  edge or centre instead of its left edge. The editor keeps the attribute on
+  texts that have it, but has no setting to add it — see
+  [text](elements_description_child_text).
 
 ---
 

@@ -63,6 +63,27 @@ Do not confuse these with the editor's **Independent terminals** list, which is 
 that are **not in any strip yet**. Moving those into a strip is covered in
 §2, *Moving drawn terminals into a strip*.
 
+### The terminal elements on the sheet
+
+The terminals the strip references are ordinary elements of type *Terminal
+block*. Two things about them are set on the element, not in the strip
+editor:
+
+- **Their information fields.** A placed terminal element has the same
+  information fields as any other element: besides label, designation,
+  manufacturer, part number and supplier, also *Quantity*, *Unity*, *Width
+  [mm]*, *Height [mm]*, *Depth [mm]* and the auxiliary blocks. Before
+  [PR #1399](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1399)
+  (merged 2026-10-08) a terminal offered only eight of them, so it could not
+  be given a width or a quantity.
+- **Whether wire properties cross the terminal.** By default both sides of a
+  terminal are one potential, so a wire number or colour applied to the
+  potential reaches the other side. **Function separation** keeps the sides
+  apart (only the voltage / protocol still crosses), and per-terminal
+  *Potential* values decide which terminals of a multi-terminal block stay
+  joined. Both are described in
+  **[Conductors](conductors)**, *Potentials through a terminal block*.
+
 ---
 
 ## 2. Creating and filling a strip

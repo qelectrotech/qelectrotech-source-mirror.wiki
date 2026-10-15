@@ -142,13 +142,18 @@ With something selected and no text being edited:
 | Keys | Moves by |
 |---|---|
 | Arrows | the movement grid — 10 units by default |
-| **Alt**+arrows | the fine grid — 1 unit by default |
-| **Ctrl**+arrows | nothing moves; adjusts the alignment of a selected text group |
+| **Ctrl**+arrows | the fine grid — 1 unit by default |
+| **Alt**+arrows | nothing moves; adjusts the alignment of a selected text group (left, centre, right) |
+
+Before [PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395)
+(merged 2026-10-08) the two were the other way round: Alt+arrow was the fine
+step and Ctrl+arrow aligned a text group. The swap makes Ctrl+arrow the fine
+step in both the sheet editor and the element editor.
 
 Both grids are configurable in **[Preferences → General](preferences)**,
 separately from the grid the mouse snaps to.
 
-A few **Alt**+arrow presses leave a symbol between grid points, which bends
+A few **Ctrl**+arrow presses leave a symbol between grid points, which bends
 its wires. **[Aligning items](aligning_items)** describes the command that
 puts it back.
 

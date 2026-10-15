@@ -121,6 +121,61 @@ Limits:
 
 ---
 
+### Potentials through a terminal block: function separation
+
+A **terminal block** element (an element whose type is *Terminal block* in the
+element editor) joins its terminals: the wire on one side and the wire on the
+other side are one potential. *Apply properties to all conductors of this
+potential* therefore copies a wire number, a function or a wire colour straight
+through the terminal block.
+
+Often that is not wanted: the two sides of a terminal carry different wire
+numbers, colours or cross-sections. Tick **Function separation** and the
+terminal block keeps its two sides apart:
+
+- in the element editor, for every use of the symbol: **Edit → Edit element
+  properties**, group *Terminal block element*;
+- or for one placed terminal block: its properties, tab *Information*. The box
+  is shown only for terminal block elements.
+
+With function separation on, every conductor property stays on the side it
+was edited on — **except Voltage / Protocol**, which still crosses, because it
+describes the electrical node rather than one side of it. When you change the
+voltage / protocol of a wire with *Apply properties to all conductors of this
+potential* ticked, the wires on the other side of a separated terminal block
+get the new voltage / protocol and nothing else. The same goes for the
+Selection properties panel with that box ticked, for
+**[Search & Replace](search_and_replace)**, and for scripts. Only a real change
+of the voltage / protocol is passed on: editing another field never touches
+the far side's voltage.
+
+The box was called *Potential separation* until
+[PR #1456](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1456)
+(merged 2026-10-14), and nothing crossed at all, not even the voltage. It is
+still stored as the element information `potential_isolating`, so existing
+symbols and projects keep their setting.
+
+#### Several terminals of one block on one potential
+
+A terminal block symbol with more than two terminals (a two-level terminal,
+or one with two connection points per side) may need some of its terminals
+joined and others kept apart. Each terminal has a **Potential** field in the
+element editor (select the terminal; the field is under *Type*). With function
+separation on, terminals that share the same, non-empty value stay connected
+to each other, and the others are separated. Left empty on every terminal,
+all of them are separated, as before. Without function separation the field
+has no effect: every terminal of the block is connected.
+
+For example, a two-level terminal with terminals 1 and 2 on the upper level
+and 3 and 4 on the lower one: give 1 and 2 the potential `A`, 3 and 4 the
+potential `B`, and tick *Function separation*. Wires on 1 and 2 are one
+potential, wires on 3 and 4 another.
+
+The value is saved on the terminal in the `.elmt` file, as
+`potential="A"` (see [terminal](elements_description_child_terminal)). Since
+[PR #1396](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1396)
+(merged 2026-10-08).
+
 ## 3. The properties, field by field
 
 Stored in the `.qet` file on each `<conductor>` element, under the attribute

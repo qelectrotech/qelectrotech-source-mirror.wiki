@@ -138,7 +138,7 @@ conductor and title-block settings — again, no dialog or type choice.
 
 **Opening:**
 - **File → Open Recent** — Quick access to recent projects
-- **File → Open** — Browse for .qet files
+- **File → Open** — Browse for .qet and .qetz files
 - **Ctrl+O** (or Cmd+O) — Keyboard shortcut
 
 **Saving:**
@@ -153,9 +153,13 @@ conductor and title-block settings — again, no dialog or type choice.
   **Settings → Configure QElectroTech → General**, tab **Projects**.
 
 **File Format:**
-- QElectroTech projects are saved as `.qet` files
-- XML-based format, human-readable
-- Can be opened in text editor if needed
+- Projects are saved as `.qetz`, a zip holding the folios, symbols, pictures
+  and an SQLite database of the engineering data
+- **File → Save as** can still write a `.qet` (one XML file, readable in a text
+  editor), and **File → Save a copy for an older QElectroTech** writes a `.qet`
+  for older versions
+- Older `.qet` files still open
+- See **[Project files](project_files)**
 
 ---
 
@@ -216,7 +220,9 @@ tree or use the search box.
 
 **Precise Positioning:**
 - Use **arrow keys** to nudge selected elements by one grid step
-- Hold **Alt** for a 1-pixel step
+- Hold **Ctrl** for a 1-pixel step (it was **Alt** before
+  [PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395),
+  merged 2026-10-08; Alt+arrow now aligns a selected text group)
 
 **Snap to Grid:**
 - Elements snap to the grid while you drag; there is no switch to turn that
@@ -236,6 +242,30 @@ tree or use the search box.
 3. **Ctrl+V** to paste (appears offset from original)
 4. Drag to final position
 
+**Paste element information** — swap a symbol for another without retyping
+its details:
+1. Select the old element and press **Ctrl+C** (only one element may be on
+   the clipboard)
+2. Select the element or elements that should get its details
+3. **Edit → Paste element information**, or the same entry in the
+   right-click menu of the selection (the right-click menu only lists it
+   when it can be used)
+
+Every information field filled in on the copied element (label,
+manufacturer, part number, comment, …) overwrites that field on the selected
+elements; a field left empty on the copied element leaves the target's own
+value alone. The label and its formula travel together, so a copied label
+replaces a formula on the target. *Exclude from the bill of materials* is not
+copied ([PR #1457](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1457)).
+Only the information fields are copied, not text positions or the symbol's
+text fields. One **Ctrl+Z** undoes it. The entry is greyed out unless the
+clipboard holds exactly one element; contacts linked to a coil and sheet
+reports take their information from what they are linked to, so they are
+skipped. There is no default key (Ctrl+Shift+V is already *Paste at the
+original position*); give it one in the shortcut settings. Since
+[PR #1376](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1376)
+(merged 2026-10-07).
+
 **Quick Duplicate:**
 1. Select element(s)
 2. **Ctrl+D**, or **Edit → Duplicate**
@@ -252,9 +282,80 @@ Select the element(s) and press **Space** to rotate 90°, or right-click →
 each element individually; **Ctrl+Space** rotates just the labels/text, not
 the graphics.
 
-There is no flip/mirror action for elements placed on a sheet — flipping a
-symbol is done once, in the **[element editor](element_editor)**, by
-redrawing or mirroring the symbol itself.
+### Mirroring
+
+Select one or more elements, right-click the selection and choose
+**Horizontal mirror** (left to right) or **Vertical mirror** (top to bottom).
+
+![A selection's right-click menu with Horizontal mirror (M) and Vertical mirror (F) below Choose texts orientation](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/mirror-context-menu.png)
+
+The menu shows **M** and **F** as their keys, and the shortcut settings list
+them (see **[Customising](customising)**). In development builds as of
+15 October 2026 those keys do nothing on the sheet: the two commands are not
+in the **Edit** menu, and a key only works for a command that is in a menu or
+on a toolbar. Use the right-click menu, or put the two commands on a toolbar
+(*Settings → Configure QElectroTech → Toolbar contents*, see
+**[Customising](customising)** §3), which also makes M and F work.
+
+![The same motor circuit breaker QM1 three times: as drawn, after Horizontal mirror (the coil and label on the left, the control knob on the right), and after Vertical mirror (the control box above the contacts)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/mirror-before-after.png)
+
+- Each element is mirrored where it stands: its centre stays put, and the
+  wires stay on their terminals.
+- Only elements are mirrored. Other selected items (texts, shapes, pictures,
+  wires) are left as they are.
+- Left to right means left to right **on the sheet**, also for an element
+  turned by 90°.
+- Labels, the texts drawn in the symbol and cross-references move to the
+  mirrored side but still read normally; they are not shown back to front.
+- Mirroring twice the same way puts the element back exactly where it was
+  ([PR #1412](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1412)).
+  An element on the grid stays on the grid; one off the grid keeps its
+  offset.
+- **Ctrl+Z** undoes it in one step.
+- Mirroring top to bottom swaps the terminals at the top and bottom, so the
+  wires attached there cross the element until you redraw them (right-hand
+  picture above).
+
+A mirrored element is saved with `mirror="horizontal"`, `"vertical"` or
+`"both"` on its `<element>` in the project file. An element never mirrored
+saves exactly as before. A QElectroTech older than the feature opens the
+project with these elements unmirrored.
+
+Not done yet: several elements are mirrored one by one, each about its own
+centre, never as a group about their shared centre; and the I/O table drawn on
+a PLC symbol is not mirrored with it.
+
+To change the symbol itself, for every use of it, mirror it in the
+**[element editor](element_editor)** instead (M and F there, where they do
+work).
+
+Since [PR #1354](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1354)
+(merged 2026-10-07).
+
+### Keeping texts horizontal on turned elements
+
+When an element is turned by 90°, the texts drawn inside it (a motor's "M",
+markings such as "L1" or "13 14") and the names of its terminals can stay
+horizontal and read normally: their box turns with the element, the text does
+not. The option is **Project → Project properties → General →
+Keep the texts of rotated elements horizontal**.
+
+![The General page of Project properties: Conductor crossings set to No hop, and below it the unticked box Keep the texts of rotated elements horizontal](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/project-upright-texts-option.png)
+
+- It is saved in the project, as `<symbol_texts upright="true"/>`, and only
+  when it is on.
+- A **new project starts with it on**. A project saved before the option
+  existed opens with it off, so it looks the same as it always did.
+- Ticking or unticking it redraws the open sheets at once. The DXF export
+  follows it too.
+- The element's own fields (label, comment, …) are not affected: each keeps
+  its own *Maintain visual rotation* setting.
+- Two texts stacked one above the other in a symbol end up side by side once
+  it is turned, and can overlap when kept horizontal. Untick the option for
+  such a project.
+
+Since [PR #1355](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1355)
+(merged 2026-10-07).
 
 ### Deleting Elements
 
@@ -572,7 +673,8 @@ people need to work on the same project:
   taking turns, but a genuine **merge conflict is a conflict in raw XML**,
   not a structured diagram merge — resolving one means editing the XML by
   hand or picking one side wholesale. Plan for "one person at a time," not
-  simultaneous editing.
+  simultaneous editing. Save the project as `.qet` for this (**File → Save
+  as**, type *.qet*): a `.qetz` is a zip and cannot be diffed or merged.
 
 ### Scripting & Automation
 

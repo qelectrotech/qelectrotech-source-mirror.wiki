@@ -6,9 +6,10 @@ even a few pixels off the grid gives a bent or stepped wire.
 
 Symbols leave the grid more easily than you might think:
 
-- **Alt+arrow** moves a selection by 1 pixel (see
+- **Ctrl+arrow** moves a selection by 1 pixel (see
   **[Mouse modifiers](mouse_modifiers)**, §6), so a few presses leave it
-  between grid points.
+  between grid points. (Alt+arrow did this before
+  [PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395).)
 - **Ctrl while dragging** places freely, ignoring the grid.
 - Projects made with older versions, or with a different grid setting, may
   already contain symbols off the grid.

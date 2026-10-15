@@ -263,10 +263,16 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 - **Split into multiple sheets** if very large
 
 **For 500+ Elements:**
-- **Split into separate .qet files** instead of one massive file
+- **Split into separate project files** instead of one massive file
 - **Use simplified symbols** (outline only) in overview diagrams
 - **Detail complex sections** in separate diagrams
 - Improves both performance and readability
+
+**Opening big projects:** a project saved by a recent version opens without
+building every sheet; each sheet is built when you first open its tab.
+Printing, exporting and Search and replace still build them all. An older
+file builds every sheet until it has been saved once with a recent version.
+See **[Project files](project_files)** §6.
 
 **Responsiveness Tips:**
 - Save frequently (Ctrl+S) to reduce potential data loss
@@ -283,8 +289,10 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 
 **Save Space:**
 - **File → Save** (not Save As) overwrites current, efficient
-- **PNG export** for archival (smaller than .qet if size matters)
-- Compress .qet files if storing on limited space
+- **Save as `.qetz`** (the default): it is already compressed, and stores
+  each picture once as an image file instead of as text. A 136-sheet project
+  measured 2.2 MB as `.qetz` against 17 MB as `.qet`
+- **PNG export** for archival (smaller than a `.qet` if size matters)
 
 ---
 
@@ -294,11 +302,17 @@ Full reference, trackpad mode and the *Centre on cursor* key:
 
 **Basic Sharing:**
 1. Each team member works on **different sheets**
-2. Save .qet file to **shared network drive**
+2. Save the project file to a **shared network drive**
 3. Work in sequence (one at a time) or parallel (different sheets)
 4. Merge changes manually if editing same sheet
 
 **Git Integration:**
+
+Git can only show and merge changes in a text file. A `.qetz` is a zip, so
+for a project you keep in Git, save it as `.qet` with **File → Save as** and
+the file type **Project QElectroTech (*.qet)**; it then stays a `.qet`. See
+**[Project files](project_files)**.
+
 1. **Initialize Git** in project directory
 2. Commit .qet files to repository
 3. Each team member branches for their work
@@ -452,13 +466,14 @@ verified list):
 - Large projects (500+ elements) may lag
 - Split into multiple files
 - Close unused panels
-- Save and restart QET
+- Save and restart QET: an older file saved once opens without building
+  every sheet (see **[Project files](project_files)**)
 
 **"Lost work/file corrupt"**
 - After a crash, QET offers its crash-recovery copies at the next start —
   the last three of each project, see **[FAQ](faq)**
 - Autosave is **off** by default: set an interval for *Automatic backup of projects* in **Settings → Configure QElectroTech → General**
-- Keep .qet files under version control
+- Keep project files under version control (as `.qet`, see above)
 - Regular manual backups recommended
 
 ### Recovery Strategies
@@ -466,7 +481,8 @@ verified list):
 **File Corruption:**
 1. Pick an older crash-recovery copy at the next start, if the newest is
    the broken one
-2. Open .qet in text editor (it's XML)
+2. Open a `.qet` in a text editor (it's XML); a `.qetz` is a zip, unzip it
+   first — see **[Project files](project_files)**
 3. Look for obvious corruption
 4. Try opening in different QET version
 

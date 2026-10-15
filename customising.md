@@ -129,6 +129,18 @@ background colour) and *Conductor color* (wire colour). Each of
 those can be on **one toolbar at a time**, so it is offered only while it
 is on none; take it off one toolbar to move it to another.
 
+*Handle size* (shown as **Handles :** on the *Display* toolbar by default)
+sets how big the grab handles of the selected item are drawn: **x 0.25**, **x 0.5**, **x 0.75**,
+**x 1** (the default), **x 2** or **x 3**. The change reaches every open
+sheet at once. The three smaller sizes
+([PR #1398](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1398),
+merged 2026-10-08) leave more of the drawing visible while you place texts
+with the mouse, at the cost of a smaller target to grab. The choice is not
+kept: each new editor window starts at x 1. The element editor's handles are
+not affected.
+
+![The Handles selector open, offering x 0.25, x 0.5, x 0.75, x 1 (current), x 2 and x 3](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-handle-size.png)
+
 **Good to know:**
 
 - A separator at the very start or end of a toolbar, or two in a row, is not

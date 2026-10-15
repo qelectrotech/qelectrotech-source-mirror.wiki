@@ -123,8 +123,7 @@ file is the same as before they existed.
 | **DXF: symbols as blocks** | `--dxf-blocks` | each symbol becomes one DXF block, placed with an `INSERT` |
 | **DXF: symbol texts as attributes** | `--dxf-attributes` | the symbol's own texts become attributes of its block. Can only be ticked when the first option is |
 
-The two labels are not translated yet, so the English interface shows them in
-French as above. They are in the *Rendering options* box
+They are in the *Rendering options* box
 of the export dialog, and on the *Export* page of the preferences, where they
 set the default for the dialog and for `--export-dxf`.
 

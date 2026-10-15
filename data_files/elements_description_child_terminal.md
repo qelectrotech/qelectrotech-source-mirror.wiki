@@ -21,6 +21,13 @@ The following are written **only** when the terminal name is shown
  * label_frame -- only when true
  * label_color -- only when not black
 
+Only when not empty:
+ * potential -- a grouping name for the terminals of a *Terminal block*
+   element: with the element's function separation on (element information
+   `potential_isolating`), terminals with the same value stay connected and
+   the others are separated. See [Conductors](conductors). Since
+   [PR #1396](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1396).
+
 And only when the terminal overrides its master's label:
  * use_master_label, master_label_index
 

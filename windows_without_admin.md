@@ -77,7 +77,7 @@ Nothing goes into `Program Files` or the machine-wide part of the registry.
 
 ## Opening `.qet` files by double-click
 
-The archive includes `register_filetypes.bat`, which makes Windows open `.qet` projects, `.elmt` symbols and `.titleblock` templates in this copy of QElectroTech when you double-click them.
+The archive includes `register_filetypes.bat`, which makes Windows open `.qet` and `.qetz` projects, `.elmt` symbols and `.titleblock` templates in this copy of QElectroTech when you double-click them.
 
 It registers them for your account only, which needs no admin rights. This works in builds **newer than the git10275 nightly** ([PR #1149](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1149), merged 29 September 2026). In 0.100.0 and in nightlies up to git10275 the script is broken; see *Older downloads* below.
 

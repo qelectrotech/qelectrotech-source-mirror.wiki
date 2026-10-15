@@ -205,12 +205,12 @@ qelectrotech --export-pdf myproject.qet out.pdf
 ```
 
 Arguments are **positional**, not `--flag=value`. The shape is always
-`qelectrotech <flag> <project.qet> <output>`.
+`qelectrotech <flag> <project.qet> <output>`. The project can be a `.qet` or a `.qetz`.
 
 | Flag | Output |
 |---|---|
 | `--export-pdf` | one PDF, all sheets |
-| `--export-png` / `--export-svg` | a directory, one image per sheet |
+| `--export-png` / `--export-svg` | a directory, one image per sheet; add `--svg-small-pictures` to `--export-svg` to store each picture at four times the size it is shown instead of its full resolution, the same as **SVG: smaller pictures** in the export dialog — see **[Printing and exporting](printing_and_export)** |
 | `--export-dxf` | a directory, one DXF per sheet; add `--dxf-blocks` to write symbols as DXF blocks, `--dxf-attributes` to also make their texts block attributes — see **[DXF import & export](dxf)** |
 | `--export-bom` | CSV bill of materials (parts list); add `--no-slaves` to leave contact blocks and other slave symbols out, `--no-junctions` to leave junctions out — see **[Building a nomenclature query](nomenclature_query)** |
 | `--export-wiring` | CSV from-to wiring list, from the project database (columns below) |
@@ -219,8 +219,8 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--export-nets` | CSV electrical nets |
 | `--export-links` | CSV cross-references |
 | `--info` | JSON structural dump (stdout if no output path) |
-| `--resave` | rewritten `.qet` |
-| `--set-titleblock` | `.qet` with title-block fields stamped |
+| `--resave` | rewritten project: a `.qetz` when the output name ends in `.qetz`, a `.qet` otherwise — see **[Project files](project_files)** |
+| `--set-titleblock` | the project with title-block fields stamped; `.qetz` or `.qet` by the output name |
 | `--check-elements` | validates `.elmt` files or a directory of them |
 | `--run` | run a JavaScript macro against a project — see **[JavaScript Scripting](scripting)** |
 
@@ -403,6 +403,16 @@ each run its own settings this way, without touching the user's:
 
 ```bash
 QET_SETTINGS_DIR=/tmp/qet-run1 qelectrotech --export-pdf project.qet out.pdf
+```
+
+### `QET_EAGER_FOLIOS`: build every folio on open
+
+Since lazy folios (PRs #1468 and #1472), a project opens with only the folios
+you look at built. **`QET_EAGER_FOLIOS=1`** builds every folio when the project
+opens, as before. See **[Project files](project_files)**.
+
+```bash
+QET_EAGER_FOLIOS=1 qelectrotech big-project.qetz
 ```
 
 There is no `QET_CONFIG_DIR` variable. `--config-dir=DIR` (table above) is a

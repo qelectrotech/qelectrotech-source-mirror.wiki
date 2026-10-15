@@ -116,16 +116,20 @@ Label now appears on the object.
 ### Q: What file format does QElectroTech use?
 
 **A:** 
-- **Projects:** `.qet` files (XML-based, human-readable)
+- **Projects:** `.qetz` files by default — a zip holding the folios as XML
+  files, the symbols, title blocks and pictures, and the engineering data in
+  an SQLite database. Projects can also be saved as `.qet`, a single XML file,
+  and older `.qet` files still open
 - **Elements:** `.elmt` files (XML format for custom symbols)
-- Both are text files, viewable in any text editor
 
-See **[Project XML Structure](project_XML)** and **[Elements XML Structure](elements_XML)** for technical details.
+See **[Project files](project_files)**, **[Project XML Structure](project_XML)** and **[Elements XML Structure](elements_XML)** for technical details.
 
 ### Q: Can I open QET files in other software?
 
 **A:** Partially:
 - `.qet` and `.elmt` are XML, so text editors can view/edit them
+- a `.qetz` is a zip: any unzip tool opens it, and any SQLite tool reads the
+  `project.sqlite` inside (see **[Project files](project_files)**)
 - For electrical design software: Export to DXF or SVG for compatibility
 - For documentation: Export to PDF or PNG
 
@@ -162,7 +166,17 @@ See **[User Manual → Export & Printing](user_manual#export--printing)** for ex
 - **Autosave:** off by default. Set an interval in minutes for *Automatic backup of projects* in **Settings → Configure QElectroTech →
   General**, tab **Projects**; it applies from the next start. Crash-recovery
   copies are separate and always on — see "QET crashed" below
-- Projects save as `.qet` format
+- Projects save as `.qetz`, a zipped project. **File → Save as** offers
+  `.qet` too, and **File → Save a copy for an older QElectroTech** writes a
+  `.qet` copy for versions that cannot open a `.qetz`. See **[Project files](project_files)**
+
+### Q: I saved my `.qet` and now there is a `.qetz` beside it
+
+**A:** That is expected. Saving a project opened from `name.qet` writes
+`name.qetz` beside it, in the zipped format, and leaves `name.qet` as it was;
+from then on the project is the `.qetz`. A message says so the first time. To
+keep working in `.qet`, use **File → Save as** with the file type
+**Project QElectroTech (*.qet)**. See **[Project files](project_files)** §1.
 
 ---
 
@@ -194,7 +208,9 @@ See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 ### Q: Can I share projects with other QET users?
 
 **A:** Yes!
-- **Email .qet files** — Portable, self-contained
+- **Email project files** — Portable, self-contained. Someone on
+  QElectroTech 0.200.0 or older needs a `.qet`: **File → Save a copy for an
+  older QElectroTech**
 - **Cloud storage:** Dropbox, Google Drive, etc.
 - **Version control:** Push to Git repo, collaborate
 - **Network drive:** Share on company network
@@ -265,6 +281,12 @@ See **[Tips & Tricks](tips_and_tricks)** for advanced organization strategies.
 
 For very large projects (1000+ elements), performance may be limited.
 
+**Opening is slow?** A project saved by a recent version opens without
+building every sheet: each is built when you first open its tab. An older
+file builds them all, and the log says *Project opened with every folio
+built*; saving it once with a recent version fixes that. Printing, exporting
+and Search and replace still build every sheet. See **[Project files](project_files)** §6.
+
 ### Q: My file won't open
 
 **A:** Try:
@@ -334,6 +356,11 @@ source. Reports from Linux are unchanged.
 
 **A:** Yes! QET maintains backward compatibility:
 - Older .qet files open in newer versions
+- Since October 2026 projects are saved as `.qetz`, which QElectroTech 0.200.0
+  and older cannot open; give them a copy from **File → Save a copy for an
+  older QElectroTech**
+- A `.qetz` saved by a later version that this one may read opens
+  read-only, with a message; **Save as** keeps a copy in this version's format
 - Some formatting may change with UI updates
 - Features added in newer versions won't be present in older files
 

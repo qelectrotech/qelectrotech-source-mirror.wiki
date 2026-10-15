@@ -86,6 +86,13 @@ one dialog at a time.
   one property you care about, and everything else on every matched item is
   guaranteed untouched — safe to run broadly as long as you only fill in
   what you mean to change.
+- **A conductor change reaches the wire's whole potential**, on every sheet,
+  not only the matched wire — in the simple and the advanced mode alike. A
+  terminal block with **Function separation** ticked stops it, except for
+  *Voltage / Protocol*: a changed voltage still reaches the wires on the other
+  side of such a terminal block, and nothing else does (see
+  **[Conductors](conductors)**, *Potentials through a terminal block*; since
+  [PR #1456](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1456)).
 - This is a GUI-only feature; there's no CLI equivalent. For scripted bulk
   edits, see **[Automating QElectroTech](api_reference)** — editing the XML
   directly.

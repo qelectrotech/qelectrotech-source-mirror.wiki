@@ -17,7 +17,7 @@ different defaults.
 **File → Export in pdf** opens the print window
 with the output format set to PDF. Everything below applies to both.
 
-You get a sheet list (**Sheets to print**, *Sheets to print*) with **Check all** / **Uncheck all** (*Check all* / *Uncheck all*), a live preview, and
+You get a sheet list (**Sheets to print**) with **Check all** / **Uncheck all**, a live preview, and
 these options:
 
 | Option | Default | Effect |
@@ -57,10 +57,30 @@ export's — changing one does not change the other.
   the sheet it points at. This happens automatically, on both the GUI and the
   command-line path — nothing to switch on.
 - **Component information can be attached as pop-up annotations.** Tick
-  **Enter the component details** (*Enter the component
-  details*; only shown when the output is a PDF) and each
+  **Enter the component details** (only shown when the output is a PDF) and each
   element's information fields are attached to it as a PDF annotation a reader
   can open. Sheet reports and slave elements are skipped.
+
+### Portrait and landscape sheets in one PDF
+
+When a project mixes portrait and landscape sheets, **File → Export in pdf**
+gives each sheet a page turned its own way: a portrait sheet gets a portrait
+page instead of being shrunk onto a landscape one. The paper size chosen in the
+window (A4, A3, ...) is kept for every page; only the orientation changes.
+Clickable cross-references land in the right place on a turned page.
+
+| Applies | Does not apply |
+|---|---|
+| the PDF written by **File → Export in pdf**, with **Fit sheet to page** ticked (the default) | the preview in the window, which shows every page in one orientation (a limit of Qt's preview) |
+| | printing to a printer, which keeps one orientation for the whole document (only Qt's PDF output can change it between pages) |
+| | **Fit sheet to page** unticked: a sheet split over several pages keeps the orientation chosen in the window |
+
+A project whose sheets all share one orientation exports as before. Until
+[PR #1481](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1481)
+(merged 14 October 2026, issue
+[#1480](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/1480)),
+every page used the orientation picked in the window, landscape unless changed.
+The command line already did this: see *Page size of a command-line PDF* below.
 
 ### The same PDF every time (command line)
 
@@ -110,6 +130,43 @@ merged 2 October 2026, only upright sheets were matched, and a landscape A3
 sheet came out as a page slightly off A3: 1190 × 841 points instead of
 1191 × 842.)
 
+### Making a sheet an A4, A3, ... page
+
+A sheet's size is set by its columns and rows, in the **Sheet size** box of
+**Edit → Sheet properties** (Ctrl+L). The same box has a **Format** choice
+that sets them for a paper size in one click:
+
+![The Sheet size box of the Sheet properties dialog after picking A3 Landscape under Format: 27 columns of 58 px and 14 rows of 75 px](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/sheet-paper-format.png)
+
+| Choice | Does |
+|---|---|
+| **Custom** | nothing: the columns and rows are yours. The orientation choice is greyed out |
+| **A0** to **A5**, with **Landscape** or **Portrait** | sets the number of columns and rows, and their width and height, so that the whole sheet, **title block included**, is that paper size |
+
+- **The cells stay close to the size they had.** With the default 60 × 80 px
+  cells, A4 landscape gives 19 columns of 58 px and 9 rows of 80 px.
+- **Sizes are measured at 96 dots per inch**, the scale the PDF export uses, so
+  a sheet set to A3 landscape exports as an A3 landscape PDF page. With
+  unusual cell sizes a sheet can come out a few millimetres short, because
+  cell sizes are whole pixels.
+- **The choice shows what the sheet already is.** A sheet whose size matches a
+  paper format shows that format when the dialog opens; any other shows
+  **Custom**. Changing a column or row by hand switches it back to **Custom**
+  unless the result still matches.
+- **Changing the title block template afterwards, in the same dialog, fits the
+  sheet again.** A template too tall for the paper leaves it at **Custom**.
+- **Nothing new is saved.** The project stores the columns and rows as it
+  always has; older versions open the sheet at the same size.
+
+The same box is on the defaults for new sheets: **Project → Project
+properties**, page **New sheet**, for the current project, and **Settings →
+Configure QElectroTech**, page **New project**, for new projects.
+
+There is no Letter or Legal, no size typed in millimetres, and no printing to
+true scale. Added by
+[PR #1362](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1362),
+merged 7 October 2026.
+
 ---
 
 ## 2. Exporting images
@@ -136,7 +193,7 @@ their out-of-the-box values are:
 
 | Option | Default | Notes |
 |---|---|---|
-| **Export the whole sheet** / **Export elements only** (*Export the whole sheet* / *Export elements only*) | whole sheet | the sheet **with** its border and title block, or only the drawing, cropped to its content |
+| **Export the whole sheet** / **Export elements only** | whole sheet | the sheet **with** its border and title block, or only the drawing, cropped to its content |
 | **Draw the grid** | off | |
 | **Draw the border** | on | |
 | **Draw the title block** | on | |
@@ -146,9 +203,35 @@ their out-of-the-box values are:
 | **Keep conductors colors** | on | off renders wires in black |
 | **DXF: symbols as blocks** | off | DXF only — see **[DXF](dxf)** |
 | **DXF: symbol texts as attributes** | off | DXF only, needs the option above — see **[DXF](dxf)** |
+| **SVG: smaller pictures** | off | SVG only — see below |
 
-The two DXF labels are not translated yet and show in French in the English
-interface too.
+### SVG: smaller pictures
+
+An SVG stores every picture at its full resolution, however small it is shown
+on the sheet. A sheet with a few phone photos shown at a tenth of their size
+makes an SVG of hundreds of megabytes that takes minutes to write.
+
+Tick **SVG: smaller pictures** and each picture is stored at **four times the
+size it is shown on the sheet** (about 375 dpi on paper) instead. A picture
+that is already smaller than that is stored whole. The file is much smaller and
+still sharp when printed; the difference only shows when zooming far into
+photo detail.
+
+Measured on a 263 MB project with 22 photos, one SVG export:
+
+| | default | **SVG: smaller pictures** |
+|---|---|---|
+| file | 270 MB | 57 MB |
+| time (20 s of it opening the project) | 84.9 s | 34.5 s |
+
+The factor of four is fixed. The option changes nothing but the SVG export: the
+screen, printing, PDF and PNG keep the full pictures, and so does the project
+file. Like the other rendering options it is remembered, and the *Export*
+page of **Settings → Configure QElectroTech** sets its default. From the
+command line it is `--svg-small-pictures` — see
+**[CLI reference](cli_reference)**. Added by
+[PR #1478](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1478),
+merged 14 October 2026.
 
 Remembered under `export/default/…`. The destination folder defaults to your
 documents folder, and falls back to it if the saved folder no longer exists.
@@ -183,12 +266,11 @@ documents folder, and falls back to it if the saved folder no longer exists.
   to read on its own.
 - **Cross-references at the bottom of a sheet no longer print over each
   other.** When cross-references are placed at the bottom of the sheet
-  (**Positionner : En bas de page**, in the project's cross-reference
+  (**Positioning:** **Footer**, in the project's cross-reference
   properties), two coils in one column used to draw their references on the
   same spot, which then printed as an unreadable overlap. Where the texts would
   overlap, the higher element's reference now goes above the other; the
-  checkbox **Stack references whose texts overlap** (*stack
-  references whose texts overlap*, on by default) turns that off. See
+  checkbox **Stack references whose texts overlap** (on by default) turns that off. See
   **[Linking elements](element_linking)**.
 - **Print settings and image-export settings are separate.** Setting up one
   does not set up the other.

@@ -1,11 +1,5 @@
 # Generic devices: a box symbol with terminals on any side
 
-> **Status: pending.** Everything on this page describes
-> [PR #1418](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1418),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This page will drop
-> this notice once it does.
-
 Some devices appear in a project once and never again: a particular drive,
 a power supply, a controller, a sensor with eight wires. Drawing a proper
 symbol for each one in the element editor takes longer than the rest of the

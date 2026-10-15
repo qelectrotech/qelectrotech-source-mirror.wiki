@@ -105,7 +105,7 @@ everything else, respectively.
 
 - Grid spacing (1–30)
 - Keyboard-nudge step (1–30) — how far arrow keys move a selection
-- Keyboard-nudge step with **Alt** held (1–9) — the fine-movement modifier
+- Keyboard-nudge step with **Ctrl** held (1–9) — the fine-movement modifier (Alt before [PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395); the box is still titled *Keyboard movement with the ALT key*)
 - *Grid for texts moved with the mouse*: 1:1,
   1:2, 1:5, 1:10 of the sheet grid, or off — see
   **[Mouse modifiers](mouse_modifiers)** §2
@@ -231,6 +231,10 @@ of these pages as tabs of one window. See
   — see the User Manual's note on this, and
   **[After a crash](faq#q-qet-crashed--how-do-i-get-my-work-back)** in the FAQ
   for the three copies it keeps.
+- **No setting for the file type a project is saved as.** Projects are saved
+  as zipped `.qetz` files; **File → Save as** offers `.qet` too, and **File →
+  Save a copy for an older QElectroTech** writes one. See
+  **[Project files](project_files)**.
 - **No project-wide "page size" setting** separate from the Sheet tab's
   border configuration above — border rows/columns/size *is* the page
   layout.
@@ -250,8 +254,8 @@ From the **Configuration** menu, below *Configure QElectroTech*:
 
 | Entry | Does |
 |---|---|
-| **Save settings as...** | saves every setting to a `.conf` file |
-| **Load settings...** | replaces your settings with a saved file, then **closes QElectroTech**; start it again to use them |
+| **Save settings as...** | asks which parts to save — toolbars, shortcuts and gestures; defaults for new projects; all other settings; all three ticked to begin with — then saves them to a `.conf` file |
+| **Load settings...** | replaces your settings, or only the parts the file holds, with a saved file, then **closes QElectroTech**; start it again to use them. A file holding only the defaults for new projects loads without closing |
 
 ![The Settings menu: Display, FullScreen Mode, Configure QElectroTech, Customize…, then Save settings as… and Load settings…](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-configuration-menu.png)
 
@@ -262,12 +266,15 @@ The file is plain text in ini format, the same on every system.
 - **Kept out of the file, and kept when loading:** window and dialog sizes and
   positions, and the recent-files lists. They belong to the computer, not to
   the way you work.
-- **Loading replaces, it does not merge.** A setting the loaded file does not
-  have is removed, so switching from one saved configuration to another leaves
-  nothing of the first behind.
+- **Loading replaces, it does not merge,** within each part the file holds. A
+  setting of that part the file does not have is removed, so switching from
+  one saved configuration to another leaves nothing of the first behind.
+  Parts the file does not hold are kept.
+- The folders of your collections are saved only in a complete file (all
+  three parts ticked).
 - Only files saved by QElectroTech are accepted.
 
-Since [PR #1166](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1166) (merged 2026-09-29). The full story — what is in the file, what loading does, sharing a setup — is on **[Saving and loading settings](settings_file)**.
+Since [PR #1166](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1166) (merged 2026-09-29); saving only some parts since [PR #1410](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1410) (merged 2026-10-09). The full story — what is in the file, what loading does, sharing a setup — is on **[Saving and loading settings](settings_file)**.
 
 ### Dialogs remember their size
 

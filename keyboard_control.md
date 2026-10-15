@@ -78,28 +78,42 @@ canvas focused (click into it once, or Tab to it from another widget):
 | Deselect everything | your platform's standard "deselect" key (`QKeySequence::Deselect` — varies by OS/desktop, check the Shortcuts page below for yours) |
 | Invert the selection | Ctrl+I |
 | Move selection by one grid step | Arrow keys |
-| Move selection by the *fine* grid step | Alt+Arrow keys |
+| Move selection by the *fine* grid step | Ctrl+Arrow keys (Alt+Arrow before [PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395)) |
 | Rotate selection | Space |
 | Rotate the whole group as one | Shift+Space |
 | Re-orient selected texts | Ctrl+Space |
+| Mirror selected elements left to right / top to bottom | M / F — but see the note below the table |
 | Delete selection | Delete |
 | Edit selected item's properties | Ctrl+E |
 | Reset selected conductors' paths | Ctrl+K |
 | Cut / Copy / Paste | Ctrl+X / Ctrl+C / Ctrl+V |
+| Paste element information (copy one element's details onto the selected ones, see **[User manual](user_manual)**) | none by default — assign one in the shortcut settings |
 | Duplicate selection, offset by a configured spacing/direction | Ctrl+D |
 | Undo | Ctrl+Z |
 | Redo | your platform's standard "redo" key (`QKeySequence::Redo` — Ctrl+Y on Windows, Ctrl+Shift+Z on most Linux desktops) |
 | Find / Search & Replace | Ctrl+F |
 | Jump to an element on the current sheet: type part of its label or information, Enter selects it and scrolls to it. The same popup also goes to a cell such as `B13` or `4-B7` — see **[Finding your place on a sheet](navigating_folios)** | Ctrl+G |
 
+**M and F (mirror) only work once the two commands are on a toolbar.** In
+development builds as of 15 October 2026 *Horizontal mirror* and *Vertical
+mirror* are in the selection's right-click menu but not in the **Edit** menu,
+and a key does nothing for a command that is in neither a menu nor a toolbar.
+Add them to a toolbar under *Settings → Configure QElectroTech → Toolbar
+contents* (see **[Customising](customising)**, §3) and M and F work; see
+**[User manual](user_manual)**, *Mirroring*.
+
 **Grid step size is configurable** — *Settings → Configure QElectroTech → General* has both the normal arrow-key step and the
-Alt-modified fine step (1–30 and 1–9 respectively). If arrow-key movement
+Ctrl-modified fine step (1–30 and 1–9 respectively; the fine step's box is
+still titled *Keyboard movement with the ALT key*). If arrow-key movement
 feels too coarse or too fine, that's the page to change, not a code
 limitation.
 
 Text-alignment inside a selected text group is also keyboard-driven:
-**Ctrl+Left/Up/Right** sets left/center/right alignment when exactly one
-text group is selected.
+**Alt+Left/Up/Right** sets left/center/right alignment when exactly one
+text group is selected. It was Ctrl+arrow before
+[PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395)
+(merged 2026-10-08), which swapped the two so that Ctrl+arrow is the fine
+movement in both the sheet editor and the element editor.
 
 **The keyboard-raised context menu (the Menu key, or Shift+F10) now shows
 the real, per-selection menu** — the same one a right-click gives, aimed at
