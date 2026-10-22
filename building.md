@@ -80,23 +80,10 @@ Frameworks packages your distribution provides and configure with
 
 ### Windows
 
-**Option 1: Visual Studio (Recommended)**
-1. Install **Visual Studio Community** (free)
-   - Select "Desktop development with C++"
-   - Includes MSVC compiler
-2. Install **CMake** from [cmake.org](https://cmake.org)
-3. Install **Qt6** from [qt.io](https://qt.io)
-   - Choose "MSVC 2019 64-bit" (or 2022)
-
-**Option 2: MinGW (Alternative)**
-1. Install **MinGW** with C++ support
-2. Install **CMake**
-3. Install **Qt6** (MinGW build)
-
-**Option 3: WSL (Windows Subsystem for Linux)**
-1. Enable WSL2
-2. Install Ubuntu in WSL
-3. Follow Linux instructions above
+Windows has its own section below, from installing the tools to a folder you
+can run: **[Building on Windows](#building-on-windows)**. The short version:
+use MSYS2's UCRT64 environment, the same one the official nightly build uses,
+because it has every dependency prebuilt.
 
 ### Git & Source Code
 
@@ -151,6 +138,254 @@ cmake --install .
 ```
 
 Or run the binary from the build directory.
+
+On Windows, do not use `cmake --install`; see
+[Why not `cmake --install`](#why-not-cmake---install) below.
+
+---
+
+## Building on Windows
+
+There are two routes. **MSYS2 (UCRT64)** is the one to pick unless you need
+Visual Studio: it is what the official Windows nightly is built with
+(`.github/workflows/windows-build.yml`), and every library QET needs,
+KDE Frameworks included, comes prebuilt from its package manager. Nothing has
+to be compiled except QET itself.
+
+**MSVC** (Visual Studio) works too, but no package source has KDE Frameworks
+prebuilt for it. With the default options the build then downloads and
+compiles them itself, which is where most of the time goes on a first build.
+
+| | MSYS2 UCRT64 | MSVC |
+|---|---|---|
+| Compiler | gcc (MinGW-w64) | Visual Studio 2019 / 2022 |
+| Qt | `pacman` package | Qt Online Installer |
+| SQLite | `pacman` package | vcpkg |
+| KDE Frameworks | `pacman` package | none prebuilt: build off (`-DBUILD_WITH_KF=OFF`), or let the build compile them |
+| Used for the official nightly | yes | no |
+
+### Route 1: MSYS2 UCRT64 (recommended)
+
+**1. Install MSYS2** from [msys2.org](https://www.msys2.org) (default folder
+`C:\msys64`). Then open the **MSYS2 UCRT64** shell from the Start menu. Every
+command below runs in that shell, not in the plain "MSYS2 MSYS" one, which uses
+a different set of packages.
+
+**2. Install the tools and libraries:**
+
+```bash
+pacman -Syu   # if it closes the shell, open UCRT64 again and repeat
+pacman -S --needed \
+    git \
+    mingw-w64-ucrt-x86_64-gcc \
+    mingw-w64-ucrt-x86_64-cmake \
+    mingw-w64-ucrt-x86_64-ninja \
+    mingw-w64-ucrt-x86_64-pkg-config \
+    mingw-w64-ucrt-x86_64-qt6-base \
+    mingw-w64-ucrt-x86_64-qt6-svg \
+    mingw-w64-ucrt-x86_64-qt6-tools \
+    mingw-w64-ucrt-x86_64-qt6-translations \
+    mingw-w64-ucrt-x86_64-sqlite3 \
+    mingw-w64-ucrt-x86_64-kcoreaddons \
+    mingw-w64-ucrt-x86_64-kwidgetsaddons \
+    mingw-w64-ucrt-x86_64-extra-cmake-modules
+```
+
+Optional packages, each turning on one feature:
+
+| Package | Adds | Without it |
+|---|---|---|
+| `mingw-w64-ucrt-x86_64-qt6-pdf` | PDF page import | the feature is left out, with no error |
+| `mingw-w64-ucrt-x86_64-qt6-declarative` | `--run` scripting | scripting is left out, with no error |
+| `mingw-w64-ucrt-x86_64-hidapi` | 3D mouse support (also needs `-DQET_ENABLE_SPACEMOUSE=ON -DQET_SPACEMOUSE_BACKEND=hid`) | see **[3D mouse](3d_mouse)** |
+
+**3. Get the source:**
+
+```bash
+cd ~
+git clone --recursive https://github.com/qelectrotech/qelectrotech-source-mirror.git
+cd qelectrotech-source-mirror
+```
+
+**4. Configure and build.** These are the options the nightly uses, minus
+the packaging-only ones. `-DBUILD_KF=OFF` is the important one: it tells the
+build to use the KDE Frameworks you just installed instead of downloading and
+compiling its own.
+
+```bash
+cmake -S . -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_PREFIX_PATH=/ucrt64 \
+    -DBUILD_WITH_KF=ON \
+    -DBUILD_KF=OFF \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DSQLite3_INCLUDE_DIR=/ucrt64/include \
+    -DSQLite3_LIBRARY=/ucrt64/lib/libsqlite3.dll.a
+cmake --build build
+```
+
+Add `-DPACKAGE_TESTS=OFF` to skip building the unit tests, which shortens
+the first build. Leave them on if you are going to change code, and run them
+with `ctest --test-dir build`.
+
+**5. Run it from the build folder:**
+
+```bash
+./build/qelectrotech.exe
+```
+
+This works without copying anything:
+
+- the Qt and other DLLs are found because the UCRT64 shell has
+  `C:\msys64\ucrt64\bin` on its `PATH`;
+- the symbol collection and title blocks are found in the source tree. QET
+  looks for `elements/` and `titleblocks/` in the current folder, then next to
+  the executable, then one folder up from it, and `build/..` is the source
+  folder;
+- the translations are built into `build/lang/`, next to the executable.
+
+Started from Explorer instead, `qelectrotech.exe` fails with missing DLL
+errors, because Explorer does not have that `PATH`. For a copy that runs from
+anywhere, make a portable folder (below).
+
+### Route 2: MSVC (Visual Studio)
+
+1. Install **Visual Studio 2019 or 2022** with the *Desktop development with
+   C++* workload.
+2. Install **Qt 6** for MSVC (the `msvc2022_64` or `msvc2019_64` kit) with the
+   [Qt Online Installer](https://www.qt.io/download-qt-installer). Tick
+   **Qt PDF** under the Qt 6 node if you want PDF page import.
+3. Install SQLite with [vcpkg](https://vcpkg.io):
+   ```bat
+   vcpkg install sqlite3:x64-windows
+   ```
+4. From an **x64 Native Tools Command Prompt for VS**, in the source folder:
+   ```bat
+   cmake -S . -B build -G "Visual Studio 17 2022" -A x64 ^
+       -DCMAKE_PREFIX_PATH="C:\Qt\6.x.x\msvc2022_64" ^
+       -DCMAKE_TOOLCHAIN_FILE="C:\vcpkg\scripts\buildsystems\vcpkg.cmake" ^
+       -DBUILD_WITH_KF=OFF
+   cmake --build build --config Release --parallel
+   ```
+   Replace `6.x.x` and the vcpkg path with your own.
+
+`-DBUILD_WITH_KF=OFF` builds without KDE Frameworks, using a small built-in
+replacement. Everything works the same except autosave, which is less robust
+without KCoreAddons. Leave the option out and the build downloads and compiles
+KDE Frameworks and Extra CMake Modules itself; that works but is slow, and is
+the usual reason a first MSVC build takes so long.
+
+With the Visual Studio generator the executable lands in
+`build\Release\qelectrotech.exe`. Start it from the source folder, so that
+`elements\` and `titleblocks\` are in the current folder (the translations in
+`build\lang\` are one folder up from the executable and are found anyway):
+
+```bat
+set PATH=C:\Qt\6.x.x\msvc2022_64\bin;C:\vcpkg\installed\x64-windows\bin;%PATH%
+build\Release\qelectrotech.exe
+```
+
+Or make a portable folder.
+
+### Making a portable folder
+
+This is the layout of the official "readytouse" zip, and what you get if you
+want to run your build from Explorer or give it to someone else:
+
+```
+QElectroTech\
+├── Lancer QET_qt6.bat      starts QET in portable mode (see below)
+├── bin\
+│   ├── QElectroTech.exe
+│   └── Qt and other DLLs, plus platforms\, sqldrivers\, imageformats\, ...
+├── elements\               the symbol collection
+├── titleblocks\
+├── lang\                   QET's .qm files, and Qt's own as qt_XX.qm
+├── examples\
+└── fonts\
+```
+
+QET finds `elements\`, `titleblocks\` and `lang\` by itself when they sit
+next to `bin\`, so `bin\QElectroTech.exe` can also be started directly.
+
+From the MSYS2 UCRT64 shell, in the source folder, after building:
+
+```bash
+OUT=~/QElectroTech
+BIN=$OUT/bin
+mkdir -p "$BIN" "$OUT/lang"
+cp build/qelectrotech.exe "$BIN/QElectroTech.exe"
+
+# Qt libraries and plugins
+windeployqt6 --release --no-translations "$BIN/QElectroTech.exe"
+
+# windeployqt only handles Qt; copy every other DLL the program needs
+# (KDE Frameworks, SQLite, ICU, ...). Three passes catch DLLs that need DLLs.
+for pass in 1 2 3; do
+  for f in "$BIN"/*.exe "$BIN"/*.dll "$BIN"/*/*.dll; do
+    ldd "$f" 2>/dev/null | awk '/\/ucrt64\/bin\// {print $3}' \
+      | while read -r dll; do cp -n "$dll" "$BIN/"; done
+  done
+done
+
+# data
+cp -r elements titleblocks examples fonts "$OUT/"
+cp build/lang/*.qm "$OUT/lang/"
+cp "misc/Lancer QET_qt6.bat" "$OUT/"
+```
+
+For the MSVC build, run `windeployqt.exe` from `C:\Qt\6.x.x\msvc2022_64\bin`
+on the copied executable, and copy `sqlite3.dll` from vcpkg's
+`installed\x64-windows\bin` into `bin\` by hand.
+
+**The launcher is not generated by the build.** It is a file in the
+repository, `misc/Lancer QET_qt6.bat`, copied as it is. It starts
+`bin\qelectrotech.exe` with the collection, title blocks and languages from
+the folder, and with `--config-dir=conf/ --data-dir=conf/`, so the settings
+and the user's own symbols are kept in a `conf\` folder beside it instead of
+in the user's AppData. It also marks `elements\` read-only. Started without
+it, `bin\QElectroTech.exe` keeps its settings in AppData like an installed
+copy.
+
+The official package also copies Qt's own translations (the OK/Cancel
+buttons of standard dialogs) into `lang\` as `qt_XX.qm`; see the *Deploy*
+step of `.github/workflows/windows-build.yml`. Without them those buttons stay
+in English.
+
+### Why not `cmake --install`
+
+The install rules are written for Linux, and on Windows they do not produce a
+folder QET can run from:
+
+- **MinGW / MSYS2**: only the executable is installed. The collection, title
+  blocks and translations are left out entirely.
+- **MSVC**: the data goes into `share\qelectrotech\elements` and similar, the
+  Linux layout. The Windows build looks for `elements\` next to the
+  executable or one folder up, so it does not find them there.
+
+Make the portable folder by hand as above instead. Moving the packaging steps
+from the CI scripts into CMake itself is being discussed, so this may change.
+
+### Windows problems
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `qelectrotech.exe` started from Explorer: "The code execution cannot proceed because Qt6Core.dll was not found" (or another DLL) | the DLLs are only on the MSYS2 shell's `PATH` | run it from the UCRT64 shell, or make a portable folder |
+| QET starts with an empty symbol collection | `elements\` is not in the current folder, beside the executable, or one folder up | put it there, or pass `--common-elements-dir=<path>/` |
+| The interface is in English whatever language is chosen | no `.qm` files in `lang\` | copy `build/lang/*.qm` into `lang\`, or pass `--lang-dir=<path>/` |
+| Configure cannot find Qt6, cmake or the compiler although they are installed | the commands were run in the "MSYS2 MSYS" or "MINGW64" shell, which do not see the UCRT64 packages | use the **MSYS2 UCRT64** shell and `mingw-w64-ucrt-x86_64-*` packages throughout |
+| First build takes hours, compiling KDE Frameworks | `BUILD_KF` defaults to on, which compiles them from source | MSYS2: install the `kcoreaddons`/`kwidgetsaddons` packages and pass `-DBUILD_KF=OFF`; MSVC: pass `-DBUILD_WITH_KF=OFF` |
+
+### Other ways to get a working setup
+
+- **Only want to try the latest code?** The Windows nightly installer and
+  portable zip are on the
+  [nightly-qt6 release](https://github.com/qelectrotech/qelectrotech-source-mirror/releases/tag/nightly-qt6),
+  built from `master` by the same workflow these instructions follow.
+- **WSL 2**: install Ubuntu in WSL and follow the Linux instructions. Windows
+  11 shows Linux GUI programs directly (WSLg), so QET runs from there too.
+  This builds a Linux QET, not a Windows one, which is fine for working on
+  most of the code but not for Windows-only problems.
 
 ---
 
