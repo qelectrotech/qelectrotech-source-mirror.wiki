@@ -142,7 +142,7 @@ Alternatively, drag the files into the pull request description in your web brow
 
 ## 6. Before you submit
 
-Ask the assistant: *"Review my diff like a maintainer would. Is anything unrelated to the change included? Does behaviour stay the same when the new setting is off?"* Then open the pull request.
+Ask the assistant: *"Review my diff like a maintainer would. Is anything unrelated to the change included? Does behaviour stay the same when the new setting is off?"* Then read the pull request description the assistant wrote against [Posting with an AI assistant](posting_with_ai_assistant): short and plain, with the `qet-verify` receipt and any screenshots. Open the pull request only when you are happy with it.
 
 ## If you get stuck
 
