@@ -2,73 +2,67 @@
 
 A step-by-step guide for someone who has never built QElectroTech (QET) and has never written C++. An AI coding assistant (such as Claude Code) does the typing; you decide what to build and check the result.
 
-It works for any bug fix or feature. For the human-written rules of contributing, see **[Contributing Code](contributing)**. For building by hand without Docker, see **[Building from Source](building)**.
+It works for any bug fix or feature. For the rules of contributing, see **[Contributing Code](contributing)**. The assistant builds QET by following **[Building from Source](building)**.
 
-**What to expect:** the first build takes tens of minutes and a few GB of disk. Later builds are faster. A paid plan for the AI assistant is needed.
+**What to expect:** the first build takes a while (about 3 minutes on a fast 24-thread machine, much longer on a laptop) and a few GB of disk. A paid plan for the AI assistant is needed.
 
 ## 1. Install the tools
 
-You need Git, Docker, the GitHub command-line tool (`gh`) and the assistant.
+You need Git, Python 3, the GitHub command-line tool (`gh`) and the assistant. The build itself needs Qt 6; the assistant installs it for you in step 3.
 
 ### Windows 10/11
 1. In PowerShell as Administrator: `wsl --install`, then restart.
-2. Install **Docker Desktop** and tick *Use the WSL 2 based engine* in Settings > General.
-3. Open the **Ubuntu** app. Everything below runs inside it, not in PowerShell.
-4. In Ubuntu: `sudo apt update && sudo apt install -y git curl`
+2. Open the **Ubuntu** app. Everything below runs inside it, not in PowerShell. QET runs as a normal Linux program there and its window opens on your desktop (Windows 11, or Windows 10 with a current WSL).
+3. In Ubuntu: `sudo apt update && sudo apt install -y git curl python3`
 
 Keep your work inside the Ubuntu home folder (`~`), not under `C:\`. Files there are much faster.
 
 ### macOS
-1. Install **Docker Desktop** (pick the Apple Silicon or Intel download to match your Mac).
-2. In Terminal run `git --version`. If macOS offers to install developer tools, accept.
+1. In Terminal run `git --version`. If macOS offers to install developer tools, accept.
+2. Install [Homebrew](https://brew.sh), then `brew install python gh`.
 
 ### Linux (Ubuntu/Debian)
 ```bash
-sudo apt update && sudo apt install -y git curl docker.io docker-compose-v2
-sudo usermod -aG docker $USER      # then log out and back in
+sudo apt update && sudo apt install -y git curl python3
 ```
 
-### Check Docker, then install the assistant and `gh`
+### Install the assistant and `gh`
 ```bash
-docker run --rm hello-world        # should print "Hello from Docker!"
 curl -fsSL https://claude.ai/install.sh | bash
 claude                             # sign in
 ```
-Install `gh` from [cli.github.com](https://cli.github.com), then run `gh auth login`. If the install command for the assistant has changed, follow the current instructions on its website.
+Install `gh` from [cli.github.com](https://cli.github.com) (macOS: already done above), then run `gh auth login`. If the install command for the assistant has changed, follow the current instructions on its website.
 
-## 2. Get the build harness and your own copy of QET
-
-```bash
-mkdir -p ~/qet && cd ~/qet
-git clone https://github.com/qelectrotech/qelectrotech-docker
-cd qelectrotech-docker
-```
-
-The harness downloads the QET source and builds it in a container, so you install no Qt and no compiler.
+## 2. Get your own copy of QET and the checker
 
 On GitHub, click **Fork** on [qelectrotech-source-mirror](https://github.com/qelectrotech/qelectrotech-source-mirror). Your work goes on a branch of your fork, never straight into the main project.
 
+Then download the checker, a small script that tests your change before you submit it:
+
+```bash
+mkdir -p ~/qet && cd ~/qet
+git clone https://github.com/ispyisail/qet-verify
+```
+
 ## 3. Start the assistant and paste the prompt
 
-Run `claude` inside the `qelectrotech-docker` folder and paste the prompt below. Replace the two lines marked `<>`.
+Run `claude` inside the `~/qet` folder and paste the prompt below. Replace the two lines marked `<>`.
 
 ```
 I am a complete beginner. My system is <Windows with WSL / macOS / Linux>.
 I want to <fix this bug / add this feature>: <link to the GitHub issue,
 bugtracker entry or discussion>.
 
-This folder is a Docker harness that builds QElectroTech. Read README,
-Dockerfile, docker-compose.yml and run.sh first. Work step by step, explain
-in plain language, and stop and ask me before you delete files, install
-software on my computer, or post anything to GitHub.
+Work step by step, explain in plain language, and stop and ask me before you
+delete files, install software on my computer, or post anything to GitHub.
+The folder qet-verify next to you holds a checker; read its README.
 
-1. Check my tools (git, docker, gh). Fix or tell me what is missing.
-2. Clone my fork of qelectrotech-source-mirror next to this folder and create
-   a branch named after the change. Keep build output off a small system
-   drive.
-3. Build QET and run it so I can see it works. Docker has no screen by
-   default on Windows/macOS: offer a way for me to see the window, or build
-   natively if that is simpler on my system.
+1. Check my tools (git, python3, gh). Fix or tell me what is missing.
+2. Clone my fork of qelectrotech-source-mirror into ~/qet and create a
+   branch named after the change.
+3. Build QET with Qt 6 by following the wiki page
+   https://github.com/qelectrotech/qelectrotech-source-mirror/wiki/building
+   Then run it so I can see it works.
 4. BEFORE writing code, check the change is needed: search the open and
    closed issues and pull requests, and look in the source (the interface
    words differ from the code words, for example wire = conductor,
@@ -83,14 +77,30 @@ software on my computer, or post anything to GitHub.
    - New interface text is written in English inside tr().
    - Old project files must still open and look unchanged.
    - Match the style of the surrounding code. Do not reformat other code.
-7. Test: build, run the project's tests, and try the change on a real
-   project. Show me before and after screenshots.
+7. Build again and run the project's tests (ninja or
+   cmake --build for all targets, then ctest --test-dir build/tests).
+   Then run the checker and fix every FAIL it reports:
+     ../qet-verify/verify.sh --qet-dir <my QET folder> --binary <my built qelectrotech>
+   Try the change on a real project and show me before and after
+   screenshots.
 8. Commit on my branch and help me open a pull request against
    qelectrotech/qelectrotech-source-mirror. Keep the description short and
    plain: what it does, how I tested it, the screenshots.
 ```
 
-## 4. Before you submit
+## 4. What the checker tells you
+
+`verify.sh` takes about a minute and prints `PASS`, `FAIL` or `SKIP` for each of three checks. It compares your change with a clean copy of the main project, so it fails only on a problem **you** added.
+
+| Check | A FAIL means |
+|---|---|
+| Project and symbol files | Your change added a broken wire, a bad coordinate or another file problem in the example projects or symbols |
+| Interface text is English | A new `tr()` string is not English |
+| Saving a project loses nothing | Saving and reloading a project lost or invented an element, wire or terminal |
+
+A `SKIP` is not a pass; it means that check did not run. The checker does not decide whether a feature should exist. A maintainer still decides that. More detail is in the [qet-verify README](https://github.com/ispyisail/qet-verify).
+
+## 5. Before you submit
 
 Ask the assistant: *"Review my diff like a maintainer would. Is anything unrelated to the change included? Does behaviour stay the same when the new setting is off?"* Then open the pull request.
 
@@ -98,13 +108,15 @@ Ask the assistant: *"Review my diff like a maintainer would. Is anything unrelat
 
 | Problem | What to do |
 |---|---|
-| Docker says "permission denied" (Linux) | You skipped `usermod`, or did not log out and in again. |
-| Build runs out of disk or memory | Docker Desktop > Settings > Resources: give it at least 8 GB RAM and 40 GB disk. |
-| Build looks frozen | It is probably compiling. Wait 15 minutes, then ask the assistant to show the last lines of the log. |
+| The build fails | Paste the last lines of the error into the assistant. A missing Qt package is the usual cause; the Building page lists them. |
+| Build runs out of disk or memory | Free some space, or build with fewer parallel jobs (`cmake --build build -j2`). |
+| The build seems frozen | It is probably compiling. Wait 15 minutes, then ask the assistant to show the last lines of the log. |
+| Windows: files are slow | Keep everything inside the Ubuntu home folder (`~`), not under `C:\`. |
 | Anything else | Paste the exact error into the assistant and ask it to explain and fix it. You can also ask on the issue you are working on. |
 
 ## See also
 
 - [Contributing Code](contributing) — the rules and the pull request process
-- [Building from Source](building) — building without Docker
+- [Building from Source](building) — building by hand
 - [Connecting an AI assistant](ai_assistants) — using an assistant to *use* QET rather than build it
+- [qet-verify](https://github.com/ispyisail/qet-verify) — the checker used above
