@@ -84,7 +84,13 @@ The folder qet-verify next to you holds a checker; read its README.
    Run it again after your last commit, so the receipt names that commit.
    Try the change on a real project and show me before and after
    screenshots.
-8. Commit on my branch and help me open a pull request against
+8. If the change can be seen, take a before and an after screenshot (two or
+   three at most, cropped to the relevant part, from the same build with
+   one thing changed). Follow the "Show what changed" section of
+   https://github.com/qelectrotech/qelectrotech-source-mirror/wiki/contribute_with_ai_assistant
+   Read each picture and check the caption says only what the picture shows.
+   Never use one of my private projects.
+9. Commit on my branch and help me open a pull request against
    qelectrotech/qelectrotech-source-mirror. Keep the description short and
    plain: what it does, how I tested it, the screenshots, and the receipt
    block that verify.sh printed (paste it exactly, never write one yourself).
@@ -102,7 +108,36 @@ The folder qet-verify next to you holds a checker; read its README.
 
 A `SKIP` is not a pass; it means that check did not run. At the end it prints a **receipt**: a short block naming the commit it checked, which goes in the pull request description. If the commit in the receipt is not the last commit of the pull request, the checks are out of date. The checker does not decide whether a feature should exist. A maintainer still decides that. More detail is in the [qet-verify README](https://github.com/ispyisail/qet-verify).
 
-## 5. Before you submit
+## 5. Show what changed
+
+For a change you can see (a dialog, a menu, how a symbol or wire is drawn), a before and an after picture helps the reviewer more than a paragraph. Two or three pictures are enough.
+
+**Rules**
+- Take both pictures from the same build, with one thing changed, and say which is *before* and which is *after*.
+- Crop to the part that matters.
+- Read each caption against its picture. Say what is actually in the picture, nothing more.
+- Use an example project or a made-up one. Never a customer's or your employer's drawing.
+
+**Taking the pictures**
+
+| Your setup | How | Install |
+|---|---|---|
+| macOS | The assistant runs the built-in `screencapture` | nothing |
+| Linux | `scrot` on the real window, or run QET in a virtual display with `xvfb` so no window opens | `sudo apt install xvfb xdotool scrot` |
+| Windows (WSL) | The `xvfb` route above, or take the picture yourself with the Snipping Tool and give the file to the assistant | `sudo apt install xvfb xdotool` |
+
+If the change only affects a drawing, a sheet or an export, no screen is needed: QET writes each sheet to an image from the command line (`qelectrotech --export-png project.qet out-folder`, see the [CLI reference](cli_reference)).
+
+**Putting them in the pull request**
+
+GitHub has no way to upload a picture from the command line, so the assistant links to it instead:
+1. Create an image-only branch in your fork (`git checkout --orphan pr-assets`) holding just the pictures. Never put pictures on the branch of the change itself.
+2. Link each one as `https://raw.githubusercontent.com/<you>/<fork>/pr-assets/<file>.png`.
+3. Open each link before posting. It must show the picture, not an error page.
+
+Alternatively, drag the files into the pull request description in your web browser. GitHub hosts them for you.
+
+## 6. Before you submit
 
 Ask the assistant: *"Review my diff like a maintainer would. Is anything unrelated to the change included? Does behaviour stay the same when the new setting is off?"* Then open the pull request.
 
