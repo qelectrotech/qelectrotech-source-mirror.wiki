@@ -6,6 +6,7 @@ Thank you for your interest in contributing to QElectroTech! This guide explains
 - **[Issues to work on](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — 30+ issues need help
 - **[Source repository](https://github.com/qelectrotech/qelectrotech-source-mirror)** — GitHub home
 - **[Forum](https://forum.qelectrotech.org/)** — Community discussion
+- **[Fix or add with an AI assistant](contribute_with_ai_assistant)** — never built QET before? Start here
 - **[CONTRIBUTING.md](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/main/CONTRIBUTING.md)** — Official guidelines (in repository)
 
 ## Ways to Contribute

@@ -159,6 +159,8 @@
 
 **[Contributing Code](contributing)**
 
+**[Fix or add with an AI assistant](contribute_with_ai_assistant)** — beginner build setup and a prompt that does the work
+
 **[Automating QET](api_reference)** — CLI, XML formats, external tools
 
 **[CLI Reference](cli_reference)** — command line usage
