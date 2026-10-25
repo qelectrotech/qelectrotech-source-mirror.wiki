@@ -81,11 +81,13 @@ The folder qet-verify next to you holds a checker; read its README.
    cmake --build for all targets, then ctest --test-dir build/tests).
    Then run the checker and fix every FAIL it reports:
      ../qet-verify/verify.sh --qet-dir <my QET folder> --binary <my built qelectrotech>
+   Run it again after your last commit, so the receipt names that commit.
    Try the change on a real project and show me before and after
    screenshots.
 8. Commit on my branch and help me open a pull request against
    qelectrotech/qelectrotech-source-mirror. Keep the description short and
-   plain: what it does, how I tested it, the screenshots.
+   plain: what it does, how I tested it, the screenshots, and the receipt
+   block that verify.sh printed (paste it exactly, never write one yourself).
 ```
 
 ## 4. What the checker tells you
@@ -98,7 +100,7 @@ The folder qet-verify next to you holds a checker; read its README.
 | Interface text is English | A new `tr()` string is not English |
 | Saving a project loses nothing | Saving and reloading a project lost or invented an element, wire or terminal |
 
-A `SKIP` is not a pass; it means that check did not run. The checker does not decide whether a feature should exist. A maintainer still decides that. More detail is in the [qet-verify README](https://github.com/ispyisail/qet-verify).
+A `SKIP` is not a pass; it means that check did not run. At the end it prints a **receipt**: a short block naming the commit it checked, which goes in the pull request description. If the commit in the receipt is not the last commit of the pull request, the checks are out of date. The checker does not decide whether a feature should exist. A maintainer still decides that. More detail is in the [qet-verify README](https://github.com/ispyisail/qet-verify).
 
 ## 5. Before you submit
 
