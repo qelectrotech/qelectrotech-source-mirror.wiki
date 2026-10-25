@@ -55,6 +55,9 @@ bugtracker entry or discussion>.
 
 Work step by step, explain in plain language, and stop and ask me before you
 delete files, install software on my computer, or post anything to GitHub.
+Everything you write for GitHub (pull request, comments, replies) must follow
+https://github.com/qelectrotech/qelectrotech-source-mirror/wiki/posting_with_ai_assistant
+and I read it before it is posted.
 The folder qet-verify next to you holds a checker; read its README.
 
 1. Check my tools (git, python3, gh). Fix or tell me what is missing.
@@ -154,6 +157,7 @@ Ask the assistant: *"Review my diff like a maintainer would. Is anything unrelat
 ## See also
 
 - [Contributing Code](contributing) — the rules and the pull request process
+- [Posting with an AI assistant](posting_with_ai_assistant) — how to write the pull request and comments
 - [Building from Source](building) — building by hand
 - [Connecting an AI assistant](ai_assistants) — using an assistant to *use* QET rather than build it
 - [qet-verify](https://github.com/ispyisail/qet-verify) — the checker used above

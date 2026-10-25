@@ -161,6 +161,8 @@
 
 **[Fix or add with an AI assistant](contribute_with_ai_assistant)** — beginner build setup and a prompt that does the work
 
+**[Posting with an AI assistant](posting_with_ai_assistant)** — short, plain pull requests and replies
+
 **[Automating QET](api_reference)** — CLI, XML formats, external tools
 
 **[CLI Reference](cli_reference)** — command line usage
