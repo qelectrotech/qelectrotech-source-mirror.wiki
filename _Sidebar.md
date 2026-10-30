@@ -159,6 +159,8 @@
 
 **[Contributing Code](contributing)**
 
+**[Code style](code_style)** — the QET house style for C++, and formatting only the lines you change
+
 **[Fix or add with an AI assistant](contribute_with_ai_assistant)** — beginner build setup and a prompt that does the work
 
 **[Posting with an AI assistant](posting_with_ai_assistant)** — short, plain pull requests and replies

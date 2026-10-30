@@ -138,17 +138,15 @@ You'll need:
    - Discuss approach with maintainers for major changes
 
 2. **Write clean, maintainable code:**
-   - Follow **code formatting:** Use `clang-format` (configuration included)
+   - Follow the **[code style](code_style)**, and format only the lines you change
    - **One logical change per commit** — don't mix unrelated fixes
    - **Meaningful commit messages** — explain WHY, not just WHAT
    - **Comment sparingly:** Only complex logic needs comments
    - Keep functions focused and small
 
-3. **Code style guidelines:**
-   - **Naming:** camelCase for variables/functions, PascalCase for classes
-   - **Formatting:** Configured via `.clang-format` file (run before committing)
-   - **Qt conventions:** Follow Qt/KDE coding standards
-   - **Modern C++:** Use C++11/14/17 features appropriately
+3. **Code style guidelines:** see **[Code style](code_style)** — tabs,
+   80 columns, `Type *name`, `m_` members, English `tr()` strings, and how
+   to format only the lines you change.
 
 4. **Add tests for new functionality:**
    - Test framework: **Catch2** or **googletest**
@@ -211,13 +209,13 @@ You'll need:
 
 ### Code Formatting
 
-QET uses **clang-format** for consistent code style:
+Format only the lines you changed, never whole files: the repository's
+`.clang-format` does not match the code and would rewrite a third or more of
+any file it touches. **[Code style](code_style)** has a configuration that
+matches the code and the command to apply it to your lines only:
 
 ```bash
-# Format your files before committing
-clang-format -i src/my_file.cpp
-# or format all changed files
-git diff --name-only | xargs clang-format -i
+git clang-format --style=file:$HOME/qet-house.clang-format --diff upstream/master
 ```
 
 ### Documentation
