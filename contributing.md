@@ -7,7 +7,7 @@ Thank you for your interest in contributing to QElectroTech! This guide explains
 - **[Source repository](https://github.com/qelectrotech/qelectrotech-source-mirror)** — GitHub home
 - **[Forum](https://forum.qelectrotech.org/)** — Community discussion
 - **[Fix or add with an AI assistant](contribute_with_ai_assistant)** — never built QET before? Start here
-- **[CONTRIBUTING.md](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/main/CONTRIBUTING.md)** — Official guidelines (in repository)
+- **[CONTRIBUTING.md](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/CONTRIBUTING.md)** — Official guidelines (in repository)
 
 ## Ways to Contribute
 
@@ -62,8 +62,8 @@ Ready to code? Follow these steps:
 You'll need:
 
 **Programming Skills:**
-- **C++** — QET is written in modern C++ (C++11 and later)
-- **Qt Framework** — Qt 5.x (current stable), Qt 6.x (in active development)
+- **C++** — QET is written in C++17
+- **Qt Framework** — Qt 6 (Qt 5 is no longer supported)
 - **Git** — Version control; essential for collaboration
 
 **Tools & Knowledge:**
@@ -82,10 +82,10 @@ You'll need:
 
 | Component | Technology | Use |
 |-----------|-----------|-----|
-| **GUI Framework** | Qt 5.x / Qt 6.x | User interface, cross-platform |
+| **GUI Framework** | Qt 6 | User interface, cross-platform |
 | **Language** | C++ | Core application logic |
 | **Build System** | CMake | Build configuration and compilation |
-| **Testing** | Catch2, googletest | Unit testing framework |
+| **Testing** | Qt Test, Catch2 | Unit testing framework |
 | **Documentation** | Doxygen | API documentation generation |
 | **Translations** | Qt Linguist | Internationalization (i18n) |
 | **File Formats** | XML | Projects (.qet), elements (.elmt), titleblocks |
@@ -149,7 +149,7 @@ You'll need:
    to format only the lines you change.
 
 4. **Add tests for new functionality:**
-   - Test framework: **Catch2** or **googletest**
+   - Test framework: **Qt Test** (`tests/qttest`) or **Catch2** (`tests/catch`)
    - Write unit tests that verify your changes
    - Ensure existing tests still pass: `ctest`
    - Run: `cmake --build . && ctest`
@@ -165,8 +165,8 @@ You'll need:
 6. **Keep your branch updated with upstream:**
    ```bash
    git fetch upstream
-   git rebase upstream/main
-   # or merge if you prefer: git merge upstream/main
+   git rebase upstream/master
+   # or merge if you prefer: git merge upstream/master
    ```
 
 ### Submitting Your Contribution
@@ -185,7 +185,7 @@ You'll need:
      - Screenshots for UI changes
      - Tests added
      - Related issues: "Fixes #781" or "Closes #782"
-   - **Base:** Set to `main` branch
+   - **Base:** Set to the `master` branch
    - **Draft PR:** Mark as Draft if still work-in-progress
 
 3. **Respond to feedback:**
@@ -197,7 +197,7 @@ You'll need:
 4. **Keep PR updated** if main branch changes:
    ```bash
    git fetch upstream
-   git rebase upstream/main
+   git rebase upstream/master
    git push --force-with-lease origin fix/issue-123
    ```
 

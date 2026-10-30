@@ -6,7 +6,7 @@ Vielen Dank für Ihr Interesse, zu QElectroTech beizutragen ! Dieser Leitfaden e
 - **[Probleme zum Arbeiten](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — 30+ Probleme benötigen Hilfe
 - **[Quell-Repository](https://github.com/qelectrotech/qelectrotech-source-mirror)** — GitHub-Startseite
 - **[Forum](https://forum.qelectrotech.org/)** — Gemeinschafts-Diskussion
-- **[CONTRIBUTING.md](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/main/CONTRIBUTING.md)** — Offizielle Richtlinien (im Repository)
+- **[CONTRIBUTING.md](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/CONTRIBUTING.md)** — Offizielle Richtlinien (im Repository)
 
 ## Wege zum Beitragen
 
@@ -61,8 +61,8 @@ Bereit zu codieren? Folgen Sie diesen Schritten :
 Sie benötigen :
 
 **Programmierfähigkeiten :**
-- **C++** — QET ist in modernem C++ geschrieben (C++11 und später)
-- **Qt-Framework** — Qt 5.x (aktuell stabil), Qt 6.x (aktiv in Entwicklung)
+- **C++** — QET ist in C++17 geschrieben
+- **Qt-Framework** — Qt 6 (Qt 5 wird nicht mehr unterstützt)
 - **Git** — Versionskontrolle ; essentiell für Zusammenarbeit
 
 **Werkzeuge und Wissen :**
@@ -81,10 +81,10 @@ Sie benötigen :
 
 | Komponente | Technologie | Verwendung |
 |-----------|-----------|-----|
-| **GUI-Framework** | Qt 5.x / Qt 6.x | Benutzeroberfläche, plattformübergreifend |
+| **GUI-Framework** | Qt 6 | Benutzeroberfläche, plattformübergreifend |
 | **Sprache** | C++ | Logik der Kern-Anwendung |
 | **Build-System** | CMake | Konfiguration und Kompilierung |
-| **Tests** | Catch2, googletest | Unit-Test-Framework |
+| **Tests** | Qt Test, Catch2 | Unit-Test-Framework |
 | **Dokumentation** | Doxygen | API-Dokumentations-Generierung |
 | **Übersetzungen** | Qt Linguist | Internationalisierung (i18n) |
 | **Dateiformate** | XML | Projekte (.qet), Elemente (.elmt), Titelblöcke |
@@ -137,20 +137,18 @@ Sie benötigen :
    - Ansatz mit Verantwortlichen für größere Änderungen besprechen
 
 2. **Sauberen, wartbaren Code schreiben :**
-   - **Code-Formatierung** befolgen : `clang-format` verwenden (Konfiguration enthalten)
+   - Den **[Code-Stil](code_style)** (englisch) befolgen und nur die geänderten Zeilen formatieren
    - **Eine logische Änderung pro Commit** — keine unzusammenhängenden Fixes mischen
    - **Aussagekräftige Commit-Nachrichten** — WARUM erklären, nicht nur WAS
    - **Sparsam kommentieren :** Nur komplexe Logik benötigt Kommentare
    - Funktionen konzentriert und klein halten
 
-3. **Code-Stil-Richtlinien :**
-   - **Benennung :** camelCase für Variablen/Funktionen, PascalCase für Klassen
-   - **Formatierung :** Konfiguriert über `.clang-format`-Datei (vor dem Commit ausführen)
-   - **Qt-Konventionen :** Qt/KDE-Kodierungsstandards befolgen
-   - **Modernes C++** : C++11/14/17-Funktionen angemessen verwenden
+3. **Code-Stil-Richtlinien :** siehe **[Code style](code_style)** (englisch)
+   — Tabulatoren, 80 Spalten, `Typ *name`, `m_`-Member, englische
+   `tr()`-Texte, und wie man nur die geänderten Zeilen formatiert.
 
 4. **Tests für neue Funktionalität hinzufügen :**
-   - Test-Framework : **Catch2** oder **googletest**
+   - Test-Framework : **Qt Test** (`tests/qttest`) oder **Catch2** (`tests/catch`)
    - Unit-Tests schreiben, die Ihre Änderungen verifizieren
    - Sicherstellen, dass vorhandene Tests immer noch bestanden werden : `ctest`
    - Ausführen : `cmake --build . && ctest`
@@ -166,8 +164,8 @@ Sie benötigen :
 6. **Halten Sie Ihren Branch mit Upstream aktuell :**
    ```bash
    git fetch upstream
-   git rebase upstream/main
-   # oder zusammenführen, wenn Sie bevorzugen : git merge upstream/main
+   git rebase upstream/master
+   # oder zusammenführen, wenn Sie bevorzugen : git merge upstream/master
    ```
 
 ### Reichen Sie Ihren Beitrag ein
@@ -186,7 +184,7 @@ Sie benötigen :
      - Screenshots für UI-Änderungen
      - Hinzugefügte Tests
      - Verwandte Probleme : "Fixes #781" oder "Closes #782"
-   - **Base :** Auf den `main`-Branch setzen
+   - **Base :** Auf den `master`-Branch setzen
    - **Draft PR :** Als Entwurf markieren, falls noch in Bearbeitung
 
 3. **Reagieren Sie auf Feedback :**
@@ -198,7 +196,7 @@ Sie benötigen :
 4. **Halten Sie PR aktuell**, falls sich der Main-Branch ändert :
    ```bash
    git fetch upstream
-   git rebase upstream/main
+   git rebase upstream/master
    git push --force-with-lease origin fix/issue-123
    ```
 
@@ -210,13 +208,14 @@ Sie benötigen :
 
 ### Code-Formatierung
 
-QET verwendet **clang-format** für konsistenten Code-Stil :
+Formatieren Sie nur die Zeilen, die Sie geändert haben, nie ganze Dateien :
+die `.clang-format`-Datei im Repository passt nicht zum Code und würde ein
+Drittel oder mehr jeder Datei umschreiben. Die Seite
+**[Code style](code_style)** (englisch) enthält eine Konfiguration, die zum
+Code passt, und den Befehl, um sie nur auf Ihre Zeilen anzuwenden :
 
 ```bash
-# Formatieren Sie Ihre Dateien vor dem Commit
-clang-format -i src/meine_datei.cpp
-# oder formattieren Sie alle geänderten Dateien
-git diff --name-only | xargs clang-format -i
+git clang-format --style=file:$HOME/qet-house.clang-format --diff upstream/master
 ```
 
 ### Dokumentation
@@ -268,7 +267,7 @@ Beispiele :
 - **[Forum](https://forum.qelectrotech.org/)** — Fragen Sie die Gemeinschaft
 - **[GitHub-Diskussionen](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions)** — Design-Anfragen und Ideen
 - **[QET Erstellen](building-DE)** — Build-Anweisungen
-- **[Code-Beispiele](https://github.com/qelectrotech/qelectrotech-source-mirror/tree/main/sources)** — Sehen Sie wie es implementiert ist
+- **[Code-Beispiele](https://github.com/qelectrotech/qelectrotech-source-mirror/tree/master/sources)** — Sehen Sie wie es implementiert ist
 
 ### Kommunikation
 
