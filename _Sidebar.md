@@ -163,6 +163,8 @@
 
 **[Fix or add with an AI assistant](contribute_with_ai_assistant)** — beginner build setup and a prompt that does the work
 
+**[Check your change: qet-verify](qet_verify)** — run it before every pull request
+
 **[Posting with an AI assistant](posting_with_ai_assistant)** — short, plain pull requests and replies
 
 **[Translate with an AI assistant](translating_with_ai)** — draft the interface in your language, check it, send it

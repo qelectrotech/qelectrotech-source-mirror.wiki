@@ -53,6 +53,7 @@ New to QElectroTech? Start here:
 - **[Building QET](building)** — Compile from source
 - **[Developer Tools](tools)** — Utilities and debugging resources
 - **[Contributing to QET](contributing)** — Guidelines for submitting code and improvements
+- **[Check your change with qet-verify](qet_verify)** — run it before opening a pull request
 - **[Contributing to the Wiki](contributor_to_wiki_guidelines)** — Help improve this documentation
 
 **API & Architecture:**

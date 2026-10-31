@@ -37,7 +37,7 @@ Install `gh` from [cli.github.com](https://cli.github.com) (macOS: already done 
 
 On GitHub, click **Fork** on [qelectrotech-source-mirror](https://github.com/qelectrotech/qelectrotech-source-mirror). Your work goes on a branch of your fork, never straight into the main project.
 
-Then download the checker, a small script that tests your change before you submit it:
+Then download the checker, a small script that tests your change before you submit it (details: **[qet_verify](qet_verify)**):
 
 ```bash
 mkdir -p ~/qet && cd ~/qet
