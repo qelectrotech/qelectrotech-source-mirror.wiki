@@ -1,6 +1,8 @@
 # Check your change with qet-verify
 
-`qet-verify` is a small script that checks a QElectroTech change **before you open a pull request**. It takes about 5 seconds, needs only Python 3 and a QElectroTech checkout, and fails only on a problem **your change adds**, not on problems already in upstream `master`.
+`qet-verify` is a small script that checks a QElectroTech change **before you open a pull request**. It takes about 15 seconds, needs only Python 3, git, an internet connection and a QElectroTech checkout, and fails only on a problem **your change adds**, not on problems already in upstream `master`.
+
+To tell the two apart, each run downloads the current upstream `master` into your checkout and runs the same checks on the commit your branch started from. Only what your branch adds on top counts. The download goes to a private name (`refs/qet-verify/upstream-master`) and does not touch your branches.
 
 Run it before every pull request. It catches the mistakes reviewers would otherwise send back, so you and your AI assistant spend fewer rounds (and fewer tokens) on fixes after review.
 
@@ -39,11 +41,13 @@ At the end `verify.sh` prints a block. Paste it into your pull request descripti
 
 ```
 qet-verify receipt
-change:    9edfbf234 on master (tree clean)
+change:    4a91ca8a1 on master (tree clean)
 checks:    project files PASS | english text PASS | save check PASS
-baseline:  upstream master 9edfbf234
-verifier:  qet-verify 16c832f
+baseline:  upstream master 4a91ca8a1, branch point 4a91ca8a1 (save check: upstream master 9edfbf234)
+verifier:  qet-verify f4a348e
 ```
+
+`baseline` names the upstream `master` that was downloaded and the commit your branch started from, which checks 1 and 2 compared against. The save check needs a build of `master`, so it still compares with results stored in qet-verify, recorded on the `master` commit named in brackets. If the line ends with `upstream master unreachable`, the download failed (no network) and the stored results were used for every check: a FAIL may then come from `master` itself, not from your change.
 
 `change` is the commit the checks ran on. If it is not the last commit of your pull request, or it says `UNCOMMITTED CHANGES`, the checks are out of date: run again before you paste it.
 

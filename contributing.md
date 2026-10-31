@@ -7,7 +7,7 @@ Thank you for your interest in contributing to QElectroTech! This guide explains
 - **[Source repository](https://github.com/qelectrotech/qelectrotech-source-mirror)** — GitHub home
 - **[Forum](https://forum.qelectrotech.org/)** — Community discussion
 - **[Fix or add with an AI assistant](contribute_with_ai_assistant)** — never built QET before? Start here
-- **[Check your change with qet-verify](qet_verify)** — run it before every pull request; 5 seconds
+- **[Check your change with qet-verify](qet_verify)** — run it before every pull request; about 15 seconds
 - **[CONTRIBUTING.md](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/CONTRIBUTING.md)** — Official guidelines (in repository)
 
 ## Ways to Contribute
