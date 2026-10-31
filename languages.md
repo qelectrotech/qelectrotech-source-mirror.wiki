@@ -117,7 +117,7 @@ This page is about the wiki. QElectroTech itself is translated separately.
 
 ### Changing it
 
-**Configuration → Configure QElectroTech → General**, tab **Languages**. The change is applied
+**Settings → Configure QElectroTech → General**, tab **Languages**. The change is applied
 the next time QElectroTech starts.
 
 ### "Sheet" and "folio" are the same thing
@@ -149,10 +149,16 @@ strings that had no translation now have one, and 29 were corrected.
 
 The interface translations are the `lang/qet_<language>.ts` files in the
 [source repository](https://github.com/qelectrotech/qelectrotech-source-mirror/tree/master/lang),
-edited with Qt Linguist. The source text is French.
+edited with Qt Linguist. The source text is English
+([PR #1390](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1390),
+8 October 2026); French is a translation like the others.
+
+To draft a translation with an AI assistant, and for the code changes a new
+language needs besides its `.ts` file, see
+**[Translate QElectroTech with an AI assistant](translating_with_ai)**.
 
 `lang/phrase/` holds a **phrase book** for each language
-(`qet_fr_<language>.qph`). Open yours in Qt Linguist (*Phrases → Open Phrase
+(`qet_en_<language>.qph`). Open yours in Qt Linguist (*Phrases → Open Phrase
 Book*) and Linguist offers a suggested translation for each string as you work,
 to accept or correct. Since
 [PR #1006](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1006)

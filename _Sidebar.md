@@ -165,6 +165,8 @@
 
 **[Posting with an AI assistant](posting_with_ai_assistant)** — short, plain pull requests and replies
 
+**[Translate with an AI assistant](translating_with_ai)** — draft the interface in your language, check it, send it
+
 **[Automating QET](api_reference)** — CLI, XML formats, external tools
 
 **[CLI Reference](cli_reference)** — command line usage
