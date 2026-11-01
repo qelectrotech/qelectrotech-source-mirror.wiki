@@ -52,6 +52,14 @@
 
 **[Drawing aids](drawing_aids)** — dark mode, snap and grid step, crosshair, dimensions, the tape measure
 
+**[Symbol texts](symbol_texts)** — place the texts at nine points, fixed or free size, format painter, title block cells, GOST ESKD, `%T`
+
+**[Wiring tools](wiring_tools)** — automatic connections, the Connections toolbar, chained folio reports, a cable across wires
+
+**[Symbols and parts](symbols_and_parts)** — edit several symbols, relay contact display, grouped parts list
+
+**[Project languages and checks](project_languages_and_checks)** — languages in a project, cell origin, duplicate labels
+
 **[Pictures on a sheet](pictures)** — labels, crop, transparency, what they cost in the file
 
 **[Arcs and curved wires](drawing_arcs)** — the Arc tool, pulling an arc in or out, rounding a corner with a fillet, dashed arcs for lighting layouts

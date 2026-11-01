@@ -296,6 +296,65 @@ its uuid loses its place in the strip.
 
 ---
 
+## 9. Bridges, labels and the editor (added 15 Oct – 1 Nov 2026)
+
+### Drawing a bridge
+
+*Edit → Add → Draw a bridge* draws a bridge over terminals: **every terminal the
+line crosses becomes one of its connections**. A dialog, **The bridge over n
+terminals**, shows how many terminals were recognised (and any sheet
+references on the way to the next sheet) and has two pages:
+
+| Page | Controls |
+|---|---|
+| **New bridge** | **Terminals this bridge may hold** (*Unlimited* allowed), **Line width**, **Name** (to tell this bridge from the next), **Bridge colour** |
+| An existing bridge | join the line to a bridge already there; **Hide bridges which are full** and **Hide bridges with fewer free places than terminals recognized** narrow the list |
+
+A bridge lies across **one** terminal strip and cannot hold more terminals than
+its limit. If a change would break either rule you get **That bridge cannot be
+built** and the bridge keeps the length it had. A bridge can pass over a sheet
+reference, so its voltage **carries over the sheets**. Bridges can be copied and
+moved, and each change is an undo step.
+
+*Project → Show terminal strip bridges between their terminals* joins two
+bridged terminals that stand side by side in a row with a line on every folio.
+
+### Strip labels
+
+*Project → Show terminal strip labels at their first terminal* puts each strip's
+label at its first terminal on every folio; it moves with that terminal.
+
+### Creating strips from the free terminals
+
+In the **Terminal manager** window:
+
+| Button | Does |
+|---|---|
+| **Assign free terminals** | Adds the free terminals to the strips named after their labels (`X1:2` goes to the strip `X1`), creating the strips when needed. Terminals already assigned to a strip are never touched. Asks for confirmation. |
+| **Re-group all terminals** | Does the same, and also moves every terminal whose label prefix, or plant and location, no longer matches its strip. Existing strips are never re-sorted. Asks for confirmation. |
+
+### The editor
+
+* **Cable** columns: **Cable**, **Color / wire number of the cable**, and
+  **Target**. Target holds the installation, location and label (BMK) of the
+  piece the cable lands on past this strip, one line per field.
+* The ordering button sorts the terminals the way the drawing is laid out and
+  brings the bridges drawn there in with them. What the drawing brought is
+  read-only in the editor: change it in the drawing.
+* A bridge set in the editor alone asks first: **A bridge of your own** - it is
+  set there only and is not added to the drawing, where bridges belong.
+* **Add spare terminals** adds a number of terminals at once, optionally
+  numbered (**Prefix**, **First number**) and optionally copying the type,
+  section, width, colour and manufacturer of a chosen terminal.
+
+### Terminal labels on the drawing
+
+In the symbol editor, a terminal's **Terminal name** group has **Show name** and
+text properties, so the label and the number can be drawn apart.
+
+
+---
+
 See also: **[Conductors](conductors)** — the wire properties, and the Cable field ·
 **[Linking elements](element_linking)** ·
 **[Variables & formulas](variables)** ·
