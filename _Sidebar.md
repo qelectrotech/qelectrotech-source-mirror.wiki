@@ -50,6 +50,8 @@
 
 **[Aligning items](aligning_items)** — snap symbols back to the grid, or line them up
 
+**[Drawing aids](drawing_aids)** — dark mode, snap and grid step, crosshair, dimensions, the tape measure
+
 **[Pictures on a sheet](pictures)** — labels, crop, transparency, what they cost in the file
 
 **[Arcs and curved wires](drawing_arcs)** — the Arc tool, pulling an arc in or out, rounding a corner with a fillet, dashed arcs for lighting layouts
@@ -87,6 +89,10 @@
 **[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers
 
 **[Project files](project_files)** — `.qetz` (zipped, the default) and `.qet`, what is inside, opening big projects faster
+
+**[The one-file project, .qetdb](qetdb_project_file)** — history of saves, repair, `--query` over many projects
+
+**[Saving safely](saving_safely)** — previous versions, a project open elsewhere, damaged files, crash recovery
 
 **[The project database](project_database)** — the working SQLite database built when a project opens
 
