@@ -71,12 +71,6 @@ saved**. If it cannot be repaired it is refused, and the dialogs of
 
 ## 4. Bridges
 
-> **Status: pending.** Everything in this section describes
-> [PR #1731](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1731),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 The bridges drawn over terminals (*Edit → Add → Draw a bridge*, see
 [Terminal strips](terminal_strips#drawing-a-bridge)) are kept in a `.qetdb`
 with the rest of the project: their colour, name, line width, limit, voltage
@@ -85,34 +79,9 @@ are in the file's `bridge_value` table, one row per value, and come back when
 the file opens. A bridge added, changed or deleted is written at the next save,
 like a cable.
 
-A `.qetdb` saved by a QElectroTech without this change has no bridges in it,
-and opens as before. A `.qetdb` with bridges, saved again by a QElectroTech
-without it, loses them.
-
-### The question in builds that do not store them
-
-> **Status: pending.** Everything in this section describes
-> [PR #1716](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1716),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
-Until bridges are stored, QElectroTech asks before it writes a `.qetdb`
-that would leave them out:
-
-![The question "Save as .qetdb?": 1 bridge(s) are drawn in this project, the .qetdb format does not store bridges yet, Save it as .qetdb anyway? with the buttons No and Yes](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/qetdb-bridges-question.png)
-
-| | |
-|---|---|
-| **Title** | *Save as .qetdb?* |
-| **Text** | *n bridge(s) are drawn in this project. The .qetdb format does not store bridges yet -- they are kept in the normal .qet format only. Save it as .qetdb anyway?* |
-| **No** (the default) | Nothing is written; the project stays as it was. |
-| **Yes** | The `.qetdb` is written without the bridges. |
-
-It is asked at *Save As* with a `.qetdb` name, at *Save* (Ctrl+S) on a project
-that is already a `.qetdb`, and when closing and answering *Save*. Once
-[PR #1731](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1731)
-stores the bridges, the question has nothing left to warn about.
+A `.qetdb` saved by a QElectroTech from before bridges were stored has none in
+it, and opens as before. A `.qetdb` with bridges, saved again by one of those
+older versions, loses them.
 
 ---
 

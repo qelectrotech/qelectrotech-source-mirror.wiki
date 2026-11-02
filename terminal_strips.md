@@ -316,9 +316,7 @@ built** and the bridge keeps the length it had. A bridge can pass over a sheet
 reference, so its voltage **carries over the sheets**. Bridges can be copied and
 moved, and each change is an undo step.
 
-**Saving as `.qetdb`:** bridges are kept in `.qet`, `.qetz` and, with
-[PR #1731](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1731)
-(not yet merged), `.qetdb` files; see
+**Saving as `.qetdb`:** bridges are kept in `.qet`, `.qetz` and `.qetdb` files; see
 [The one-file project](qetdb_project_file#4-bridges).
 
 *Project → Show terminal strip bridges between their terminals* joins two
