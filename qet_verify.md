@@ -65,6 +65,26 @@ verifier:  qet-verify f4a348e
 
 A pasted receipt shows the checks were run; it does not prove it, because anyone can type one. A maintainer may run `verify.sh` again.
 
+## On Windows
+
+> **Status:** all five checks passed on Windows 11 on 2026-11-05, with Git for Windows, Python 3.14 and the CI portable package. That is one run on one machine, so tell us if anything fails that should not.
+
+Run `verify.sh` from **Git Bash** (installed with [Git for Windows](https://git-scm.com/download/win)), with Python 3.8 or newer on the `PATH`. The script finds `python`, `py -3` or `python3` by itself.
+
+```bash
+./verify.sh --qet-dir /c/src/qelectrotech-source-mirror --binary /c/build/bin/QElectroTech.exe
+```
+
+| What | On Windows |
+|---|---|
+| Checks 1 to 5 | All passed on Windows 11 with Git for Windows, Python 3.14 and the CI portable package |
+| Checks 3 and 4 and the window | The CI package has no `qoffscreen.dll`, so these run with Qt's normal Windows platform and a window may flash briefly during each resave |
+| Check 6 (how-to videos) | Skipped: the recorder needs Xvfb, openbox and xdotool |
+| `--binary` | Needs the Qt DLLs next to the `.exe` (the CI portable zip has them) or on `PATH`. The script starts it with `--version` first and says so if it cannot |
+| Your settings | Both save checks use their own settings folder (`QET_SETTINGS_DIR`), so they never read or change your QElectroTech settings in the registry |
+
+A `SKIP` is not a pass. If you run it on Windows, say so in the pull request, and tell us if anything fails that should not.
+
 ## What it does not check
 
 - Whether the feature should exist or whether the design is right. A maintainer decides that.
@@ -84,3 +104,5 @@ Tell the assistant: *"Run qet-verify on my branch and fix every FAIL before we o
 - [Writing wiki pages with an AI assistant](writing_wiki_pages_with_ai) — the same kind of check for wiki pages
 
 > Checked against build `153d1c447` on 2026-11-04 (by hand: ran verify.sh with --binary and --videos on that build; all six checks passed).
+>
+> Windows: ran verify.sh from Git Bash with --binary on the CI portable build (run 40890077036); checks 1 to 5 passed, check 6 is skipped on Windows.
