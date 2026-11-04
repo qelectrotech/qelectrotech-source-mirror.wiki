@@ -32,8 +32,20 @@ Use a Qt 6 build. This takes about a minute.
 | 1 | Project and symbol files (`tools/qet-lint`) | no | Your change added a broken wire, a bad coordinate (NaN) or another file problem in the example projects or symbols |
 | 2 | Interface text (`tools/srclint`) | no | A new interface string in `tr()` is not English |
 | 3 | Save check (`tools/determinism`) | yes (`--binary`) | Saving and reloading a project lost or invented an element, wire or terminal |
+| 4 | `.qetdb` round trip | yes (`--binary`) | A project saved as `.qetdb` and read back is not the same as saved as `.qet` |
+| 5 | `.qetdb` new data | no | Your change adds saved data to an XML writer but not to the project database (or says `qetdb: not needed (reason)` in a commit message) |
+| 6 | How-to video stories (optional, `--videos`) | yes (`--binary`) | A story a [how-to video](how_to_videos) was recorded from no longer runs on your build: a menu was renamed, a dialog changed, or the result differs. Record that video again |
 
-Each line of output is `PASS`, `FAIL` or `SKIP`, and a failure names the file that holds the details. **A `SKIP` is not a pass**: that check did not run. Without `--binary`, check 3 is skipped.
+Each line of output is `PASS`, `FAIL` or `SKIP`, and a failure names the file that holds the details. **A `SKIP` is not a pass**: that check did not run. Without `--binary`, checks 3, 4 and 6 are skipped.
+
+Check 6 needs [qet-how-to-video](https://github.com/ispyisail/qet-how-to-video) cloned next to `qet-verify`, and the tools listed on [Making a how-to video](how_to_videos):
+
+```bash
+cd ~/qet && git clone https://github.com/ispyisail/qet-how-to-video
+cd qet-verify
+./verify.sh --qet-dir ~/qet/qelectrotech-source-mirror --binary ~/qet/qelectrotech-source-mirror/build/qelectrotech \
+            --videos ../qet-how-to-video/stories
+```
 
 ## The receipt
 
@@ -68,3 +80,7 @@ Tell the assistant: *"Run qet-verify on my branch and fix every FAIL before we o
 - [Fix a bug or add a feature with an AI assistant](contribute_with_ai_assistant)
 - [Contributing Code](contributing) — the rules and the pull request process
 - [Posting with an AI assistant](posting_with_ai_assistant) — how to write the pull request and comments
+- [Making a how-to video](how_to_videos) — the stories check 6 replays
+- [Writing wiki pages with an AI assistant](writing_wiki_pages_with_ai) — the same kind of check for wiki pages
+
+> Checked against build `153d1c447` on 2026-11-04 (by hand: ran verify.sh with --binary and --videos on that build; all six checks passed).

@@ -183,6 +183,10 @@
 
 **[Translate with an AI assistant](translating_with_ai)** — draft the interface in your language, check it, send it
 
+**[Making a how-to video](how_to_videos)** — a short feature video from a checked story
+
+**[Writing wiki pages with an AI assistant](writing_wiki_pages_with_ai)** — the rules, and a checker to run before you push
+
 **[Automating QET](api_reference)** — CLI, XML formats, external tools
 
 **[CLI Reference](cli_reference)** — command line usage
