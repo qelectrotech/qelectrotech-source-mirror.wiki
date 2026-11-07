@@ -294,6 +294,57 @@ Each has its own page:
   recording, paste the request, and the assistant writes a script it has
   checked does the same.
 
+## If it moves your mouse, or keeps asking
+
+### It takes over the mouse and keyboard
+
+QElectroTech's tools never move your mouse or type for you. Even in
+[live mode](assistant_live_mode), the assistant sends its commands to
+QElectroTech directly, and its screenshot is one QElectroTech takes of its
+own window.
+
+If the pointer moves by itself, or the assistant tells you not to touch the
+mouse for a while, it is using its own screen control (the "computer use"
+some assistants have) instead of the `qet` tools. That is slower, and you
+cannot work while it runs. To stop it:
+
+1. Check that the `qet` tools are connected (see [Setups](#setups)). An
+   assistant without them may try to click through the screen instead.
+2. Switch the assistant's screen control off, or start the chat with
+   *"Use only the qet tools; do not control the screen."*
+
+### It keeps asking for approval
+
+Two different things can ask:
+
+| Who asks | What you see | To stop it |
+|---|---|---|
+| Your assistant | its own prompt before a tool runs, naming a `qet_…` tool | allow the `qet` tools for good, below |
+| QElectroTech, in live mode only | a box titled *The assistant wants to run a script* | press **Always** in that box, or untick *Ask before running a script the assistant wrote* at the top of the *Assistant* panel. QElectroTech remembers it. |
+
+To allow the `qet` tools in your assistant:
+
+- **Claude Code**: in `.claude/settings.json` in your drawings folder,
+
+  ```json
+  {
+    "permissions": {
+      "allow": ["mcp__qet"]
+    }
+  }
+  ```
+
+  `mcp__qet` covers every tool of the `qet` server.
+- **Gemini CLI**: add `"trust": true` to the `qet` block in
+  `~/.gemini/settings.json`. Gemini then asks for none of that server's tools.
+- **Other assistants**: the approval prompt usually offers an "always allow"
+  choice next to "allow once". Pick it the first time each `qet` tool asks.
+
+Once allowed, the assistant edits without asking. Edits still go to a new
+file unless it asks to save over one, and in live mode each action is one
+Ctrl+Z. Keep the warning in [What the assistant can do](#what-the-assistant-can-do)
+in mind for projects from other people.
+
 ## Your house style
 
 Every company draws a little differently: which way the circuit flows, how
