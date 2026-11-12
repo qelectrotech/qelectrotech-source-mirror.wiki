@@ -104,20 +104,37 @@ qelectrotech --query "SELECT label, article FROM qet_devices" a.qet b.qetz c.qet
 * A file that cannot be opened or queried is reported on standard error, the
   others still run, and the exit code says whether any failed.
 
-### The four views
+### The views
 
 Query these, not the tables behind them: their names and columns stay the same
-between versions.
+between versions. A later version only adds columns at the end.
 
 | View | One row per | Columns |
 |---|---|---|
-| `qet_folios` | folio | `folio_number`, `folio`, `title`, `author`, `plant`, `location`, `revision`, `date`, `filename`, `folio_uuid` |
-| `qet_devices` | symbol | `folio_number`, `folio`, `position`, `label`, `plant`, `location`, `kind`, `sub_kind`, `function`, `description`, `designation`, `manufacturer`, `article`, `supplier`, `quantity`, `comment`, `symbol`, `device_uuid`, `folio_uuid` |
-| `qet_wires` | wire | `folio_number`, `folio`, `wire_number`, `from_device`, `from_terminal`, `to_device`, `to_terminal`, the wire's properties, `wire_uuid`, `from_device_uuid`, `to_device_uuid` |
+| `qet_folios` | folio | `folio_number`, `folio`, `title`, `author`, `plant`, `location`, `revision`, `date`, `filename`, `folio_uuid`, `folio_group`, `folio_subgroup` |
+| `qet_devices` | symbol | `folio_number`, `folio`, `position`, `label`, `plant`, `location`, `kind`, `sub_kind`, `function`, `description`, `designation`, `manufacturer`, `article`, `supplier`, `quantity`, `comment`, `symbol`, `device_uuid`, `folio_uuid`, `structure_id`, `model` |
+| `qet_wires` | wire | `folio_number`, `folio`, `wire_number`, `from_device`, `from_terminal`, `to_device`, `to_terminal`, `colour`, `section`, `cable`, `bus`, `function`, `voltage`, `wire_uuid`, `from_device_uuid`, `to_device_uuid`, `from_structure_id`, `to_structure_id` |
 | `qet_links` | cross-reference | `link_kind` (`contact` or `report`), `device`, `folio_number`, `folio`, `position`, `linked_device`, `linked_folio_number`, `linked_folio`, `linked_position`, `device_uuid`, `linked_uuid` |
+| `qet_device_list` | device | `structure_id`, `plant`, `location`, `label`, `symbols`, `folios`, `folio_number`, `folio`, `position`, `articles`, `designation`, `description`, `head_uuid`, `model` |
+| `qet_terminals` | terminal of a terminal strip | `strip_id`, `plant`, `location`, `strip`, `position`, `level`, `label`, `terminal_id`, `spare`, `folio_number`, `folio`, `element_uuid`, `strip_uuid` |
+| `qet_cables` | cable | `structure_id`, `plant`, `location`, `designation`, `type`, `cores`, `drawn_cores`, `wired_cores`, `length`, `folios`, `folio_number`, `folio`, `cable_uuid` |
+| `qet_plc_io` | entry of a PLC's inputs and outputs table | `structure_id`, `plant`, `location`, `plc`, `article`, `entry`, `address`, `type`, `function`, `comment`, `plc_folio_number`, `folio_number`, `folio`, `position`, `plc_uuid`, `slave_uuid` |
 
-In `qet_devices`, `plant` and `location` fall back to the folio's when the
-symbol has none of its own.
+* `plant` and `location` are a symbol's own, else its folio's.
+* `structure_id` is the full reference designation, IEC 81346:
+  `=plant+location-label` (for a cable, `-designation`). Each end of a wire has
+  its own (`from_structure_id`, `to_structure_id`).
+* `qet_device_list` counts a device once however many symbols draw it: a coil
+  and its contacts are one device. `symbols` and `folios` say how many, and the
+  `folio` and `position` are those of the coil, else of its first symbol.
+* `qet_terminals` lists the terminals of each terminal strip in the order of the
+  strip, `position` and `level` counted from 0 as the terminal strip editor
+  shows them. `spare` is 1 for a terminal drawn on no folio.
+* `qet_cables` counts the cores a cable's type has (`cores`), the ones drawn
+  (`drawn_cores`) and the ones on a wire (`wired_cores`).
+* `qet_plc_io` lists every entry of a PLC's table, with the symbol linked to it
+  where one is drawn (empty when none). `type` is `DI`, `DO`, `AI`, `AO`, `UI`
+  or `UO`.
 
 Example, the parts of every project in a folder, with the project each row came
 from:
@@ -125,6 +142,12 @@ from:
 ```bash
 qelectrotech --query "SELECT label, manufacturer, article FROM qet_devices WHERE article <> ''" \
     plans/*.qet* --json > parts.json
+```
+
+The terminal list of one strip, in order:
+
+```bash
+qelectrotech --query "SELECT position, label, folio FROM qet_terminals WHERE strip = '-X1'" plan.qet
 ```
 
 ---
