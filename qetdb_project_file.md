@@ -116,8 +116,9 @@ between versions. A later version only adds columns at the end.
 | `qet_wires` | wire | `folio_number`, `folio`, `wire_number`, `from_device`, `from_terminal`, `to_device`, `to_terminal`, `colour`, `section`, `cable`, `bus`, `function`, `voltage`, `wire_uuid`, `from_device_uuid`, `to_device_uuid`, `from_structure_id`, `to_structure_id` |
 | `qet_links` | cross-reference | `link_kind` (`contact` or `report`), `device`, `folio_number`, `folio`, `position`, `linked_device`, `linked_folio_number`, `linked_folio`, `linked_position`, `device_uuid`, `linked_uuid` |
 | `qet_device_list` | device | `structure_id`, `plant`, `location`, `label`, `symbols`, `folios`, `folio_number`, `folio`, `position`, `articles`, `designation`, `description`, `head_uuid`, `model` |
-| `qet_terminals` | terminal of a terminal strip | `strip_id`, `plant`, `location`, `strip`, `position`, `level`, `label`, `terminal_id`, `spare`, `folio_number`, `folio`, `element_uuid`, `strip_uuid` |
+| `qet_terminals` | terminal of a terminal strip | `strip_id`, `plant`, `location`, `strip`, `position`, `level`, `label`, `terminal_id`, `spare`, `folio_number`, `folio`, `element_uuid`, `strip_uuid`, `wires`, `connected_to` |
 | `qet_cables` | cable | `structure_id`, `plant`, `location`, `designation`, `type`, `cores`, `drawn_cores`, `wired_cores`, `length`, `folios`, `folio_number`, `folio`, `cable_uuid` |
+| `qet_cable_cores` | core of a cable | `structure_id`, `plant`, `location`, `designation`, `position`, `core`, `wire_number`, `section`, `colour`, `from_structure_id`, `from_terminal`, `to_structure_id`, `to_terminal`, `folio_number`, `folio`, `cable_uuid`, `wire_uuid` |
 | `qet_plc_io` | entry of a PLC's inputs and outputs table | `structure_id`, `plant`, `location`, `plc`, `article`, `entry`, `address`, `type`, `function`, `comment`, `plc_folio_number`, `folio_number`, `folio`, `position`, `plc_uuid`, `slave_uuid` |
 
 * `plant` and `location` are a symbol's own, else its folio's.
@@ -129,9 +130,12 @@ between versions. A later version only adds columns at the end.
   `folio` and `position` are those of the coil, else of its first symbol.
 * `qet_terminals` lists the terminals of each terminal strip in the order of the
   strip, `position` and `level` counted from 0 as the terminal strip editor
-  shows them. `spare` is 1 for a terminal drawn on no folio.
+  shows them. `spare` is 1 for a terminal drawn on no folio. `wires` are the
+  wire numbers on the terminal, `connected_to` what those wires reach.
 * `qet_cables` counts the cores a cable's type has (`cores`), the ones drawn
   (`drawn_cores`) and the ones on a wire (`wired_cores`).
+* `qet_cable_cores` lists every core of every cable, spare ones included (their
+  wire columns empty), with the wire it is on and both its ends.
 * `qet_plc_io` lists every entry of a PLC's table, with the symbol linked to it
   where one is drawn (empty when none). `type` is `DI`, `DO`, `AI`, `AO`, `UI`
   or `UO`.
