@@ -154,6 +154,7 @@ You'll need:
    - Write unit tests that verify your changes
    - Ensure existing tests still pass: `ctest`
    - Run: `cmake --build . && ctest`
+   - On Linux, `ctest -j4` runs four tests at a time and is about three times faster
 
 5. **Build locally & test:**
    ```bash
