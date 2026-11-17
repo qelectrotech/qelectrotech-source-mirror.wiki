@@ -512,6 +512,8 @@ After building, run the test suite:
 ctest
 ```
 
+On Linux, `ctest -j4` runs four tests at a time. On a 24-thread machine the suite took 20 minutes with `ctest` and 6 minutes 30 with `ctest -j4`.
+
 Or:
 ```bash
 make test
