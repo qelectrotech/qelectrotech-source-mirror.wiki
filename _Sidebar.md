@@ -92,6 +92,8 @@
 
 **[Title block templates](title_blocks)** — the .titleblock format
 
+**[Plants and locations](plants_and_locations)** — list, rename everywhere, suggestions
+
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
 
 **[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers
