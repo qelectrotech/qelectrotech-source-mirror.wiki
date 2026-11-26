@@ -110,8 +110,97 @@ pages](folio_links).
 
 ---
 
+## 8. Keep texts clear of wires
+
+A text that sits on top of a wire is hard to read, and moving texts one by one is
+slow. **Edit → Texts → Keep texts clear of wires...** finds the symbol texts and
+free texts that lie on a wire and moves each to the nearest free spot. The dialog
+(*Keep texts clear of wires*) has:
+
+| Field | Meaning | Default |
+|---|---|---|
+| **Look at** | *Selected texts and symbols* or *This folio*. The first is offered only when something is selected | the selection if there is one, else the folio |
+| **Gap to keep** | the gap left between a text's box and a wire | 4 |
+| **Move a text at most** | a text is never moved further than this | 30 |
+| **Direction** | *Shortest way*, *Sideways only* or *Up or down only* | *Shortest way* |
+
+The dialog says how many texts **would** move (for example "3 text(s) would move")
+and how many more sit on a wire with no free place within reach. **Move texts**
+does it, as **one undo step**; it is greyed out when nothing would move. A second
+run moves nothing.
+
+The texts of wires, and texts inside a text group, stay where they are. The
+command has no default shortcut. From a script:
+
+```javascript
+// folio 0, keep a gap of 4, move a text at most 30; returns how many moved
+var moved = qet.clearTextsFromWires(0, 4, 30);
+```
+
+Idea from #1650. Added in #1700.
+
+---
+
+## 9. Dragging symbol texts
+
+Since 0.100, dragging a symbol's label moves the whole symbol unless you hold
+**Shift**. To get the older behaviour back, tick **Drag symbol texts without
+holding Shift** (*Settings → Configure QElectroTech → General*, tab **Mouse and
+input**, group **Drawing and moving**; off by default):
+
+| | Setting off | Setting on |
+|---|---|---|
+| plain drag on a symbol's text | moves the symbol | moves the text |
+| **Shift** + drag | moves the text | moves the symbol |
+| plain click | selects the symbol | selects the text, so **Space** turns the text instead of the symbol |
+
+The hover tip and the status bar hint during a drag say which key does what.
+Text groups already move without Shift. See [Mouse modifiers](mouse_modifiers) §2.
+
+Added in #1726 (issue #1576).
+
+---
+
+## 10. Upright texts
+
+With **Upright symbol texts read from bottom to top** ticked (see
+[Drawing aids](drawing_aids) §10), a text on a turned symbol is drawn the other
+way round so it never reads top to bottom. Two cases still came out wrong and
+are fixed: a text that changed size, or a text added to a symbol already turned,
+which is what happens when a sheet is opened (seen on a sheet with 45 turned
+folio reports). Added in #1713.
+
+---
+
+## 11. The rich text editor
+
+Free texts open the **Edit text** dialog, with a **Rich Text** tab and a
+**Source** tab. Pasting from a web page or a PDF used to bring stubborn blue
+links, dark backgrounds, headings that do not scale and, sometimes, an empty
+paste. Now:
+
+* **Simplify Rich Text** unwraps headings and external hyperlinks into plain
+  paragraphs, strips dark backgrounds and no longer leaves an empty paste.
+* **Font size** scales every text block of the text.
+* Applying a colour, or **Default project font**, strips the blue link styling so
+  the text is uniformly coloured.
+* A **Font family** box is on the editor's toolbar.
+* **Text Color** and **Text Background Color** show a solid swatch and a quick
+  palette in their drop-down, with **No background color** and **More colors...**.
+* **Default project font** works again without freezing the editor when it
+  unifies the formatting.
+* The text field placing tool shows a small badge on the cursor, and **Esc**
+  cancels the text creation cleanly.
+
+Added in #1797.
+
+---
+
 ## See also
 
 * [Using the element editor](element_editor)
 * [Title blocks](title_blocks)
 * [Drawing aids](drawing_aids)
+* [Symbols already on the sheet](placed_symbols)
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

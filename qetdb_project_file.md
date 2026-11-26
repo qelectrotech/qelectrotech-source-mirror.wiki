@@ -14,6 +14,7 @@ What the format adds over `.qet` and `.qetz`:
 | Damage inside the file is repaired when it opens | [3](#3-damage) |
 | Bridges drawn over terminals | [4](#4-bridges) |
 | Many projects read at once with SQL | [5](#5-reading-many-projects-with---query) |
+| Blocks of a newer version kept, not dropped | [6](#6-blocks-this-version-does-not-know) |
 
 ---
 
@@ -120,8 +121,13 @@ between versions. A later version only adds columns at the end.
 | `qet_cables` | cable | `structure_id`, `plant`, `location`, `designation`, `type`, `cores`, `drawn_cores`, `wired_cores`, `length`, `folios`, `folio_number`, `folio`, `cable_uuid` |
 | `qet_cable_cores` | core of a cable | `structure_id`, `plant`, `location`, `designation`, `position`, `core`, `wire_number`, `section`, `colour`, `from_structure_id`, `from_terminal`, `to_structure_id`, `to_terminal`, `folio_number`, `folio`, `cable_uuid`, `wire_uuid` |
 | `qet_plc_io` | entry of a PLC's inputs and outputs table | `structure_id`, `plant`, `location`, `plc`, `article`, `entry`, `address`, `type`, `function`, `comment`, `plc_folio_number`, `folio_number`, `folio`, `position`, `plc_uuid`, `slave_uuid` |
+| `qet_locations` | plant and location in use | `plant`, `location`, `structure_id`, `symbols`, `folios`, `first_folio_number`, `higher_plant`, `higher_location` |
 
-* `plant` and `location` are a symbol's own, else its folio's.
+* `plant` and `location` are a symbol's own, else those of the smallest
+  structure box it is drawn in, else its folio's. The same rule gives the
+  `structure_id` of `qet_devices`, `qet_device_list` and both ends of
+  `qet_wires`, also for folios not opened yet. Without a structure box nothing
+  differs from "the symbol's own, else its folio's".
 * `structure_id` is the full reference designation, IEC 81346:
   `=plant+location-label` (for a cable, `-designation`). Each end of a wire has
   its own (`from_structure_id`, `to_structure_id`).
@@ -136,6 +142,13 @@ between versions. A later version only adds columns at the end.
   (`drawn_cores`) and the ones on a wire (`wired_cores`).
 * `qet_cable_cores` lists every core of every cable, spare ones included (their
   wire columns empty), with the wire it is on and both its ends.
+* `qet_locations` lists each plant and location of the project once, with the
+  number of symbols in it (folio reports left out), the number of folios that
+  show it and the first of them. A row with empty `plant` and `location` is
+  what has neither. A folio counts under every place it shows, so do not add up
+  `folios` over the rows. It is what the
+  [Plants and locations](plants_and_locations) window reads; scripts and AI
+  assistants can query it too.
 * `qet_plc_io` lists every entry of a PLC's table, with the symbol linked to it
   where one is drawn (empty when none). `type` is `DI`, `DO`, `AI`, `AO`, `UI`
   or `UO`.
@@ -156,9 +169,25 @@ qelectrotech --query "SELECT position, label, folio FROM qet_terminals WHERE str
 
 ---
 
+## 6. Blocks this version does not know
+
+A project saved by a newer QElectroTech, or by a fork, can hold XML blocks this
+version has never heard of, directly under the project or under a folio. They
+are kept whole in a `foreign_block` table and written back at every save and
+export, in `.qet`, `.qetz` and `.qetdb`, instead of being dropped. Nothing
+changes for files without such blocks. Tags that earlier versions wrote and
+later versions deliberately stopped writing (`defaultcoductor`, `autonum`) are
+still dropped.
+
+Added in #1724.
+
+---
+
 ## See also
 
 * [Project files](project_files): `.qet` and `.qetz`
 * [Saving safely](saving_safely): previous versions, locks, recovery
 * [Project database](project_database)
 * [Command line reference](cli_reference)
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

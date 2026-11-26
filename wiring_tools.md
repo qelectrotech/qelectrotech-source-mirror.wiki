@@ -28,7 +28,41 @@ In such a project:
   folio to the next free terminal it faces, once, on demand. It has a shortcut
   entry (*Diagram editors*) with no key assigned by default.
 
-An ordinary project is unchanged. Wires you draw yourself stay yours.
+An ordinary project is unchanged. In an ordinary project the wires you draw
+yourself stay yours.
+
+### How the automatic wires behave
+
+* **They cannot be selected.** With live automatic connections the wires are laid
+  by QElectroTech, not by you. A click on one, or a selection rectangle drawn
+  right to left across some corners, no longer picks the wires; the symbols at
+  their ends are selected as before. A wire that is no longer automatic can be
+  selected again. (#1791)
+* **You cannot draw a wire by hand on a terminal** while the project keeps its
+  automatic connections up to date. A wire cannot be started on a terminal, and
+  one dragged onto a terminal is refused (the terminal shows red). That would mix
+  both ways of wiring on one sheet. To draw a wire by hand, switch the automatic
+  connections off for a moment. (#1791)
+* **A wire ends at the nearest terminal facing it.** A corner put on an automatic
+  wire, with its terminal on the line and facing one end, no longer lets the wire
+  run on through it to the symbol beyond. The wire is made anew to that terminal.
+  The search for a partner stops at the nearest terminal facing it, free or not,
+  and does not run past a terminal facing the other end. A terminal turned across
+  the line, beside it on its edge, still leaves it free. (#1829)
+* **A wire out of line is hidden while you drag.** While a symbol is dragged, its
+  automatic wires used to follow it, grey and bent. They are removed at the drop
+  if their ends no longer face each other in line, so such a wire is now hidden
+  until the drop. One whose ends are still in line stays shown. (#1829)
+* **Only a symbol's frame stops a wire.** A symbol stopped a wire over the
+  bounding rectangle of its drawing, which is one pixel of line width larger than
+  its frame. A T-junction's line ends on its terminals, so its top terminal
+  reached one grid step up and stopped a wire passing there, and the neighbour
+  one step below got no wire. The body that stops a wire is now the frame given by
+  the symbol's definition (width, height and hotspot), mapped to the sheet.
+  (#1865)
+* **Drawing aids stop wires too, even when hidden.** An interruption point is a
+  [drawing aid](drawing_aids) §11. Hidden with **Display → Show → Drawing aids**,
+  it still stops the automatic connections. (#1866)
 
 ---
 
@@ -55,9 +89,39 @@ Every button is a command with a shortcut entry (*Diagram editors*), none
 assigned by default, and the toolbar can be changed in
 [Customising QElectroTech](customising).
 
-In *Settings → General*, an option makes a corner or T-junction placed where one
-already stands **take its place**, its wires going to the new one. Unticked by
-default: both stay.
+### A new corner or T-junction replaces the one under it
+
+Tick **A new corner or T-junction replaces the one under it** (*Settings →
+Configure QElectroTech → General*, tab **Mouse and input**, group **Drawing and
+moving**; off by default) and a corner or T-junction from the Connections toolbar
+placed exactly where another one stands takes its place:
+
+* the old symbol goes;
+* each of its wires moves to the new symbol's terminal at the same point, keeping
+  its colour, section and text;
+* a wire with no terminal at that point goes with the old symbol;
+* one undo brings the old symbol back together with its wires.
+
+That turns a corner into a T-junction, or a T-junction into its mirror image,
+without deleting and redrawing the wires. Unticked, both symbols stay. Added in
+#1670.
+
+### A drag places one on every wire it crosses
+
+Dragging a corner, T-junction or folio report while placing it puts one on every
+wire the drag crosses. That always worked in a project with automatic
+connections. Tick **With "auto conductor", a drag places a connection symbol on
+every wire it crosses** (same group; off by default) and a project with *Automatic
+creation conductor (s)* (Project menu) but **without** automatic connections gets
+the same copies. Each copy is joined once by an ordinary, selectable wire, the way
+*auto conductor* joins a single symbol placed in line. Unticked, a drag places one
+copy. Added in #1872.
+
+### A T-junction drawn as a dot
+
+**Edit → Symbols → Show as a dot** draws a selected T-junction as lines and a
+filled dot where they meet. See
+**[Symbols already on the sheet](placed_symbols)** §3. Added in #1792.
 
 ---
 
@@ -70,7 +134,7 @@ and the previous.
 
 It is set in two places:
 
-* *Settings → General*: the default. New projects get it ticked.
+* *Settings → Configure QElectroTech → General*, tab **Projects**: the default. New projects get it ticked.
 * The project's own properties: the same tick box, per project.
 
 See [Linking wires across pages](folio_links).
@@ -109,7 +173,11 @@ lists the cables of the project. The `qet` MCP server offers the same, see
 
 ## See also
 
+* [Symbols already on the sheet](placed_symbols)
+* [Drawing aids](drawing_aids)
 * [Terminal strips](terminal_strips)
 * [Wires per terminal](wires_per_terminal)
 * [Conductors](conductors)
 * [Linking wires across pages](folio_links)
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

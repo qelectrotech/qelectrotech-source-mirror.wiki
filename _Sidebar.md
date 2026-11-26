@@ -52,13 +52,19 @@
 
 **[Drawing aids](drawing_aids)** — dark mode, snap and grid step, crosshair, dimensions, the tape measure
 
+**[Symbols already on the sheet](placed_symbols)** — select the same symbols, replace them, show a T-junction as a dot, update placed copies from the collections
+
 **[Symbol texts](symbol_texts)** — place the texts at nine points, fixed or free size, format painter, title block cells, GOST ESKD, `%T`
 
 **[Wiring tools](wiring_tools)** — automatic connections, the Connections toolbar, chained folio reports, a cable across wires
 
 **[Symbols and parts](symbols_and_parts)** — edit several symbols, relay contact display, grouped parts list
 
-**[Project languages and checks](project_languages_and_checks)** — languages in a project, cell origin, duplicate labels
+**[Device types](device_types)** — what a device is made of: check, place and change its parts, Device Navigator
+
+**[Project languages and checks](project_languages_and_checks)** — languages in a project, cell origin, duplicate labels, the Check panel
+
+**[Reports and lists](reports_and_lists)** — project lists to CSV/PDF, tables on a folio, label-printer export, symbol list
 
 **[Pictures on a sheet](pictures)** — labels, crop, transparency, what they cost in the file
 
@@ -82,6 +88,8 @@
 
 **[Building a nomenclature query](nomenclature_query)** — the BOM/summary table builder
 
+**[Formula columns](formula_columns)** — build a calculated column in a parts list without writing SQL
+
 **[Linking wires across pages](folio_links)** — sheet reports
 
 **[Variables & formulas](variables)** — `%f`, `%{label}`, sequences
@@ -90,15 +98,23 @@
 
 **[Terminal strips](terminal_strips)** — strips, levels, bridges
 
+**[Connectors](connectors)** — plugs and sockets as terminal strips or head-with-pins devices, device types, pin check, spare-pin plans
+
 **[Title block templates](title_blocks)** — the .titleblock format
 
-**[Plants and locations](plants_and_locations)** — list, rename everywhere, suggestions
+**[Title block alignment](title_block_alignment)** — place a title block inside or outside the sheet, left, centred or right
+
+**[Plants and locations](plants_and_locations)** — list, rename, copy a plant, suggestions
+
+**[Designations and structure boxes](designations_and_structure_boxes)** — IEC 81346 names, structure boxes, ==/++ levels, folio groups, company prefixes
+
+**[Revisions, document kinds and drawing standard](revisions_and_documents)** — revision list and table, IEC 61355 document kind, project standard
 
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
 
 **[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers
 
-**[Project files](project_files)** — `.qetz` (zipped, the default) and `.qet`, what is inside, opening big projects faster
+**[Project files](project_files)** — `.qetz` (zipped, the default) and `.qet`, what is inside, opening big projects faster, starting from a template
 
 **[The one-file project, .qetdb](qetdb_project_file)** — history of saves, repair, `--query` over many projects
 

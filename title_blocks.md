@@ -263,4 +263,7 @@ absent `fontsize` means "default". A `logo` cell adds `resource`.
 
 See also: **[Variables & formulas](variables)** ·
 **[Auto-numbering](autonumbering)** ·
-[Project XML](project_XML)
+[Project XML](project_XML) ·
+**[Title block alignment](title_block_alignment)**
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

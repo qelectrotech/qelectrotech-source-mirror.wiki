@@ -95,6 +95,8 @@ edit, not every few minutes.
 
 **Reopen the projects of the last session at start**, in the same settings
 page, reopens every project that was open when you last closed QElectroTech.
+Each project comes back on the folio it showed when you left, not on its
+first folio. A folio that no longer exists is ignored. Added in #1788.
 
 ---
 
@@ -103,3 +105,5 @@ page, reopens every project that was open when you last closed QElectroTech.
 * [The one-file project, `.qetdb`](qetdb_project_file)
 * [Project files](project_files)
 * [Preferences reference](preferences)
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

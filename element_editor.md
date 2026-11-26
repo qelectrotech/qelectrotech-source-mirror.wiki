@@ -271,9 +271,87 @@ one undo restores the element. Which factors you get, and why, is on
 
 ---
 
+## 10. Insertion point and frame
+
+A symbol is placed on a sheet by its **origin** (the insertion point), which
+snaps to the sheet's grid. A click on the placed symbol is caught inside its
+**frame** (width, height and hotspot). §3 describes how the editor works both out
+by itself when you save: the frame is rounded up to 10 and centred with a margin,
+so the hotspot is often 15 or 27 and the frame lies off the grid.
+
+### Set the insertion point
+
+The **Set the insertion point** tool (parts toolbar; no default key, bindable on
+the Shortcuts page under *Element editors*) lets you draw first and say afterwards
+where the symbol is placed. Click a terminal (it catches within reach) or a grid
+point. Every part moves so that the point becomes the origin. One undo step.
+
+Added in #1796.
+
+### Symbol editor: draw like the folio
+
+Tick **Symbol editor: draw like the folio, frame on the grid around the insertion
+point** (*Settings → Configure QElectroTech → General*, tab **Editor**; off by
+default) and the editor changes:
+
+* **It is drawn like the folio**: the folio's sheet colour, grid dots and ink,
+  inverted on a dark palette and tinted on a dark sheet.
+* **The frame lies on the grid around the origin**, tight around the drawing
+  (terminals count by their connection point), and is shown dashed while you edit.
+  The drawing is no longer moved on save when the origin lies outside it, which
+  would undo a chosen insertion point.
+* **The arrow keys move by the grid step.**
+
+Unticked, nothing about the frame changes, and these still apply:
+
+| Where | What |
+|---|---|
+| **Edit → Selection frame...** | sets the frame by hand: tick *Set by hand*, then *Left*, *Top*, *Width*, *Height*. The frame is marked in the definition (`<kindInformation name="fixed_frame">`) so it is read back as set by hand, and it moves with the insertion point |
+| Status bar | as on the sheet: a button for what a selection picks (*Everything*, *Drawing*, *Texts*, *Terminals*), the grid step (*Grid following the zoom*, or a fixed step), and the zoom with a few fixed steps. The crosses stay on the grid of 10 |
+| Selection rectangle | follows the sheet's setting (see [Mouse modifiers](mouse_modifiers) §5) |
+| Arrow keys | move **every** selected part. With several parts selected they used to scroll the view |
+| Saving | kind informations the editor does not know (for example `corner`, `drawing_aid`) are **kept**; they used to be dropped |
+
+Library symbols mostly have their origin in the middle of the drawing and their
+frame off the grid; this change does not touch them. It makes new and edited
+symbols easy to get right.
+
+Added in #1796.
+
+### Seeing an edit on the sheet
+
+Saving a symbol redraws every placed copy at once. The commands that bring a
+project's copies up to date are on [Symbols already on the sheet](placed_symbols).
+
+---
+
+## 11. The collections in a dock
+
+A new symbol is often a variant of one in a collection: a push button with
+another label, a lamp with a second contact. The element editor has a
+**Collections** dock for that: the panel of the diagram editor, with its search.
+
+It stays hidden until you show it, from the **Display** menu (the list of docks)
+or **Edit → Paste from... → The collections panel**. The collections load the
+first time it is shown, and the dock sits in a tab next to the parts list.
+
+| You | Result |
+|---|---|
+| **Drag** a symbol onto the drawing | its parts are pasted there, with the middle of the parts near the drop. They move by whole steps of 10, the grid of a sheet, so terminals that were on that grid stay on it whatever grid the zoom shows |
+| **Double-click** a symbol, or **Enter** | the parts follow the mouse and a click places them, as with **Paste from... → An element**. The clipboard is left alone |
+
+A symbol you cannot write to refuses the drag, and macros are not pasted.
+
+Added in #1776.
+
+---
+
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)** · **[DXF import & export](dxf)** ·
 **[Variables & formulas](variables)** · **[Mouse modifiers](mouse_modifiers)** ·
 **[Managing collections](collection_browser)** ·
 **[Grid size and element size](grid_and_element_size)** ·
-**[Generic devices](generic_devices)** — a box symbol without the editor
+**[Generic devices](generic_devices)** — a box symbol without the editor ·
+**[Symbols already on the sheet](placed_symbols)** — update placed copies after an edit
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

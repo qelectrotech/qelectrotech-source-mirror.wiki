@@ -1,12 +1,16 @@
 # Project languages, cell numbering and duplicate checks
 
-Three project-level features added between 15 October and 1 November 2026.
+Project-level features added between 15 October and 26 November 2026.
 
 | Feature | Section |
 |---|---|
 | Show a project in several languages | [1](#1-project-languages) |
 | Choose which corner the cells are counted from | [2](#2-order-of-columns-and-rows) |
 | Find labels used twice | [3](#3-finding-duplicate-signals-and-components) |
+| Run every check at once in the Check panel | [4](#4-the-check-panel) |
+| Wires that go nowhere | [5](#5-open-wire-ends) |
+| Wires of different potential types on one potential | [6](#6-potential-types) |
+| Keep check choices, switch checks off, accept findings per project | [7](#7-check-settings-of-a-project) |
 
 ---
 
@@ -61,10 +65,103 @@ lists each label used more than once.
 * Occurrences in one group belong to one signal; the group is shown as *Group n*.
 * **Case-sensitive comparison**: unticked, labels that differ only in case, such
   as `K1` and `k1`, count as duplicates.
+* **One designation is one device; report different part numbers**: ticked,
+  one label in one place counts as one device, and only different part
+  numbers are reported. See [Symbols and parts](symbols_and_parts).
 * **Refresh** after editing the project. The dialog says *No duplicate signals
   or components found.* when the project is clean.
 
 The `qet` MCP server counts duplicate labels **per plant and location**. See [MCP server](mcp_server).
+
+---
+
+## 4. The check panel
+
+**Project → Check project** opens the **Check** panel under the folios and runs every check at once. **Display > Check** shows or hides the panel without running anything. **Run checks** runs them again; it only reports and never edits the project. The panel does not update by itself, so press **Run checks** again after a change.
+
+![The Check panel with the Run checks and Options buttons, the line 460 finding(s), and the checks listed with their counts: Duplicate signals and components (19), Open wire ends (4), Symbols with no wire (10), Device types (7), Symbols with no part number (395); checks with nothing found carry a tick](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/checks-panel.png)
+
+Findings are listed by check, each with its **Folio** and **Cell**. Double-click a finding to go to its folio: the panel zooms in and selects the symbol, wire or text.
+
+| Check | Finds |
+|---|---|
+| **Duplicate signals and components** | Labels used more than once (section 3). |
+| **Potential types** | Wires of different types on one potential (section 6). |
+| **Open wire ends** | Wires that go nowhere (section 5). |
+| **Symbols with no wire** | A symbol none of whose terminals has a wire, such as a breaker drawn over a wire without joining it. Folio reports are never listed. |
+| **Branches between strip terminals** | A junction where a wire running from one strip terminal to another is split off to a third place. That cannot be built: the branch has to be made on a terminal. |
+| **Device types** | Parts of a device type not drawn, symbols beyond the type, contacts linked to no master. See [Device types](device_types). |
+| **Wires per terminal** | Terminals over the limit set in Project properties. See [Wires per terminal](wires_per_terminal). |
+| **Terminal names** | Symbols with two terminals of one name. The symbol editor warns about that only when the symbol is saved. |
+| **Wires in two cables** | One wire set as a core of more than one cable. |
+| **Symbols with no part number** | Symbols the parts list holds that have an empty manufacturer reference. Folio reports, junctions drawn as terminals and symbols left out of the parts list are not listed. Each strip terminal is checked on its own. |
+| **Unanswered prompts** | A label or text that still holds a `?` or `?name` a macro asked for. Looked for in symbol information, texts typed into a symbol, wire texts and free texts. |
+
+**Branches between strip terminals.** The check follows the wire through junctions and linked folio arrows and stops at every other terminal, so wires that meet on a terminal are not flagged. A junction whose symbol sets its chain order, with one wire on each connection, is not flagged. A terminal is named by its label, or `X1:7` when it has none.
+
+The panel's **Options** menu has three choices for **Symbols with no wire**:
+
+| Option | Default |
+|---|---|
+| **Leave out folios with no wire** (panel layouts, terminal plans) | on |
+| **Leave out strip terminals** | on |
+| **Leave out auxiliary contacts** | off |
+
+The old check windows keep working and are unchanged.
+
+Added in #1967, #1991, #2011.
+
+---
+
+## 5. Open wire ends
+
+**Project → Check open wire ends...** opens **Check open wire ends**. A wire always joins two terminals, so it cannot be loose. The check finds three ways a wire can still stop:
+
+| Problem | Meaning |
+|---|---|
+| **Folio report linked to no other report** | A folio report with a wire and no partner. |
+| **Junction with one wire** | A junction with a wire on one side only. |
+| **Wires that reach only one symbol terminal** / **Wires that reach no symbol terminal** | Connected wires that, once folio reports and junctions are followed, touch one terminal or none. |
+
+The columns are **Problem**, **Folio**, **Position**, **Symbol** and **Wires**. Click a row to open that folio and select the wires and the symbol. **Refresh** reads the project again. The dialog says *Every wire leads somewhere.* when the project is clean.
+
+A wire ending on a strip terminal with nothing on its other side is not reported.
+
+Added in #1963.
+
+---
+
+## 6. Potential types
+
+A project can give wires a *type* (for example 24V or PE) that sets how they are drawn. In the project's **Potential types** page, the mode chooses how the types apply:
+
+| Mode | Meaning |
+|---|---|
+| **Draw conductors from their own style** | Types are off. This is the default. |
+| **Draw conductors from their potential type, chosen on each conductor** | Each wire has its type. |
+| **Draw conductors from their potential type, set on the source terminal** | Reserved; it does nothing yet. |
+
+**Project → Check potential types...** lists every potential whose wires have different types, for example a neutral wired onto a protective earth. Click a row to select its wires on their sheet. It says *Potential types are off for this project, so there is nothing to check.* when the mode is off.
+
+Types that are joined on purpose, such as 0V and PE at a power supply, can be declared on the Potential types page: pick two types and press **Join**. A potential that holds only joined types is not listed. Pairs are project-wide and are saved in the project.
+
+The same result can be read with a query: `SELECT * FROM potential_mismatch`, on a `.qet`, `.qetz` or `.qetdb` project.
+
+Added in #1768, #1770.
+
+---
+
+## 7. Check settings of a project
+
+By default the options of the Check panel and of *Find duplicate signals and components* belong to the application, so two computers can give different results for one project. **Project properties → General → Checks** lets the project keep its own.
+
+* **Use the application settings** is ticked by default and stores nothing. Untick it to give the project its own value for six switches: the three duplicate options (case-sensitive comparison, one designation is one device, a wire number is unique within its plant) and the three **Symbols with no wire** options of section 4. The Options menu and the duplicates window then change the project's value.
+* A box for each check says whether the Check panel runs it on this project. The same is in the panel: right-click a check and choose **Switch this check off for this project** (or **on**).
+* Right-click a finding and choose **Accept this finding...**. You are asked *Why it is right as it is (kept in the project):*. An accepted finding is neither listed nor counted, also after the project is reopened. **Options → Show accepted findings** lists them greyed with their note; **List this finding again** undoes it.
+
+An accepted finding is known by its check and the symbols and wires it is about, not by position. It stays hidden while it concerns the same symbols and wires, even if its numbers change. Everything is saved in the project's properties, in `.qet`, `.qetz` and `.qetdb`, and only when used.
+
+Added in #2008.
 
 ---
 
@@ -74,3 +171,9 @@ The `qet` MCP server counts duplicate labels **per plant and location**. See [MC
 * [Title blocks](title_blocks)
 * [Languages of QElectroTech](languages)
 * [Search and replace](search_and_replace)
+* [Reports and lists](reports_and_lists)
+* [Device types](device_types)
+* [Wires per terminal](wires_per_terminal)
+* [Conductors](conductors)
+
+> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

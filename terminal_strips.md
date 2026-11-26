@@ -356,9 +356,117 @@ In the symbol editor, a terminal's **Terminal name** group has **Show name** and
 text properties, so the label and the number can be drawn apart.
 
 
+## 10. Added 15 – 26 November 2026
+
+### Terminal block manager tidy-up
+
+*Lists > Terminal block manager (DEV)*:
+
+- **Terminal blocks only.** Corners and T-junctions are of the terminal kind, so
+  they used to show up among the independent terminals, mostly without a label,
+  and the import could sort them into strips. They only join wires on the sheet,
+  so they are left out now. A T-junction is told by its three terminals (as for
+  *Show as a dot*); one that has a label still counts as a terminal block.
+- **Independent terminals open their table from their own entry.** Before, the
+  table showed only after a click on one of the terminals below it. A terminal
+  block without a label says what it is and on which sheet, instead of an empty
+  line with an icon.
+- **Folding is kept.** Moving terminals into a strip reloads the tree, which used
+  to unfold every strip. The tree now keeps what you folded. **Expand all** and
+  **Collapse all** sit above it.
+- **The table of the independent terminals sorts** by a click on a heading, up or
+  down, in natural order (`X1:2` before `X1:10`). The table of a strip is left as
+  it is: its order is the physical order of the terminals, with their groups and
+  bridges.
+- **OK** sits next to **Apply**: OK applies and closes the window, Apply applies
+  and keeps it open.
+
+Added in #1833.
+
+### A terminal's place from its structure box
+
+When the project lets `%{plant}` and `%{location}` take the place of the
+structure box or sheet around an element (*Project properties*: **Elements
+without their own plant or location show those of their structure box or
+folio**), the terminal strips use that same place:
+
+- **Assign free terminals** puts terminals inside a box into the strip of the
+  box's plant and location. `X1:1` and `X1:2` inside a box `+VD1` go to strip
+  `+VD1 X1`, and `X1:3` outside goes to `X1`.
+- The **Target** of a strip shows the place of the symbol the cable lands on, so
+  a symbol inside a box shows the box's location.
+
+Without that setting nothing changes: the strips use the terminal's own plant and
+location. A terminal's own value always wins over the box's.
+
+Added in #1863.
+
+### Cable ends at the strip
+
+In the cable list, all the terminals of one strip count as one end of a cable,
+named after the strip (`-X1` to `M1`, not `-X1:1` to `-X1:2`). See
+**[Conductors, section 17](conductors#17-cables)**. Added in #1826.
+
+### A row that does not run through the symbol's origin
+
+Strip labels and bridges assume that the row of a strip runs through the terminal
+symbol's origin. A symbol whose origin lies on one of its connection points has
+its row elsewhere. A terminal symbol can now say at which height its row runs,
+with the kind information `row_y` (in the symbol's coordinates):
+
+```xml
+<kindInformations>
+  <kindInformation name="type" show="1">terminal</kindInformation>
+  <kindInformation name="row_y" show="1">10</kindInformation>
+</kindInformations>
+```
+
+The strip label stands beside that height, bridges run along it, and the reading
+order of the strip uses it. Without `row_y` the row runs through the origin, as
+before, so existing symbols do not change. Added in #1798.
+
+### Wires above the strip
+
+*Configure QElectroTech > General > Appearance*, group **Drawing on the sheet**:
+**Draw the wires of a terminal strip above it, like its cables below it**.
+
+With it, a strip draws the wires that end at it above itself, one stub per wire,
+the way it draws cables below. What the wire is made of is written at the foot of
+the stub, and where it lands at its top (for example `12K1:A1`). A terminal with
+a twin sleeve gets one stub per wire, spread over its width. All stubs of a strip
+are as long as the stub of a cable plus the room the longest writing needs, so the
+targets stand at one height; the writing shrinks to the room between two stubs.
+Both drawing styles (schematic and realistic) get it. Cores of a cable are left
+out, since the cable is drawn below the strip. Added in #1812.
+
+### Cable side and core destinations
+
+- **Cable sides...** in the terminal block manager's strip editor lets you place
+  each cable above or below its strip. A dialog, **Cable sides**, lists each cable
+  with **Below** or **Above** (Below is the default). Shields, core labels and
+  destination boxes follow the cable in all three drawing styles. The side is
+  saved per cable and strip and can be undone. A strip with no cables says so.
+  Added in #1879.
+- *Configure QElectroTech > General > Appearance*: **Show the destination terminal
+  of each cable core in terminal strip plans**. A plan normally shows one
+  destination device for the whole cable. With this option the existing
+  destination box shows the device and terminal of each core, for example
+  `3 → K1:A1` and `12 → K1:A2`. It follows the assigned core across folio
+  reports and lists both ends when the core branches. Off by default; it works
+  on both cable sides. Added in #1880.
+
+### Connectors
+
+A strip can be given a **Kind** of **Plug** or **Socket** to plan a connector's
+pins. See **[Connectors](connectors)**. Added in #1933, #1943, #1944, #1945.
+
+
 ---
 
 See also: **[Conductors](conductors)** — the wire properties, and the Cable field ·
+**[Connectors](connectors)** ·
 **[Linking elements](element_linking)** ·
 **[Variables & formulas](variables)** ·
 **[The project database](project_database)**
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

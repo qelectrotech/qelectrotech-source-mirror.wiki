@@ -202,13 +202,64 @@ path, or copy the `.qetmak` files into the default folder above.
 
 ---
 
+## 8. Asking for the labels when a macro is placed
+
+A macro keeps the device labels it was saved with. A macro holding K1, placed
+twice, gives two K1s, and you renumber them by hand. A setting makes QElectroTech
+ask instead.
+
+Tick **Ask for the device labels when placing a macro** (*Settings → Configure
+QElectroTech → General*, tab **Projects**, group **Folios and macros**; off by
+default). Unticked, a macro is placed exactly as before, with its saved labels.
+
+With it ticked, placing a macro opens the **Place the macro** dialog. It lists
+what the macro holds in a table:
+
+| Column | Meaning |
+|---|---|
+| **Kind** | *Label* (a device label), *Value* (a named blank, see below) or *Text* (a whole text asking to be filled in) |
+| **In the macro** | what the macro holds |
+| **To place** | what will be put there. You can edit it |
+
+For a device label, **To place** starts with the **next free label** of the
+sheet's place: K1 first, then K2. Symbols that share a label are one question.
+**Accept All** takes every proposal. **Cancel** places nothing. The placing and
+its new labels are **one undo step**.
+
+### Named blanks: `?name`
+
+A text in the macro can hold a named blank such as `?motor_kw`. Placing the macro
+asks for `motor_kw` **once**, however many texts use it, and the answer replaces
+just that word: `?motor_kw kW` becomes `7.5 kW`.
+
+| Written in the macro | Asked as |
+|---|---|
+| a bare `?` | the whole text, as before |
+| a device label such as `K?` | numbered as a label. A label is never read for names |
+| `?` followed by letters at the start of a word, as in `?motor_kw` or `U=?V` | a name: `U=?V` asks for `?V`, and the answer replaces the V |
+| `U=? V` | the whole text (the space keeps it from being a name) |
+| `K?A`, `Ok?Yes`, a link's `?id=5` | not names |
+
+* A name left unanswered stays as `?motor_kw`, so it can be found later.
+* Besides the wire number, a wire's function, voltage, colour, section and bus
+  are read too. An answered wire number drops its formula, as an answered label
+  already does.
+* A name answered in a free text keeps the text's formatting. An answer to a
+  whole-text question is written plain.
+
+Added in #1817, #1983.
+
+---
+
 ## See also
 
 - **[Managing collections](collection_browser)** — the panel the Templates tab
   lives in, and how folders and writability work
 - **[Using the element editor](element_editor)** — for building the single
   symbols a template is assembled from
-- **[Preferences reference](preferences)** — where the templates folder is set
+- **[Preferences reference](preferences)** — where the templates folder is set, and the setting that asks for labels (§8)
 - **[Grouping items](grouping_items)** — keeping items together on the sheet, rather than saving them for reuse
 - **[Tips & Tricks](tips_and_tricks)** — other ways to speed up repeated
   drawing
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

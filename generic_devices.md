@@ -131,6 +131,23 @@ bottom,DI1,,Inner
 - Only the sides named in the paste are replaced; the others stay.
 - Rows that cannot be read are listed under the buttons and skipped.
 
+**A PLC with its inputs and outputs.** Each side tab also has a **PLC inputs and
+outputs** box, with the choices **None** (the default), **Digital inputs**,
+**Digital outputs**, **Analog inputs** and **Analog outputs**. Hover the box for
+the reminder: marking a side makes the device a PLC.
+
+Mark any side and the symbol is made a **PLC master**. Its table of inputs and
+outputs is filled from the terminals of the marked sides, in the order they are
+listed: each terminal becomes one entry, its name the entry's address and its
+function the entry's function text. Gaps are skipped. Without it a PLC drawn
+with the wizard was a plain box that QElectroTech did not know to be a PLC, so
+its table, and the `qet_plc_io` view of the [project database](project_database),
+stayed empty.
+
+A box with no side marked is made exactly as before.
+
+Added in #1857.
+
 **Repeated names** get a warning icon on their row and a line under the
 preview. They are not refused: real devices repeat N, PE and T1.
 
@@ -192,4 +209,7 @@ See also: **[Using the element editor](element_editor)** ·
 **[Grid size and element size](grid_and_element_size)** ·
 **[Customising QElectroTech](customising)** ·
 **[Managing collections](collection_browser)** ·
-**[Drawing faster](drawing_faster)**
+**[Drawing faster](drawing_faster)** ·
+**[PLC modules](plc_modules)** — the inputs and outputs table of a PLC
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

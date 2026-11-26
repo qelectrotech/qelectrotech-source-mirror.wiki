@@ -320,12 +320,67 @@ renamed it); those files still open, and the Linux MIME file recognises both.
   database. For a single XML file, save a `.qet`.
 - **Do not edit the inside of a `.qetz` by hand.** A database row with no
   item, or an item with no row, makes the file refused.
+- **Blocks from a newer version or a fork are kept.** An XML block this
+  version does not know, directly under the project or under a folio, is
+  written back on every save, in `.qet`, `.qetz` and `.qetdb`, not dropped
+  (#1724). Tags that earlier versions deliberately stopped writing are still
+  dropped.
 - The first save of a `.qet` as `.qetz`, printing, exporting and Search and
   replace still build every folio.
 
 ---
 
+## 9. Recent fixes
+
+- **Shapes and older versions.** A rectangle, ellipse, line or polygon that
+  has no rotation or skew is saved again with its folio position in its
+  coordinates (`x1`..`y2`), with no `posX`/`posY`, as QElectroTech 0.100 and
+  scripts reading the `.qet` expect. Rotated or skewed shapes keep
+  `<transform>` with `posX`/`posY`. Both forms are still read. (#2001)
+- **Opening a project while another loads.** A project handed over, for
+  example by a double-click in the Finder, while another is still loading now
+  opens when that load is done instead of crashing. (#1984)
+- **Opening projects with many symbols** is a little faster: the label prefix
+  file `qet_labels.xml` is parsed once and read again only when it changes.
+  (#1704)
+
+---
+
+## 10. Starting a project from a template
+
+**File > New from template...** starts a new project from a saved one: its
+title block, folio size, numbering and settings, and any folios it holds.
+
+A template is an ordinary `.qet` project file. The list shows every `.qet` in
+these folders, each marked with where it came from:
+
+| In the list as | Folder |
+|---|---|
+| *(QElectroTech)* | the templates QElectroTech ships with it |
+| *(My templates)* | `templates` in your QElectroTech data folder |
+| *(Shared)* | the folder set by the `project-templates/shared-path` setting, for templates a team keeps on a shared drive |
+
+The new project is an untitled copy: it has no file yet, so **Save** asks
+where to put it, and it gets its own project uuid, so two projects made from
+one template never look like the same project. A template with no folio gets
+one empty folio, as **New** does.
+
+QElectroTech ships one template, **IEC-A3**: A3 landscape, an ISO 7200 title
+block, IEC wire, symbol and folio numbering, and the drawing standard set to
+IEC (see [Revisions, document kinds and drawing standard](revisions_and_documents)).
+
+To make your own, set up a project the way you start every job and save it as
+a `.qet` file in your `templates` folder. When the list is empty, the message
+names that folder's full path.
+
+**Limits:** only `.qet` files are listed, not `.qetz` or `.qetdb`. The shared
+folder has no settings page yet: set it in the [settings file](settings_file).
+There is no command-line option.
+
+Added in #2007.
+
 ## See also
+
 
 - **[The project database](project_database)** — the working database built
   when a project opens, and what reads it
@@ -334,3 +389,5 @@ renamed it); those files still open, and the Linux MIME file recognises both.
 - **[CLI Reference](cli_reference)** — `--resave`, exports, `--info`
 - **[Pictures on a sheet](pictures)**
 - **[FAQ](faq)**
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

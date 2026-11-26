@@ -266,6 +266,29 @@ Changing `onetextperfolio` shows or hides the wire numbers at once, so an
 export later in the same script draws them right. There is no undo for
 these, the same as in the dialogs.
 
+### Rename a plant or a location
+
+Does what **Project → Plants and locations → Rename plant / Rename location**
+does (see [Plants and locations](plants_and_locations)): the new name goes into
+every folio title block, structure box, symbol, the defaults for new folios and
+the wire counters, as one undo step.
+
+```js
+qet.renamePlant(plant, newName, merge, counters)         // -> true, or false with the reason in the log
+qet.renameLocation(plant, location, newName, merge)      // -> true, or false with the reason in the log
+```
+
+A script cannot answer the screen's questions, so it states the answers:
+
+| Argument | Meaning |
+|---|---|
+| `merge` | `true` lets `newName` be a name that already exists, the two becoming one. `false` refuses, where the screen would ask |
+| `counters` | `renamePlant` only. When both plants have wire counters: `"higher"` (the higher number of each), `"new"` or `"old"`. Any other value is refused |
+
+Read the places first with `qet.query("SELECT * FROM qet_locations")`.
+
+Added in #1986.
+
 ### Where a symbol, a terminal or a wire is
 
 ```js
@@ -488,6 +511,7 @@ from your own build, so it is always right for it.
 | terminal strips | `terminalStrips`, `addTerminalStrip`, `removeTerminalStrip`, `addTerminalToStrip`, `stripRealTerminals`, `groupTerminals`, `bridgeTerminals`, `sortTerminalStrip` |
 | auto-numbering | `autoNums`, `addAutoNum`, `removeAutoNum`, `renameAutoNum`, `useConductorAutoNum`, `useElementAutoNum`, `numberElement`, `renumberElementAutoNum`, `freeElementNumbers`, `assignElementNumber`, `assignElementAutoNum` |
 | the project database | `tables()`, `query`, `queryError` (read-only `SELECT`; see [the project database](project_database)) |
+| plants and locations | `renamePlant`, `renameLocation` |
 | checks, search | `checkContinuity`, `searchAndReplace` |
 | undo | `undo`, `redo`, `canUndo`, `canRedo` |
 | the window | `selectElement`, `deselectAll`, `selectedElements`, `zoomFit`, `zoomToContent`, `zoomReset`, `showMessage` |
@@ -601,3 +625,5 @@ change of mind shows up in one obvious place:
 - **[Macro recorder](macro_recorder)** — record a task by hand for an assistant to script
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

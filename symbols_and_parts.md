@@ -1,4 +1,4 @@
-# Symbols and parts: several at once, relay contacts, grouped parts lists
+# Symbols and parts: the Parts tab, materials list, finding parts, grouped parts lists
 
 | Task | Section |
 |---|---|
@@ -6,6 +6,12 @@
 | Choose how one relay shows its contacts | [2](#2-relay-contact-display) |
 | Export a parts list with identical parts added up | [3](#3-grouped-parts-list) |
 | Where a symbol is, taken from its folio | [4](#4-the-place-of-a-symbol) |
+| Edit a symbol's articles on the Parts tab | [5](#5-the-parts-tab) |
+| Keep a unit price and labour time per part, and total them | [6](#6-prices-and-labour-time) |
+| Edit, import and export the materials list | [7](#7-the-materials-list-window) |
+| Ask a symbol's label and part as it is placed | [8](#8-label-and-part-when-a-symbol-is-placed) |
+| Find a part by words and filters | [9](#9-find-part) |
+| Count one label in one place as one device | [10](#10-one-label-in-one-place-is-one-device) |
 
 ---
 
@@ -54,6 +60,9 @@ parts and add up the quantities**. You then get one line per part: identical
 manufacturer, part number and unit are added up, with the labels of the symbols
 using it. It replaces the choices of the fields below it in the dialog.
 
+A second box, **Add prices and labour time, with project totals**, is available
+once the first is ticked. See [section 6](#6-prices-and-labour-time).
+
 See [Building a nomenclature query](nomenclature_query).
 
 ---
@@ -69,8 +78,177 @@ structure. A symbol's own value still wins.
 
 ---
 
+## 5. The Parts tab
+
+The articles of a symbol (the main article and auxiliary articles 1 to 4) have
+their own **Parts** tab in the symbol's properties. The label, plant, location,
+function, comment and notes stay on the **Information** tab. Nothing changes in
+saved files: the tab shows the same fields as before.
+
+* On the left, a list with two columns, **Article** and **Quantity**. The
+  quantity can be edited in the list. Buttons add an article, remove or clear
+  the selected one, and **Choose from materials list...** (in the side panel,
+  **List...**) picks a part from the materials list.
+* On the right, the fields of the selected article, **Article number** before
+  **Description**.
+* The side panel stays narrow. The standalone dialog opens larger and keeps its
+  splitter position.
+* Below the main article's model, a **Device type** field and what the type
+  is made of, with the buttons **Set this symbol from the device type...** and
+  **Change the device type...**. See [Device types](device_types).
+
+![The Parts tab of a contactor coil: article number, description, manufacturer, order number, the Device type CONTR10 with its line "2 of 5 part(s) drawn" and the buttons Set this symbol from the device type and Change the device type](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/parts-tab.png)
+
+Added in #1835, #1886.
+
+---
+
+## 6. Prices and labour time
+
+A symbol's information has two more fields, **Unit price** and **Labour time [h]**,
+beside width, height and depth. Each takes a plain number with up to four
+decimals (`0.0045`, `0.125`). They are filled from the materials list like the
+dimensions, and can be picked as columns of the parts list export. The price has
+no currency. Auxiliary contact blocks have no price or labour time. A project
+that never sets them is saved as before.
+
+The same change makes the export fields **Width**, **Height**, **Depth** and
+**Cross-reference** work. Picking one used to give *Request refused* on
+**Preview**.
+
+![The lower part of the Parts tab, with the fields Unit price (28.5) and Labour time [h] (0.25) under the dimensions](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/parts-tab-prices.png)
+
+In the grouped parts list ([section 3](#3-grouped-parts-list)), the box **Add
+prices and labour time, with project totals** adds for each part a unit price, a
+total price, a labour time and a total labour column, and a last line, **Total**,
+for the whole project.
+
+* Each symbol's price is multiplied by its own quantity. Two symbols with the same
+  part number but different prices still total correctly; the unit price cell is
+  then left blank.
+* A symbol with no price adds nothing and shows an empty cell, not 0.
+* The total does not say how many parts lack a price.
+* `--export-bom` does not have this option.
+
+Added in #1883, #1902.
+
+---
+
+## 7. The materials list window
+
+The materials list is the CSV file of parts that **Choose from materials list...**
+opens (the file is set in the settings). Its window, *Materials list*, has a
+tree of parts on the left and the details of the selected part on the right.
+
+* **Search:** looks in all columns. **Group:** None, Manufacturer or Category
+  (Category by default). **Filter:** a field and a value.
+* The details table shows every column. Select several rows and press Ctrl+C,
+  or use the context menu, to copy them as text and as an HTML table that pastes
+  into a spreadsheet.
+* **New** and **Edit** work in the details table. A button per row opens a
+  multi-line editor. **Save** and **Cancel** replace **Apply** while editing.
+* **Duplicate** copies an entry and adds `(1)`, `(2)`... to its article number.
+* **Remove** asks first, for one entry or several.
+* The right-click menu of the tree has **New**, **Edit**, **Duplicate**, **Remove**
+  and **Export...**.
+* **Import...** reads a CSV file. When an imported article number exists with
+  other values, you choose **Update existing**, **Skip existing** or **Keep both**.
+  A message gives the count added, updated and skipped.
+* **Export...** saves the selected entries, or **Export Visible** or
+  **Export All** when nothing is selected, to CSV.
+
+Editing reloads the file first, so changes you made to other rows in a
+spreadsheet in the meantime are kept, and the file is written in one step.
+
+Added in #1913, #1924.
+
+---
+
+## 8. Label and part when a symbol is placed
+
+**Settings > Configure QElectroTech > General > Projects**, group **Folios and macros**, box **Ask the label and the part of a symbol when it is
+placed** (off by default). When on, each symbol you place opens the small window
+**Label and part**:
+
+* **Label**: the next free label is proposed (`-K2` after `-K1`). For a
+  terminal, the next free terminal of the strip (`X1:4` after `X1:3`); type `X2`
+  to get the next one of strip X2.
+* **Part number**: completes from the materials list, or search by words as in
+  [section 9](#9-find-part). **Choose...** opens Find part. Under the field, the
+  part's description and device type are shown.
+* The part's device type is given to the symbol, with that part's pin names. A
+  symbol labelled like an existing device (a socket's control pin `-XS1`) takes
+  the device's next free part and pins (C1, then C2) and its plant and location,
+  so the device stays one whole across sheets and boxes.
+* The whole is one undo step. **Cancel** leaves the symbol as placed.
+
+Slaves, folio references, pasted content and macros are not asked.
+
+Added in #1934.
+
+---
+
+## 9. Find part
+
+In the **Part number** field, type words in any order: `contactor 24v` or
+`overload 4a`. The list under the field shows the matching parts, best first,
+with description and maker, and narrows as you type.
+
+* Words are matched in part number, description, manufacturer, device type,
+  category and supplier. All words must match.
+* One wrong, missing or swapped letter is allowed in words of 4 letters or
+  more, two from 10 letters (`contacter`, `scheider`). It works while the word
+  is still being typed (`contc`). Short words and anything with a digit (`24v`,
+  `9a`) must match exactly, so `24v` never finds `12v`.
+* `*` stands for any characters: `LC1D*BD`.
+* A full part number, then Return, accepts it at once.
+
+**Choose...** opens the **Find part** window (**Find part for -K1** when the label is
+known). It has search words and filters for category, manufacturer, device type,
+voltage, current and supplier.
+
+![The Find part window: search word contactor and the filter Voltage 24 V shown as chips, 4 of 11 parts listed with part number, description, manufacturer, category and rating; a star marks the part already used in the project](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/parts-find-part.png)
+
+* Each filter offers only values that still give a result, with a count, such as
+  `Relay (14)`.
+* Each active filter is a chip you remove with the cross. **Reset filters** and
+  **Show all parts** start again. The count reads "N of total parts". Filters
+  start fresh each time the window opens.
+* If nothing matches, the window names the filters that are on and offers
+  **Clear filters** and **Search all parts**.
+* **Suits this symbol** (on by default) keeps the parts whose device type draws
+  the symbol being placed. It is a chip like any filter. A symbol no part suits
+  keeps every part listed.
+* A star marks a part already used in the project. Those come first, in the
+  window and in the Part field's list.
+* Categories are a fixed, translated list (power cable, instrument cable, data
+  cable, contactor, relay, power supply, fuse, overload, circuit breaker...).
+  The materials list's **Category** column sets it. When empty, it is worked
+  out from the description.
+
+Added in #1936, #1937, #1938.
+
+---
+
+## 10. One label in one place is one device
+
+The duplicate labels check reports a socket drawn on two sheets with the same
+label as a duplicate component. In its dialog, tick **One designation is one
+device; report different part numbers**. Symbols with the same label in the same
+place are then one device, and are reported only when their part numbers differ.
+The report lists those part numbers. The box is off by default and remembered.
+See [Project languages, numbering and checks](project_languages_and_checks).
+
+Added in #1807.
+
+---
+
 ## See also
+
+* [Device types](device_types)
 
 * [Project database](project_database)
 * [Linking elements](element_linking)
 * [Auto-numbering](autonumbering)
+
+> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

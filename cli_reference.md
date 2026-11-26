@@ -221,7 +221,7 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--info` | JSON structural dump (stdout if no output path) |
 | `--resave` | rewritten project: a `.qetz` when the output name ends in `.qetz`, a `.qet` otherwise — see **[Project files](project_files)** |
 | `--set-titleblock` | the project with title-block fields stamped; `.qetz` or `.qet` by the output name |
-| `--check-elements` | validates `.elmt` files or a directory of them |
+| `--check-elements` | validates `.elmt` files or a directory of them; add `--grid` to also warn about symbols off the grid (below) |
 | `--run` | run a JavaScript macro against a project — see **[JavaScript Scripting](scripting)** |
 
 Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG/DXF
@@ -252,6 +252,29 @@ terminal each end is on. They were added as the last four columns
 
 Exit codes: `0` success, `1` the work failed, `2` called wrongly — so these are
 safe to chain in a script with `set -e`.
+
+**`--check-elements --grid`:** without `--grid` the check is unchanged. With it,
+a symbol that passes the other checks still gets a `WARN` when:
+
+- its insertion point is on no connection point and off the outline of its
+  frame (a corner or a T-junction has it where its lines meet);
+- its frame (hotspot, width, height) is off the grid of 10;
+- one of its connection points is off that grid.
+
+```bash
+qelectrotech --check-elements my_elements/ --grid
+```
+
+```
+WARN  …/01coming_arrow.elmt  (grid: insertion point on no connection point and off the outline of the frame; frame off the grid (hotspot 6,10, size 30x20); 1 of 1 connection points off the grid)
+```
+
+Added in #1897.
+
+**Reading projects with SQL:** `--query "SELECT …" file…` runs one read-only
+`SELECT` on the project database of each file, in any format, and prints CSV or
+(with `--json`) JSON. The views and columns are listed in
+**[The one-file project](qetdb_project_file#5-reading-many-projects-with---query)**.
 
 `QT_QPA_PLATFORM=offscreen` is enough; no Xvfb is needed. Always set a timeout
 in automated runs.
@@ -722,3 +745,4 @@ qelectrotech myproject.qet > output.log 2>&1
 ---
 
 **Ready to automate?** See **[API Reference](api_reference)** for scripting, or ask on **[Forum](https://qelectrotech.org/forum/)** for CLI help!
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

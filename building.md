@@ -139,8 +139,42 @@ cmake --install .
 
 Or run the binary from the build directory.
 
-On Windows, do not use `cmake --install`; see
-[Why not `cmake --install`](#why-not-cmake---install) below.
+On Windows, the plain `cmake --install` leaves out Qt and SQLite; see
+[Why not `cmake --install`](#why-not-cmake---install) below for what the
+options in the next section change.
+
+### Packaging options
+
+All of these are off unless you name them at the configure step, and with them
+off the install rules are the same as before. They are described in
+`INSTALL.md`.
+
+| Option | Where | What it does |
+|---|---|---|
+| `-DCPACK_GENERATOR=ZIP` or `TGZ` (or `"ZIP;TGZ"`) | all | after building, run `cpack` (on MSVC, `cpack -C Release`) in the build folder to pack what `cmake --install` installs into an archive |
+| `-DCPACK_GENERATOR=WIX` | Windows | `cpack` makes an MSI installer instead, with shortcuts in the start menu and on the desktop. Needs CMake 3.30 or newer and WiX Toolset 4 or newer with `wix extension add --global WixToolset.UI.wixext`. The official installer is not affected |
+| `-DQET_RELATIVE_DATA_PATHS=ON` | Linux and other Unix | the program finds its symbols, title blocks and translations from its own folder, so a TGZ works unpacked anywhere. Off, the paths come from `CMAKE_INSTALL_PREFIX`, so unpack the archive there. Stops the configure step on Windows and macOS, which are relative already |
+| `-DQET_DEPLOY_QT=ON` | Windows, macOS | `cmake --install` also copies the Qt libraries and plugins (windeployqt, macdeployqt), so the folder runs without Qt on `PATH`. Needs Qt 6.5 or newer. Stops the configure step on Linux. Untested on macOS |
+| `-DSQLite3_DLL=<path>` | Windows | `cmake --install` also installs this SQLite DLL |
+
+The MSI uses the official installer's upgrade code: the higher version
+replaces the lower one, and a lower version refuses to install over a higher
+one. Uninstall an official nightly before installing a self-built MSI. The MSI
+also makes Windows open `.qet`, `.qetz` and `.qetdb` as projects, `.elmt` in the
+symbol editor and `.titleblock` in the title block template editor, and gives
+the shortcuts the program icon.
+
+```sh
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCPACK_GENERATOR=TGZ -DQET_RELATIVE_DATA_PATHS=ON
+cmake --build .
+cpack
+```
+
+On MSYS2, `-DQET_DEPLOY_QT=ON` copies only Qt's DLLs. A ZIP or MSI made there
+does not start on another machine yet, because the compiler's, KDE's and ICU's
+DLLs are left behind.
+
+Added in #1705, #1720, #1730, #1733, #1736, #1745.
 
 ---
 
@@ -254,7 +288,9 @@ anywhere, make a portable folder (below).
    C++* workload.
 2. Install **Qt 6** for MSVC (the `msvc2022_64` or `msvc2019_64` kit) with the
    [Qt Online Installer](https://www.qt.io/download-qt-installer). Tick
-   **Qt PDF** under the Qt 6 node if you want PDF page import.
+   **Qt PDF** if you want PDF page import: under **Extensions** for Qt 6.8
+   and newer, under the Qt version's **Additional Libraries** for Qt 6.4 to
+   6.7.
 3. Install SQLite with [vcpkg](https://vcpkg.io):
    ```bat
    vcpkg install sqlite3:x64-windows
@@ -366,6 +402,10 @@ folder QET can run from:
 Make the portable folder by hand as above instead. Moving the packaging steps
 from the CI scripts into CMake itself is being discussed, so this may change.
 
+Since #1705 and #1720 there are options that fill in some of the gaps
+(`QET_DEPLOY_QT`, `SQLite3_DLL`, `CPACK_GENERATOR`); see
+[Packaging options](#packaging-options) above.
+
 ### Windows problems
 
 | Symptom | Cause | Fix |
@@ -424,6 +464,10 @@ cmake -DQET_ENABLE_SPACEMOUSE=ON -DQET_SPACEMOUSE_BACKEND=hid ..
 
 Backends, packages and what each needs at run time:
 **[3D mouse](3d_mouse)**, §7.
+
+With MSVC, hidapi comes from vcpkg (`vcpkg install hidapi:x64-windows`) and
+`cmake --install` installs `hidapi.dll` beside QElectroTech. pkg-config is
+still tried first, so other platforms are unchanged. Added in #1749.
 
 ---
 
@@ -532,3 +576,5 @@ See **[Contributing](contributing)** for guidelines on submitting code changes.
 - **[Forum](https://forum.qelectrotech.org/)** — Build problems discussion
 - **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report build-related bugs
 - **[Developer Docs](https://de-backer.github.io/qelectrotech-source-mirror/html/pages.html)** — Architecture reference
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

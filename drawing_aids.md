@@ -15,6 +15,10 @@ The things that help you see and place, collected on one page. Most are in the
 | Dimensions on a folio | Edit → Tape measure | [8](#8-dimensions-and-the-tape-measure) |
 | Text format painter | Copy text format / Apply text format | [9](#9-copying-a-symbols-text-format) |
 | Dashed wires, wire colour stroke, upright texts | wire properties, settings | [10](#10-wires-and-texts) |
+| Symbols that only steer the drawing | Display → Show → Drawing aids | [11](#11-drawing-aid-symbols) |
+| Selection frame: corner radius, clear frame, dark sheets | Settings → General | [12](#12-the-selection-frame) |
+| Zoom when following a cross reference | Settings → General | [13](#13-zoom-when-following-a-cross-reference) |
+| Small fixes: symbols drawn past their frame, suggestion lists | | [14](#14-small-fixes) |
 
 ---
 
@@ -63,11 +67,37 @@ in the status bar tells where that happens.
 *Display → Folio-wide crosshair* shows two lines across the whole folio under
 the mouse, so you can see whether parts are in line.
 
-The setting **Four-way arrow and handle catching with the crosshair** (same
-page) gives the pointer a four-way arrow over anything a drag moves. With the
+The setting **Four-way arrow and handle catching with the crosshair** (*Settings →
+Configure QElectroTech → General*, tab **Mouse and input**, group **Drawing and
+moving**) gives the pointer a four-way arrow over anything a drag moves. With the
 crosshair on, the pointer jumps from grid point to grid point, and a handle
 within 12 pixels catches both the pointer and the click. Unticked: the system
 pointer, and handles are grabbed under the mouse only.
+
+**Pointer on the grid only while placing** (*Settings → Configure QElectroTech →
+General*, tab **Mouse and input**, group **Drawing and moving**; off by default)
+lets the pointer and the crosshair follow the mouse freely, so small items and
+handles are easy to grab. They keep to the grid only while a tool places something
+or a press drags an item, and what is placed still lands on the grid. Unticked, the
+crosshair keeps to the grid as before. The drawn pointer and the handle catching
+follow the same rule (#1868).
+
+**Where the crosshair stands while you move a symbol** (crosshair on):
+
+* Moving or placing a symbol, it stands on the symbol's **insertion point**, the
+  one point that lands on the grid, wherever you grabbed the symbol. Also with the
+  arrow keys.
+* A press **beside one of its terminals** (within 12 units of the terminal, about a grid
+  step, outside the terminal's own area, where a press draws a wire) makes that terminal the
+  reference. The crosshair stands on it while the symbol moves, and the terminal
+  gets a small ring while the symbol stays selected. After the click the crosshair
+  stays on it until the mouse moves on, so the arrow keys can start from there.
+* The terminal help lines across the sheet (§5) are left out while the crosshair
+  is shown: it already marks the line.
+
+After an arrow-key move the crosshair stays on one point; see
+**[Keyboard-only control](keyboard_control)**. Added in #1779, #1800. The
+crosshair is off by default, so nothing changes without it.
 
 ---
 
@@ -84,6 +114,9 @@ lines from the terminals of a dragged symbol** to remove them.
 * the grid step (see [2](#2-snap-and-grid-step)) and the snap magnet
 * **Zoom `<n> %`**: the zoom of the folio on screen. A click offers fixed zooms.
 * the name of the item under the mouse
+* the **selection filter**, a button that reads **Select: Everything** (or the
+  filter in use). It chooses what a click, a rectangle and Select All pick; see
+  [Mouse modifiers](mouse_modifiers) §5
 
 ---
 
@@ -97,6 +130,28 @@ does the same with or without the bars.
 **Narrow docks: wrap texts and scroll** lets the docked panels be made as
 narrow as you like: their texts wrap and what cannot wrap scrolls sideways.
 Applied the next time the program is launched.
+
+Two fixes concern the narrow docks:
+
+* **A dock with a list in it takes the dock's height.** With *Narrow docks* on, a
+  tab widget in a dock is held to the size of its current page, so that a dock of
+  short forms does not stretch them over its whole height. The collections tree is
+  a page that scrolls, and could not grow with its dock, leaving empty space
+  between the search field and the tree. A page that scrolls now takes what the
+  dock offers; form pages are held as before (#1717).
+* **A crash is fixed.** With *Narrow docks* on, QElectroTech could crash when you
+  selected a symbol and opened the Selection properties panel. Nothing changes
+  with it off (#1910).
+
+**The Selection properties panel** had two scroll bars for the same rows: the
+mouse wheel over a row always went to the panel's bar while the bar beside the rows
+stayed dead to it. There is one bar now, and the wheel over a row goes to that
+row's own bar. The panel's bar is kept only for an editor that brings none of its
+own. Dragging a bar worked before and still does. The Information tab also offered
+six rows the program writes itself (PLC type, address, function, comment and two
+cross-reference rows). They come from the symbol's own I/O definition and from its
+link, so an edit was overwritten by the next load, and they are no longer offered.
+Their values stay where they were (#1912).
 
 ---
 
@@ -113,6 +168,9 @@ A dimension can be edited afterwards: its points move and its offset changes,
 each as an undoable step. A dimension's format can be copied and applied to
 other dimensions (status bar: *Dimension format copied*, *Dimension format
 applied to n dimension(s)*).
+
+The tools in **Edit → Add** and **Edit → Tape measure** no longer show a radio
+button in front of each entry (#1873).
 
 In the **symbol editor**, the **Tape measure** tool reports distance, ΔX, ΔY
 and angle between two points in the status bar: click P1, click P2. A further
@@ -142,6 +200,78 @@ texts themselves are not changed.
   Appearance): a text that would read top to bottom once its symbol is turned
   is drawn the other way round, in the same place, like the wires' texts.
   Unticked by default; the DXF export follows it.
+  See [Symbol texts](symbol_texts) §10 for a fix to it (#1713).
+* **Display → Text grid → Snap the middle of the text**: a moved text puts its
+  middle on the text grid instead of its top left corner. See
+  [Mouse modifiers](mouse_modifiers) §2 (#1871).
+
+---
+
+## 11. Drawing aid symbols
+
+A symbol whose definition sets the kind information `drawing_aid="true"` only
+steers the drawing. An example is an interruption point that stops the automatic
+connections (see [Wiring tools](wiring_tools)). Such a symbol:
+
+* is drawn **light grey** on screen;
+* is **never printed or exported**: printing, PDF, images, SVG and the DXF export
+  leave it out;
+* can be hidden with **Display → Show → Drawing aids**. Hidden, it still stops the
+  automatic connections, which look at every symbol on the sheet;
+* has information, label included, that **cannot be edited**;
+* is not listed as a terminal in the terminal strip manager.
+
+Symbols without that kind information are not affected. Added in #1866.
+
+---
+
+## 12. The selection frame
+
+The frame drawn round a selected or highlighted symbol has three settings
+(*Settings → Configure QElectroTech → General*):
+
+| Setting | Tab, group | Default | Effect |
+|---|---|---|---|
+| **Corner radius of the selection frame (0: square)** | Appearance, Drawing on the sheet | 10 | 0 to 10. On small symbols the rounded corners hide where the frame, and so the area a click hits, really ends. 0 draws it square, showing the symbol's frame as it is. Applies to the selection frame and to the highlight (#1801) |
+| **Frame selected symbols clearly, in the highlight colour** | Mouse and input, Selection | off | selected symbols are framed in the palette's highlight colour, solid and wider, on a light fill. The thin grey dashes stay for hovering (#1869) |
+
+**On a dark sheet the frame stands out.** On a dark palette or a dark custom sheet
+the sheet is inverted or its items are tinted after they are drawn, which turned
+the grey frame almost into the sheet's colour. The frame is now drawn after the
+inversion or tint, in a light colour, so it shows. This needs no setting (#1869).
+The corner radius applies to both frames.
+
+---
+
+## 13. Zoom when following a cross reference
+
+A jump along a cross reference or a folio report used to show the target's whole
+sheet fitted to the view. On a big sheet the target is small, and the highlight is
+the only hint where it is. **Zoom when following a cross reference** (*Settings →
+Configure QElectroTech → General*, tab **Mouse and input**, group **Zoom and
+navigation**) shows the target in the **middle** of the view at this zoom at least.
+A view already closer stays as it is. The default is **125 %**, up to 400 %. The
+value 0, shown as **Whole folio**, shows the whole sheet as before. Added in #1832.
+
+---
+
+## 14. Small fixes
+
+* **A symbol drawn beyond its frame is drawn whole at every zoom.** A symbol whose
+  drawing reaches past its frame (the `width`, `height` and `hotspot` of its
+  definition) was cut off: depending on the zoom, and after scrolling or moving
+  something nearby, the part outside the frame was missing. It was seen on a lamp
+  whose circle ended 3 px below its frame. Symbols drawn within their frame, nearly
+  all of them, are unchanged. Fixed in #1715.
+* **A click that closes a list of suggestions reaches the button under it.** A
+  field of a symbol's information that offers suggestions (Location, for example)
+  opens a list while you type. A click outside closed it, and Qt dropped the click:
+  the Apply or OK button clicked to finish the edit did nothing, and a following
+  Escape threw the edit away. The click now acts at once. Fixed in #1855.
+* **Settings: closing the dialog.** With QElectroTech built with KDE Frameworks,
+  closing the settings dialog deleted the colour button with the wrong size, which
+  stops AddressSanitizer and may corrupt memory in a normal build. The page now
+  uses the colour button the build uses. Fixed in #1831.
 
 ---
 
@@ -151,4 +281,8 @@ texts themselves are not changed.
 * [Aligning items](aligning_items)
 * [Mouse modifiers](mouse_modifiers)
 * [Conductors](conductors)
+* [Symbols already on the sheet](placed_symbols)
+* [Wiring tools](wiring_tools)
 * [Finding your place on a sheet](navigating_folios)
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

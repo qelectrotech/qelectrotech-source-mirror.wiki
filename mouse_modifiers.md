@@ -44,6 +44,24 @@ Two things follow that are easy to trip over:
 | **An element's own text** (label, reference, information field) | moves **the whole element** | **Shift** — moves the text alone, snapped to the text grid; release Shift and hold **Ctrl** for fine positioning |
 | A group of element texts | snaps to the text grid | **Ctrl** — fine positioning |
 
+**Two settings change this table.** Both are in *Settings → Configure QElectroTech
+→ General*, tab **Mouse and input**, group **Drawing and moving**, and both are
+off by default:
+
+* **Drag symbol texts without holding Shift** swaps the Shift row: a plain drag
+  moves the text and Shift+drag moves the symbol. See [Symbol texts](symbol_texts) §9
+  (#1726).
+* **Dragging with Ctrl held copies the selection** (#1870): a Ctrl drag leaves a
+  copy of the selection that follows the mouse and is put down at the release, as
+  in most drawing programs, using the paste tool with the selection as the
+  fragment. The original stays, and cable lines are copied with it. A Ctrl click
+  **without** a drag still takes an item out of the selection (§1).
+
+A third setting in the same group, **Pointer on the grid only while placing**,
+frees the pointer: the pointer and the crosshair then follow the mouse freely, so small items and handles are easy to grab,
+and keep to the grid only while a tool places something or a press drags an item.
+What is placed still lands on the grid (#1868). See [Drawing aids](drawing_aids) §4.
+
 The Shift row is the one people ask about. Clicking an element's label and
 dragging moves the element, because the label hands the event to its parent.
 Hold **Shift** as you press, and the label moves on its own.
@@ -70,7 +88,14 @@ Grid + Keyboard* all set the same choice:
 | **Disabled** | the nearest unit, as with Ctrl |
 
 Every step divides the sheet grid exactly, so texts on different symbols still
-line up with each other. The choice is a preference of your installation, not
+line up with each other.
+
+**Display ▸ Text grid ▸ Snap the middle of the text** is a switch, off by default.
+On, a moved text puts its **middle** on the text grid instead of the top left
+corner of its frame, so a short text such as a terminal number stands centred on a
+grid line. It applies to free texts, symbol texts, text groups and wire texts, and
+*Align* follows the same point. Off, texts snap by their corner, as before. It is
+a preference of your installation, like the choice above (#1871). The choice is a preference of your installation, not
 of the project: nothing in a saved file changes. The finer grid is not drawn on
 the sheet.
 
@@ -132,6 +157,48 @@ Ctrl frees handle dragging from the grid here as well, as everywhere else.
 | **Ctrl**+click an item or conductor | add it to, or remove it from, the selection |
 | Drag on empty space | rubber-band select everything inside, including element texts |
 | **Tab** / **Shift+Tab** | step to the next / previous item without a mouse |
+
+### What the rectangle selects
+
+A selection rectangle selects every item it overlaps, so drawn around a few
+symbols it also catches the wires and the neighbours it crosses. The setting
+**Selection rectangle selects:** (*Settings → Configure QElectroTech → General*,
+tab **Mouse and input**, group **Selection**) chooses:
+
+| Choice | Selects |
+|---|---|
+| **Everything it overlaps (as before)** (default) | every item the rectangle touches |
+| **What lies wholly within it** | only items fully inside |
+| **By direction: wholly within to the right, overlapped to the left** | drag to the right: items wholly inside. Drag to the left: items overlapped, the way many CAD programs do it |
+
+The free-hand selection (Ctrl + drag) is not affected. The symbol editor follows
+the same setting. Added in #1729.
+
+### The selection filter
+
+A symbol's texts get in the way when selecting: a rectangle, or a click near a
+symbol, catches its label or terminal number by itself. The **selection filter**
+chooses what a click, a rectangle and **Select All** pick. It is a button on the
+status bar (it reads, for example, **Select: Everything**), also under **Edit → Selection →
+Selection filter**:
+
+| Choice | Picks |
+|---|---|
+| **Everything** (default) | as before |
+| **Automatic: symbols with their texts** | everything except the texts of symbols, which belong to their symbol. A click on one picks and moves the symbol, and a double-click opens the symbol's properties. **Shift** still moves the text alone |
+| **Symbols**, **Conductors**, **Free texts**, **Symbol texts** | that kind only |
+
+* A click goes through the filter to what lies under it, and the right-click menu
+  picks the same way.
+* A rectangle (or the free-hand Ctrl selection) and **Select All** select as
+  before, and the filter then deselects what it leaves out, including the texts
+  of symbols.
+* Terminals and handles are not filtered, so drawing a wire from a terminal works
+  in every mode.
+* No key or modifier changes meaning. The choice is kept in your settings.
+
+Added in #1778. To select every symbol of one kind, see
+[Symbols already on the sheet](placed_symbols) §1.
 
 ---
 
@@ -218,6 +285,9 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 - **[Templates](templates)** — which are placed by dragging, and nothing else
 - **[Aligning items](aligning_items)** — snap a selection back to the grid
 - **[Grouping items](grouping_items)** — select and move several items as one
+- **[Symbols already on the sheet](placed_symbols)** — select the same symbols, replace them
 - **[Pictures on a sheet](pictures)** — the handles for resizing, rotating and skewing a picture
 - **[3D mouse](3d_mouse)** — panning and zooming with a SpaceMouse
 - **[Tips & Tricks](tips_and_tricks)** — faster drawing generally
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

@@ -247,6 +247,15 @@ from before the setting existed need nothing.
 
 \* Needs `QET_ENABLE_SCRIPTING=1`.
 
+**Renaming a plant or a location.** `qet_edit` has two operations,
+`rename_plant` (`plant`, `new_name`, `merge`, `counters`) and `rename_location`
+(`plant`, `location`, `new_name`, `merge`). Every key is required. They do what
+**Project → Plants and locations → Rename** does, in one undo step. `merge` says
+whether `new_name` may already exist (the two then become one); `counters`
+(`rename_plant` only) says which wire counters win when both plants have some:
+`higher`, `new` or `old`. List the places with `qet_query` on `qet_locations`.
+Added in #1986.
+
 Three more groups of tools, merged from 2 October 2026, are described on
 their own pages:
 
@@ -612,3 +621,5 @@ regression in the thing under test, not a missing switch.
   headless-export ground this builds on
 - [PR #969](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/969) — the server itself
 - [PR #970](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/970) — the scripting-API verbs it depends on
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

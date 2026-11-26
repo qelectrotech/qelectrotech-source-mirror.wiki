@@ -272,6 +272,21 @@ documents folder, and falls back to it if the saved folder no longer exists.
   overlap, the higher element's reference now goes above the other; the
   checkbox **Stack references whose texts overlap** (on by default) turns that off. See
   **[Linking elements](element_linking)**.
+- **Drawing aids are never printed or exported.** A symbol whose definition sets
+  the kind information `drawing_aid="true"` only steers the drawing (an
+  interruption point that stops the automatic connections is one). It is left
+  out of printing, PDF, images, SVG and DXF. See
+  **[Drawing aids](drawing_aids)** §11. Added in #1866.
+- **Print and SVG export on macOS and on odd screen resolutions.** Print preview,
+  the printout and an SVG export from *File → Export* showed only part of the
+  sheet on macOS: the right-hand columns, the bottom row and the title block were
+  cut off, whatever *Fit sheet to page* was set to. Both draw the sheet as a
+  recorded picture and play it back, and Qt scales that playback by the screen's
+  resolution, which is 96 dpi on most screens but 72 on macOS; the code assumed
+  96. The printout was 1.33 times too big, and the SVG kept only 75 % of the sheet.
+  Linux setups with another screen resolution (`Xft.dpi`, `QT_FONT_DPI`) printed
+  at the wrong size too. Nothing changes where the screen is 96 dpi. Fixed in
+  #1987 (issue #1977).
 - **Print settings and image-export settings are separate.** Setting up one
   does not set up the other.
 - **SVG transparency only applies to SVG.** Ticking it for a PNG does nothing.
@@ -291,3 +306,5 @@ documents folder, and falls back to it if the saved folder no longer exists.
   summaries, which are built as tables rather than exported as pictures
 - **[Conductors](conductors)** — the colour options the exports honour
 - **[User manual](user_manual)** — the walkthrough
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

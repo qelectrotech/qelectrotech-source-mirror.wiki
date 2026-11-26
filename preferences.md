@@ -110,6 +110,79 @@ everything else, respectively.
   1:2, 1:5, 1:10 of the sheet grid, or off — see
   **[Mouse modifiers](mouse_modifiers)** §2
 
+### Settings for drawing, selecting and the symbol editor
+
+*General* has the tabs **Appearance**, **Mouse and input**, **Projects**,
+**Collections**, **Languages**, **texts**, **Grid + Keyboard** and **Editor**. The
+settings below were added in November 2026. Every one that changes behaviour is
+**off by default**, so nothing changes until you tick it. Each links to the page
+that explains it.
+
+**Appearance → Drawing on the sheet**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Corner radius of the selection frame (0: square)* | 10 | 0 to 10. Rounds the frame drawn round a selected or highlighted symbol. 0 draws it square, showing the symbol's frame as it is | [Drawing aids](drawing_aids) §12 |
+
+**Mouse and input → Zoom and navigation**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Zoom when following a cross reference* | 125 % | a jump along a cross reference or a folio report shows its target in the middle of the view at this zoom at least; a view already closer stays. 0 (shown as *Whole folio*) fits the whole folio as before. Up to 400 % | [Drawing aids](drawing_aids) §13 |
+
+**Mouse and input → Selection**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Selection rectangle selects:* | *Everything it overlaps (as before)* | or *What lies wholly within it*, or *By direction: wholly within to the right, overlapped to the left* | [Mouse modifiers](mouse_modifiers) §5 |
+| *Frame selected symbols clearly, in the highlight colour* | off | selected symbols are framed solid, wider, in the palette's highlight colour on a light fill. The thin grey dashes stay for hovering | [Drawing aids](drawing_aids) §12 |
+
+**Mouse and input → Drawing and moving**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Pointer on the grid only while placing* | off | the pointer and the crosshair follow the mouse freely, and keep to the grid only while a tool places something or a press drags an item | [Drawing aids](drawing_aids) §4 |
+| *Drag symbol texts without holding Shift* | off | a plain drag moves a symbol's text; Shift+drag moves the symbol | [Symbol texts](symbol_texts) §9 |
+| *A new corner or T-junction replaces the one under it* | off | a corner or T-junction placed exactly on another takes its place, its wires going to the new one | [Wiring tools](wiring_tools) §2 |
+| *With "auto conductor", a drag places a connection symbol on every wire it crosses* | off | dragging a corner, T-junction or folio report places one on every wire the drag crosses, in a project with *auto conductor* but without automatic connections | [Wiring tools](wiring_tools) §2 |
+| *Dragging with Ctrl held copies the selection* | off | a Ctrl drag leaves a copy that follows the mouse and is put down at the release | [Mouse modifiers](mouse_modifiers) §2 |
+| *Duplicate: the copy follows the mouse until a click* | off | Ctrl+D hangs the copy on the mouse like a paste, instead of stamping it at the configured spacing | [Keyboard-only control](keyboard_control) |
+
+**Projects**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Reopen the projects of the last session at start* | off | with it ticked, each project also comes back on the folio it showed when you left | [Saving safely](saving_safely) |
+| *Ask for the device labels when placing a macro* (group **Folios and macros**) | off | placing a macro opens a **Place the macro** dialog that asks for its labels and texts | [Templates](templates) §8 |
+
+**Collections**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Updating the elements moves a symbol whose insertion point moved* | off | *Update elements from the collections* moves each placed copy back so its wires stay where they are | [Symbols already on the sheet](placed_symbols) §4 |
+| *Find and edit a placed element in the collection it was taken from* | off | *Find in the panel* and *Edit the element* go to the collection file, not the project's copy | [Symbols already on the sheet](placed_symbols) §5 |
+
+**Grid + Keyboard → Keyboard movement**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Move by the grid step instead (Display > Grid step)* | off | the arrow keys move by the sheet's grid step, for example 5 on the fine grid, instead of the fixed step. While it is ticked the two fixed-step boxes are disabled | [Keyboard-only control](keyboard_control) |
+
+**Editor**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Symbol editor: draw like the folio, frame on the grid around the insertion point* | off | the symbol editor looks like a sheet, and the frame lies on the grid around the insertion point | [Using the element editor](element_editor) §10 |
+| *Remember the last folder a file was picked from* | off | file-opening dialogs start where the last file came from. Pictures and PDFs each keep a folder of their own, and a folder that no longer exists sends the dialog back to the standard one. Saving and exporting are not affected. Off, pictures open in the pictures folder and PDFs in the documents folder | [Pictures on a sheet](pictures) §1 |
+
+Three more switches are in menus, not in this dialog: **Display → Text grid →
+Snap the middle of the text** ([Mouse modifiers](mouse_modifiers) §2),
+**Display → Show → Drawing aids** ([Drawing aids](drawing_aids) §11) and the
+selection filter button in the status bar ([Mouse modifiers](mouse_modifiers) §5).
+
+Added in #1832, #1801, #1869, #1729, #1868, #1726, #1670, #1872, #1870, #1788,
+#1817, #1896, #1799, #1779, #1796, #1954.
+
 ---
 
 ## 2. New project / New sheet
@@ -294,4 +367,8 @@ under a dark system theme.
 
 See also: **[Project XML](project_XML)** · **[Linking elements](element_linking)** ·
 **[Linking wires across pages](folio_links)** · **[DXF import & export](dxf)** ·
-**[Grid size and element size](grid_and_element_size)** · **[3D mouse](3d_mouse)**
+**[Grid size and element size](grid_and_element_size)** · **[3D mouse](3d_mouse)** ·
+**[Symbols already on the sheet](placed_symbols)** · **[Drawing aids](drawing_aids)** ·
+**[Mouse modifiers](mouse_modifiers)** · **[Keyboard-only control](keyboard_control)**
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

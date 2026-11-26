@@ -185,4 +185,7 @@ Both buttons sit next to the existing save/load controls in §5.
 ---
 
 See also: **[The project database](project_database)** ·
+**[Formula columns](formula_columns)** ·
 **[Automating QElectroTech](api_reference)**
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

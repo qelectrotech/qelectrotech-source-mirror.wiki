@@ -22,6 +22,18 @@ right-click menu, and what it costs in the saved file.
 A picture is an ordinary sheet item: it moves, copies, pastes, snaps to the
 sheet grid and undoes like everything else.
 
+### Starting where the last picture came from
+
+**Add a picture**, **Add a PDF** and **Replace the image...** open in the
+pictures folder (or the documents folder, for a PDF) every time, so adding a
+second file means navigating back to where the first one was. Tick **Remember the
+last folder a file was picked from** (*Settings → Configure QElectroTech →
+General*, tab **Editor**; off by default) and each dialog starts where its last
+file came from. Pictures and PDFs keep a folder of their own, so neither starts
+in the other's. A folder that no longer exists sends the dialog back to the
+standard one. Saving and exporting are not affected, and nothing is written to
+the project file. Added in #1954.
+
 ### Dropping picture files from the file manager
 
 Picture files (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.svg`) dragged from the file
@@ -261,3 +273,5 @@ A picture also appears in the project database's `image` table and in
   every picture for a while (*Display ▸ Display ▸ Pictures*)
 - **[Printing and exporting](printing_and_export)** — what reaches paper and PDF
 - **[The project database](project_database)** — the `image` table
+
+> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

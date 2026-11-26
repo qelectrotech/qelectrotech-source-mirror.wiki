@@ -54,6 +54,34 @@ by themselves and are not touched.
 
 There is no setting for this: nothing changes until you press a rename button.
 
+## Copy plant
+
+Select a plant row and press **Copy plant...**. QElectroTech asks for the name of
+the copy, says how many folios will be copied, and copies every folio of that
+plant, with everything on it, as a new plant placed after the plant's last
+folio. **One Ctrl+Z removes the whole copy.**
+
+![The Plants and locations window with the Copy plant question: 2 folio(s) of plant FACTORY will be copied as plant LINE3, labels are kept](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plants-locations-copy-plant.png)
+
+In the copy:
+
+- The plant becomes the new name in the folio title block, in structure boxes,
+  and in symbols that had the old plant typed in.
+- Labels and wire numbers stay the same. The full designation differs by the
+  plant (`=OLD-K1` and `=NEW-K1`); nothing is renumbered.
+- A coil and its contacts, and pairs of folio report arrows, are linked to each
+  other inside the copy, never to the originals. A contact or arrow whose
+  partner is in another plant comes out unlinked and blank, as with **Duplicate
+  folio**.
+- Every copied item gets a new uuid. The new plant also gets the old plant's
+  wire counters and each folio's own numbering settings, so new symbols and
+  wires carry on after the copied numbers.
+
+Limits: copying onto a plant name that already exists is refused. Symbols on
+these folios that belong to another plant are copied unchanged, so they share
+designations with the originals; the confirmation message says how many.
+Cables and bridges are not copied. If a folio cannot be read, nothing is copied.
+
 ## Suggestions while you type
 
 The plant and location fields offer the names the project already uses, so a
@@ -80,8 +108,13 @@ something new.
 ## See also
 
 [Search & Replace](search_and_replace) · [Title block templates](title_blocks) ·
-[Variables & formulas](variables) · [Auto-numbering](autonumbering)
+[Variables & formulas](variables) · [Auto-numbering](autonumbering) ·
+[Designations and structure boxes](designations_and_structure_boxes) ·
+[Revisions and document kinds](revisions_and_documents)
 
 Changes: PRs [#1969](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1969) (list),
 [#1974](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1974) (rename),
-[#1981](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1981) (suggestions).
+[#1981](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1981) (suggestions),
+[#2009](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2009) (copy plant).
+
+> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

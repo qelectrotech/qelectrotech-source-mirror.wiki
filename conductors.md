@@ -316,6 +316,8 @@ not store them.
 
 ## 5. A note on cables
 
+> **Update:** cables have since been added; see [section 17](#17-cables). The note below describes the **Cable** field of a conductor and is kept for that.
+
 QElectroTech has **no cable object**. There is no cable in the data model, no
 cable table in the project database, and no way to group several conductors
 into one cable and give it a designation, a type or a core count.
@@ -396,7 +398,7 @@ toolbar colours every selected conductor in one click:
 The menu lists the colours electricians name — Noir, Marron, Gris, Bleu,
 Vert, Rouge, Orange, Violet, Blanc (*black, brown, grey, blue, green, red,
 orange, violet, white*) — then the custom colours you picked this session under
-*Recently used*, then **Other color…** for the full colour dialog.
+*Recently used*, then **Other color…** for the full colour dialog. The colours are now IEC 60757 codes with names (section 10).
 
 What it does:
 
@@ -498,6 +500,360 @@ is saved in the `.qet` file and every sheet follows it, on any computer.
 
 ---
 
+## 10. Colour codes (IEC 60757)
+
+The **Conductor color** button on the Diagram toolbar lists the IEC 60757 wire
+colour codes, each shown as the code and its name, for example **BU – Blue**.
+Picking one does two things at once: it draws the selected wires in that colour,
+and it writes the code into the wire's **colour text** (the free-text *Wire
+colour* field, stored as `conductor_color`), which the wiring list exports.
+
+| Code | Name | Code | Name |
+|---|---|---|---|
+| BK | Black | VT | Purple |
+| BN | Brown | WH | White |
+| GY | Gray | PK | Pink |
+| BU | Blue | TQ | Turquoise |
+| GNYE | Green-yellow | GD | Gold |
+| GN | Green | SR | Silver |
+| RD | Red | YE | Yellow |
+| OG | Orange | | |
+
+![Four wires between pairs of fuses, drawn brown (BN), blue (BU), green-yellow (GNYE, striped) and black (BK)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-iec-colours.png)
+
+- **Green-yellow (GNYE)** is drawn as green with yellow stripes, the way a
+  protective-earth wire looks. It is the only two-colour code.
+- The nine colours the button offered before are drawn exactly as they were.
+  GNYE, YE, PK, TQ, GD and SR are new.
+- **Other color…** and the *Recently used* list change only the drawn colour.
+  They do not touch the colour text.
+- In the wire properties, a **…** button beside the wire colour field opens the
+  same list, and typing in the field suggests codes. Text you type stays as you
+  typed it and never changes the drawn colour.
+- A wire that is a core of a cable keeps the colour text its cable gives it.
+
+The file format is unchanged: the code goes into the existing `conductor_color`
+attribute, which older versions keep as it is.
+
+Added in #1882.
+
+---
+
+## 11. Wire type, and wire data on terminal symbols
+
+### Conductor type
+
+The wire properties have a free-text field **Conductor type** under *Conductor
+section*, for the kind of insulation, for example `H05V-K` or `H07V-K`. It
+behaves like the colour and section fields: it is kept on copy, paste and undo,
+a multi-selection edit shows **Several values** when the wires differ, and it is
+written to the file only when it has a value.
+
+It is offered wherever the colour and section are: as **Conductor type** in the
+element editor's dynamic text fields, and as the variable `%wt` in the drawing of
+the colour-and-section stroke (section 13). Added in #1750.
+
+### A cable core's fields are locked
+
+A wire that is a core of a cable gets its section, colour and conductor type
+from the cable. The properties dialog locks the three fields and shows a **❗**
+beside each; resting the mouse on it says why. They are cleared when a wire
+becomes a core. A wire that belongs to no cable is unchanged.
+
+A core also takes nothing from its potential: entering a text on one side of a
+pass-through terminal no longer overwrites the cable's own fields on the core on
+the other side. This holds for editing a wire's text, for **apply to all** in the
+properties dialog, and for properties applied to a whole potential. Added in
+#1752.
+
+### Wire data in a terminal symbol's texts
+
+A terminal symbol can show the wires connected to it. In one of its composite
+texts, or in a text bound to an information, use these variables:
+
+| Variable | Gives |
+|---|---|
+| `%{conductor_text}` | the wire number of every wire on the terminal |
+| `%{conductor_color}` | the colour of every wire on the terminal |
+| `%{conductor_section}` | the section of every wire on the terminal |
+| `%{conductor_text_1}`, `%{conductor_color_2}`, ... | the same, for one connection point only, numbered from 1, top to bottom and then left to right |
+
+When wires on the terminal differ, all distinct values are shown, separated by a
+space. A terminal with `WAAA` on top and `WBBB` below shows `WAAA` for `_1` and
+`WBBB` for `_2`. The text follows the wire when it is connected, removed or
+renumbered.
+
+All of them are in the element information list and the composite text dialog,
+in the folio and in the symbol editor, as **Wire number**, **Wire color**,
+**Wire section** and, per point, for example **Wire number, connection point 1**.
+They apply to terminal symbols only. Nothing is stored in the symbol or the
+file, so they add no database columns and no parts-list fields.
+
+Added in #1748, #1764.
+
+### Terminal drawn in its wire's colour
+
+*Configure QElectroTech > General > Appearance*, group **Drawing on the sheet**:
+**Draw a connected terminal in the color of its conductor**. Off by default,
+where every terminal is drawn red. On, a connected terminal takes the colour of
+its first conductor and turns red again when the conductor is removed. It
+changes only what the editor shows: terminals are not printed or exported either
+way. Added in #1719.
+
+---
+
+## 12. Potential types
+
+A **potential type** names a kind of potential (L, N, PE, 24V, 0V) and gives it a
+colour, a line style and a width. A project can draw its wires from these types
+instead of setting every wire by hand.
+
+### Turning it on
+
+*Project properties > New sheet > Potential types.* The first box chooses how
+the project draws its conductors:
+
+| Choice | Effect |
+|---|---|
+| **Draw conductors from their own style** | The default. Types are not used. |
+| **Draw conductors from their potential type, chosen on each conductor** | Pick a type in a wire's properties (**Potential type**). |
+| **Draw conductors from their potential type, set on the source terminal** | Set the type on a terminal of a symbol; see below. |
+
+Below the choice is the type list, a table with the columns **Name**, **Colour**,
+**Line style** (Solid line, Dashed line, Dots and dashes, Dotted line) and
+**Width**. **Add** and **Remove** edit it, and **Restore the default types**
+resets it to L, N, PE, 24V and 0V. A section of **Join** buttons lists types
+joined on purpose, for example 0V and PE at a power supply: a potential holding
+only such a pair is not reported as mixed.
+
+### How a type spreads
+
+A type chosen on a wire spreads over the whole potential, as the function does.
+Every wire of that potential is then drawn in the type's colour, style and width,
+on screen and in every export, and its terminal takes the colour. The wire's own
+style is never overwritten: it is used again when the setting is turned off or the
+wire has no type. A type does not cross a bridge or a function separation, like
+the other wire properties.
+
+### Source terminal mode
+
+In the source terminal mode, the symbol properties get a **Potential sources**
+tab (shown only in this mode). Its table lists the symbol's terminals with a
+**Potential type** choice for each (**None** by default). A type set on a terminal,
+for example the output of a power supply, reaches every wire on that potential
+that has no type of its own, through terminal blocks and folio reports. It
+stops at other devices: a breaker or contactor pole does not pass it on. A type
+chosen on a wire still wins. The other modes keep what you set but ignore it.
+
+The type is saved with the symbol in the project (`.qet`, `.qetz` and `.qetdb`
+alike); nothing goes into the symbol's `.elmt` file.
+
+### Checking
+
+*Project > Check potential types...* lists wires of different types joined on one
+potential. With types off it says there is nothing to check.
+
+### The `potential_view` query view
+
+The project database has a view **`potential_view`**, one row per potential (the
+wires that are electrically one point): its wires, terminals and folios, its wire
+numbers, `several_numbers` (1 when it carries more than one number), its
+potential type and `names`, the labels of the folio reports on it. It is made
+only when a query names it and is never saved. Example, the potentials that carry
+two wire numbers:
+
+```sql
+SELECT potential_key, wire_numbers FROM potential_view WHERE several_numbers = 1;
+```
+
+See **[The project database](project_database)** for how to run a query.
+
+Limits: a type is not exposed to scripts, and renaming or removing a type leaves
+wires that used it drawn in their own style.
+
+Added in #1746, #1772, #1804.
+
+---
+
+## 13. Numbering wires per plant
+
+A project laid out by installation often numbers the wires of each plant (`=`)
+from the start. A conductor numbering part can count per plant.
+
+- **Counter.** In the numbering rule editor (*Project properties > Auto
+  Numbering*), a part of a conductor numbering can be set to **number format 1 -
+  Plant**. It counts each plant on its own: a new wire on a folio of `=SILO`
+  continues the count of `=SILO`, whichever folio it is on. It is offered for
+  conductor numberings only. The rule's start and step are used. The project
+  saves a `<conductor_plant_counters>` element only once such a counter has
+  numbered a wire.
+- **Renumber conductors.** The numbering management dialog has a **Renumber
+  conductors…** button beside **Renumber element(s)…**. It asks for a **Numbering**
+  and the **Sheets** (all by default), shows what will change, and applies it as
+  one undo step. It gives one number per potential, in sheet order and from the
+  top left of each sheet. A potential with a frozen conductor, or one reaching a
+  sheet you did not choose, keeps its number. Plant counters are renumbered too.
+  Nothing changes unless you press the button.
+- **Duplicate check.** *Project > Find duplicate signals and components...* has a
+  checkbox **A wire number is unique within its plant (=)**. Ticked, a wire takes
+  the plant of its sheet and is reported only against wires of that plant, and
+  the report names the plant (for example "101 in =SILO"). Off by default, where a
+  wire number is unique across the whole project. The choice is remembered, and it is also a check option in the project
+  properties.
+
+Added in #1809, #1815, #1810.
+
+---
+
+## 14. The stroke with colour and section
+
+A wire can show a **Stroke with colour and section** (wire properties, Multiline
+tab): a slanted stroke across the wire with the colour above and the section below.
+**From the start** places it along the wire, and **The stroke replaces the
+conductor's text** hides the wire's own text.
+
+**Customize...**, beside the position, opens an editor, **Customize the stroke
+and its texts**, with a live preview. Tick **Use a customized drawing** to use
+your own drawing instead of the slanted stroke. The drawing is saved with the
+project, so it looks the same wherever the project is opened. **Back to the
+standard drawing** returns to the default.
+
+| Part | What you set |
+|---|---|
+| **Shape** (Line, Circle, Rectangle) | Position X and Y, Rotation, Length, Height, Pen width (or the conductor's), Colour (or the conductor's own), Filled |
+| **Text** | the formula text, Position X and Y, Rotation, Size (or the conductor's), Alignment (Left, Center, Right and Top, Middle, Bottom), Colour, **Text stays horizontal** |
+
+Shapes and texts are added, removed and dragged in the preview. A text is a
+formula using the wire's variables, listed under **Insert a variable**:
+
+| Variable | Gives |
+|---|---|
+| `%wc` | the wire's colour |
+| `%ws` | its section |
+| `%wf` | its function |
+| `%wv` | its voltage / protocol |
+| `%wt` | its conductor type |
+| `%wb` | its cable |
+
+**On a vertical conductor** turns the whole drawing by 90, 180 or 270 degrees
+where the wire runs up and down (**As designed** keeps it). **Text stays
+horizontal**, off by default, keeps one text upright while the others turn.
+**Use for new projects** makes this the drawing projects created from now on
+start with. A project that customised nothing draws the stroke as before. The
+editor is one undo step.
+
+Added in #1955.
+
+---
+
+## 15. Junctions
+
+A junction is a place where wires meet: a corner, a T, a crossing. Symbols made as
+terminals stop the wire there, so a wiring list or a cable list ends at the
+junction itself. A symbol of the **Junction** element type is different: it is a
+connection point on a wire, and the wire is followed through it. It takes no
+number, does not appear in the terminal block manager and never appears in the
+parts list.
+
+The chain is set once in the **element editor**, in the element properties with
+type **Junction**. A table lists the symbol's connections, and each gets a role:
+**Not assigned**, **Source**, **Target 1**, **Target 2** or **Target 3**. The Source is
+the connection the wire comes in at, and the targets are the ones it goes on to.
+It is stored in the symbol, so every copy of it behaves the same.
+
+| Where | What changes |
+|---|---|
+| Cable list | A cable lands where the chain leads, not at the junction |
+| Wiring list (CSV export, **Wiring list (database)**, `--export-wiring`) | The halves that stopped at a junction are written as the one run they are |
+| Terminal strip | The stub above the strip says what its wire comes from and where it goes on |
+
+A junction with no Source is never guessed: its rows stay as they are, and the
+wiring list dialog says how many such junctions there are. Existing symbols and
+projects are not affected.
+
+Added in #1844.
+
+---
+
+## 16. Drawing fixes
+
+- **A wire dropped on a terminal that already has a wire** is made. It used to be
+  refused without a word, because the end of the existing wire was drawn over
+  the terminal. The first terminal under the pointer is used now (#1853).
+- **A double-click on the middle of a wire opens its properties.** The first
+  click selects the wire and puts a handle under the pointer; a quick second click
+  on the same spot now opens the dialog instead of starting a drag. Dragging a
+  handle is unchanged (#1854).
+- **A wire between two terminals on the same point is not drawn.** Two symbols
+  placed against each other, such as a corner beside a T-junction, can be joined
+  by a wire with no length. It still connects them (potential, numbering, wiring
+  list) but is not painted and does not catch clicks, so the upper of two stacked
+  junctions can be clicked. It is left out of the DXF export (#1728).
+- **A new wire across a function separation** takes the voltage / protocol and the
+  drawing (colour, secondary colour, line style, dash pattern, line size and
+  width) from the other side of the terminal, as if there were no separation. The
+  wire's own text, number and function stay on their own side, and what the
+  wire's own side already says wins. A bridge passes only the voltage / protocol.
+  Projects that use no function separation are unaffected (#1959).
+
+---
+
+## 17. Cables
+
+> This section replaces the note in section 5 that QElectroTech has no cable
+> object: it now has one. Section 5 still describes the **Cable** field of a
+> conductor.
+
+A cable groups wires as its cores. This page covers what was added to cables;
+the rest is on the cable's own properties panel and in the cable list.
+
+### Manufacturer, part number and comment
+
+A cable's properties have three more rows, **Manufacturer**, **Part number** and
+**Comment**. They are not drawn on the sheet.
+
+- The grouped parts list counts each cable that has a part number, one row per
+  part, as it does for a symbol.
+- The cable list offers **Manufacturer**, **Part number** and **Comment** as
+  optional columns, off by default.
+- In *Project > Reports...* the **Cable list** report gets a **Comment** column,
+  shown only once some cable has a comment.
+- `qet_cables` gains `manufacturer`, `article` and `comment`.
+- They are saved on `<cable>` only when set, so existing projects save as before.
+
+### Filled from the cable type file
+
+When you pick a cable from the cable type file, or change a cable's type, the
+**Manufacturer** and **Part number** are taken from the file's `manufacturer`
+and `manufacturer_reference` columns (the same names the parts list file uses),
+in the same undo step. The two are taken as a pair: a line with both cells empty,
+or picking the same type again, keeps what the cable has, so a part number typed
+by hand is not wiped. A type file without these columns behaves as before.
+
+### Cable text fonts
+
+*Configure QElectroTech > General > texts*, group **Cable texts**, has one row for
+each text of a cable: **Designation**, **Type**, **Plant (=)**, **Location (+)**,
+**Length** and **Core colors (all of them)**. Each has a font button and a reset
+button beside it. Texts left alone keep following the font the drawing writes its
+own texts with, a shade smaller. The single font older versions stored still
+reaches every text that has no font of its own. A cable given a font of its own
+keeps it. The button that set all five at once is gone.
+
+### Two fixes
+
+- **Copying a cable keeps its cores.** Pasting a sheet with a cable no longer
+  takes the cores away from the original cable (#1834).
+- **A cable ends at its terminal strip.** In the cable list a cable from strip
+  `-X1` to motor `-M1` used to start at `-X1:1` and end at `-X1:2`, because each
+  terminal counted as a separate end. All the terminals of one strip now count as
+  one end, named after the strip, so the cable reads `-X1` to `M1`. A terminal not
+  yet in a strip belongs to the strip its label names (`X1:2` is in `X1`) (#1826).
+
+Added in #1940, #2004, #1894, #1834, #1826.
+
+---
+
 ## See also
 
 - **[User manual](user_manual)** — the walkthrough for drawing wires
@@ -505,8 +861,13 @@ is saved in the `.qet` file and every sheet follows it, on any computer.
 - **[Auto-numbering](autonumbering)** — how wire numbers are generated and frozen
 - **[Linking wires across pages](folio_links)** — sheet reports
 - **[Terminal strips](terminal_strips)** — where conductors land on real terminals
+- **[Connectors](connectors)** — plugs and sockets with their pins
+- **[Device types](device_types)** — what a device is made of
+- **[Plants and locations](plants_and_locations)** — the plant (=) used by per-plant numbering
 - **[Search & Replace](search_and_replace)** — changing many conductors at once
 - **[Showing and hiding kinds of items](showing_and_hiding_items)** — hiding
   every wire number for a while (*Display ▸ Display ▸ Conductor texts*)
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest
+
+> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

@@ -101,7 +101,8 @@ it, and the label updates by itself.
 ### Only five variables work inside a report's text
 
 A report's dynamic text is restricted to a small set — much smaller than an
-ordinary element's:
+ordinary element's. The table lists the five that existed first; `%{conductor_type}`
+and `%{remote_endpoint}` (§10) are offered too:
 
 | Variable | Shows |
 |---|---|
@@ -204,9 +205,102 @@ links only to a **PLC** slave, and a non-PLC master only to a non-PLC slave.
 - **A report whose text does not show `%{label}` is not clickable in PDF**, even
   though the link exists.
 
+## 10. Added 15 – 26 November 2026
+
+### What chains folio reports together
+
+With chaining on (see **[Wiring tools](wiring_tools#3-chained-folio-reports)**), a
+report used to be chained to another by the **label** it carries, so every report
+symbol had to be given one by hand. A project can now chain by the **function of
+the wire** its terminal holds instead: the same wire the report already reads its
+texts from. A drawing usually labels its wires anyway, so the reports chain with
+nothing typed on the symbol. A report without a label, or without a wire of its
+own, is never chained.
+
+Where to set it, beside the tick box that turns chaining on:
+
+| Where | Setting |
+|---|---|
+| *Project properties* | group **Chain folio report elements by**: **Their label** or **The function of their conductor** |
+| *Settings → Configure QElectroTech → General*, tab **Projects** | the same group, for projects created from now on |
+
+The group is greyed out until **Enable chained folio reports for report elements** is ticked.
+
+![Settings → Configure QElectroTech, General, tab Projects: the chained folio reports tick box and the group Chain folio report elements by, set to The function of their conductor](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/folio-links-chain-key.png)
+
+Changing the choice dissolves the chains of the project and makes them again from
+the new key; it is one undo step (**Change what chains folio report elements
+together**). Only a project that chains by the wire function writes
+`key="function"`, so a file saved before this is read and saved as it always was.
+The label is the default.
+
+Three things keep chains right as wire names are edited:
+
+- Changing the function of a wire, or taking the wire away, makes the links of
+  that name again, as a changed label already did.
+- A name written over a potential (**apply to all conductors of this potential**)
+  no longer makes a report jump to the wires of another folio.
+- A report that takes the name of a chain and sits between two of its reports
+  makes the chain go around it, in the order of the folios.
+
+Added in #1948.
+
+### Remote endpoint: the device and terminal at the far end
+
+A report's dynamic text can show the **device and terminal reached across one or
+more folio links**, filled in by QElectroTech. The information is called **Remote
+endpoint** in the element editor's list of dynamic text fields (text from
+*Element information*; the list offers it when the symbol's type is a folio report or a conductor definition mark), and `%{remote_endpoint}` in a composite text. It is
+one of the variables a report's text can use, beside the five of §4.
+
+The result reads like `K1:A1`: the device's label, a colon and the terminal's
+name. A slave symbol with no label of its own takes its master's label. It
+updates when the wiring or the device name changes, and it follows links even
+through folios that are not open.
+
+It is left blank, so that you can use a manual text instead, when:
+
+- the branches reach different devices or different pins,
+- a connection is missing on the way, or
+- the links run in a loop.
+
+Where several branches reach the same device and pin, the answer is that one.
+Existing arrows keep their text source. Added in #1864.
+
+### Reference destination: a free text that jumps to a sheet
+
+A free text such as `/2.1` tells the reader where to look, but nothing took them
+there. Select the free texts and use **Edit > Texts > Reference destination...**. A dialog,
+**Reference destination**, asks for a **Folio** (listed as number and title). One
+undo step covers all selected texts. **Remove the link** clears it.
+
+- **Ctrl-click** on such a text shows that folio.
+- A **PDF export** turns the text into a link to that folio's page.
+- It is navigation only: **there is no electrical link**.
+
+The folio is saved as an optional `destination` attribute of the text, written only
+when set, so other projects save as before. It is also in the project database
+(`drawing_item` rows). Added in #1702.
+
+### Deleting a folio and its links
+
+Deleting a folio takes its symbols with it, but a master or slave somewhere else
+that was linked to one of them used to keep the link in memory. The master went on
+counting the contact, stayed full and would not take a new one; the slave stayed
+linked, so it could not be linked again; and the PLC table drew the contact,
+naming a folio the project no longer held. Only closing and reopening cleared it.
+A link is now not counted, listed or drawn while its folio is away. **Undo**
+brings the folio back with the link as it was. Nothing is unlinked, and files open
+unchanged. Added in #1931.
+
+
 ---
 
 See also: **[Linking elements](element_linking)** ·
+**[Wiring tools](wiring_tools)** — chained folio reports ·
+**[Conductors](conductors)** — potentials and wire numbers ·
 **[Variables & formulas](variables)** ·
 **[Auto-numbering](autonumbering)** ·
 **[Automating QElectroTech](api_reference)**
+
+> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
