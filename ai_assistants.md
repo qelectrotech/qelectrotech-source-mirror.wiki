@@ -237,9 +237,16 @@ git10275). With an older build, the setup above is the way.
 
 ### Windows: exports and edits
 
-Without it, on Windows only the reading tools work: every export, edit,
-check and query fails, because the server could not start QElectroTech
-there.
+The exports, edits, checks and queries work on Windows, not only the
+reading tools. Builds made before this change (nightlies up to git10275) could
+not start QElectroTech from the server on Windows, so only the reading
+tools worked there; if every export, edit, check or query fails for you,
+update QElectroTech.
+
+To run one tool from a command prompt, without an assistant, such as
+`qet_layout_check` on a drawing, see `--call` on
+[the MCP server page](mcp_server#with-only-a-browser). The editing and
+checking tools need `QET_ENABLE_SCRIPTING=1`, as in the setup above.
 
 ### The server installed with QElectroTech
 
