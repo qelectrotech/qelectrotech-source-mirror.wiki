@@ -242,7 +242,7 @@ from before the setting existed need nothing.
 | `qet_project_new` | Start from nothing: an empty project with a title and sheets, written and read back by QElectroTech itself | Yes* |
 | `qet_element_search` | Find a symbol in a collection by name (any language), link type, kind or terminal count; results carry the `common://` path and terminal index order `qet_edit` needs | No |
 | `qet_check` | Design-rule checks: duplicate labels, unlabelled masters, unnumbered conductors, empty sheets, masters missing a manufacturer reference, crowded terminals, folio reports with several wires | Yes* |
-| `qet_layout_check` | **How well a drawing reads**, scored 0–100: wires that jog, extra bends, wires through symbols, overlaps, symbols off the grid, crossings, labels over wires, 4-way junctions — with the moves that fix the jogs | Yes* |
+| `qet_layout_check` | **How well a drawing reads**, scored 0–100: wires that jog, extra bends, wires through symbols, overlaps, symbols off the grid, crossings, labels over wires, 4-way junctions, rows of one symbol slightly out of line, texts far from their symbol — with the moves that fix the jogs, off-grid symbols and crooked rows | Yes* |
 | `qet_element_build` | Author a new `.elmt`: draw from lines/rects/ellipses/circles/arcs/polygons/text, with terminals to wire it by; computes and checks the size header | No |
 
 \* Needs `QET_ENABLE_SCRIPTING=1`.
@@ -370,6 +370,9 @@ scores the result from 0 to 100 and lists what spoils it:
 | `label_on_wire` | warning | a symbol's label is drawn over a wire: move the label, not the symbol |
 | `four_way_junction` | warning | wires leave one point in all four directions, which reads as a crossing when printed: make it two T-junctions |
 | `misaligned_branch` | info | two symbols stacked in one side branch are a little out of line, so the branch is not one straight column |
+| `neighbours_out_of_line` | warning | two of the same symbol side by side (or one above the other) are out of line by less than one grid step, such as two terminals 1 px apart, so the row looks crooked; a step or more is taken as a staggered row. No wire has to join them. `fixes` holds the move that lines them up. `conflict`: neither can move (held by a straight wire, or the move would go off the grid, onto a symbol or across a wire). `after_fixes`: in line as drawn, but the moves in `fixes` would split them; does not lower the score |
+| `text_far_from_symbol` | info | a text of the symbol is more than 40 px (four grid steps) from it, so it reads as belonging to something else; does not lower the score |
+| `text_apart_from_label` | info | a text of the symbol is on another side of it than its label; does not lower the score. Texts in a text group are not checked, and builds older than 5 October 2026 skip both text rules |
 | `crossing` | info | two wires cross; counted so two drafts can be compared, but does not lower the score |
 
 | Argument | |
