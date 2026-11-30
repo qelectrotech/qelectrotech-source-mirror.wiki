@@ -96,6 +96,8 @@ Findings are listed by check, each with its **Folio** and **Cell**. Double-click
 | **Wires in two cables** | One wire set as a core of more than one cable. |
 | **Symbols with no part number** | Symbols the parts list holds that have an empty manufacturer reference. Folio reports, junctions drawn as terminals and symbols left out of the parts list are not listed. Each strip terminal is checked on its own. |
 | **Unanswered prompts** | A label or text that still holds a `?` or `?name` a macro asked for. Looked for in symbol information, texts typed into a symbol, wire texts and free texts. |
+| **Wire clearances** | Parallel wires closer than 1 M, or 2 M with a text between them. On by default only in a project drawn to scale. See [Drawing to scale](drawing_to_scale#8-the-two-new-checks). |
+| **Texts on wires** | A wire text or free text that crosses a wire other than its own. On by default only in a project drawn to scale. See [Drawing to scale](drawing_to_scale#8-the-two-new-checks). |
 
 **Branches between strip terminals.** The check follows the wire through junctions and linked folio arrows and stops at every other terminal, so wires that meet on a terminal are not flagged. A junction whose symbol sets its chain order, with one wire on each connection, is not flagged. A terminal is named by its label, or `X1:7` when it has none.
 
@@ -176,4 +178,5 @@ Added in #2008.
 * [Wires per terminal](wires_per_terminal)
 * [Conductors](conductors)
 
+> Checked against build `3a06a1c6d` on 2026-12-01 (the two drawing-scale checks, read from the source; the rest as checked before).
 > Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

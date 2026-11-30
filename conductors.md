@@ -433,6 +433,21 @@ conductor properties, not a library of named ones; the request for that is
 Older documentation referring to a "project conductor list" describes something
 that does not exist.
 
+### White wires on a white folio
+
+A white wire cannot be seen on a white folio. Tick **Outline white and very pale wires in black** in *Settings > Configure QElectroTech > General > Appearance* (group **Drawing on the sheet**) and QElectroTech draws a thin black line under every wire that is lighter than 85 %.
+
+![The same folio region with every wire set to white and the setting off: the wires cannot be seen](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-outline-light-wires-off.png)
+
+![The same region with the setting on: each white wire has a thin black outline](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-outline-light-wires-on.png)
+
+* It applies on the screen, when printing and in every export.
+* It is **off by default**. It is kept in the application's settings, not in the project, so it changes nothing in project files.
+* Dashed wires keep their gaps. Selected and highlighted wires are not outlined. A junction dot on an outlined wire gets a black ring.
+* Not covered: a border colour or width of your own, DXF output, and a wire whose second colour is white while its first is dark.
+
+Added in #2014.
+
 ---
 
 ## 8. Automatic behaviour while you draw
@@ -625,6 +640,21 @@ Below the choice is the type list, a table with the columns **Name**, **Colour**
 resets it to L, N, PE, 24V and 0V. A section of **Join** buttons lists types
 joined on purpose, for example 0V and PE at a power supply: a potential holding
 only such a pair is not reported as mixed.
+
+### Colour, section and wire type with the type
+
+A type can also carry the **wire colour**, the **section** and the **wire type** that a conductor is made of, so that choosing a type fills in all three. The extra columns are hidden until you tick **Also give each type a conductor colour, section and type** above the table. The table then has three more columns: **Conductor colour**, **Conductor section** and **Conductor type**.
+
+* **Choosing a type for a wire writes the three values to that wire.** The choice is made in the wire's properties (**Potential type**) or in the **Selection properties** panel: click the wire, then pick the type. A column left empty in the table clears the wire's value.
+![The Potential types tab with the box ticked: the table has the extra columns Conductor colour, Conductor section and Conductor type, here filled for L with 1.5 and H07V-K](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-potential-type-columns.png)
+
+* The box is **off by default**. A project saved before this has no such columns, and choosing a type then leaves the wire's own colour, section and wire type alone.
+* Nothing is written to wires that already carry a type. Choose the type again on those wires to write the values.
+* A core of a cable keeps what its cable says, as everywhere else in the wire data.
+* **Configure QElectroTech > New project** has the same **Potential types** tab and table, so a new project starts from your types instead of from the five default ones.
+* Project files are unchanged and save as before.
+
+Added in #2003.
 
 ### How a type spreads
 
@@ -869,5 +899,5 @@ Added in #1940, #2004, #1894, #1834, #1826.
   every wire number for a while (*Display ▸ Display ▸ Conductor texts*)
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest
-
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `3a06a1c6d` on 2026-12-01 (by hand: the potential type table and the white wire outline were run on that build and shot there; the rest of the 2026-12-01 sections read from source). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

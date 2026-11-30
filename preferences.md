@@ -123,6 +123,7 @@ that explains it.
 | Setting | Default | Effect | Page |
 |---|---|---|---|
 | *Corner radius of the selection frame (0: square)* | 10 | 0 to 10. Rounds the frame drawn round a selected or highlighted symbol. 0 draws it square, showing the symbol's frame as it is | [Drawing aids](drawing_aids) §12 |
+| *Outline white and very pale wires in black* | off | draws a thin black line under wires lighter than 85 %, on screen, in print and in exports | [Conductors](conductors) §7 |
 
 **Mouse and input → Zoom and navigation**
 
@@ -371,4 +372,4 @@ See also: **[Project XML](project_XML)** · **[Linking elements](element_linking
 **[Symbols already on the sheet](placed_symbols)** · **[Drawing aids](drawing_aids)** ·
 **[Mouse modifiers](mouse_modifiers)** · **[Keyboard-only control](keyboard_control)**
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

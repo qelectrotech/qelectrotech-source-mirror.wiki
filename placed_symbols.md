@@ -12,6 +12,7 @@ ones. The first three are in the **Edit** menu, under **Selection** and
 | **Edit → Symbols → Show as a dot** | draws a selected T-junction as lines and a filled dot | [3](#3-a-t-junction-shown-as-a-dot) |
 | **Project → Update elements from the collections** | brings the project's copies of symbols up to date with their collection | [4](#4-update-elements-from-the-collections) |
 | **Project → Lay out the symbol texts as in the symbol** | puts the texts of placed symbols back where their definition places them | [5](#5-editing-a-placed-symbol-and-its-texts) |
+| **Terminals** tab of a symbol's properties | shows, hides and renames each terminal's name for this copy | [6](#6-the-names-of-a-symbols-terminals) |
 
 ![The Symbols submenu of the Edit menu: Replace the symbols..., Show as a dot, Find in the panel](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/placed-symbols-menu.png)
 
@@ -174,12 +175,59 @@ element** closes it before the element editor opens. Added in #1951
 
 ---
 
+## 6. The names of a symbol's terminals
+
+Every symbol that has terminals has a **Terminals** tab in its properties: in the
+selection panel on the right when you click the symbol, and in the properties
+dialog when you double-click it. A symbol with no terminal says
+*This symbol has no terminal.*
+
+![The Terminals tab of a relay coil: two rows, A1 and A2, each with Show ticked, the name, the font button and Reset](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/placed-symbols-terminals-tab.png)
+
+The tab has one row per terminal:
+
+| Column | Does |
+|---|---|
+| **Show** | tick to draw the terminal's name on the sheet, untick to hide it |
+| **Name** | the name itself, editable |
+| **Text properties** | opens the **Text properties** dialog, the same settings the element editor has for a terminal name: font, X and Y position, rotation, alignment, colour, frame. The button shows the current font |
+| **Reset** | takes back the values of the symbol's definition for this terminal |
+
+Nothing here changes the definition (the `.elmt` file) or the other copies of the
+symbol. A symbol placed three times can show three different names. A project in
+which nothing was changed is saved exactly as before.
+
+**Where the name for this copy is used.** Wherever the drawing shows the
+terminal's name: the drawing itself, exports, the cable list, terminal strips and
+the project database.
+
+**Where the definition's name is still used.** Where a terminal has to be told
+apart by its name rather than shown with it: the pins of a device type, and the
+matching of terminals when you [replace a symbol](#2-replace-the-symbols). So
+renaming one copy cannot break either.
+
+**Names from the master.** A terminal that takes its name from the master it is
+linked to (a PLC module's or a contact group's terminal) keeps the master's name:
+its **Name** field is greyed out, with the tooltip *The name comes from the master
+this terminal is linked to*. **Show** and **Text properties** still work.
+
+In the selection panel each change is applied as you make it, and the typing of
+one name is a single undo step. In the properties dialog one step covers all the
+changes. This is a different page from the **Terminal** page that terminal
+symbols (strip terminals) have, with **Form** and **Stage**; see
+[Terminal strips](terminal_strips#a-terminals-form-and-stage).
+
+Added in #2015.
+
+---
+
 ## See also
 
 * [Using the element editor](element_editor)
 * [Managing collections](collection_browser)
 * [Wiring tools](wiring_tools)
 * [Symbol texts](symbol_texts)
+* [Terminal strips](terminal_strips)
 * [Preferences reference](preferences)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `3a06a1c6d` on 2026-12-01 (by hand: section 6, the Terminals tab, was run on that build; where the per-copy name is used and the undo steps were read from source; the earlier sections were checked on build `b49ce16c4`).

@@ -28,6 +28,10 @@
 
 **[Printing and exporting](printing_and_export)** — paper, PDF, images, and what each path does differently
 
+**[Drawing to scale](drawing_to_scale)** — millimetre scale with the IEC 61082-1 module M, printing at real size
+
+**[Layers](layers)** — named layers on folios: show, hide, lock, print, carried into DXF
+
 **[Linking elements](element_linking)** — master, slave, terminal
 
 **[PLC modules](plc_modules)** — I/O tables and linking a wire to a specific point
@@ -111,6 +115,8 @@
 **[Revisions, document kinds and drawing standard](revisions_and_documents)** — revision list and table, IEC 61355 document kind, project standard
 
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
+
+**[Importing projects from other programs](importing_projects)** — EPLAN (.epdz), FluidSIM, sPlan and WSCAD projects as editable projects
 
 **[DXF import & export](dxf)** — two unrelated features, one format; command-line export and layers
 

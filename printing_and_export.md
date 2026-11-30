@@ -31,6 +31,8 @@ these options:
 | **Draw the names of the terminals** | off | their labels |
 | **Enter the component details** | off | **PDF only** — see below |
 
+A project drawn in millimetres also gets **To scale** and **Centre on the sheet**, which print at real size and never shrink a sheet: see **[Drawing to scale](drawing_to_scale)**.
+
 There is deliberately **no grid option here**: the editor grid is never printed.
 
 ### Picking sheets by date
@@ -307,4 +309,5 @@ documents folder, and falls back to it if the saved folder no longer exists.
 - **[Conductors](conductors)** — the colour options the exports honour
 - **[User manual](user_manual)** — the walkthrough
 
+> Checked against build `3a06a1c6d` on 2026-12-01 (the sentence on printing to scale; the rest of the page as checked before).
 > Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

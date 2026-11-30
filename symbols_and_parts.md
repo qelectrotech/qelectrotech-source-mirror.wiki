@@ -93,6 +93,8 @@ saved files: the tab shows the same fields as before.
   **Description**.
 * The side panel stays narrow. The standalone dialog opens larger and keeps its
   splitter position.
+* **Typing a known article number fills in the rest.** Type or paste an article number that is in the materials list into **Article number**, and the matching article's details are filled in from the list. Only a change to that field triggers it, so your own edits to the other fields are not overwritten while you work. The article numbers and categories of the materials list also appear in the field's suggestions.
+* **Choose from materials list...** opens on the article already set: its group is opened, the entry selected and scrolled into view.
 * Below the main article's model, a **Device type** field and what the type
   is made of, with the buttons **Set this symbol from the device type...** and
   **Change the device type...**. See [Device types](device_types).
@@ -147,6 +149,7 @@ tree of parts on the left and the details of the selected part on the right.
   into a spreadsheet.
 * **New** and **Edit** work in the details table. A button per row opens a
   multi-line editor. **Save** and **Cancel** replace **Apply** while editing.
+* **Category** is an editable drop-down while you create or edit an entry. It lists every category already in the file, and you can type a new one, which is offered from then on.
 * **Duplicate** copies an entry and adds `(1)`, `(2)`... to its article number.
 * **Remove** asks first, for one entry or several.
 * The right-click menu of the tree has **New**, **Edit**, **Duplicate**, **Remove**
@@ -251,4 +254,4 @@ Added in #1807.
 * [Linking elements](element_linking)
 * [Auto-numbering](autonumbering)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

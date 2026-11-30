@@ -104,6 +104,8 @@ have on the sheet: until this change every wire was exported in the default
 colour, and 723 of the 3,190 wires in the example projects lost theirs. A
 two-colour wire gets its main colour.
 
+**Layers of your own.** If the project uses the named layers of **[Layers](layers)**, items on them go on layers named after yours (`number - description`) instead, with the layer's colour and locked state; the table above applies to everything else.
+
 **What does not change:** the lines themselves, their positions and the DXF
 version. Only the layer each entity is on and its colour code differ from an
 older export.
@@ -268,3 +270,5 @@ project, not with QET.
 See also: **[Automating QElectroTech](api_reference)** ·
 **[CLI Reference](cli_reference)** ·
 **[Linking elements](element_linking)**
+
+> Checked against build `3a06a1c6d` on 2026-12-01 (the paragraph on layers, read from the source; the rest of the page not re-run).

@@ -12,6 +12,7 @@ texts) sit, how big their boxes are, and how to format texts in bulk.
 | Format the cells of a title block in bulk | [5](#5-title-block-cells-in-bulk) |
 | Use a Russian GOST ESKD title block | [6](#6-gost-eskd-title-blocks) |
 | Show the target folio's title in a folio report | [7](#7-the-target-folios-title-t) |
+| Set a text's anchor point with the alignment dialog | [7a](#7a-the-alignment-dialog) |
 
 ---
 
@@ -110,6 +111,21 @@ pages](folio_links).
 
 ---
 
+## 7a. The alignment dialog
+
+The grid of nine points that sets where a text is anchored opens from the **Alignment** row of a symbol's **Texts** tab or of the **Selection properties** panel, and from the **Alignment** button of a text, a text field or a terminal in the symbol editor.
+
+* It opens just below what opened it, or above it when there is no room below.
+* **A point applies as soon as you pick it**, and the dialog stays open. In the symbol editor and in the Selection properties panel the text moves at once, so you can try each point. In a symbol's properties dialog it moves when you press **Apply**, like the other fields.
+* The button is **Close** (it was OK). Close, Esc and the title-bar close button all keep the last point picked. The points tried in one opening are one undo step.
+* The arrow keys start from the point that is checked.
+
+The **Composite text** dialog of the Texts tab and of the symbol editor opens under its button in the same way and keeps its size. Only **OK** saves the text; Cancel and the close button discard it.
+
+Added in #1972, #1980 and #2017.
+
+---
+
 ## 8. Keep texts clear of wires
 
 A text that sits on top of a wire is hard to read, and moving texts one by one is
@@ -202,5 +218,5 @@ Added in #1797.
 * [Title blocks](title_blocks)
 * [Drawing aids](drawing_aids)
 * [Symbols already on the sheet](placed_symbols)
-
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the alignment dialog section; the Close button and the OK-only composite text dialog confirmed in the source). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

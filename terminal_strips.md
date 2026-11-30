@@ -6,7 +6,7 @@ list that references them, adds the terminals that exist only in the cabinet,
 records levels and bridges, and can be drawn on a sheet as a strip plan.
 
 > **Status: marked (DEV).** The menu entry is
-> *Project → Terminal strip manager (DEV)*, and that label is in the shipped
+> *Lists → Terminal block manager (DEV)*, and that label is in the shipped
 > source. The feature works and its data is saved in the project file, but the
 > developers have not declared it finished. Treat it as usable and evolving
 > rather than settled.
@@ -88,7 +88,7 @@ editor:
 
 ## 2. Creating and filling a strip
 
-*Project → Terminal strip manager (DEV)* opens the editor window. It shows the
+*Lists → Terminal block manager (DEV)* opens the editor window. It shows the
 project's strips in a tree on the left, and the selected strip's terminals in a
 table.
 
@@ -106,7 +106,7 @@ itself. The first case is described below.
 | Column | Meaning |
 |---|---|
 | Position | order on the rail |
-| Level | which tier of a multi-level block, 0 = back |
+| Stage | which tier of a multi-level block, 0 = back (this column was called *Level*) |
 | Label | the terminal's number or name |
 | Conductor number | the wire number arriving |
 | Cross-reference | where the terminal is drawn |
@@ -114,6 +114,7 @@ itself. The first case is described below.
 | Cable wire colour / number | the core within that cable |
 | Type | generic, fuse, sectional, diode, ground |
 | Function | generic, phase, neutral |
+| Form | what the terminal is built as: see [A terminal's form and stage](#a-terminals-form-and-stage) |
 | LED | whether the block carries an indicator |
 
 Type and function come from the terminal element's own definition — see
@@ -461,12 +462,109 @@ A strip can be given a **Kind** of **Plug** or **Socket** to plan a connector's
 pins. See **[Connectors](connectors)**. Added in #1933, #1943, #1944, #1945.
 
 
+## 11. Added 26 – 30 November 2026
+
+### A terminal's form and stage
+
+Besides its **Type** (generic, fuse, sectional, ...) and **Function**, a
+terminal symbol can say what it is **built as**, its **Form**. A multi-level
+terminal can also say which **Stage** of its block it is.
+
+| Form | Drawn in the strip plan as |
+|---|---|
+| Not specified | the drawing as it has always been |
+| 2-conductor feed-through terminal | one wire hole on each side |
+| 3-conductor feed-through terminal | two wire holes on top, one below |
+| 4-conductor feed-through terminal | two wire holes on top, two below |
+| Multi-level terminal | a block with stages (see below) |
+| Sectionable terminal | the knife of a sectionable terminal |
+| Fuse terminal | the fuse holder |
+| Terminal block | nothing of its own: the block is too variable to draw |
+| Sensor/actuator terminal | two wire holes on each side; thinner than the others when it has no **Width** |
+| Pluggable terminal | the opening under the terminal is drawn as a rectangle |
+
+![A strip drawn in the Realistic (push-in) style: terminals 1 to 3 with two, three and four wire holes, 4 a fuse, 5 a sectionable terminal, 6 a pluggable terminal with a rectangle below, 7 a thin sensor/actuator terminal, 8 to 10 one block of three stages](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-forms.png)
+
+A terminal with no form, or a project saved before this existed, loads and draws
+exactly as before. The fuse and the sectionable form draw their holder or knife in
+both drawing styles of the strip.
+
+**Where to set them.** Select a terminal symbol on a sheet and open its
+properties (double-click it, or use the selection panel on the right). A terminal
+symbol has a page called **Terminal** with **Type**, **Function**, **Form**,
+**Stage**, **Section (mm²)**, **Width (mm)**, **Manufacturer**, **Color** and **LED**.
+This page appears only on terminal symbols. It is a different page from the
+**Terminals** tab that every symbol has, described in
+[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbols-terminals).
+
+![The Terminal page of a terminal symbol's properties: Type, Function, Form set to Multi-level terminal, Stage 1, Section, Width, Manufacturer, Color, LED](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-terminal-page.png)
+
+**In the terminal block manager** (*Lists → Terminal block manager (DEV)*). The terminal table of a strip has a **Form**
+column and a **Stage** column, and the side panel beside the table has the
+**Form** and **Stage** fields for the selected rows (pick the rows, change the
+field, then **Apply**). The terminal table of the independent terminals has a
+**Form** column too. **Stage** is only open for a multi-level form. A block of
+several stages shows as one position with a row per stage.
+
+![The Stage column of a strip: positions 0 to 6 are single terminals, position 7 is one block with stages 0, 1 and 2](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-manager-stage.png)
+
+![The Form column of the same strip: 2-, 3- and 4-conductor feed-through, fuse, sectionable, pluggable and sensor/actuator terminals](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-manager-form.png)
+
+**Stage.** The **Stage** list (*0 (PE)*, *1*, *2*, *3*) is only open when the form
+is **Multi-level terminal**; any other form takes the stage back to 0. Choosing
+the multi-level form moves the stage to 1 at once.
+
+**How stages make a block.** The stages of one block follow one another, foot
+first: 2, 1, 0 or 0, 1, 2. When you set a stage, the terminal joins the block of
+the terminal just before it in the strip if its number continues that block
+(one lower than its lowest stage, or one higher than its highest, and not
+already taken). A number that does not continue it starts a block of its own. A
+terminal that is on no strip yet but whose label asks for one (`X1:5` for the
+strip `X1`) is put into that strip, which is created if it does not exist. The
+manager's **Assign free terminals** and **Re-group all terminals** use the same
+rule, so terminals imported with stages come out already grouped. Leaving the
+multi-level form takes the terminal out of its block.
+
+The stage is saved with the strip and with the symbol, so a copy of a symbol
+keeps it. Terminals with no stage chosen keep the number of their position.
+
+**Bridges.** A bridge lies at one stage only. If the line of a bridge crosses
+terminals of different stages, QElectroTech refuses it with *The line crosses
+terminals of different stages (...). A bridge lies at one stage only: draw it
+along one stage.*
+
+### The strip's name, installation and location as a text
+
+A text on a terminal symbol can show where that terminal sits. Three sources
+are added to the **Terminal number** one, both in the symbol's text list on the
+sheet (the **Source of text** choice **Element information** in the selection
+panel) and in the symbol editor's text field:
+
+| Source | Variable | Shows |
+|---|---|---|
+| **Terminal strip** | `%{terminal_strip}` | the name of the strip, for example `X1` |
+| **Terminal strip installation** | `%{terminal_strip_installation}` | the strip's installation |
+| **Terminal strip location** | `%{terminal_strip_location}` | the strip's location |
+
+They can be mixed in a composite text, for example
+`=%{terminal_strip_installation}+%{terminal_strip_location}-%{terminal_strip}`
+shows `=Plant 0+Cabinet 0-X1`.
+
+* The text is empty while the terminal is not in any strip.
+* It changes by itself when the terminal is moved into or out of a strip, or the
+  strip is renamed.
+* The values are read from the strip each time and never saved in the file, so
+  existing projects are not changed. A symbol that already stores its own
+  property called `terminal_strip` keeps showing that value.
+* They exist for terminal symbols only.
+
+
 ---
 
-See also: **[Conductors](conductors)** — the wire properties, and the Cable field ·
+See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbols-terminals)** (the Terminals tab) · **[Conductors](conductors)** — the wire properties, and the Cable field ·
 **[Connectors](connectors)** ·
 **[Linking elements](element_linking)** ·
 **[Variables & formulas](variables)** ·
 **[The project database](project_database)**
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `3a06a1c6d` on 2026-12-01 (by hand: section 11, the forms, stages, manager columns, strip drawing and the text sources, was run on that build; the symbol editor's picker and the rename/move updates of the text sources were read from source only; the earlier sections were checked on build `b49ce16c4`).

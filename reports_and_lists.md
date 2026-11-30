@@ -64,7 +64,7 @@ The **Lists** menu can put a list on a folio as a table that follows the project
 |---|---|---|
 | **Add a device list** | device | reference, description, designation, article, symbols, first sheet |
 | **Add a wiring table** | wire | wire number, both ends as `-K1:A1`, cable, core, sheet |
-| **Add a PLC list** | I/O entry | the columns the dialog offers |
+| **Add a PLC list** | I/O entry | the columns you choose on the **Content** tab (see below) |
 | **Add a signal list** | potential | the columns the dialog offers |
 
 The wiring table has the same rows and the same order as the *Wiring list* dialog. Two differences:
@@ -75,6 +75,21 @@ The wiring table has the same rows and the same order as the *Wiring list* dialo
 A table is saved like the parts list: its name and its query. An older QElectroTech shows it empty and does not crash.
 
 Added in #2010.
+
+### The PLC list: choose the columns
+
+Unlike the other lists, **Add a PLC list** has a **Content** tab where you choose and order the columns, as in the materials list. **Available information** is on the left, **Information to display** on the right; the arrow buttons (**Add selection**, **Delete selection**, **go up the selection**, **go down the selection**) move columns across and up or down. **Custom SQL Query** lets you write the query yourself.
+
+Columns on offer: Label, Plant (=), Location (+), Manufacturer, Order number, Article number, Model, Textual description, Supplier, Type PLC, PLC address, PLC function, PLC comment, PLC cross-reference, Position, Sheet position and Sheet number, and the type written out in full (the entry that follows Type PLC in the list).
+
+* **One page per PLC master.** A page holds the channels of one card, and the next card starts on a new page even when the page before is not full. A card with more channels than one sheet holds fills a sheet and carries on, and the next card starts on a fresh page after it.
+* **PLC cross-reference** says where the channel's symbol stands on the drawing (`12.3`: sheet 12, column 3), worked out as the drawing works out its own cross-references. Each channel has its own, where the one stored on the master reads the same on every channel.
+* The type written out in full writes the type out beside the abbreviation, for example `DI` and `Digitaler Eingang`. The words come from the symbol drawn for the channel, so a channel with no symbol drawn keeps this column empty while the abbreviation stays.
+* The card's own data (label, plant, location, maker, part number, description, supplier) is repeated on each of its channels.
+* The pages take a few seconds each on a large project, so the cursor shows a wait cursor meanwhile.
+* The rows come from the project database view `qet_plc_list`, which you can also use in a query (see [The project database](project_database)).
+
+Added in #2012.
 
 ---
 
@@ -149,5 +164,5 @@ Added in #1639.
 * [Building a custom nomenclature or summary table](nomenclature_query)
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
-
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `3a06a1c6d` on 2026-12-01 (by hand: the PLC list Content tab, its column names and the arrow buttons were opened on that build; the page, cross-reference and type-in-full behaviour read from source). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

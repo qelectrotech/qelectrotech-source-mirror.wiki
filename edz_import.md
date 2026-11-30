@@ -104,4 +104,7 @@ pipeline is testable headless — `docker compose run --rm qet-edz-fuzz` fuzzes
 ---
 
 See also: **[Linking elements](element_linking)** ·
-**[The project database](project_database)**
+**[The project database](project_database)** ·
+**[Importing projects from other CAD programs](importing_projects)** (whole EPLAN, FluidSIM, sPlan and WSCAD projects; this page covers single parts)
+
+> Checked against build `3a06a1c6d` on 2026-12-01 (the See also link only; the rest of the page not re-run).

@@ -71,9 +71,9 @@ it should is never a mystery.
 
 - **Zoom to fit still counts hidden items.** **Zoom content**
   (Ctrl+8) leaves room for them.
-- **There are no named layers.** You cannot hide *some* texts, or the items
-  of one trade; only whole kinds. Layers of your own are planned separately
-  and need a change to the file format.
+- **This menu knows only whole kinds.** To hide *some* texts, or the items
+  of one trade, put them on named layers: see **[Layers](layers)**. Layers
+  are saved in the project; this menu is not.
 - The symbol editor has no such menu.
 
 ---
@@ -84,5 +84,8 @@ it should is never a mystery.
   settings: header bars, cell limits, zoom
 - **[Printing and exporting](printing_and_export)** — what reaches paper,
   PDF and images
+- **[Layers](layers)** — named layers of your own: show, hide, lock and leave out of the printout
 - **[DXF import & export](dxf)** — DXF layers
 - **[Conductors](conductors)** — wire numbers and their own show/hide setting
+
+> Checked against build `3a06a1c6d` on 2026-12-01 (the note on named layers and its link; the rest of the page not re-run).
