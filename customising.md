@@ -15,22 +15,24 @@ Every section below is in QElectroTech, merged on 6 and 7 October 2026.
 
 | § | What you can change | Where | Since |
 |---|---|---|---|
-| 1 | Keys for every command; find a command by its key; copy the list | *Configure QElectroTech → Shortcuts* | [#1326](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1326), 2026-10-06 |
-| 2 | Toolbar icon size, text with the icons, lock the toolbars | *Configure QElectroTech → Toolbars* | [#1327](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1327), 2026-10-07 |
-| 3 | What each sheet editor toolbar holds; toolbars of your own | *Configure QElectroTech → Toolbar contents* | [#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363), 2026-10-07 |
-| 4 | The gesture ring's own commands; 4 or 8 directions | *Configure QElectroTech → Mouse gestures* | [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364), 2026-10-07 |
+| 1 | Keys for every command; find a command by its key; copy the list | *Customize... → Shortcuts* | [#1326](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1326), 2026-10-06 |
+| 2 | Toolbar icon size, text with the icons, lock the toolbars | *Customize... → Toolbars* | [#1327](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1327), 2026-10-07 |
+| 3 | What each sheet editor toolbar holds; toolbars of your own | *Customize... → Toolbar contents* | [#1363](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1363), 2026-10-07 |
+| 4 | The gesture ring's own commands; 4 or 8 directions | *Customize... → Mouse gestures* | [#1364](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1364), 2026-10-07 |
 | 5 | All of the above in one window | *Settings → Customize...* | [#1365](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1365), 2026-10-07 |
 
-*Configure QElectroTech* is in the
-*Configuration* menu of every QElectroTech window. The S shortcut bar is
-customised there too, on its own page — see
-**[Drawing faster](drawing_faster)** §6.
+*Customize...* is in the **Settings** menu of every QElectroTech window, and
+these pages are only there: until 4 December 2026 they were also in
+*Settings → Configure QElectroTech*, which now holds General, New project,
+Export and Printing ([PR #2086](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2086)).
+No setting moved or was reset. The S shortcut bar is customised in the same
+window, on its own tab — see **[Drawing faster](drawing_faster)** §6.
 
 ---
 
 ## 1. Keyboard shortcuts
 
-*Settings → Configure QElectroTech → Shortcuts* lists
+*Settings → Customize... → Shortcuts* lists
 every command that can have a key, grouped by where it applies (*General*,
 *Diagram editors* for the sheet editor, *Depth* for the depth
 commands, and so on).
@@ -69,7 +71,7 @@ themselves and what needs no mouse, see
 
 ## 2. How the toolbars look
 
-*Settings → Configure QElectroTech → Toolbars*:
+*Settings → Customize... → Toolbars*:
 
 | Option | Choices | Default |
 |---|---|---|
@@ -96,7 +98,7 @@ goes behind the **»** button at the end of a toolbar.
 
 ## 3. What each toolbar holds
 
-*Settings → Configure QElectroTech → Toolbar contents* chooses the buttons on each toolbar of the sheet editor.
+*Settings → Customize... → Toolbar contents* chooses the buttons on each toolbar of the sheet editor.
 
 ![The Toolbar contents page: the Tools toolbar cut down to Copy, Paste, a separator and Fit in view; the list of available commands on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-toolbar-contents.png)
 
@@ -162,7 +164,7 @@ Right-dragging on a sheet opens a ring of commands
 shows the first eight commands of the **S** shortcut bar. This page gives
 the ring its own commands, and a choice of four or eight directions.
 
-*Settings → Configure QElectroTech → Mouse gestures*:
+*Settings → Customize... → Mouse gestures*:
 
 ![The Mouse gestures page: 4 directions, the ring for an empty sheet with Zoom In at the top highlighted, the list of available commands on the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/customise-gestures-page.png)
 
@@ -254,3 +256,7 @@ defaults still reach you.
 - **[Preferences reference](preferences)** — every settings page
 - **[Script buttons](script_buttons)** — stored scripts, which can go on any
   toolbar (§3)
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
+> Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
+> only General, New project, Export and Printing. Only the menu routes were rechecked in this build.

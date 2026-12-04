@@ -107,4 +107,8 @@ See also: **[Linking elements](element_linking)** ·
 **[The project database](project_database)** ·
 **[Importing projects from other CAD programs](importing_projects)** (whole EPLAN, FluidSIM, sPlan and WSCAD projects; this page covers single parts)
 
-> Checked against build `3a06a1c6d` on 2026-12-01 (the See also link only; the rest of the page not re-run).
+The newer **[Part import](part_import)** menu (*Part import > Import part...*) takes
+this kind of file too, together with Data Portal DXF packages, DXF, DWG, `.aasx`
+and manufacturer macro packages, and re-imports safely.
+
+> Checked against build `7d5728e20` on 2026-12-05 (the See also line only; the rest of the page was last checked against `3a06a1c6d` on 2026-12-01 and not re-run).

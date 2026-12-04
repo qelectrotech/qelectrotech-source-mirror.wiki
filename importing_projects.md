@@ -310,7 +310,10 @@ See also: **[Importing EPLAN parts](edz_import)** ·
 **[Folio links](folio_links)** ·
 **[The project database](project_database)**
 
-> Checked against build `3a06a1c6d` on 2026-12-01 (by hand): the menu, the consent
+Single parts from manufacturers (not whole projects) are on the
+**[Part import](part_import)** page.
+
+> Checked against build `7d5728e20` on 2026-12-05 (the See also line only). The rest of the page: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the menu, the consent
 > notice and the WSCAD dialog were opened, and a small self-made EPLAN project and
 > WSCAD project were converted with the command-line programs. The FluidSIM and
 > sPlan sections are taken from the program source and its documentation.

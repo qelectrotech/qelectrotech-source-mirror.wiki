@@ -78,7 +78,7 @@ Items already on the grid stay exactly where they are.
 - **Holding Ctrl makes no difference.** Unlike dragging, where Ctrl means
   "ignore the grid", this command always snaps to the grid, so it still works
   if you give it a shortcut that includes Ctrl.
-- **No default shortcut.** You can assign one under **Configure QElectroTech ▸ Shortcuts**; the command is listed
+- **No default shortcut.** You can assign one under **Settings ▸ Customize... ▸ Shortcuts**; the command is listed
   in the *Diagram editors* group.
 - **The grid is the sheet's own grid.** If you changed the grid size in the
   preferences, symbols snap to that size.
@@ -159,7 +159,7 @@ the group keeps its shape.
   much as half a grid step (5 px on the default grid) off the line.
 - **Half a step rounds up**, as with Snap to grid.
 - **Holding Ctrl makes no difference**, as with Snap to grid.
-- **No default shortcuts.** Assign your own under **Configure QElectroTech ▸ Shortcuts**, in the *Diagram editors* group.
+- **No default shortcuts.** Assign your own under **Settings ▸ Customize... ▸ Shortcuts**, in the *Diagram editors* group.
 - **No automatic wiring.** Lining a symbol up with a free terminal does not
   add a wire, unlike dropping it there with the mouse.
 
@@ -174,3 +174,7 @@ the group keeps its shape.
 - **[Grouping items](grouping_items)** — moving several items as one
 - **[Drawing faster](drawing_faster)** — command search and other commands at
   the cursor
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
+> Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
+> only General, New project, Export and Printing. Only the menu routes were rechecked in this build.

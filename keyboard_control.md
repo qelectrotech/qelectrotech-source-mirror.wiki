@@ -100,7 +100,7 @@ development builds as of 15 October 2026 *Horizontal mirror* and *Vertical
 mirror* are in the selection's right-click menu but not in the **Edit** menu,
 and a key does nothing for a command that is in neither a menu nor a toolbar
 (fixed by [PR #1486](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1486), not merged yet).
-Add them to a toolbar under *Settings → Configure QElectroTech → Toolbar
+Add them to a toolbar under *Settings → Customize... → Toolbar
 contents* (see **[Customising](customising)**, §3) and M and F work; see
 **[User manual](user_manual)**, *Mirroring*.
 
@@ -355,7 +355,7 @@ lists each command's own key next to it.
 
 ## Changing a shortcut
 
-*Settings → Configure QElectroTech → Shortcuts* lists every
+*Settings → Customize... → Shortcuts* lists every
 registered shortcut in this app as a keyboard-navigable tree (arrow keys to
 move, Tab into a row's key-capture field, then just press the combination
 you want — no typing the key names out). **Reset everything** clears every customisation back to the defaults in the tables above;
@@ -406,4 +406,8 @@ roadmap.
   script a repetitive task rather than to work interactively, this may be
   a better fit than any keyboard shortcut.
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
+> Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
+> only General, New project, Export and Printing. Only the menu routes were rechecked in this build.
+> The labels, menus and defaults in the sections added on 2026-11-27 were read from the source of
+> build `b49ce16c4`, not run.

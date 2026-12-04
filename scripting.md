@@ -289,6 +289,42 @@ Read the places first with `qet.query("SELECT * FROM qet_locations")`.
 
 Added in #1986.
 
+### Terminal strips
+
+(PR [#2050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2050))
+
+A script can build a terminal strip (`addTerminalStrip`, `addTerminalToStrip`, `groupTerminals`, `bridgeTerminals`, `sortTerminalStrip`) and now also finish managing it. Each call below pushes the undo step the terminal strip editor pushes for the same action, so **Edit → Undo** takes it back (see [Terminal strips](terminal_strips)). A strip is named by its index in `qet.terminalStrips()`, a terminal by its index in `qet.stripRealTerminals(strip)`. A call that cannot be done returns `false` (or an empty value) and says why in the log.
+
+| Call | Does |
+|---|---|
+| `qet.terminalStripProperty(strip, property)` | reads `installation`, `location`, `name`, `comment` or `description` |
+| `qet.setTerminalStripProperty(strip, property, value)` | sets one of those. Giving the value a strip already has succeeds and changes nothing |
+| `qet.removeTerminalFromStrip(strip, terminal)` | makes the terminal free again, like moving it to *Independent terminals* in the editor. The terminals grouped with it on the same position leave with it, so ungroup first to take out only one. Refused for a spare terminal, and for a bridged terminal (call `unbridgeTerminals` first, since undo could not put the bridge back) |
+| `qet.stripTerminals(strip)` | one object per terminal, in the same order as `stripRealTerminals` (which is unchanged, so a script that parses its text keeps working). Fields: `index`, `element` (uuid, empty for a spare), `spare`, `label`, `position`, `terminalsAtPosition`, `level`, `type`, `function`, `bridge` (the bridge's uuid, empty when none) and `automaticBridge` (true when the bridge comes from the drawing, which the strip cannot remove) |
+| `qet.setStripTerminalProperty(strip, terminal, property, value)` | sets `type` (`generic`, `fuse`, `sectional`, `diode`, `ground`, `antiparallel_diodes`, `resistor`, `varistor`, `test_socket`, `diode_reversed`) or `function` (`generic`, `phase`, `neutral`). An unknown word is refused |
+| `qet.ungroupTerminals(strip, [terminals])` | gives each terminal a position of its own again. Refused when none of them is grouped |
+| `qet.unbridgeTerminals(strip, [terminals])` | takes terminals off their bridge. Refused unless they are on one bridge made in the strip, next to each other, at an end of it |
+| `qet.addTerminalStripDrawing(folio, strip, x, y)` | draws the strip on a sheet with its top left corner at `x, y`, as *Add a terminal plan* does |
+
+```js
+// strip_tidy.js: rename the first strip, mark its first terminal as a fuse, draw it on sheet 0
+qet.setTerminalStripProperty(0, "name", "X1");
+qet.setStripTerminalProperty(0, 0, "type", "fuse");
+var list = qet.stripTerminals(0);
+for (var i = 0; i < list.length; i++)
+    qet.log(list[i].label + " type=" + list[i].type + " bridged=" + (list[i].bridge !== ""));
+qet.addTerminalStripDrawing(0, 0, 100, 100);
+qet.save("");
+```
+
+```bash
+QET_ENABLE_SCRIPTING=1 qelectrotech --run strip_tidy.js panel.qet
+```
+
+The same operations are not yet tools of the [MCP server](mcp_server).
+
+Added in #2050.
+
 ### Where a symbol, a terminal or a wire is
 
 ```js
@@ -508,7 +544,7 @@ from your own build, so it is always right for it.
 | shapes | `shapes`, `shapeIndex`, `addShape`, `shapeProperty`, `setShapeProperty`, `deleteShape`, `addPolygon`, `shapePolygon`, `setShapePolygon`, `addPath`, `shapePathNodes`, `setShapePathNodes`, `setShapeClosed` |
 | pictures | `images`, `imageIndex`, `addImage`, `addPdfPage`, `setImageScale`, `setImageRotation`, `cropImage`, `imageCrop`, `deleteImage` |
 | tables on a sheet | `tables(folioIndex)`, `tableIndex`, `addTable`, `setTablePosition`, `deleteTable` |
-| terminal strips | `terminalStrips`, `addTerminalStrip`, `removeTerminalStrip`, `addTerminalToStrip`, `stripRealTerminals`, `groupTerminals`, `bridgeTerminals`, `sortTerminalStrip` |
+| terminal strips | `terminalStrips`, `addTerminalStrip`, `removeTerminalStrip`, `addTerminalToStrip`, `removeTerminalFromStrip`, `stripRealTerminals`, `stripTerminals`, `terminalStripProperty`, `setTerminalStripProperty`, `setStripTerminalProperty`, `groupTerminals`, `ungroupTerminals`, `bridgeTerminals`, `unbridgeTerminals`, `sortTerminalStrip`, `addTerminalStripDrawing` |
 | auto-numbering | `autoNums`, `addAutoNum`, `removeAutoNum`, `renameAutoNum`, `useConductorAutoNum`, `useElementAutoNum`, `numberElement`, `renumberElementAutoNum`, `freeElementNumbers`, `assignElementNumber`, `assignElementAutoNum` |
 | the project database | `tables()`, `query`, `queryError` (read-only `SELECT`; see [the project database](project_database)) |
 | plants and locations | `renamePlant`, `renameLocation` |
@@ -626,4 +662,4 @@ change of mind shows up in one obvious place:
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (read from source, not run: the terminal strip methods, their argument names, accepted words and refusals are taken from `qetscriptapi.cpp`; the example was not executed). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

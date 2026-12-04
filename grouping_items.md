@@ -97,7 +97,7 @@ Both commands are undoable. Undoing **Ungroup** restores exactly the groups
 there were before, not new ones.
 
 Neither command has a default shortcut (**Ctrl+G** is already *go to
-element*). You can assign one under **Configure QElectroTech ▸ Shortcuts**, in the *Diagram editors* group.
+element*). You can assign one under **Settings ▸ Customize... ▸ Shortcuts**, in the *Diagram editors* group.
 
 ## 5. In the project file
 
@@ -140,3 +140,7 @@ affected.
   you select and drag
 - **[The project database](project_database)** — the tables a query or script
   can read
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
+> Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
+> only General, New project, Export and Printing. Only the menu routes were rechecked in this build.

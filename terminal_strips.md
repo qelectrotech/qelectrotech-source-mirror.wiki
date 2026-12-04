@@ -561,10 +561,65 @@ shows `=Plant 0+Cabinet 0-X1`.
 
 ---
 
+## 12. Added 1 – 5 December 2026
+
+### Bridges join the circuit
+
+(PR [#2053](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2053), issue #2048)
+
+Until now a bridge was documentation: two terminals joined by a bridge were not
+one potential, so each wire kept its own number and an edit made to one wire's
+potential stopped at the terminal. A project setting changes that. It is **off by
+default**, and with it off nothing behaves differently from before.
+
+| Where | What to do |
+|---|---|
+| **Project** menu | **Bridges join the circuit** (a tick entry; one undo step) |
+| **Project → Project properties → General** | the check box **Bridges join the circuit**. Hover text: *Terminals joined by a bridge share one potential: one wire number, and potential-wide edits cross the bridge. Off: a bridge is documentation only.* |
+
+Ticked, terminals joined by a bridge count as connected, as if a wire ran
+between them. This holds for the bridges you make with the **Bridge** button of
+the terminal strip editor and for those you draw with *Draw a bridge* (section 9).
+
+| What changes | How |
+|---|---|
+| **Wire number** | the wires on a bridged group of terminals share one number |
+| **Edits to the whole potential** | with *Apply properties to all conductors of this potential* ticked (see [Conductors](conductors)), the function, voltage / protocol and colour you set on one wire reach the wires on the other side of the bridge |
+| **Two numbers meeting** | a new bridge between wires numbered, say, `101` and `205` asks which number to keep, with the same chooser a new wire shows. Only the number changes, in the same undo step as the bridge. **Cancel** builds no bridge. Two potentials of the same number, or one number against none, ask nothing |
+| **Existing projects** | ticking the box renames nothing; numbers change only when a bridge is next built or a potential edited. The file gets `<bridge_potential join="true"/>` only when the box is ticked, and an older QElectroTech ignores it |
+
+What it deliberately leaves out:
+
+* A terminal with **Function separation** ticked is never joined: QElectroTech
+  cannot tell which side of such a terminal the bridge sits on.
+* No question is asked when a bridge comes from dragging a terminal onto a bridge
+  line, stretching a line, pasting, or a script.
+* A wire marked **Block global overwrite** is skipped by these edits as it is by
+  every other potential-wide edit (see [Conductors](conductors#block-global-overwrite)).
+* A bridge keeps its drawing: there is no separate line style for a joining bridge.
+
+### The terminal list
+
+*Lists → Add a terminal list* puts the terminals on a sheet as a table; see
+[Reports and lists](reports_and_lists#the-terminal-list) (PR
+[#2067](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2067)).
+
+### Scripts
+
+A script can now finish managing a strip, not only build it: rename it, take a
+terminal out, set a terminal's type, ungroup, unbridge and draw the strip on a
+sheet. See [JavaScript Scripting](scripting#terminal-strips) (PR
+[#2050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2050)).
+
+
+---
+
 See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbols-terminals)** (the Terminals tab) · **[Conductors](conductors)** — the wire properties, and the Cable field ·
 **[Connectors](connectors)** ·
 **[Linking elements](element_linking)** ·
 **[Variables & formulas](variables)** ·
-**[The project database](project_database)**
+**[The project database](project_database)** ·
+**[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
+**[JavaScript Scripting](scripting#terminal-strips)**
 
-> Checked against build `3a06a1c6d` on 2026-12-01 (by hand: section 11, the forms, stages, manager columns, strip drawing and the text sources, was run on that build; the symbol editor's picker and the rename/move updates of the text sources were read from source only; the earlier sections were checked on build `b49ce16c4`).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: the **Project** menu entry and the **Bridges join the circuit** box in *Project properties → General* were opened on that build and found unticked by default; the effect on wire numbers, the number question and the exclusions are taken from the program source and the PR). Sections 1–11: checked against build `3a06a1c6d` on 2026-12-01 and earlier.

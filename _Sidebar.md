@@ -32,6 +32,8 @@
 
 **[Layers](layers)** — named layers on folios: show, hide, lock, print, carried into DXF
 
+**[Cabinet layout](cabinet_layout)** — the mounting plate to scale: DIN rails, ducts, devices from the schematic, drilling DXF, 3D view, heat balance
+
 **[Linking elements](element_linking)** — master, slave, terminal
 
 **[PLC modules](plc_modules)** — I/O tables and linking a wire to a specific point
@@ -115,6 +117,8 @@
 **[Revisions, document kinds and drawing standard](revisions_and_documents)** — revision list and table, IEC 61355 document kind, project standard
 
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal
+
+**[Importing manufacturer parts](part_import)** — Part import menu: EPLAN packages, DXF, DWG, .aasx, macro packages; `--import-eplan`
 
 **[Importing projects from other programs](importing_projects)** — EPLAN (.epdz), FluidSIM, sPlan and WSCAD projects as editable projects
 

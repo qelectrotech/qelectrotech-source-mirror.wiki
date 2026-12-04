@@ -202,7 +202,7 @@ Like every edit, orienting texts can be undone with Ctrl+Z.
 
 ### Choosing the commands
 
-*Settings → Configure QElectroTech →* **Shortcut bar**: pick the selection type under *Context*, then move commands between
+*Settings → Customize... →* **Shortcut bar**: pick the selection type under *Context*, then move commands between
 *Available commands* and *In the bar, in order* with **Add →** and **← Remove**, and reorder them
 with **Move up** / **Move down** or by dragging. **Defaults** restores them. Any command QElectroTech knows can go on the bar.
 
@@ -299,7 +299,7 @@ It fades as the mouse moves away and disappears beyond about 200 pixels, or
 at the next key press. It does **not** appear after dragging something, while
 placing a symbol or running a drawing tool, or on a read-only sheet.
 
-**Giving the ring its own commands.** *Configure QElectroTech → Mouse gestures* lets you choose
+**Giving the ring its own commands.** *Settings → Customize... → Mouse gestures* lets you choose
 the ring's commands separately from the shortcut bar, put each in the
 direction you want, and switch to a four-direction ring with bigger wedges.
 See **[Customising QElectroTech](customising)** §4.
@@ -428,3 +428,7 @@ are separate windows with their own keys.
 - **[Finding your place on a sheet](navigating_folios)** — go to a cell,
   keep the headers in sight
 - **[Preferences reference](preferences)** — every settings page
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
+> Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
+> only General, New project, Export and Printing. Only the menu routes were rechecked in this build.

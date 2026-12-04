@@ -346,6 +346,34 @@ Added in #1776.
 
 ---
 
+## 12. Added 1 – 5 December 2026
+
+### Symbol drawn in the colour of its wire
+
+(PR [#2087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2087))
+
+**Edit → Edit element properties**, tab **Type**, has a check box **Draw this symbol in the color of its conductor**. It is off by default. Hover text: *The lines, fills and texts of this symbol are drawn in the color of the wires connected to it, when they are all drawn in the same color. White stays as the symbol has it, and the terminals are drawn as always. Unchecked, the symbol is drawn with the colors of its definition.*
+
+![Two fuse symbols on one red wire: the upper one has the box ticked and is drawn in red, the lower one does not and stays black](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminals-wires-symbol-wire-colour.png)
+
+Ticked, a symbol placed on a sheet takes the colour of its wires:
+
+| Case | Result |
+|---|---|
+| every wire connected to the symbol is drawn in the same colour | the symbol's lines, fills and drawn texts take that colour |
+| nothing connected yet, or wires of two colours | the symbol keeps the colours of its definition |
+| a colour of the definition that is white | stays white: it covers what lies under the symbol rather than inking it |
+| a T-junction shown as a dot | its three lines and its dot take the colour |
+| the symbol's terminals | not affected: they are drawn by the terminal itself, and the setting under *Settings → Configure QElectroTech → General*, **Draw a connected terminal in the color of its conductor**, keeps working on its own (see [Conductors](conductors#terminal-drawn-in-its-wires-colour)) |
+| text fields that show a label, comment or other information (the dynamic texts) | not affected; they keep their own colour. In the picture above the pin numbers `1` and `2` stay black |
+
+The colour is the one the wire is drawn in, including a colour that comes from a project's potential types. The symbol is redrawn when a wire is connected or disconnected, when a wire's properties change, when the potential types change, and when you save the symbol in the element editor, so the sheets follow at once.
+
+The setting is kept in the symbol's definition as the kind information `takes_conductor_color`. A symbol that does not ask for it, and every project file saved before, looks exactly as it did.
+
+
+---
+
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)** · **[DXF import & export](dxf)** ·
 **[Variables & formulas](variables)** · **[Mouse modifiers](mouse_modifiers)** ·
@@ -354,4 +382,4 @@ See also: **[Linking elements](element_linking)** ·
 **[Generic devices](generic_devices)** — a box symbol without the editor ·
 **[Symbols already on the sheet](placed_symbols)** — update placed copies after an edit
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

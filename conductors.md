@@ -121,6 +121,25 @@ Limits:
 
 ---
 
+### Block global overwrite
+
+(PR [#2071](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2071), with the follow-ups that fixed the mixed selection and new wires)
+
+*Apply properties to all conductors of this potential* is on by default and copies every field over, so a colour, section or label you set on one wire is lost as soon as another wire of the same connection is edited. **Block global overwrite** marks one wire so that edits coming from another wire leave it alone.
+
+![The bottom of the conductor properties dialog: Apply properties to all conductors of this potential and Block global overwrite are both ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminals-wires-block-overwrite.png)
+
+* **Where.** The check box **Block global overwrite**, under *Apply properties to all conductors of this potential*, in the conductor properties dialog and in the Selection properties panel. It is off by default, so a project that does not use it is unchanged. Hover text: *An edit made on the whole potential leaves this conductor alone. The other conductors of the potential are edited as usual, and no other conductor is blocked.*
+* **What a blocked wire does.** It is skipped by an edit of its whole potential, by an edit that crosses a function-separated terminal block, by a bridge when [bridges join the circuit](terminal_strips#bridges-join-the-circuit) is ticked, and by a wire number typed on another wire of the potential. It still takes an edit made on it directly.
+* **The mark stays on its wire.** It is never copied to another wire, and a wire drawn onto terminals whose wires are blocked does not inherit the block.
+* **Selection properties panel, several wires.** The box shows a dash (partly ticked) when the selected wires disagree. One click blocks every selected wire, the next click unblocks them; a click on a ticked box unblocks. Only a click on the box itself changes the block, so editing another field never gives one wire's block to the others.
+* **Undo** takes the tick back with the edit.
+* **Saved** with the wire as `block_global_overwrite="true"`, written only for a blocked wire, so older files open and save unchanged.
+
+What still writes over a blocked wire: the colour tool, **[Search & Replace](search_and_replace)**, scripts, and automatic numbering. They put their values on every wire as before. The wire keeps its tick while they do.
+
+---
+
 ### Potentials through a terminal block: function separation
 
 A **terminal block** element (an element whose type is *Terminal block* in the
@@ -615,6 +634,8 @@ its first conductor and turns red again when the conductor is removed. It
 changes only what the editor shows: terminals are not printed or exported either
 way. Added in #1719.
 
+A *symbol* can take its wire's colour too: see [Draw this symbol in the color of its conductor](element_editor#symbol-drawn-in-the-colour-of-its-wire) in the element editor. Terminals are not affected by it; this setting stays in charge of them.
+
 ---
 
 ## 12. Potential types
@@ -899,5 +920,5 @@ Added in #1940, #2004, #1894, #1834, #1826.
   every wire number for a while (*Display ▸ Display ▸ Conductor texts*)
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest
-> Checked against build `3a06a1c6d` on 2026-12-01 (by hand: the potential type table and the white wire outline were run on that build and shot there; the rest of the 2026-12-01 sections read from source). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
-> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.

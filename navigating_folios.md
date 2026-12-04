@@ -221,8 +221,8 @@ comes to the middle; press it again somewhere else to keep going. It is the
 **It has no key until you give it one.** Most single letters are already
 used or would get in the way of typing, so it ships without one. To set one:
 
-1. *Settings → Configure QElectroTech*, page **Shortcuts**
-   (*Shortcuts* — see **[Preferences](preferences)** §4).
+1. *Settings → Customize...*, tab **Shortcuts**
+   (see **[Customising](customising)** §1).
 2. Type `centre` in the filter box and pick **Centre on the cursor**
    under *Diagram editors*.
 3. Give it a key — for example **C**. If another command already uses that
@@ -249,3 +249,7 @@ used or would get in the way of typing, so it ships without one. To set one:
 - **[Showing and hiding kinds of items](showing_and_hiding_items)** — the
   other view setting in *Display*: hide texts, shapes, pictures, tables or
   cross-references on every sheet
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
+> Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
+> only General, New project, Export and Printing. Only the menu routes were rechecked in this build.

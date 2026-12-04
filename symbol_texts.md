@@ -70,7 +70,9 @@ shrinks stays anchored where you set it.
 
 Select a symbol, use **Copy text format**, then select other symbols and use
 **Apply text format**. The styling and layout of the texts are carried over; the
-texts themselves are not changed. The status bar confirms each step.
+texts themselves are not changed. The same two commands also copy the format of
+shapes, cables, free texts and dimensions, and can carry terminal-name styling
+(off by default): see [Drawing aids](drawing_aids) §9.
 
 ---
 
@@ -218,5 +220,5 @@ Added in #1797.
 * [Title blocks](title_blocks)
 * [Drawing aids](drawing_aids)
 * [Symbols already on the sheet](placed_symbols)
-> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the alignment dialog section; the Close button and the OK-only composite text dialog confirmed in the source). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
-> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
+> Earlier sections: the alignment dialog section was read from the source of build `3a06a1c6d` on 2026-12-01 (the Close button and the OK-only composite text dialog confirmed in the source); the rest was checked against build `b49ce16c4` on 2026-11-27.

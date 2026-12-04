@@ -1,25 +1,24 @@
 # Preferences reference
 
-*Settings → Configure QElectroTech*, in the
-*Configuration* menu of every window, opens these pages, listed down the
-left:
+*Settings → Configure QElectroTech*, in the **Settings** menu of every
+window, opens these pages, listed down the left:
 
 | Page | What it sets | § |
 |---|---|---|
 | **General** | interface, paths, startup, element and text defaults, grid and keyboard movement | 1 |
 | **New project** | the defaults a new project and a new sheet start with | 2 |
-| **Export**, **Print** | export and print defaults | 3 |
-| **Shortcuts** | the key for every command | 4 |
-| **Shortcut bar** | the commands the **S** shortcut bar shows | 3b |
-| **Toolbars** | toolbar icon size, text with the icons, locking | 4c |
+| **Export**, **Printing** | export and print defaults | 3 |
 | **3D mouse** | only in builds with 3D mouse support | 4b |
 
-Two more pages, **Mouse gestures** (the gesture ring's own commands)
-and **Toolbar contents** (what each toolbar holds), are described on
-**[Customising QElectroTech](customising)** — see §4c.
-There is no separate "Display" or "Grid" category; those live inside
-*General*. Everything about shortcuts, toolbars and gestures is gathered on
+Keys, toolbars and gestures are set in another window, *Settings →
+Customize...*, with five tabs: **Toolbars**, **Toolbar contents**,
+**Shortcut bar**, **Shortcuts** and **Mouse gestures** (§3b, §4, §4c).
+Until 4 December 2026 these pages were also in Configure QElectroTech
+([PR #2086](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2086));
+no setting moved or was reset. They are described in full on
 **[Customising QElectroTech](customising)**.
+There is no separate "Display" or "Grid" category; those live inside
+*General*.
 
 A second, related dialog — **Project Properties** — reuses one of these
 pages (New project/New sheet) to edit the *current project's* defaults
@@ -124,6 +123,7 @@ that explains it.
 |---|---|---|---|
 | *Corner radius of the selection frame (0: square)* | 10 | 0 to 10. Rounds the frame drawn round a selected or highlighted symbol. 0 draws it square, showing the symbol's frame as it is | [Drawing aids](drawing_aids) §12 |
 | *Outline white and very pale wires in black* | off | draws a thin black line under wires lighter than 85 %, on screen, in print and in exports | [Conductors](conductors) §7 |
+| *Copy terminal designation label formatting with Format Painter* | off | Copy text format and Apply text format also carry the style of each terminal's name between symbols; each terminal keeps its own name ([PR #2057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2057)) | [Drawing aids](drawing_aids) §9 |
 
 **Mouse and input → Zoom and navigation**
 
@@ -238,7 +238,7 @@ export), see **[DXF import & export](dxf)**.
 
 ## 3b. Shortcut bar
 
-Chooses the commands the **S** shortcut bar shows, and so also the command
+A tab of *Settings → Customize...*. Chooses the commands the **S** shortcut bar shows, and so also the command
 bar beside a selection and the gesture ring (unless the gesture ring has been
 given a list of its own on **Mouse gestures**). Pick the
 situation under *Context* — nothing selected, only wires, or anything else —
@@ -251,7 +251,7 @@ for that situation. Stored in your settings, never in a project. See
 
 ## 4. Shortcuts
 
-*Shortcuts* lists every command that can have a key, grouped by where it
+The *Shortcuts* tab of *Settings → Customize...* lists every command that can have a key, grouped by where it
 applies, with three columns: **Action** (with its icon), **Menu** (where the
 command lives) and **Shortcut** (click it and press the new combination).
 Every command of the sheet editor's menus and toolbars is listed.
@@ -282,7 +282,7 @@ to commands. See **[3D mouse](3d_mouse)**.
 
 ## 4c. Toolbars
 
-**Icon size** (*Default*, 16, 24, 32 or 48 px), **Buttons**
+The *Toolbars* tab of *Settings → Customize...*: **Icon size** (*Default*, 16, 24, 32 or 48 px), **Buttons**
 (*Icon only*, *Text beside the icon*, *Text under the icon*) and
 **Lock the toolbars**, for the sheet editor, the element
 editor and the title block editor. OK applies them to the windows already
@@ -291,9 +291,8 @@ open. Showing and hiding a toolbar stays on a toolbar's right-click menu.
 **Toolbar contents** chooses
 the buttons on each sheet editor toolbar and adds toolbars of your own;
 **Mouse gestures** gives the
-gesture ring its own commands and 4 or 8 directions; and
-*Settings → Customize...* shows all
-of these pages as tabs of one window. See
+gesture ring its own commands and 4 or 8 directions; both are tabs of the
+same window. See
 **[Customising QElectroTech](customising)**.
 
 ---
@@ -372,4 +371,5 @@ See also: **[Project XML](project_XML)** · **[Linking elements](element_linking
 **[Symbols already on the sheet](placed_symbols)** · **[Drawing aids](drawing_aids)** ·
 **[Mouse modifiers](mouse_modifiers)** · **[Keyboard-only control](keyboard_control)**
 
-> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): the page list of Configure QElectroTech, §3b, §4 and §4c as tabs of Settings > Customize..., and the *Copy terminal designation label formatting with Format Painter* row (its place on General → Appearance → Drawing on the sheet, unticked by default).
+> Earlier sections: those added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017 were read from the source of build `3a06a1c6d` on 2026-12-01, not run; the rest was checked against build `b49ce16c4` on 2026-11-27.

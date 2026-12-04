@@ -91,6 +91,50 @@ Columns on offer: Label, Plant (=), Location (+), Manufacturer, Order number, Ar
 
 Added in #2012.
 
+### The terminal list
+
+(PR [#2067](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2067))
+
+**Lists → Add a terminal list** puts the project's terminals on a sheet as a table, the way the cable list is put there. It follows the project: edit a terminal's label and the table changes.
+
+![The terminal list placed on a sheet, one row per terminal with the columns Folio, Label (terminal), Terminal strip, Terminal number, Wire and Position](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminals-wires-terminal-list-sheet.png)
+
+* **One row per terminal symbol.** The rows are read from the terminal symbols on the sheets, so a terminal that is in no terminal strip is listed too. A project drawn without the terminal strip manager still gets its list.
+* **Order.** Terminal strip by terminal strip, and inside one strip by label. Tick **Sort in plan order** to follow the plan as it is drawn instead (folio by folio, then by position); the strip still comes first. The tick box starts where you last left it, and is not a setting in *Configure QElectroTech*.
+* **Page breaks fall at the end of a terminal strip**, never in the middle of one, however much room the sheet has. A table too long for its sheet continues on further sheets, as the other lists do.
+* **Fit table to sheet** and **Apply geometry to all tables linked to this one** refit the whole chain of pages.
+
+#### Choose the columns
+
+The dialog has the usual **Display** tab and a **Content** tab. On the **Content** tab, **Available columns** is on the left and **Table columns** on the right; the arrow buttons add a column, remove it, and move it up or down, and a double-click moves a column across too. The columns appear in the order shown on the right. **A table placed without choosing any column is an empty table**, as with the other lists, so choose at least one.
+
+![The Content tab of the Add a terminal list dialog: Available columns on the left, Table columns on the right, a Sort in plan order tick box and the Configuration box](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminals-wires-terminal-list-columns.png)
+
+| Column | Shows |
+|---|---|
+| Folio, Sheet number | the sheet the terminal is drawn on (its folio as the title block shows it, and its place in the project) |
+| Label (terminal), Terminal strip, Terminal number | the terminal's label, and the strip and number it names |
+| Cable and core, Cable type | the cable landing on the terminal, and its type |
+| Label (target), Location (target), Plant (target) | where that cable goes: three columns, one each for label, location and plant, so an empty field cannot shift the others |
+| Wire | a wire that is not a cable's core: type, colour and section |
+| Internal target | what the other end of that wire is called |
+| Position | where the terminal sits on its sheet, as a cell address such as `H2` |
+| Stage, Type, Form, Color, Section (mm²), Width (mm) | the terminal's own data |
+| Manufacturer, Order number, Internal number, Model, Supplier | the symbol's information fields |
+| Bridge | one dot for each bridge lying over the terminal |
+
+A core of a cable stays out of the two wire columns: where a cable goes is what the target columns say. A table saved with the old single *Target* column reads back as the three columns it is made of.
+
+The **Configuration** box at the bottom of the tab saves the chosen columns under a name and loads them again (the folder button loads, the disk button saves), in the same file the cable list and the summary keep their column sets in.
+
+A terminal list already on a sheet: select it and its properties show **Edit columns...** (the same two lists, applied at once and not undoable) and **Refresh**.
+
+#### Export to CSV
+
+**Project → Export the terminal list to CSV format**, which is also in the **Lists** menu, opens **Export the terminal list as CSV**. It has the same two column lists, the **Layout** option **include headers** (ticked), a **Preview** button and a table showing what will be written. If you confirm without choosing columns, every column is exported (unlike the table on the sheet). The file is `terminal_list_<project title>.csv`, in the project's folder by default, written as UTF-8 with a byte-order mark so a spreadsheet opens it correctly.
+
+Added in #2067.
+
 ---
 
 ## 3. Labels for a label printer
@@ -160,9 +204,9 @@ Added in #1639.
 * [Project languages, cell numbering and checks](project_languages_and_checks): the Check panel and the other project checks
 * [Device types](device_types)
 * [Plants and locations](plants_and_locations)
-* [Terminal strips](terminal_strips)
+* [Terminal strips](terminal_strips) (the strips the terminal list is sorted by)
 * [Building a custom nomenclature or summary table](nomenclature_query)
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
-> Checked against build `3a06a1c6d` on 2026-12-01 (by hand: the PLC list Content tab, its column names and the arrow buttons were opened on that build; the page, cross-reference and type-in-full behaviour read from source). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
-> Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.

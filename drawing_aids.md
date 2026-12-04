@@ -13,7 +13,7 @@ The things that help you see and place, collected on one page. Most are in the
 | Status bar | bottom of the window | [6](#6-the-status-bar) |
 | Side panels that fold away | bars beside the drawing | [7](#7-side-panels) |
 | Dimensions on a folio | Edit → Tape measure | [8](#8-dimensions-and-the-tape-measure) |
-| Text format painter | Copy text format / Apply text format | [9](#9-copying-a-symbols-text-format) |
+| Format painter (symbols, shapes, cables, texts, dimensions) | Edit → Texts → Copy text format / Apply text format | [9](#9-format-painter-copying-a-format) |
 | Dashed wires, wire colour stroke, upright texts | wire properties, settings | [10](#10-wires-and-texts) |
 | Symbols that only steer the drawing | Display → Show → Drawing aids | [11](#11-drawing-aid-symbols) |
 | Selection frame: corner radius, clear frame, dark sheets | Settings → General | [12](#12-the-selection-frame) |
@@ -179,12 +179,69 @@ exits. **Clear measurements** removes them all.
 
 ---
 
-## 9. Copying a symbol's text format
+<a name="9-copying-a-symbols-text-format"></a>
+## 9. Format painter: copying a format
 
-Select a symbol and use **Copy text format** (status bar: *Text format of "X"
-copied*), then select others and **Apply text format** (*Text format applied to
-n element(s)*). Only the styling and layout of the texts are carried over; the
-texts themselves are not changed.
+The format painter copies the *look* of one item and pastes it onto others,
+without touching what they say or where they are. It is two commands in
+**Edit → Texts**:
+
+| Command | Key | Status bar message |
+|---|---|---|
+| **Copy text format** | Ctrl+Alt+C | *Text format of "X" copied* (symbol), *Shape format copied*, *Cable format copied*, *Text format copied*, *Dimension format copied* |
+| **Apply text format** | Ctrl+Alt+V | *Text format applied to n element(s)*, *Shape format applied to n shape(s)*, *Cable format applied to n cable(s)*, *Text format applied to n text(s)*, *Dimension format applied to n dimension(s)* |
+
+Select **one** item (several of the same kind also work, see below), copy,
+then select the targets and apply. **Apply** is greyed out until something of
+the kind you have selected has been copied, and in a read-only project. The
+copied format is remembered until you copy another; copying from a new kind of
+item **clears the previous copied format**, so only one kind is ever pending.
+(Keys are the defaults and can be changed, see
+[Customising QElectroTech](customising).)
+
+Apply to several targets of the same kind at once: all of them change in **one
+undo step**. The command does not convert one kind into another: a copied
+shape format is ignored by selected symbols, and so on.
+
+### What each kind carries
+
+| Item | What is copied | What stays the item's own |
+|---|---|---|
+| **Symbol** | the styling and layout of its texts (see [Symbol texts](symbol_texts) §4) | the texts themselves; the symbol's terminal names and their display (unless the setting below is on) |
+| **Shape** (rectangle, ellipse, line, polygon, and the structure boxes drawn as shapes) | line style, colour and width; the fill (not for a line); the corner radii of a rectangle; whether an ellipse arc is closed | geometry, size, position and the shape type |
+| **Cable** | which of the five fields are shown (designation, type, installation, location, length); the font and alignment of each label; the offset of the label and of the cores | the cable's own content: designation, type, installation, location, length, comment |
+| **Text** (a free text and a dynamic text of a symbol) | font, colour, alignment, rotation and the width of the text box; for a dynamic text also the box height, frame, "keep the visual rotation" and rotation about the centre | the text's content and position |
+| **Dimension** | the dimension's format | its points and measured value |
+
+Copying with several kinds selected takes the first present in this order:
+dimension, symbol, cable, shape, text.
+
+(Shapes, cables and texts: PR [#2036](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2036).
+A fill is copied from a rectangle or ellipse onto another rectangle or ellipse; a line has no fill.)
+
+### Terminal names (opt-in)
+
+By default the painter does not touch the *names* shown beside a symbol's
+terminals (see [Placed symbols](placed_symbols)). Tick **Settings → Configure
+QElectroTech → General → Appearance → Copy terminal designation label
+formatting with Format Painter** (off by default) and copying and applying
+a symbol's format also carries, for each terminal's name: whether it is shown,
+its font, colour, rotation, alignment and frame. Its position is copied only
+from a terminal of the same orientation. Each target terminal **keeps its own
+name**. The whole symbol, terminal names included, is still one undo step.
+
+Terminals are paired like this:
+
+| Source and target | Pairing |
+|---|---|
+| Copies of the **same symbol definition** with the same number of terminals | terminal 1 to terminal 1, 2 to 2, in the symbol's order |
+| **Different** symbols, even with the same number of terminals | by orientation (north, south, east, west): a target terminal takes the format of a source terminal facing the same way, preferring one whose name is shown; if none faces that way, the first shown name, else the first terminal |
+
+(PR [#2057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2057).)
+
+![The Edit menu, Texts submenu, with Copy text format (Ctrl+Alt+C) and Apply text format (Ctrl+Alt+V)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/format-painter-menu.png)
+
+![Settings, Configure QElectroTech, General, Appearance: the unticked option Copy terminal designation label formatting with Format Painter](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/format-painter-setting.png)
 
 ---
 
@@ -285,4 +342,5 @@ value 0, shown as **Whole folio**, shows the whole sheet as before. Added in #18
 * [Wiring tools](wiring_tools)
 * [Finding your place on a sheet](navigating_folios)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): section 9 (format painter): Edit → Texts opened with a symbol selected (both commands, their keys, Apply greyed out before anything is copied), and the new option on Settings → Configure QElectroTech → General → Appearance, unticked by default. A copy and apply was not run: the item kinds, what each carries, the status messages and the terminal pairing rule are taken from the program source.
+> Earlier sections: the labels, menus and defaults added on 2026-11-27 were read from the source of build `b49ce16c4`, not run.

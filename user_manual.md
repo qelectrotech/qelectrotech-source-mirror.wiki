@@ -294,7 +294,7 @@ them (see **[Customising](customising)**). In development builds as of
 15 October 2026 those keys do nothing on the sheet: the two commands are not
 in the **Edit** menu, and a key only works for a command that is in a menu or
 on a toolbar. Use the right-click menu, or put the two commands on a toolbar
-(*Settings → Configure QElectroTech → Toolbar contents*, see
+(*Settings → Customize... → Toolbar contents*, see
 **[Customising](customising)** §3), which also makes M and F work.
 The fix, [PR #1486](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1486), puts them in the Edit menu; this paragraph goes once it
 merges.
@@ -758,3 +758,7 @@ See **[Automating QElectroTech](api_reference)** and the
 - **[Forum](https://forum.qelectrotech.org/)** — Ask the community (very active!)
 - **[Issues](https://github.com/qelectrotech/qelectrotech-source-mirror/issues)** — Report bugs
 - **[Creating Elements](elements_XML)** — Build custom components
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
+> Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
+> only General, New project, Export and Printing. Only the menu routes were rechecked in this build.
