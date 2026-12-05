@@ -42,6 +42,32 @@ The line above the table says how many rows the list has. Reading the folios sho
 
 A strip terminal whose pin repeats its number is written `-X1:2`, not `-X1:2:2`.
 
+### Which sheet number the lists show
+
+> **Status: pending.** This subsection describes
+> [PR #2092](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2092),
+> not yet merged. Until it lands, every list shows the sheet's position in the
+> project. This notice will come out once it does.
+
+The **Sheet** columns, and **First sheet** in the potential list, name a sheet
+in one of two ways. Which one depends on the sheet's number (the **Sheet:**
+field of its title block) and on *Use sheet numbers instead of their position
+in the project* (**General → Projects**, on by default), the setting the
+[Projects panel](projects_panel#2-how-sheets-are-named-and-grouped) follows:
+
+| The sheet's number | Setting on | Setting off |
+|---|---|---|
+| typed by hand, such as `20a` or `20.6` | that number: `20a` | its position: `33` |
+| made by a formula, such as the default `%id/%total` | its position: `2` | its position: `2` |
+| empty | its position | its position |
+
+A number counts as typed by hand when it has no `%` variable in it. So a
+project that never changed the default numbering shows the same lists as
+before. The rows stay in the project's order either way, and CSV and PDF
+exports show the same as the table. **Project → Plants and locations...** is not affected.
+
+Added in #2092 (requested in #2088).
+
 ### Panel space list
 
 For each place (`=plant+location`) it adds up the mounting-plate area its parts need.
@@ -209,4 +235,4 @@ Added in #1639.
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
+> Checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
