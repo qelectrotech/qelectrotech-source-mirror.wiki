@@ -219,10 +219,15 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--export-nets` | CSV electrical nets |
 | `--export-links` | CSV cross-references |
 | `--info` | JSON structural dump (stdout if no output path) |
-| `--resave` | rewritten project: a `.qetz` when the output name ends in `.qetz`, a `.qet` otherwise — see **[Project files](project_files)** |
+| `--resave` | rewritten project: a `.qetz` when the output name ends in `.qetz`, a `.qetdb` when it ends in `.qetdb`, a `.qet` otherwise — see **[Project files](project_files)**. Refuses to write over a project another session has open unless `--ignore-lock` is given — see **[Saving safely](saving_safely#3-two-people-one-project)** |
 | `--set-titleblock` | the project with title-block fields stamped; `.qetz` or `.qet` by the output name |
 | `--check-elements` | validates `.elmt` files or a directory of them; add `--grid` to also warn about symbols off the grid (below) |
 | `--run` | run a JavaScript macro against a project — see **[JavaScript Scripting](scripting)** |
+| `--recover` | `<damaged.qetz> <output.qet>`: what can be read from a damaged `.qetz` — see **[Saving safely](saving_safely#6-from-the-command-line)** |
+| `--from-database` | `<working-copy.sqlite> <output.qet>`: a project from the working copy a session that did not close normally left — see **[Saving safely](saving_safely#6-from-the-command-line)** |
+| `--history`, `--history-on`, `--history-off`, `--history-keep`, `--history-diff`, `--last-change` | the history of saves a `.qetdb` keeps — see **[The one-file project](qetdb_project_file#the-history)** |
+| `--revision`, `--export-delivery` | a `.qetdb` as it was at one save, or without its history — see **[The one-file project](qetdb_project_file#copies-an-old-revision-or-one-for-a-client)** |
+| `--qetdb-repair` | `<damaged.qetdb> <repaired.qetdb> [--back-to-save]`: a repaired copy of a damaged `.qetdb` — see **[The one-file project](qetdb_project_file#repair)** |
 
 Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG/DXF
 output.
@@ -745,4 +750,4 @@ qelectrotech myproject.qet > output.log 2>&1
 ---
 
 **Ready to automate?** See **[API Reference](api_reference)** for scripting, or ask on **[Forum](https://qelectrotech.org/forum/)** for CLI help!
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: the flags added on 2026-12-05, run on that build; see the pages each row links to). Earlier sections: checked against build `b49ce16c4` on 2026-11-27 (read from source).

@@ -80,6 +80,11 @@ Two extra switches:
 | `QET_ENABLE_SCRIPTING=1` | lets `--run` run a script without the setting being ticked, for CI and batch jobs (see [JavaScript Scripting](scripting#two-ways-to-run-a-script)) |
 | `QET_SETTINGS_DIR=<folder>` | keeps QElectroTech's settings in `<folder>/QElectroTech/QElectroTech.ini` instead of the registry (Windows), the system preferences (macOS) or `~/.config` (Linux). Give each job its own folder and it can neither read nor change your own settings, on every system |
 | `QT_QPA_PLATFORM=offscreen` | runs without a display (see below) |
+| `QET_SCRIPT_TIMEOUT_MS=<ms>` | stops a script after this many milliseconds instead of 30000 (see [JavaScript Scripting](scripting#errors-and-exit-codes-headless)) |
+| `QET_QETDB_OUTSIDE_EDIT=keep` or `back` | opens a `.qetdb` another program changed without asking: `keep` opens it with the changes, `back` as QElectroTech saved it (see [the one-file project](qetdb_project_file#a-file-another-program-changed)) |
+| `QET_WORKING_COPY_DIR=<folder>` | where a project's working copy is kept while it is open, instead of `working-copies` in QElectroTech's data folder; set, command-line runs make one too (see [Saving safely](saving_safely#6-from-the-command-line)) |
+| `QET_LOG_DISABLE=1` | writes no log file in QElectroTech's data folder |
+| `QET_WATCHDOG_DISABLE=1` | turns off the check that writes a warning to the log each time the window stops answering for a while |
 
 `QET_SETTINGS_DIR` came from issue #1178
 ([PRs #1183](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1183),
@@ -329,3 +334,5 @@ runs automatically, no project file can carry or trigger a script, and it
 only reads/exports/edits through a narrow, named API, not arbitrary code
 against QET's internals. See **[JavaScript Scripting](scripting)** for what
 it actually does.
+
+> Checked against build `7d5728e20` on 2026-12-05 (by hand for `QET_SCRIPT_TIMEOUT_MS`, `QET_QETDB_OUTSIDE_EDIT` and `QET_WORKING_COPY_DIR`; read from source for `QET_LOG_DISABLE` and `QET_WATCHDOG_DISABLE`).

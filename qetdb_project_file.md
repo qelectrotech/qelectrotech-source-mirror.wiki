@@ -15,6 +15,7 @@ What the format adds over `.qet` and `.qetz`:
 | Bridges drawn over terminals | [4](#4-bridges) |
 | Many projects read at once with SQL | [5](#5-reading-many-projects-with---query) |
 | Blocks of a newer version kept, not dropped | [6](#6-blocks-this-version-does-not-know) |
+| History, copies and repair from the command line | [7](#7-from-the-command-line) |
 
 ---
 
@@ -183,6 +184,142 @@ Added in #1724.
 
 ---
 
+## 7. From the command line
+
+Everything in sections 2 and 3 can also be done without opening a window,
+for scripts, CI jobs and a file that will not open. The commands work on the
+`.qetdb` file itself; none of them opens the project. Each one prints its usage
+and exits with `2` when an argument is missing or is not a `.qetdb`, and exits
+with `1` when the file cannot be read or written.
+
+### The history
+
+| Command | What it does |
+|---|---|
+| `qelectrotech --history <project.qetdb>` | Lists the saves the file keeps, one line per save |
+| `qelectrotech --history-on <project.qetdb>` | Starts keeping a history of saves |
+| `qelectrotech --history-off <project.qetdb>` | Stops keeping it, **and deletes the history already recorded**. There is no confirmation on the command line |
+| `qelectrotech --history-keep <project.qetdb> <saves>` | Keeps only the last `<saves>` saves, the **Saves to keep** box of the dialog; `0` keeps them all |
+| `qelectrotech --history-diff <project.qetdb> <revision> <later revision>` | What changed between two saves, by their numbers in `--history` |
+| `qelectrotech --last-change <project.qetdb> <uuid>` | Which save last changed a symbol, a wire or a folio, named by its uuid. Prints `not changed by a save it keeps` when no save the history still has touched it |
+
+```console
+$ qelectrotech --history-on plant.qetdb
+$ qelectrotech --history plant.qetdb
+1  2026-12-05T04:39:16Z  user@qetbox  import
+2  2026-12-05T04:39:17Z  user@qetbox  save: 1 symbol; 19 rows changed (element_placement 1, element_text_value 12, project_setting 6)
+3  2026-12-05T04:39:18Z  user@qetbox  save: 1 symbol; 2 rows changed (element 1, element_placement 1)
+$ qelectrotech --history-diff plant.qetdb 1 2
+1 to 2: 1 symbol; 19 rows changed (element_placement 1, element_text_value 12, project_setting 6)
+symbol {54b23427-bf1c-44a0-b080-784ee367a5ce}: changed
+$ qelectrotech --last-change plant.qetdb '{54b23427-bf1c-44a0-b080-784ee367a5ce}'
+3  2026-12-05T04:39:18Z  user@qetbox  changed
+```
+
+Each line is the save's number, when it was made (UTC), who made it on which
+computer, and what it changed. Give `--last-change` the uuid **with its
+braces**, as `--history-diff` prints it: without them nothing matches and it
+answers `not changed by a save it keeps`. A file that keeps no history
+answers `it keeps no history` and exits with `1`.
+
+A uuid to give `--last-change` comes from [`--query`](#5-reading-many-projects-with---query)
+or from a script's `qet.elementUuids()` / `qet.conductorUuids()`.
+
+### Copies: an old revision, or one for a client
+
+| Command | What it writes |
+|---|---|
+| `qelectrotech --revision <project.qetdb> <number> <output.qetdb>` | The project as it was after save `<number>`, the same as **Open as it was** in the dialog, but as a file you keep |
+| `qelectrotech --export-delivery <project.qetdb> <output.qetdb>` | A copy without the history, the same as *File → Export for delivery...* |
+| `qelectrotech --resave <project> <output.qetdb>` | Any project (`.qet`, `.qetz` or `.qetdb`) written as a `.qetdb`, whether or not the setting of section 1 is ticked |
+
+`--revision` also says whether the copy's content matches the digest recorded
+when that save was made:
+
+```console
+$ qelectrotech --revision plant.qetdb 2 plant-rev2.qetdb
+Revision 2 written to plant-rev2.qetdb; content digest the one it was saved with
+```
+
+*differs from the one it was saved with* in its place means the copy is not
+exactly what that save recorded: compare it before relying on it.
+
+Going the other way, `--resave project.qetdb project.qet` writes a `.qet` (or
+a `.qetz` when the output name ends in `.qetz`), for a tool that reads only
+XML.
+
+### Repair
+
+Section 3 says a damaged `.qetdb` is repaired when it opens. `--qetdb-repair`
+does the same to a **new file**, leaving the damaged one untouched, and says
+what it found:
+
+```bash
+qelectrotech --qetdb-repair <damaged.qetdb> <repaired.qetdb> [--back-to-save]
+```
+
+```console
+$ qelectrotech --qetdb-repair plant.qetdb plant-repaired.qetdb
+repair data: yes
+damaged pages: 1
+written: plant-repaired.qetdb (repaired)
+```
+
+The output must be a different file from the input. What each line means:
+
+| Line | Meaning |
+|---|---|
+| `repair data: yes` / `none` | whether the file carries the data a repair needs; `yes, read from its pages` when that data had to be found by reading the pages themselves |
+| `damaged pages: <n>` | pages that did not match their repair data |
+| `header rebuilt` | the file's first page was rebuilt |
+| `its repair data was damaged: written again` | the repair data itself was damaged and has been recomputed |
+| `groups beyond repair: <n>` | parts too damaged to rebuild; the file is not written |
+| `another program changed it since its save` | the content is not damage but an outside edit (next section) |
+| `written: <file> (repaired)` / `(nothing to repair)` / `(back to the saved state)` | what was written |
+
+| Exit code | Meaning |
+|---|---|
+| `0` | a sound file was written |
+| `1` | it cannot be repaired; nothing written |
+| `2` | wrong arguments, or the output is the input itself |
+| `3` | another program changed the file; nothing written unless `--back-to-save` is given, which writes it as QElectroTech last saved it |
+
+### A file another program changed
+
+If a program other than QElectroTech changed the database (an SQL tool, a
+script), the content no longer matches what QElectroTech saved. Opening it in
+the window asks **Open it with its changes** or, when the file's repair data
+allows it, **Go back to the saved state** (see
+[Saving safely](saving_safely#2-a-damaged-project)). Neither writes the file;
+only your next save does.
+
+A command-line run cannot ask, so the answer is given in the environment:
+
+```bash
+QET_QETDB_OUTSIDE_EDIT=keep qelectrotech --resave edited.qetdb with-changes.qet
+QET_QETDB_OUTSIDE_EDIT=back qelectrotech --resave edited.qetdb as-saved.qet
+```
+
+`keep` opens it with the changes, `back` as QElectroTech saved it, rebuilt
+from its repair data. Without the variable, such a file is refused:
+
+```console
+$ qelectrotech --resave edited.qetdb out.qet
+Unable to read edited.qetdb : its content is not what QElectroTech saved: it is damaged, or another program changed it
+```
+
+`--qetdb-repair` sees the same file the same way: without `--back-to-save` it
+says `another program changed it since its save`, writes nothing and exits
+with `3`; with it, it writes the file as QElectroTech last saved it.
+
+To change a `.qetdb` with SQL yourself: close the project in QElectroTech,
+work on a copy, finish your transaction, then open the copy and choose. Prefer
+a [script](scripting) or [`qet_edit`](mcp_server) for ordinary changes: they
+keep the links between symbols, terminals and wires that a hand-written
+`UPDATE` can break.
+
+---
+
 ## See also
 
 * [Project files](project_files): `.qet` and `.qetz`
@@ -190,4 +327,4 @@ Added in #1724.
 * [Project database](project_database)
 * [Command line reference](cli_reference)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: every command of section 7 run on that build, on `examples/industrial.qet` saved as `.qetdb`, a copy with damaged pages and a copy changed with SQL; the output shown is from those runs). Sections 1-6: checked against build `b49ce16c4` on 2026-11-27 (read from source).

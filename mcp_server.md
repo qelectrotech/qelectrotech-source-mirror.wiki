@@ -164,7 +164,11 @@ work there: `qet_project_info`, `qet_elements`, `qet_conductors`,
 |---|---|
 | `QET_MCP_WORKSPACE` | Directories tool calls may read and write, `:`-separated (`;` on Windows). Unset: the directory the server was started in. |
 | `QET_MCP_ALLOW_ANY_PATH=1` | Turns the workspace check off entirely — equivalent to giving the client local filesystem access with this process's privileges. |
-| `QET_ENABLE_SCRIPTING=1` | Required by five tools (see below); QElectroTech refuses `--run` without it, default off since [PR #984](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/984). |
+| `QET_MCP_CACHE_DIR` | Where the parsed index of a symbol collection is kept between runs. Default `~/.cache/qet-mcp`; with it, a new server loads a collection in well under a second instead of reading every symbol again. |
+| `QET_MCP_STANDARD_SYMBOLS` | The file of your installation's standard symbols, one per device role. Default `standard-symbols.json` in QElectroTech's data folder; `qet_about` lists them. |
+| `QET_MCP_INFO_FILE` | Reads `qet-assistant.json`, the file QElectroTech writes about itself and `qet_about` reports, from somewhere else than its data folder. |
+| `QET_CUSTOM_ELEMENTS_DIR`, `QET_COMPANY_ELEMENTS_DIR` | The user and company symbol collections the QElectroTech the server launches uses, before the ones `qet-assistant.json` names, so a program or test that writes the parts it places keeps them in a folder of its own. |
+| `QET_ENABLE_SCRIPTING=1` | Required by the tools marked * (see below); QElectroTech refuses `--run` without it, default off since [PR #984](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/984). |
 
 ### Workspace confinement
 
@@ -243,6 +247,7 @@ from before the setting existed need nothing.
 | `qet_element_search` | Find a symbol in a collection by name (any language), link type, kind or terminal count; results carry the `common://` path and terminal index order `qet_edit` needs | No |
 | `qet_check` | Design-rule checks: duplicate labels, unlabelled masters, unnumbered conductors, empty sheets, masters missing a manufacturer reference, crowded terminals, folio reports with several wires | Yes* |
 | `qet_layout_check` | **How well a drawing reads**, scored 0–100: wires that jog, extra bends, wires through symbols, overlaps, symbols off the grid, crossings, labels over wires, 4-way junctions, rows of one symbol slightly out of line, texts far from their symbol — with the moves that fix the jogs, off-grid symbols and crooked rows | Yes* |
+| `qet_fluidsim_import` | Take over a FluidSIM 6 circuit (`circuit`: a `.circ`, or a folder of them, one sheet per circuit) as a new project written to `output`: every part drawn anew after ISO 1219-1 / IEC 60617, with its wires, solenoid and relay contact links, labels, values and GRAFCET charts. Returns the counts and what was not imported. The same importer as **Import FluidSIM circuit (.circ)…**, see [Importing projects](importing_projects) | Yes* |
 | `qet_element_build` | Author a new `.elmt`: draw from lines/rects/ellipses/circles/arcs/polygons/text, with terminals to wire it by; computes and checks the size header | No |
 
 \* Needs `QET_ENABLE_SCRIPTING=1`.
@@ -625,4 +630,4 @@ regression in the thing under test, not a missing switch.
 - [PR #969](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/969) — the server itself
 - [PR #970](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/970) — the scripting-API verbs it depends on
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (read from source, not run: `qet_fluidsim_import` and the environment variables added on 2026-12-05, from `misc/qet-mcp/qet_mcp.py` and its README). Earlier sections: checked against build `b49ce16c4` on 2026-11-27 (read from source).

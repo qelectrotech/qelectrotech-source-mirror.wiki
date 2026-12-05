@@ -10,6 +10,7 @@ moment, and each has a setting or a dialog you can see.
 | Opening a project someone else has open | A warning, with read-only as the safe choice | [3](#3-two-people-one-project) |
 | Saving over a file that changed on disk | A warning, with *Save as a copy* | [3](#3-two-people-one-project) |
 | After a crash | The project as it was after its last edit is offered | [4](#4-after-a-crash) |
+| Without a window | The same recovery from the command line | [6](#6-from-the-command-line) |
 
 ---
 
@@ -74,6 +75,11 @@ since you opened it.*
 This is a safety net against a second person on a shared folder, not a merge:
 nothing combines the two sets of changes.
 
+The command line follows the same rule: `--resave` and `--set-titleblock`
+refuse to write over a project another session has open, and say who has it.
+Close it there, write to another file, or add `--ignore-lock` to write anyway.
+Commands that only read a project never look at locks.
+
 ---
 
 ## 4. After a crash
@@ -100,10 +106,51 @@ first folio. A folio that no longer exists is ignored. Added in #1788.
 
 ---
 
+## 6. From the command line
+
+Two of the rescues above have a command of their own, for a file that will
+not open, a server without a screen, or a script:
+
+| Command | What it does |
+|---|---|
+| `qelectrotech --recover <damaged.qetz> <output.qet>` | **Recover what can be read** from a damaged `.qetz`, written as a `.qet`, then lists what was left out. A `.qet` is plain text and is refused: it opens as it is, or can be fixed in a text editor |
+| `qelectrotech --from-database <working-copy.sqlite> <output.qet>` | Writes a project from the working copy a QElectroTech that did not close normally left behind (section 4, the last setting) |
+
+```console
+$ qelectrotech --recover plant.qetz plant-recovered.qet
+Recovered plant.qetz -> plant-recovered.qet
+Left out:
+  cannot unpack "folios/f68ce60f-13d0-514d-8342-1a15354a5319.xml": no error
+  part "folios/f68ce60f-13d0-514d-8342-1a15354a5319.xml" is missing
+  the project database does not match its folios: 50 folio rows, 49 expected
+```
+
+Here one folio of fifty was damaged: the other forty-nine are in
+`plant-recovered.qet`. When nothing is left out it says `Nothing was left out.`
+A `.qetz` whose zip index (at the end of the file) is gone cannot be read at
+all: `Nothing can be recovered`, exit `1`; try **Open the version saved
+`<date>`** from section 2 instead.
+
+**Where the working copies are.** While a project is open in the window, its
+working copy is a file `<random uuid>.sqlite` (with a `.lock` beside it) in
+the folder `working-copies` of QElectroTech's data folder; the last setting of
+section 4 only decides whether it is offered at the next start. Set the
+environment variable `QET_WORKING_COPY_DIR` to keep them somewhere else.
+Command-line runs make no working copy unless that variable is set. A copy
+still there after QElectroTech has closed belongs to a session that did not
+close normally.
+Both commands exit with `0` when the file is written, `1` when it cannot be,
+and `2` for missing arguments.
+
+For a damaged `.qetdb`, see `--qetdb-repair` on
+[the one-file project](qetdb_project_file#repair).
+
+---
+
 ## See also
 
 * [The one-file project, `.qetdb`](qetdb_project_file)
 * [Project files](project_files)
 * [Preferences reference](preferences)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: `--recover` on a `.qetz` with one damaged folio, `--from-database` on a working copy left by a killed run, `--resave` over a locked file with and without `--ignore-lock`). Sections 1-5: checked against build `b49ce16c4` on 2026-11-27 (read from source).

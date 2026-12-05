@@ -101,11 +101,17 @@ qet.exportWiring(output)
 qet.exportNets(output)
 qet.exportLinks(output)
 qet.exportInfo(output)                       // output may be "" for stdout
+qet.exportCableList(output)
 qet.setTitleBlock(output, ["revision=B", "date=today"])
 qet.save(output)                             // output may be "" to save in place
 ```
 
 All return `true`/`false`.
+
+`exportCableList()` is the exception to the next paragraph: it writes the
+cable list (every cable of the project, every column) as CSV from the project
+**in memory**, the same file the cable list's own CSV export writes, so it does
+see a script's unsaved edits. There is no command-line flag for it.
 
 **Important, and worth reading twice:** every export method above re-opens
 the project fresh from its file on disk. **They never see edits a script made
@@ -125,6 +131,8 @@ qet.addElement(folioIndex, locationPath, x, y)   // -> uuid string, or "" on fai
 qet.setElementPosition(folioIndex, elementUuid, x, y)
 qet.moveElement(folioIndex, elementUuid, dx, dy)
 qet.deleteElement(folioIndex, elementUuid)
+qet.mirrorElement(folioIndex, elementUuid, vertical = false)
+qet.elementMirror(folioIndex, elementUuid)   // -> "horizontal", "vertical", "both" or ""
 
 qet.undo()      // -> false if the stack is empty
 qet.redo()
@@ -149,6 +157,14 @@ call.
 already embedded in this project, `common://…` / `custom://…` for the shared
 collections. Same paths you see in a `.qet` file's `<element type="…">`
 attribute.
+
+`mirrorElement()` mirrors a symbol in place, left and right swapped, as the
+editor's horizontal mirror does on a selection; with `vertical` set to `true`
+top and bottom are swapped instead. Mirroring twice the same way puts it back,
+and each call is one undo step. `elementMirror()` reads what is saved in the
+project: `""` when the symbol is not mirrored (or not found). On a turned
+symbol, a horizontal mirror of the sheet is a vertical mirror of the symbol,
+so read the result back rather than assuming it.
 
 `deleteElement()` removes the symbol **and the wires on its terminals**, in
 one undo step, as the Delete key does. (Before
@@ -177,6 +193,20 @@ var ends = qet.conductorEnds(0, uuid);
 var e = ends[0].split(" terminal ");
 qet.setConductorProperty(0, e[0], parseInt(e[1], 10), "num", "W12");
 ```
+
+Or skip the ends and name the wire by its uuid directly:
+
+```js
+qet.conductorPropertyByUuid(folioIndex, uuid, "function")              // -> the value, or "" if not found
+qet.setConductorPropertyByUuid(folioIndex, uuid, "function", "PE")     // -> true/false, one undo step
+```
+
+They take the same property names as `conductorProperty()` and
+`setConductorProperty()`; an unknown name or a value the property refuses is
+logged and returns `false`, and the log lists the names it accepts. On a wire
+numbered by a formula (`formula` not empty), setting `num` returns `true` but
+the formula gives the wire its number again, as with `setConductorProperty()`:
+change the formula, or clear it, to set a number by hand.
 
 Wires in a project saved by an older QElectroTech get a uuid worked out from
 what they connect when the project opens, the same every time, and saved
@@ -391,6 +421,10 @@ qet.routeConductor(folioIndex, elementUuid, terminalIndex)
 qet.routeConductorBetween(folioIndex, elementUuidA, terminalIndexA,
                                       elementUuidB, terminalIndexB)
 // -> "routed", "no-route", or "" if there is no such wire
+
+qet.setConductorPathBetween(folioIndex, elementUuidA, terminalIndexA,
+                                        elementUuidB, terminalIndexB, "x,y;x,y;…")
+// -> "set", "kept", or "" if there is no such wire or a corner is not x,y
 ```
 
 - **`conductorSegments()`** lists the wire's segments. A `static` segment is
@@ -413,6 +447,15 @@ qet.routeConductorBetween(folioIndex, elementUuidA, terminalIndexA,
 - **`"no-route"`** is not a failure: there was no way round, the wire keeps
   the path it had (still joining the right terminals), and the reason goes to
   the log.
+- **`setConductorPathBetween()`** gives the wire joining two terminals the
+  path you name instead of working one out: the corners as `"x,y;x,y"` in
+  sheet coordinates, listed from terminal A's side. The result is the path a
+  hand drag would leave, one undo step, saved with the project. A corner within
+  one unit of the previous point's x or y is put exactly on it, so rounded
+  coordinates still give straight runs. `"kept"` is not a failure either: the
+  corners did not make horizontal and vertical segments from one terminal to
+  the other, so the wire keeps its path. The importers use it to draw a wire
+  where the source drawing had it.
 
 Route **after** everything is placed: moving a symbol later stretches the
 routed path, it does not route it again.
@@ -533,12 +576,12 @@ from your own build, so it is always right for it.
 | Acts on | Calls |
 |---|---|
 | the project and its sheets | `projectTitle`, `setProjectTitle`, `filePath`, `folioCount`, `currentFolio`, `folioTitle`, `setFolioTitle`, `folioUuid`, `folioIndex`, `addFolio`, `insertFolio`, `removeFolio`, `folioProperty`, `setFolioProperty`, `folioBorder`, `setFolioBorder`, `folioPresets`, `titleBlockTemplates`, `embedTitleBlockTemplate` |
-| export and save | `exportPdf`, `exportPng`, `exportSvg`, `exportDxf`, `exportCables`, `exportWires`, `exportBom`, `exportWiring`, `exportNets`, `exportLinks`, `exportInfo`, `setTitleBlock`, `save` |
-| symbols | `elementCount`, `elementUuids`, `elementName`, `addElement`, `setElementPosition`, `moveElement`, `rotateElement`, `deleteElement`, `duplicateElements`, `elementGeometry`, `elementInfo`, `setElementInfo`, `elementLabel`, `setElementLabel` |
+| export and save | `exportPdf`, `exportPng`, `exportSvg`, `exportDxf`, `exportCables`, `exportWires`, `exportBom`, `exportWiring`, `exportNets`, `exportLinks`, `exportInfo`, `exportCableList`, `setTitleBlock`, `save`, `saveFromDatabase` |
+| symbols | `elementCount`, `elementUuids`, `elementName`, `addElement`, `setElementPosition`, `moveElement`, `rotateElement`, `mirrorElement`, `elementMirror`, `deleteElement`, `duplicateElements`, `elementGeometry`, `elementInfo`, `setElementInfo`, `elementLabel`, `setElementLabel` |
 | terminals | `elementTerminals`, `terminalIndex`, `terminalPosition` |
 | a symbol's text fields | `elementTexts`, `elementTextIndex`, `addElementText`, `elementTextProperty`, `setElementTextProperty`, `elementTextGeometry`, `deleteElementText` |
-| wires | `conductorCount`, `conductors`, `conductorUuids`, `conductorEnds`, `addConductor`, `deleteConductor`, `conductorProperty`, `setConductorProperty`, `conductorDefault`, `setConductorDefault` |
-| a wire's path | `conductorPath`, `conductorSegments`, `moveConductorSegment`, `routeConductor`, `routeConductorBetween` |
+| wires | `conductorCount`, `conductors`, `conductorUuids`, `conductorEnds`, `addConductor`, `deleteConductor`, `conductorProperty`, `setConductorProperty`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `conductorDefault`, `setConductorDefault` |
+| a wire's path | `conductorPath`, `conductorSegments`, `moveConductorSegment`, `routeConductor`, `routeConductorBetween`, `setConductorPathBetween` |
 | cross-references and PLC | `elementLinkType`, `linkedElements`, `linkElements`, `unlinkElement`, `elementLinkGroupIndex`, `plcIOs`, `addPlcIO`, `setPlcIO`, `removePlcIO` |
 | free texts | `texts`, `textIndex`, `addText`, `textContent`, `setTextContent`, `setTextColor`, `setTextRotation`, `deleteText` |
 | shapes | `shapes`, `shapeIndex`, `addShape`, `shapeProperty`, `setShapeProperty`, `deleteShape`, `addPolygon`, `shapePolygon`, `setShapePolygon`, `addPath`, `shapePathNodes`, `setShapePathNodes`, `setShapeClosed` |
@@ -555,6 +598,11 @@ from your own build, so it is always right for it.
 
 `tables` has two forms: with no argument it lists the database's tables and
 views, with a sheet index the tables drawn on that sheet.
+
+`saveFromDatabase(output)` writes `output` from the project database alone,
+not from the drawing. It is a check more than a save: open the result and
+compare it with the project to see whether the database holds the whole
+project.
 
 ---
 
@@ -630,6 +678,18 @@ qet.save("");
 An uncaught exception is reported as `Script error: <path>:<line>: <message>`
 on stderr.
 
+**A script is stopped after 30 seconds**, in the editor and headless alike,
+so a loop that never ends cannot freeze the window or hang a CI job. It is
+then reported like an uncaught exception. For a long job on a big project, set
+`QET_SCRIPT_TIMEOUT_MS` (milliseconds) in the environment of the QElectroTech
+that runs the script:
+
+```bash
+QET_ENABLE_SCRIPTING=1 QET_SCRIPT_TIMEOUT_MS=120000 qelectrotech --run tidy.js plant.qetz
+```
+
+A value that is not a whole number above 0 is ignored and the 30 seconds apply.
+
 ---
 
 ## Limitations, on purpose
@@ -662,4 +722,4 @@ change of mind shows up in one obvious place:
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion
 
-> Checked against build `7d5728e20` on 2026-12-05 (read from source, not run: the terminal strip methods, their argument names, accepted words and refusals are taken from `qetscriptapi.cpp`; the example was not executed). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: `mirrorElement`, `elementMirror`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `setConductorPathBetween`, `exportCableList`, `saveFromDatabase` and `QET_SCRIPT_TIMEOUT_MS` run with `--run` on `examples/industrial.qet`; the terminal strip methods: read from source, not run). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
