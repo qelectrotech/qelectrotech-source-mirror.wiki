@@ -27,7 +27,7 @@ size" step — see §3.
 
 You can also open an **existing** element to edit it, or start from
 **[a DXF file](dxf)** imported as line art into a new element via *File →
-Import a DXF file* — a way to trace CAD geometry rather than draw from
+Import a dxf* — a way to trace CAD geometry rather than draw from
 scratch.
 
 ---
@@ -105,8 +105,8 @@ Three related actions, easy to confuse:
 | Action | Destination |
 |---|---|
 | **Save** | wherever the element was opened from — a collection location if opened from the elements panel, a plain file path if opened by file |
-| **Save As** | asks for a **collection** location (category + name), the normal way to save a new element into your custom collection |
-| **Save As File** | asks for a plain filesystem path, outside any collection |
+| **Save as** | asks for a **collection** location (category + name), the normal way to save a new element into your custom collection |
+| **Save to a file** (Ctrl+Shift+S) | asks for a plain filesystem path, outside any collection |
 
 All three run the same validation first (§5); a failed check blocks the save
 and none of them writes anything.
@@ -216,9 +216,9 @@ Since [PR #1164](https://github.com/qelectrotech/qelectrotech-source-mirror/pull
 | Action | What it does |
 |---|---|
 | **Import an element to resize** | opens another `.elmt` and brings it in scaled by any X and Y factor, using the separate QET_ElementScaler program (asked for if it is not installed) — the way to build a variant of an existing symbol rather than redrawing it. To scale the element you have open and keep its terminals on the grid, see §8 |
-| **Import a dxf file** | brings DXF geometry in as primitives — see **[DXF import & export](dxf)** |
+| **Import a dxf** | brings DXF geometry in as primitives — see **[DXF import & export](dxf)** |
 | **Export as SVG** | writes the element out as an SVG image, for documentation rather than for QElectroTech |
-| **Reload element** | re-reads the element from disk. If you have unsaved changes it warns first, and says plainly that reloading loses them |
+| **Reload** | re-reads the element from disk. If you have unsaved changes it warns first, and says plainly that reloading loses them |
 
 An element opened from a collection you cannot write to opens **read-only**:
 the title bar says so, and saving is refused. Use **Save as** to put a copy
@@ -374,6 +374,88 @@ The setting is kept in the symbol's definition as the kind information `takes_co
 
 ---
 
+## 13. The menus, command by command
+
+The symbol editor has four menus: **File**, **Edit**, **Display** and
+**Help**. The drawing tools are on the toolbar at the left (§2), and Undo,
+Redo and the depth commands on the toolbar at the top. Every key below can be
+changed in *Settings → Customize... → Shortcuts* of the main window, category
+**Element editors**.
+
+![The Edit menu of the symbol editor](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-edit-menu.png)
+
+**File**
+
+| Command | Key | What it does |
+|---|---|---|
+| **New** | Ctrl+N | the new-symbol wizard (§1) |
+| **Open** | Ctrl+O | a symbol from the collections |
+| **Open from file** | Ctrl+Shift+O | an `.elmt` file from anywhere on disk |
+| **Import an element to resize** | | §7 |
+| **Import a dxf** | | §7 and [DXF import & export](dxf) |
+| **Save** | Ctrl+S | §4 |
+| **Save as** | | into a collection, under a name you give (§4) |
+| **Save to a file** | Ctrl+Shift+S | an `.elmt` file anywhere on disk (§4) |
+| **Export as SVG** | | §7 |
+| **Reload** | | re-reads the symbol from disk, warning first about unsaved changes (§7) |
+| **Close this editor** | Ctrl+Q (Ctrl+W on macOS) | closes the window, asking first if there are unsaved changes |
+
+**Edit**
+
+| Command | Key | What it does |
+|---|---|---|
+| **Select All**, **Select none**, **Invert selection** | Ctrl+A, Ctrl+Shift+A, Ctrl+I | |
+| **Cut**, **Copy**, **Paste** | Ctrl+X, Ctrl+C, Ctrl+V | parts copied from this symbol are pasted a little offset from the originals. Parts copied from another symbol are placed like **Paste in the area** |
+| **Paste in the area** | Ctrl+Shift+V | an outline of the copied parts follows the mouse; a click puts them there |
+| **Paste from... → A file** | | copies every part of another `.elmt` file and places them as above |
+| **Paste from... → An element** | | the same from a symbol of the collections |
+| **Paste from... → The collections panel** | | shows the collections in a dock: double-click a symbol, or drag it, to paste its parts (§11) |
+| **Delete** | Del (Backspace on macOS) | removes the selected parts |
+| **Edit name and information of the element** | Ctrl+E | **Edit names**: the symbol's name, in as many languages as you like |
+| **Edit author information** | Ctrl+Y | a free text kept in the symbol: *the authors of this element, its license, or any other information you may find useful*. A new symbol starts with the text set under *General → Collections* ([Preferences](preferences#collections)) |
+| **Edit element properties** | | **Element Property**: the base type (simple, master, slave, terminal block…) with its own settings, *Exclude from the bill of materials*, *Draw this symbol in the color of its conductor* (§12) and the default layer — see [Linking elements](element_linking) |
+| **Rotation** | Space | turns the selected parts by 90° |
+| **Fine-Rotation** | Ctrl+Space | turns the selected lines, polygons and texts by 5°; other parts stay as they are |
+| **Mirror** | M | flips the selection left to right, about its own centre |
+| **Flip** | F | flips the selection top to bottom, about its own centre |
+| **Scale the element...** | | §8 |
+| **Tape measure**, **Clear measurements** | | measure distances and angles between points of the drawing; the measurements are not saved with the symbol |
+| **Selection frame...** | | §10 |
+
+Commands that need a selection are greyed out without one.
+
+**Display**
+
+| Command | Key | What it does |
+|---|---|---|
+| **Zoom In**, **Zoom Out** | Ctrl++, Ctrl+- | |
+| **Zoom content** | Ctrl+9 | the whole symbol in the window |
+| **Reset zoom** | Ctrl+0 | 100 % |
+| **Show the background frame**, **Background frame size...** | | §6 |
+| **Display ▸** | | shows or hides each toolbar and panel (Parts, Undo, Informations…) |
+
+**Help**: **Online manual**, **Youtube channel**, **Support the project with a
+donation**, **About Qt** and **About QElectroTech**, as in the main window
+(see [User manual](user_manual), *Getting Help Inside QET*).
+
+**Right-click on the drawing** gives, of the commands above, those that apply
+to what is selected: Undo, Redo, the three selection commands, Delete, Cut,
+Copy, Mirror, Flip, Rotation, Paste, Paste in the area, Paste from..., and the
+depth commands **Bring to front** (Ctrl+Shift+Home), **Raise** (Ctrl+Shift+Up),
+**Lower** (Ctrl+Shift+Down) and **Send backward** (Ctrl+Shift+End). With
+measurements on the drawing, **Clear measurements** is added. Greyed-out
+commands are left out of this menu.
+
+**The status bar** has three buttons on the right:
+
+| Button | Choices |
+|---|---|
+| **Select: …** | what a click, a selection rectangle and **Select All** pick: *Everything*, *Drawing*, *Texts* or *Terminals* |
+| **Grid …** | the step parts snap to, or *Grid following the zoom*; crosses mark the grid of 10, the folio's |
+| **Zoom … %** | fixed zooms, and *Whole symbol* |
+
+---
+
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)** · **[DXF import & export](dxf)** ·
 **[Variables & formulas](variables)** · **[Mouse modifiers](mouse_modifiers)** ·
@@ -383,3 +465,4 @@ See also: **[Linking elements](element_linking)** ·
 **[Symbols already on the sheet](placed_symbols)** — update placed copies after an edit
 
 > Checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> §13 checked by hand on build `7d5728e20` on 2026-12-05: the four menus, their keys and greyed-out entries, opened on `relais_niveau.elmt`; the effects of Paste, Rotation, Fine-Rotation, Mirror, Flip, the right-click menu and the status-bar buttons read from source (`qetelementeditor.cpp`, `elementview.cpp`, `editorcommands.cpp`).

@@ -311,14 +311,14 @@ above.
 
 | Action | Key |
 |---|---|
-| New / Open / Save / Save As | Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Shift+S |
+| New / Open / Save / Save to a file | Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Shift+S (*Save as* has no key) |
 | Open from file | Ctrl+Shift+O |
 | Select all / Deselect all / Invert selection | Ctrl+A / Ctrl+Shift+A / Ctrl+I |
 | Cut / Copy / Paste | Ctrl+X / Ctrl+C / Ctrl+V |
 | Paste in area | Ctrl+Shift+V |
 | Edit names / Edit author | Ctrl+E / Ctrl+Y |
 | Delete | Delete (Backspace on macOS) |
-| Quit | Ctrl+Q (Ctrl+W on macOS) |
+| Close this editor | Ctrl+Q (Ctrl+W on macOS) |
 | Rotate / Rotate (fine increment) | Space / Ctrl+Space |
 | Flip | F |
 | Mirror | M |
