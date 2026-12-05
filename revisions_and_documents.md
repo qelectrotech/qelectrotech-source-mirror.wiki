@@ -1,8 +1,9 @@
 # Revisions, document kinds and drawing standard
 
 Three project-level settings that describe the documents rather than the
-drawing: what kind of document each folio is, the project's revision history,
-and the standard the project is drawn to. None of them changes an existing
+drawing: what kind of document each folio is, the project's revision history
+(which sheets each revision changed, who made it, and a lock once it is
+closed), and the standard the project is drawn to. None of them changes an existing
 project; each is saved only when you use it, so a project that does not use
 them saves as before, and an older QElectroTech opens the file and skips them.
 
@@ -77,7 +78,116 @@ continue on new folios).
 
 Added in #2000.
 
-## 4. The project's drawing standard
+## 4. The sheets each revision changed
+
+> **Status: pending.** This section describes
+> [PR #2093](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2093),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This notice will come
+> out once it does.
+
+A revision can say which sheets it changed, as older drawing sets do in their
+sheet list: one column per revision, an X on each sheet it changed.
+
+| Where | What |
+|---|---|
+| **Project properties → Revisions**, column **Sheets** | the sheets ticked, by position (`2, 5, 7`). Double-click the cell, or select the row and press **Sheets...**, to tick them in a list headed *Sheets changed by revision A* |
+| **Sheet properties**, box **Revisions that changed this sheet** | the same ticks from the sheet's side: one line per revision. Shown only when the project has revisions |
+| **Lists → Add a summary**, column **Revisions** | one column per revision, headed by its index (`A`, `B`…), oldest first, with an X on the sheets it changed. A revision added is a column added; nothing to edit |
+| **Lists → Add a revision table**, **Only this sheet's revisions** | the table lists only the revisions that changed the sheet it is on: a revision box for each sheet |
+
+- Ticking from either side changes the same list.
+- A sheet removed from the project stays in the list but is no longer shown.
+- Saved as one attribute of the revision, `folios="{uuid} {uuid}"`, written
+  only when set. `qet_revisions` gains a `folios` column, the sheets' uuids
+  separated by a space.
+
+## 5. An open revision ticks the sheets edited
+
+> **Status: pending.** This section describes
+> [PR #2094](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2094),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This notice will come
+> out once it does.
+
+Ticking by hand is easy to forget after days of work on many sheets. A
+revision can instead be **open**: every sheet edited while it is open is
+ticked on it.
+
+![The Revisions page with revision A open: its Sheets column shows 4, the sheet edited since it was started; Start a revision is greyed out and Close the revision is available](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/revisions-open-sheets.png)
+
+| Button | Does |
+|---|---|
+| **Start a revision** | adds a revision dated today, with the next index (`B` after `A`, `04` after `03`; empty after `Z` or a name), and opens it. Greyed out while one is open |
+| **Close the revision** | finishes the open revision (§6) |
+| **Reopen** | opens the selected closed revision again |
+
+The **Status** column says *open* or *closed*; a revision typed in with **Add a
+revision** has none.
+
+- A sheet is ticked when an edit is made on it, and when an edit made elsewhere
+  (search and replace, a script, a terminal strip) changes its items.
+- A table, a cross-reference or a folio report changing because of an edit on
+  another sheet does not tick its own sheet.
+- Undoing an edit keeps the tick. Opening the project ticks nothing.
+- Saved as `state="open"` or `state="closed"` on the revision. A revision
+  without a state, typed in or from an older project, is never ticked.
+
+## 6. Closing a revision locks the project
+
+> **Status: pending.** This section describes
+> [PR #2095](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2095),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This notice will come
+> out once it does.
+
+**Close the revision** asks what the revision was:
+
+![The Close revision A dialog: Description, Date (today) and Approved by, the note that the sheets can no longer be edited, and the buttons Cancel and Close the revision](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/revisions-close-dialog.png)
+
+The date is the day it is closed. Once the last revision is closed and none is
+open, the project is **locked**:
+
+- its sheets cannot be edited, as when a project is read-only;
+- its title says `[revision A closed]`;
+- it can still be saved;
+- **Project properties → Revisions** still works: **Start a revision**, or
+  **Reopen** on a closed one, unlocks it.
+
+![The Revisions page with revision A closed: its description Breaker moved, Sheets 4, Status closed, and Start a revision available again](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/revisions-closed.png)
+
+A revision without a state never locks, so a project from before this works
+as it did. Adding a row with **Add a revision** after a closed one unlocks the
+project too.
+
+## 7. Who edited it, and the changes on screen
+
+> **Status: pending.** This section describes
+> [PR #2096](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2096),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This notice will come
+> out once it does.
+
+**Settings → Configure QElectroTech → General → Projects → User name** is the
+name written on revisions. Left empty, your login name is used (it shows in
+the empty field).
+
+- **Start a revision** writes the user as its author.
+- Each edit while it is open adds the user editing to its author, once:
+  `SR, JD`.
+
+The items edited while a revision is open (symbols, wires, shapes, texts,
+pictures) are framed in orange:
+
+![A socket on a sheet framed by a dashed orange rectangle: it was moved while the revision was open](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/revisions-changes-framed.png)
+
+- The frames are drawn on screen only: printing and exporting never show them.
+- **Display → Mark the changes of the open revision** turns them off and on (on
+  by default).
+- They go when the revision is closed, and come back if it is reopened.
+- Saved as `items="{uuid} …"` on the revision.
+
+## 8. The project's drawing standard
 
 *Project properties → General* has **Drawing standard:**
 
@@ -108,4 +218,4 @@ Added in #2005.
 [Plants and locations](plants_and_locations) · [Title block templates](title_blocks) ·
 [Project database](project_database) · [Variables & formulas](variables)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
