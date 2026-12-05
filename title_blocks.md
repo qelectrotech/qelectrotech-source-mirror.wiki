@@ -296,6 +296,12 @@ A template can also be dragged from the panel onto a sheet, which then uses it.
 **Display**: **Zoom In**, **Zoom out**, **Fit in view** (Ctrl+9) and **Reset
 zoom** (Ctrl+0).
 
+**Settings** and **Help** are the same menus as in the main window: FullScreen
+Mode, Configure QElectroTech, Customize..., Save settings as... and Load
+settings... ([Preferences](preferences)); the diagnostic report, What's This?,
+the online manual and the About boxes ([User manual](user_manual), *Getting
+Help Inside QET*).
+
 **Right-click on the row or column headers** of the grid:
 
 | Command | What it does |
@@ -325,4 +331,4 @@ See also: **[Variables & formulas](variables)** ·
 [Project XML](project_XML) ·
 **[Title block alignment](title_block_alignment)**
 
-> Checked against build `7d5728e20` on 2026-12-05 (read from source: §8, the editor's menus, keys and dialogs from `sources/titleblock/`; not run). Sections 1-7: checked against build `b49ce16c4` on 2026-11-27 (read from source).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: §8, the editor opened from *Embedded title blocks* of `examples/industrial.qet`, its five menus, keys and the column header's right-click menu seen; the logo manager and what each command does read from `sources/titleblock/`). Sections 1-7: checked against build `b49ce16c4` on 2026-11-27 (read from source).

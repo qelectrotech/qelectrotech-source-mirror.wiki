@@ -101,6 +101,29 @@ Terminals reach a strip by being added to it, either from the drawn terminal
 elements the project already has, or as free terminals you create in the strip
 itself. The first case is described below.
 
+### The Terminal manager window
+
+The window is titled **Terminal manager**; opening a big project shows
+*Reading folio n of m...* while it reads the sheets. It has no menus, only a
+toolbar of icons (hover over one for its name):
+
+| Button | What it does |
+|---|---|
+| **Add a terminal block** | asks for the new strip's **Plant**, **Location**, **Name**, **Description** and **Comment** (*Creation of terminal group*) and adds it to the project |
+| **Remove terminal block** | removes the strip selected in the tree, without asking; Undo brings it back. Greyed out unless a strip is selected |
+| **Reload** | reads the project's terminals again, after a change made on the sheets |
+| **Assign free terminals**, **Re-group all terminals** | see [§9](#creating-strips-from-the-free-terminals) |
+| Undo, Redo | the project's own undo steps, the same as in the main window |
+
+On the left, the **Terminal strip explorer** lists the project's strips by
+plant and location, and the terminals that are on no strip under
+**Independent terminals**. **Expand all** and **Collapse all** unfold or fold
+every level. Selecting a strip shows its terminals in the table (below);
+selecting an independent terminal shows the free-terminal editor.
+
+Edits in the table are not written straight away: **Apply** writes them,
+**Reset** throws them away and reads the strip again.
+
 ### The terminal table
 
 | Column | Meaning |
@@ -623,3 +646,4 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[JavaScript Scripting](scripting#terminal-strips)**
 
 > Checked against build `7d5728e20` on 2026-12-05 (by hand: the **Project** menu entry and the **Bridges join the circuit** box in *Project properties → General* were opened on that build and found unticked by default; the effect on wire numbers, the number question and the exclusions are taken from the program source and the PR). Sections 1–11: checked against build `3a06a1c6d` on 2026-12-01 and earlier.
+> The Terminal manager window: checked by hand on build `7d5728e20` on 2026-12-05 (opened from Lists on `examples/industrial.qet`, toolbar and explorer seen); what Remove, Reload, Apply and Reset do read from source, `terminalstripeditorwindow.cpp`.

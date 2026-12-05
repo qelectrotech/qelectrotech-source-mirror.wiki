@@ -212,6 +212,30 @@ paste. Now:
 
 Added in #1797.
 
+### The toolbar, button by button
+
+Select a free text and click **Advanced Editor** in **Selection properties**
+to open **Edit text**. Once a text has formatting, its content, size and font
+can only be changed here: the properties panel says so.
+
+| Control | Key | What it does |
+|---|---|---|
+| **Font family**, **Font size** | | for the selected text |
+| **Default project font** | | puts the selection back in the project's text font |
+| **Bold**, **Italic**, **Underline** | Ctrl+B, Ctrl+I, Ctrl+U | |
+| **Left Align**, **Center**, **Right Align** | | the paragraph's alignment |
+| **Superscript**, **Subscript** | | raise or lower the selected characters, for `m²` or `U₁` |
+| **Insert link** | | asks for a **Title** and a **URL** (*Insert Link*) |
+| **Text Color**, **Text Background Color** | | see above |
+| **Simplify Rich Text** | | when ticked, keeps only simple formatting, as above |
+
+The keys can be changed in *Settings → Customize... → Shortcuts*, category
+**Text editor**. The **Source** tab shows the text as HTML; its right-click
+menu has **Insert HTML entity** (`&amp;`, `&nbsp;`, `&lt;`, `&gt;`, `&copy;`,
+`&reg;`). **OK** applies the text, **Cancel** leaves it as it was. The editor's
+code also has **Justify** and **Insert Image**, but both are hidden in this
+version.
+
 ---
 
 ## See also
@@ -221,4 +245,5 @@ Added in #1797.
 * [Drawing aids](drawing_aids)
 * [Symbols already on the sheet](placed_symbols)
 > Checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
+> The toolbar of the rich text editor: checked by hand on build `7d5728e20` on 2026-12-05 (a free text opened in **Edit text**, toolbar and the Source tab's right-click menu seen); keys read from source, `richtexteditor.cpp`.
 > Earlier sections: the alignment dialog section was read from the source of build `3a06a1c6d` on 2026-12-01 (the Close button and the OK-only composite text dialog confirmed in the source); the rest was checked against build `b49ce16c4` on 2026-11-27.

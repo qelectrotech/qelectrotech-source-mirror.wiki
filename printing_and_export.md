@@ -35,6 +35,26 @@ A project drawn in millimetres also gets **To scale** and **Centre on the sheet*
 
 There is deliberately **no grid option here**: the editor grid is never printed.
 
+### The preview toolbar
+
+**File → Print** first shows the system's print dialog (*Print options*) to
+choose the printer; its **Print** button opens this window, it does not print
+yet. **File → Export in pdf** opens the window directly, titled *Export to
+PDF*. The toolbar along the top, icons only:
+
+| Button | What it does |
+|---|---|
+| **Fit to width**, **Fit to page** | zoom the preview to the width of a page, or to a whole page |
+| **Zoom Out**, **Zoom In** | |
+| **Landscape**, **Portrait** | the paper's orientation |
+| **First page**, **Previous page**, **Next page**, **Last page** | move through the preview |
+| **Show single page**, **Display facing pages**, **Display all pages** | one page at a time, two side by side, or every page |
+| **Page layout** | paper size, orientation and margins. On Windows and macOS, when the output is a PDF, QElectroTech shows its own **PDF page layout** dialog (**Paper**, **Orientation**, **Margins**), because the system's one only works with a printer |
+
+Beside **Sheets to print** a **Layers** tab chooses which layers are printed —
+see [Layers](layers) §9. The button at the bottom right, **Print** or **Export
+in pdf**, does the work.
+
 ### Picking sheets by date
 
 Above the sheet list is a date filter. It does not filter the printout; it **ticks and
@@ -309,5 +329,6 @@ documents folder, and falls back to it if the saved folder no longer exists.
 - **[Conductors](conductors)** — the colour options the exports honour
 - **[User manual](user_manual)** — the walkthrough
 
-> Checked against build `3a06a1c6d` on 2026-12-01 (the sentence on printing to scale; the rest of the page as checked before).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: the preview toolbar, *Print options* and *Export to PDF* opened on `examples/industrial.qet`, nothing printed; what each button does read from source, `projectprintwindow.cpp`).
+> Earlier: checked against build `3a06a1c6d` on 2026-12-01 (the sentence on printing to scale; the rest of the page as checked before).
 > Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
