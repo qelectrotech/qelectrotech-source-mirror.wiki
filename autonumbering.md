@@ -213,6 +213,38 @@ That flag is compared against the exact string `"true"` — see
 **[Linking elements](element_linking)** §6. Terminal strips themselves are
 covered in **[Terminal strips](terminal_strips)**.
 
+### The Numbering menu
+
+The **Numbering** menu holds the two numberings that run over a whole
+project at once.
+
+**Automatic numbering of terminals** opens a dialog of the same name. It numbers
+the terminals of the project by their position on the sheets. Empty and locked
+terminals are skipped, and the terminals must already carry labels of the form
+`-X:AB`: the part before the colon names the terminal block and can be anything,
+the part after it is replaced by the number.
+
+| Control | Choices |
+|---|---|
+| **Priority of axes** | *Priority to the X-axis (horizontal)* or *Priority to the Y-axis (vertical)*: which way the terminals are counted |
+| **Type of numbering** | *Numeric only (1, 2, 3...)* or *Alphanumeric (A, B, C... 1, 2...)*, with *Number the letters as well* |
+| **Terminal blocks** | one tick per terminal block; untick the ones to leave alone |
+
+The whole numbering is one undo step, *Automatic terminal numbering*.
+
+**Cable numbering** shows the rule the project numbers its cables with, and
+edits it: a rule changed here is the one the project keeps, and new cables are
+numbered by it as they are drawn.
+
+| Control | What it does |
+|---|---|
+| the rule | the same editor as the other numbering rules (§1), for the project's one cable rule |
+| **Axis priority** | *Priority to the X axis (horizontal)* numbers the cables from left to right, *Priority to the Y axis (vertical)* from top to bottom |
+| **Renumber all cables** | numbers every cable of the project again from the start of the rule, in that order, so a number left free by a deleted cable is filled. If some cables were named by hand, you are asked whether to renumber those too: **Yes**, **No** (the default: they keep their names) or **Cancel**. One undo step; the window closes when it is done |
+
+An incomplete rule is refused with *The rule is not complete yet*. Cables
+themselves are described on [Conductors](conductors).
+
 ---
 
 ## 9. Things that catch people out
@@ -235,3 +267,5 @@ See also: **[Variables & formulas](variables)** ·
 **[Linking elements](element_linking)** ·
 **[Terminal strips](terminal_strips)** ·
 [Project XML](project_XML)
+
+> Checked against build `7d5728e20` on 2026-12-05 (read from source: the Numbering menu section added that day, from `terminalnumberingdialog.ui`, `cablenumberingdialog.cpp` and `qetdiagrameditor.cpp`; not run). The rest of the page has no receipt.

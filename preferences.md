@@ -5,7 +5,7 @@ window, opens these pages, listed down the left:
 
 | Page | What it sets | § |
 |---|---|---|
-| **General** | interface, paths, startup, element and text defaults, grid and keyboard movement | 1 |
+| **General** | eight tabs: appearance, mouse and input, projects, collections, languages, texts, grid and keyboard, the symbol editor | 1 |
 | **New project** | the defaults a new project and a new sheet start with | 2 |
 | **Export**, **Printing** | export and print defaults | 3 |
 | **3D mouse** | only in builds with 3D mouse support | 4b |
@@ -32,148 +32,196 @@ Source: `sources/configdialog.cpp` (the dialog shell),
 
 ## 1. General
 
-The largest page, in several groups:
+The largest page, in eight tabs: **Appearance**, **Mouse and input**,
+**Projects**, **Collections**, **Languages**, **texts**, **Grid + Keyboard** and
+**Editor**. Every control of every tab is listed below with its default (as
+a new installation shows it) and what it does. Where a feature has a page of
+its own, the last column links to it.
 
-### Collection and title-block paths
+Settings marked *next launch* in their label take effect only after
+QElectroTech is restarted.
 
-Six folder pickers, letting you relocate every collection the app reads:
-common elements, company elements, custom (your own) elements, company
-title-block templates, custom title-block templates, and custom macros.
+### Appearance
 
-> **This is exactly the setting behind a real bug.** Relocating the common
-> collection to a folder path with no trailing slash used to silently break
-> IEC 81346 prefix lookups for every element (bugtracker #671) — fixed
-> upstream. If prefixes ever stop working after you use this dialog, that
-> history is why.
+**Theme**
 
-### Interface
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Use system colors* | on | the windows take the system's colours. Unticked, the colour button beside it sets one background colour for the application | |
 
-- Use system colours
-- Use trackpad gestures
-- Allow zooming out beyond the sheet edge
-- HDPI scaling rounding policy (round up at .5, always ceil, always floor,
-  round up at .75, or no rounding) — matters on fractional-scale displays
-- Language
+**Main window**
 
-Three more options in this group come with the features on
-**[Drawing faster](drawing_faster)**:
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Use tabs* / *Use Windows* | tabs | open projects as tabs, or as windows inside the main window that can be tiled and cascaded (next launch). **Display → Display projects** switches at once | [Projects panel and windows](projects_panel) §5 |
+| *High pixel density (hdpi) displays scaling method* | off, *No rounding* | how a fractional screen scale (125 %, 150 %…) is rounded: *Rounding up for 0.5 and more*, *Always top rounding*, *Always rounded down*, *Rounding up for 0.75 and more* or *No rounding*. Ticking it first warns that any choice other than *No rounding* can draw a project wrongly, depending on the screen and on other computers' settings (next launch) | |
+| *Bars beside the drawing to fold the side panels away* | off | a bar at each side of the drawing folds that side's panels away and back, like LibreOffice's sidebar. The **Display** menu does the same with or without the bars | |
+| *Narrow docks: wrap texts and scroll* | off | the side panels can be made as narrow as you like: their texts wrap and what cannot wrap scrolls sideways. Off, a panel keeps the width its texts and fields need (next launch) | |
+| *Show commands near the selection* | **on** | a small command bar beside what you just clicked ([PR #1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055)) | [Drawing faster](drawing_faster) |
 
-| Option | Default | Pull request |
-|---|---|---|
-| *Double-clicking in the collection opens the element editor instead of inserting it* — double-click in Collections opens the editor instead of placing the symbol | off (double-click places) | [PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042) |
-| *Show commands near the selection* — a small command bar beside what you just clicked | **on** | [PR #1055](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1055) |
-| *Right-button mouse gestures* — right-drag runs a command from a ring | **on** | [PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057) |
-| *Show search results as a sorted list* — a Collections search shows one ranked list. Untick it for the filtered tree search of older versions. The Insert picker and the shortcut bar stay ranked either way | **on** | [PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083) |
-
-The wires-per-terminal options — a master switch, the most wires per
-terminal, and one wire per folio report — are in this tab too, below
-*Show the properties of a selected conductor…*
-([PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272));
-see **[Wires per terminal](wires_per_terminal)** §1.
-
-### Startup state
-
-- Show the grid by default (takes effect on the *next* launch, not
-  immediately)
-- Show guides by default (same — next launch)
-
-### Element management
-
-- Highlight elements embedded in the project (vs. referenced from a
-  collection)
-- A cap on how many primitives the element editor's parts list will render
-  before giving up — raising it can slow the editor down or crash it on a
-  very complex element
-
-### Scripts and AI assistant
-
-On the *Projects* tab of *General*, both **off by default**:
-
-| Option | Does |
-|---|---|
-| *Allow running JavaScript scripts (Project > Run a script, and --run)* (*allow running JavaScript scripts*) | lets scripts and script buttons run. A script runs with your rights; only run scripts you trust. See **[JavaScript Scripting](scripting)** |
-| *Allow an AI assistant to act on the open project (live mode)* | lets a connected assistant work in the open window. Takes effect at the next start; unticking it cuts the connection at once. See **[Live mode](assistant_live_mode)** |
-
-### Element texts, independent texts, other texts
-
-Default font size and behaviour for each of these three separately — an
-element's own dynamic text fields, free-standing text on a sheet, and
-everything else, respectively.
-
-### Grid and keyboard movement
-
-- Grid spacing (1–30)
-- Keyboard-nudge step (1–30) — how far arrow keys move a selection
-- Keyboard-nudge step with **Ctrl** held (1–9) — the fine-movement modifier (Alt before [PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395); the box is still titled *Keyboard movement with the ALT key*)
-- *Grid for texts moved with the mouse*: 1:1,
-  1:2, 1:5, 1:10 of the sheet grid, or off — see
-  **[Mouse modifiers](mouse_modifiers)** §2
-
-### Settings for drawing, selecting and the symbol editor
-
-*General* has the tabs **Appearance**, **Mouse and input**, **Projects**,
-**Collections**, **Languages**, **texts**, **Grid + Keyboard** and **Editor**. The
-settings below were added in November 2026. Every one that changes behaviour is
-**off by default**, so nothing changes until you tick it. Each links to the page
-that explains it.
-
-**Appearance → Drawing on the sheet**
+**Drawing on the sheet**
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
 | *Corner radius of the selection frame (0: square)* | 10 | 0 to 10. Rounds the frame drawn round a selected or highlighted symbol. 0 draws it square, showing the symbol's frame as it is | [Drawing aids](drawing_aids) §12 |
-| *Outline white and very pale wires in black* | off | draws a thin black line under wires lighter than 85 %, on screen, in print and in exports | [Conductors](conductors) §7 |
+| *Upright symbol texts read from bottom to top* | off | a symbol's text that would read from top to bottom once its symbol is turned is drawn the other way round, in the same place, so that upright texts all read from bottom to top like the wires' texts. Off, texts turn with their symbol | [Symbol texts](symbol_texts) |
+| *Draw a connected terminal in the color of its conductor* | off | off, every terminal is drawn in red. Terminals are never printed or exported either way | |
 | *Copy terminal designation label formatting with Format Painter* | off | Copy text format and Apply text format also carry the style of each terminal's name between symbols; each terminal keeps its own name ([PR #2057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2057)) | [Drawing aids](drawing_aids) §9 |
+| *Outline white and very pale wires in black* | off | draws a thin black line under wires lighter than 85 %, on screen, in print and in exports | [Conductors](conductors) §7 |
+| *Draw the wires of a terminal strip above it, like its cables below it* | off | in a terminal strip plan, one stub per terminal that has a wire of its own, going up from the strip, with what the wire is made of at its foot and where it lands at its top (`12K1:A1`). Cores of a cable are left out: the cable is drawn below the strip | [Terminal strips](terminal_strips) |
+| *Show the destination terminal of each cable core in terminal strip plans* | off | the cable's destination box in a terminal strip plan shows the device and terminal each connected core goes to | [Terminal strips](terminal_strips) |
+| *Warn about items outside the sheet* | **on** | printing and exporting ask first when symbols, texts, shapes, pictures or tables lie outside the sheet, since they are cut off or left out; saving says so in the status bar | [Printing and exporting](printing_and_export) |
+| *Colour of new structure boxes* | black | the colour a new structure box and its name are drawn in, so it is told apart from wires and shapes. Each box can take another colour in its properties | [Designations and structure boxes](designations_and_structure_boxes) |
+| *Ask for the place of a structure box when it is drawn* | off | as soon as a structure box is drawn, its plant, location and prefix are asked for; cancelled, the box stays empty. Off, they are entered afterwards in its properties | [Designations and structure boxes](designations_and_structure_boxes) |
 
-**Mouse and input → Zoom and navigation**
+### Mouse and input
+
+**Zoom and navigation**
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
-| *Zoom when following a cross reference* | 125 % | a jump along a cross reference or a folio report shows its target in the middle of the view at this zoom at least; a view already closer stays. 0 (shown as *Whole folio*) fits the whole folio as before. Up to 400 % | [Drawing aids](drawing_aids) §13 |
+| *Zoom step:* | *Factor 1.15 (as before)* | how far the mouse wheel, Ctrl++ / Ctrl+- and the zoom buttons zoom at a time, as a percentage of the zoom shown, in whole fives: with 10 %, 100 % goes to 110 %, 120 %, 130 %, and 400 % to 440 %. Alt with the wheel zooms four steps at a time. The lowest value keeps the old factor of 1.15 | [Navigating folios](navigating_folios) §4 |
+| *Zoom when following a cross reference:* | 125 % | a jump along a cross reference or a folio report shows its target in the middle of the view at this zoom at least; a view already closer stays. 0 (shown as *Whole folio*) fits the whole folio as before. Up to 400 % | [Drawing aids](drawing_aids) §13 |
+| *Allow unzoom beyond the sheet* | off | zooming out can go past the edge of the sheet | |
+| *Use gestures touchpad* | off | for a touchpad: the wheel (two fingers) scrolls the view instead of zooming, Ctrl with it zooms, and a pinch zooms. The symbol editor follows the same setting | [Navigating folios](navigating_folios) §4 |
+| *Right-button mouse gestures* | **on** | right-drag runs a command from a ring ([PR #1057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1057)) | [Drawing faster](drawing_faster) |
 
-**Mouse and input → Selection**
+**Selection**
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
 | *Selection rectangle selects:* | *Everything it overlaps (as before)* | or *What lies wholly within it*, or *By direction: wholly within to the right, overlapped to the left* | [Mouse modifiers](mouse_modifiers) §5 |
+| *Show the properties of a selected conductor in the Selection properties panel* | off | selecting a wire shows its properties in that panel. The wires-per-terminal options sit in the **Projects** tab | |
 | *Frame selected symbols clearly, in the highlight colour* | off | selected symbols are framed solid, wider, in the palette's highlight colour on a light fill. The thin grey dashes stay for hovering | [Drawing aids](drawing_aids) §12 |
 
-**Mouse and input → Drawing and moving**
+**Drawing and moving**
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
+| *Four-way arrow and handle catching with the crosshair* | off | a four-way arrow over what a drag moves; with the crosshair, the pointer jumps from grid point to grid point and a handle within 12 pixels catches it and the click. Off, the system pointer, and a handle is grabbed only right under the mouse | [Drawing aids](drawing_aids) |
 | *Pointer on the grid only while placing* | off | the pointer and the crosshair follow the mouse freely, and keep to the grid only while a tool places something or a press drags an item | [Drawing aids](drawing_aids) §4 |
 | *Drag symbol texts without holding Shift* | off | a plain drag moves a symbol's text; Shift+drag moves the symbol | [Symbol texts](symbol_texts) §9 |
+| *Help lines from the terminals of a dragged symbol* | **on** | while a symbol is placed or dragged, a shaded line runs from each of its terminals to the terminal in line with it | [Drawing aids](drawing_aids) |
 | *A new corner or T-junction replaces the one under it* | off | a corner or T-junction placed exactly on another takes its place, its wires going to the new one | [Wiring tools](wiring_tools) §2 |
 | *With "auto conductor", a drag places a connection symbol on every wire it crosses* | off | dragging a corner, T-junction or folio report places one on every wire the drag crosses, in a project with *auto conductor* but without automatic connections | [Wiring tools](wiring_tools) §2 |
 | *Dragging with Ctrl held copies the selection* | off | a Ctrl drag leaves a copy that follows the mouse and is put down at the release | [Mouse modifiers](mouse_modifiers) §2 |
 | *Duplicate: the copy follows the mouse until a click* | off | Ctrl+D hangs the copy on the mouse like a paste, instead of stamping it at the configured spacing | [Keyboard-only control](keyboard_control) |
+| *After placing a device's head, ask how to place the parts of its device type* | off | after the head is placed: one by one, each following the mouse; all side by side to the right of the head; or not now, which leaves them free in the Device Navigator. Off, placing the head places nothing more | [Device types](device_types) |
 
-**Projects**
-
-| Setting | Default | Effect | Page |
-|---|---|---|---|
-| *Reopen the projects of the last session at start* | off | with it ticked, each project also comes back on the folio it showed when you left | [Saving safely](saving_safely) |
-| *Ask for the device labels when placing a macro* (group **Folios and macros**) | off | placing a macro opens a **Place the macro** dialog that asks for its labels and texts | [Templates](templates) §8 |
-
-**Collections**
+### Projects
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
+| *Do not store the labels of items in the copy paste* | **on** | a pasted symbol loses its label, its label formula, its comment and its location, so that it is not a second copy of the same device. A folio report in a project with chained reports keeps them. Off, the copy keeps them | |
+| *Use sheet numbers instead of their position in the project* | **on** | the Projects panel, the results of Search and replace and the plain cross references (`folio-cell`) give each sheet its number, the one shown in its title block, instead of its place in the project (1, 2, 3…) | [Projects panel and windows](projects_panel) §2 |
+| *Number the title block columns from 0 (1 otherwise)* | off | the columns along the top of every sheet are numbered from 0 | [Navigating folios](navigating_folios) §1 |
+| *Automatic backup of projects* | *Disabled* | a backup of each open project every so many minutes (the box counts in minutes), offered after a crash (next launch) | [Saving safely](saving_safely) §4 |
+| *Allow running JavaScript scripts (Project > Run a script, and --run)* | off | lets scripts and script buttons run. A script runs with your rights; only run scripts you trust. Greyed out while the environment variable `QET_ENABLE_SCRIPTING` is set, which wins | [JavaScript Scripting](scripting) |
+| *Allow an AI assistant to act on the open project (live mode)* | off | lets a connected assistant work in the open window. Takes effect at the next start; unticking it cuts the connection at once | [Live mode](assistant_live_mode) |
+| *Automatically number pasted or duplicated elements that follow a numbering* | **on** | a pasted symbol takes the next number of its numbering instead of the copied symbol's name, and the numbering moves on | [Auto-numbering](autonumbering) §4 |
+| *Enable chained folio reports for report elements* | off | folio reports on different sheets with a matching name are chained together. Ticked, a new project starts with chained reports on | [Wiring tools](wiring_tools) §3 |
+| *Chain folio report elements by* | *Their label* | or *The function of their conductor*. Greyed out while chained reports are off | [Wiring tools](wiring_tools) §3 |
+| *Tell others who has a project open (lock file beside the project)* | **on** | a small hidden file beside the project says who has it open; someone else opening it is told, and can open it read-only. Turn it off if a shared drive does not cope with it | [Saving safely](saving_safely) §3 |
+| *Previous versions kept when saving a project* | 5 | before each save the file as it was is copied to a `-backups` folder beside it; only this many are kept. *None* turns it off | [Saving safely](saving_safely) §1 |
+| *Reopen the projects of the last session at start* | off | each project also comes back on the folio it showed when you left | [Saving safely](saving_safely) §5 |
+| *Offer to restore automatic backups at start* | **on** | unticked, the automatic backups are kept but not offered; the status bar says how many there are | [Saving safely](saving_safely) §4 |
+| *After a crash, offer projects as they were after their last edit (experimental)* | off | the working copy kept after every edit is offered at the next start | [Saving safely](saving_safely) §4 |
+| *Offer saving a project as one database file, .qetdb (experimental)* | off | *Save As* offers `.qetdb` | [The one-file project](qetdb_project_file) §1 |
+
+**Folios and macros**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *A new folio takes the group and sub-group of the folio before it* | off | only a group or sub-group typed on that folio is taken. Off, a new folio has none and sits under its plant and location | [Projects panel and windows](projects_panel) §2 |
+| *List folios by group and sub-group in the Projects panel* | off | the panel nests the folios under their group and sub-group; one with no group of its own is listed under its plant and location. A level is shown only where it splits the folios, so a project without groups stays a flat list | [Projects panel and windows](projects_panel) §2 |
+| *Ask for the device labels when placing a macro* | off | placing a macro opens a **Place the macro** dialog that proposes the next free labels, which **Accept All** takes. Off, a macro keeps its saved labels | [Templates](templates) §8 |
+| *Ask the label and the part of a symbol when it is placed* | off | one small dialog per symbol placed: its label (the next free one is proposed) and its part number, which brings the device type | [Device types](device_types) |
+| *Count the cell of a position from the drawn headers when the row or column header is hidden* | off | cross references and **Navigate to an element** give the column and row drawn around the point. Off, cells are counted from the inside of the border as before: with a header hidden, the last part of each column or row then counts as the next one | [Navigating folios](navigating_folios) §1 |
+
+**Terminal strips and conductors**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Sort the terminal strips by label instead of the plan order* | off | used when the automatic assignment makes a terminal strip and by *Automatic position* in the terminal manager. Off, the order the plan is drawn in, folio by folio then left to right, which keeps N and PE where they are drawn. On, by label: `X1:2` before `X1:10`. A strip already made keeps its order until it is sorted again | [Terminal strips](terminal_strips) |
+| *Apply the projects' conductors-per-terminal rules*, *Maximum conductors per terminal:*, *Only one conductor per sheet reference* | on, *No limit*, off | the rules every project follows unless it sets its own ([PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272)) | [Wires per terminal](wires_per_terminal) §1 |
+
+### Collections
+
+**Access the collections**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Common collection directory*, *Company collection directory*, *Company title-block directory*, *User collection directory*, *User title blocks directory*, *User Macro Directory* | *By default* | each list chooses between the standard folder and one you pick, so every collection can live somewhere else, for example on a shared drive. Reload the collections to apply a change | [Collection browser](collection_browser) |
+| *Configure prefixes...* (beside the company and user collections) | | the prefix each folder of the collection adds in front of the label of the symbols taken from it | [Designations and structure boxes](designations_and_structure_boxes) |
+| *Materials list file* | not set: `qet_material_list.csv` in your Documents folder | the materials list used to fill in a symbol's parts. **Create...** writes the file with its header line | [Symbols and parts](symbols_and_parts) |
+| *Cable type list file* | not set: `qet_cable_types.csv` in your Documents folder | the cable types used to define a cable (number of cores, colours, cross-section). **Create...** writes the file with its header line | [Conductors](conductors) |
+
+> **This is the setting behind a real bug.** Relocating the common
+> collection to a folder path with no trailing slash used to silently break
+> IEC 81346 prefix lookups for every element (bugtracker #671), fixed
+> upstream. If prefixes ever stop working after you use this dialog, that
+> history is why.
+
+**Elements management**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Highlight freshly integrated elements in the panel* | on | in this version nothing reads this setting: ticking or unticking it changes nothing | |
+| *Double-clicking in the collection opens the element editor instead of inserting it* | off | double-click in Collections opens the editor instead of placing the symbol; editing stays in the context menu either way ([PR #1042](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1042)) | [Drawing faster](drawing_faster) |
+| *Show search results as a sorted list* | **on** | a Collections search shows one list, best match first. Unticked, the filtered tree of older versions. The Insert picker and the shortcut bar stay ranked either way ([PR #1083](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1083)) | [Collection browser](collection_browser) |
+| *Find and edit a placed element in the collection it was taken from* | off | *Find in the panel* and *Edit the element* go to the collection file, not the project's copy; saving it there updates the open projects that use it | [Symbols already on the sheet](placed_symbols) §5 |
 | *Updating the elements moves a symbol whose insertion point moved* | off | *Update elements from the collections* moves each placed copy back so its wires stay where they are | [Symbols already on the sheet](placed_symbols) §4 |
-| *Find and edit a placed element in the collection it was taken from* | off | *Find in the panel* and *Edit the element* go to the collection file, not the project's copy | [Symbols already on the sheet](placed_symbols) §5 |
+| *Element may include information about its authors, license…* (text box) | empty | the text a new symbol's information field starts with in the symbol editor | [Using the element editor](element_editor) |
 
-**Grid + Keyboard → Keyboard movement**
+### Languages
+
+The interface language. Applied at the next launch. See
+[Languages](languages).
+
+### texts
+
+| Group | Settings | Default | Effect |
+|---|---|---|---|
+| **Elements texts** | *Font:*, *Rotation :*, *Length :* | Liberation Sans 9, 0°, -1 | the font, angle and width of a text field added to a symbol in the symbol editor. A length of -1 sets no width, so the text does not wrap |
+| **Independent texts** | *Font:*, *Rotation :* | Liberation Sans 9, 0° | a free text added to a sheet |
+| **Other texts** | *Font:* | Liberation Sans 9 | the other texts of the sheet |
+| **Cable texts** | *Designation:*, *Type:*, *Plant (=):*, *Location (+):*, *Length:*, *Core colors (all of them):*, *Text alignment:* | Liberation Sans 8.1, *Right aligned* | the texts written along a cable's line, each in a font of its own; the arrow beside each sets it back to the font all five share. A cable that has its own font keeps it. See [Conductors](conductors) |
+
+### Grid + Keyboard
+
+**Grid and guides**
+
+| Setting | Default | Effect | Page |
+|---|---|---|---|
+| *Show the default grid* | **on** | a new view shows the grid (next launch) | |
+| *Hide the grid when its dots are closer on screen than* | 7.5 px | zoomed out further, the dots of any grid step are left out; the zoom shown in the status bar tells where. In pixels as the system scales them, so the same value suits a HiDPI screen | [Drawing aids](drawing_aids) |
+| *Show default guides* | off | a new view shows the guides (next launch) | |
+
+**Grid: 1 - 30** (*DiagramEditor xGrid*, *DiagramEditor yGrid*: 10 and 10) sets the
+grid spacing, across and down. *Grid for texts moved with the mouse* (1:1): 1:1,
+1:2, 1:5, 1:10 of the sheet grid, or *Disabled*; see
+**[Mouse modifiers](mouse_modifiers)** §2.
+
+**Keyboard movement: 1 - 30** (10 and 10): how far the arrow keys move a selection.
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
 | *Move by the grid step instead (Display > Grid step)* | off | the arrow keys move by the sheet's grid step, for example 5 on the fine grid, instead of the fixed step. While it is ticked the two fixed-step boxes are disabled | [Keyboard-only control](keyboard_control) |
 
-**Editor**
+**Keyboard movement with the Ctrl key: 1 - 9** (1 and 1): the fine step with
+**Ctrl** held (Alt before [PR #1395](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1395)).
+
+**View grid**: *Point-size in diagram-editor: 1 - 5* and *Point-size in
+element-editor: 1 - 5*, each a *min:* and a *max:* (1 and 1). The grid dots are
+drawn *min* pixels wide when zoomed out and grow towards *max* as you zoom in.
+
+### Editor
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
+| *Max. parts in Element Editor List* | 200 | the symbol editor's list of parts stays empty for a symbol with more parts than this; raising it can make a complex symbol slow to edit | [Using the element editor](element_editor) |
 | *Symbol editor: draw like the folio, frame on the grid around the insertion point* | off | the symbol editor looks like a sheet, and the frame lies on the grid around the insertion point | [Using the element editor](element_editor) §10 |
+| *Check terminal names when saving* | **on** | saving a symbol refuses two terminals with the same name and reports terminals without a name (IEC 61666) | [Using the element editor](element_editor) |
 | *Remember the last folder a file was picked from* | off | file-opening dialogs start where the last file came from. Pictures and PDFs each keep a folder of their own, and a folder that no longer exists sends the dialog back to the standard one. Saving and exporting are not affected. Off, pictures open in the pictures folder and PDFs in the documents folder | [Pictures on a sheet](pictures) §1 |
 
 Three more switches are in menus, not in this dialog: **Display → Text grid →
@@ -371,5 +419,5 @@ See also: **[Project XML](project_XML)** · **[Linking elements](element_linking
 **[Symbols already on the sheet](placed_symbols)** · **[Drawing aids](drawing_aids)** ·
 **[Mouse modifiers](mouse_modifiers)** · **[Keyboard-only control](keyboard_control)**
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand): the page list of Configure QElectroTech, §3b, §4 and §4c as tabs of Settings > Customize..., and the *Copy terminal designation label formatting with Format Painter* row (its place on General → Appearance → Drawing on the sheet, unticked by default).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand): the page list of Configure QElectroTech, §3b, §4 and §4c as tabs of Settings > Customize..., and the *Copy terminal designation label formatting with Format Painter* row (its place on General → Appearance → Drawing on the sheet, unticked by default); and on 2026-12-05 all of §1: every tab of *General* opened with empty settings, each control and its default read off the dialog, the effects from the tooltips and the source.
 > Earlier sections: those added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017 were read from the source of build `3a06a1c6d` on 2026-12-01, not run; the rest was checked against build `b49ce16c4` on 2026-11-27.

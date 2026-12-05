@@ -34,15 +34,25 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 
 ### Quitting the Application
 
-- **File → Exit** (or File → Quit)
+- **File → Quit**
 - Close the main window
 - Save your projects before quitting
 
 ### Getting Help Inside QET
 
-- **Help → Manual** — Opens the official PDF manual
-- **Help → About** — Shows version and credits
-- Right-click on elements for context help
+The **Help** menu:
+
+| Command | Key | What it does |
+|---|---|---|
+| **Save a diagnostic report...** | | shows the latest log entries of this session in a window, with **Save...** to write them to a `.txt` file for a bug report. Read it before attaching it to a public report |
+| **What's This?** | Shift+F1 | the pointer turns into a question mark: click a control to read its help, where it has some |
+| **Online manual** | F1 | opens the online manual in your browser. It is the manual of version 0.7 (`download.qelectrotech.org/qet/manual_0.7/`), older than this wiki |
+| **Connect an AI assistant...** | | the setup that lets an AI assistant use QElectroTech — see [AI assistants](ai_assistants) |
+| **Youtube channel** | | opens QElectroTech's YouTube channel |
+| **Download a new version (dev)** | | Windows and macOS only: opens the download page of the development builds |
+| **Support the project with a donation** | | opens the project's donation page |
+| **About Qt** | | the version of the Qt library this build uses |
+| **About QElectroTech** | | version, authors, licence |
 
 ---
 
@@ -74,11 +84,11 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 - Drag elements onto canvas
 - Shows "Master" elements and connections info
 
-**Project Panel (Left Side)**
-- Lists all sheets (pages) in your project
-- Add new sheets (diagrams)
-- Organize and rename sheets
-- Right-click for sheet properties
+**Projects panel (Left Side)**
+- Lists every open project with its sheets, and the title-block templates
+- Right-click a sheet to insert, copy, delete or move it; F3 to F9 move it
+- Double-click a sheet for its properties
+- See **[The Projects panel](projects_panel)**
 
 **Toolbar**
 - **Selection Tool** — Select and move objects
@@ -87,17 +97,17 @@ Complete reference guide for using QElectroTech to create electrical diagrams, s
 - **Shape Tools** — Add rectangles, circles, polygons
 - **Zoom Controls** — Magnify/reduce view
 
-**Preferences Panel (Windows Menu)**
-- Show/hide panels as needed
-- Customize workspace layout
-- Save custom workspaces
+**Windows menu**
+- Close the current project, tile or cascade project windows
+- Next / previous project (Ctrl+Tab), and one entry per open project
+- See **[The Projects panel](projects_panel)** §5
 
 ### Customizing Your Workspace
 
-- **View → Panels** — Show/hide side panels
-- **View → Toolbars** — Show/hide toolbars
-- Drag panels to reposition
-- Double-click panel tabs to float/dock
+- **Display** menu — show or hide the side panels
+- Right-click a toolbar to show or hide toolbars
+- Drag a panel by its title to move it; double-click the title to float or dock it
+- *Settings → Customize...* — toolbar contents, keys, gestures: see **[Customising QElectroTech](customising)**
 
 ---
 
@@ -127,17 +137,18 @@ conductor and title-block settings — again, no dialog or type choice.
 
 ### Organizing Your Project
 
-- **Rename sheets:** Right-click sheet → **Rename**
-- **Reorder sheets:** Drag & drop in Project panel
-- **Delete sheets:** Right-click → **Delete** (confirm)
-- **Sheet properties:** Right-click → **Properties**
+- **Rename sheets:** Right-click the sheet → **Sheet properties**, and change its title
+- **Reorder sheets:** select the sheet in the Projects panel and press F3 (up) or F4 (down), or use the **Move…** commands of its right-click menu; sheets cannot be dragged
+- **Delete sheets:** Right-click → **Delete this sheet** (Del), after a confirmation
+- **Sheet properties:** Right-click → **Sheet properties**, or double-click the sheet
+- Everything the panel can do: **[The Projects panel](projects_panel)**
   - Title block information — see **[Title block templates](title_blocks)**
   - Author, date and other title-block fields
 
 ### Opening & Saving Projects
 
 **Opening:**
-- **File → Open Recent** — Quick access to recent projects
+- **File → Latest files** — Quick access to recent projects
 - **File → Open** — Browse for .qet and .qetz files
 - **Ctrl+O** (or Cmd+O) — Keyboard shortcut
 
@@ -596,7 +607,7 @@ one actually queries.
 
 ### Printing Diagrams
 
-**File → Print (Ctrl+P)** first opens your OS's native print dialog to pick
+**File → Print** (Ctrl+P) first opens your OS's native print dialog to pick
 a printer (paper size, duplex, colour vs. grayscale — whatever your driver
 offers; these are not QET settings). Confirming there opens a **print
 window with a live preview** — the same window used for File → Export to
@@ -762,3 +773,4 @@ See **[Automating QElectroTech](api_reference)** and the
 > Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
 > Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
 > only General, New project, Export and Printing. Only the menu routes were rechecked in this build.
+> Also checked by hand on that build on 2026-12-05: the Help and Windows menus, the Projects panel's sheet menu and F3–F9 (Getting Help Inside QET, Key Panels, Organizing Your Project).

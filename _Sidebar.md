@@ -74,9 +74,13 @@
 
 **[Pictures on a sheet](pictures)** — labels, crop, transparency, what they cost in the file
 
+**[Shapes on a sheet](shapes)** — lines, rectangles, polygons and Bézier curves: drawing, handle modes, nodes, depth
+
 **[Arcs and curved wires](drawing_arcs)** — the Arc tool, pulling an arc in or out, rounding a corner with a fillet, dashed arcs for lighting layouts
 
 **[Grouping items](grouping_items)** — select, move and copy several items as one
+
+**[The Projects panel](projects_panel)** — sheets: insert, copy, move with F3–F9; tabs or windows; the Windows menu
 
 **[Finding your place on a sheet](navigating_folios)** — go to a cell like B13 or 4-B7, keep the headers in sight, show the cell limits, zoom and pan
 

@@ -171,7 +171,9 @@ tab **Mouse and input**, group **Selection**) chooses:
 | **What lies wholly within it** | only items fully inside |
 | **By direction: wholly within to the right, overlapped to the left** | drag to the right: items wholly inside. Drag to the left: items overlapped, the way many CAD programs do it |
 
-The free-hand selection (Ctrl + drag) is not affected. The symbol editor follows
+A Ctrl + drag on an empty part of the sheet is not a selection at all: it draws a
+free-hand outline that offers **Connect the selected terminals**, see
+[Wiring tools](wiring_tools) §5. The symbol editor follows
 the same setting. Added in #1729.
 
 ### The selection filter
@@ -190,7 +192,7 @@ Selection filter**:
 
 * A click goes through the filter to what lies under it, and the right-click menu
   picks the same way.
-* A rectangle (or the free-hand Ctrl selection) and **Select All** select as
+* A rectangle and **Select All** select as
   before, and the filter then deselects what it leaves out, including the texts
   of symbols.
 * Terminals and handles are not filtered, so drawing a wire from a terminal works
@@ -290,4 +292,4 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 - **[3D mouse](3d_mouse)** — panning and zooming with a SpaceMouse
 - **[Tips & Tricks](tips_and_tricks)** — faster drawing generally
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: a Ctrl drag on the sheet draws the outline and offers **Connect the selected terminals**; that it selects nothing is read from source, `diagramview.cpp`). The rest: checked against build `b49ce16c4` on 2026-11-27 (read from source).

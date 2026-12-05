@@ -74,9 +74,9 @@ The kinds are:
 | Kind | Piece |
 |---|---|
 | Corner | an angle between two wires |
-| T-junction, with its mirrored form and branch left / right | a branch off a wire |
+| T-junction; *T-junction, mirrored*; *T-junction, double wire at the branch, from the left* / *from the right* | a branch off a wire; the last two draw the branch as a double wire |
 | Interruption point | a wire that continues elsewhere |
-| Report outgoing / incoming | the cross-reference to another folio |
+| *Outgoing cross-reference* / *Incoming cross-reference* | the folio report to and from another sheet — see [Linking wires across pages](folio_links) |
 
 Each button's menu chooses which symbol it places:
 
@@ -171,6 +171,45 @@ lists the cables of the project. The `qet` MCP server offers the same, see
 
 ---
 
+## 5. Connecting terminals with a lasso
+
+Hold **Ctrl** and drag on an empty part of the sheet: a free-hand outline
+follows the mouse. When you let go, a small menu offers **Connect the selected
+terminals**. Choosing it wires together every terminal inside the outline, as
+one potential, in one undo step (*Creation of conductors*).
+
+* It needs at least two terminals inside the outline; with fewer, nothing is
+  drawn.
+* The new wires take the properties of the potential they join, if one of the
+  terminals already has wires; otherwise the sheet's default wire properties.
+  They are numbered by the project's wire numbering.
+* With the project's [wires-per-terminal rules](wires_per_terminal) on and set
+  to chain, the terminals are chained one to the next instead of joined in a
+  star, and a terminal already full is skipped.
+* The outline selects nothing: it is only for this command.
+
+---
+
+## 6. Pasting a circuit several times
+
+Right-click a selection → **Multiple paste** copies it several times in a row,
+each copy offset from the one before. The copies are shown on the sheet while
+you change the values.
+
+| Control | Default | What it does |
+|---|---|---|
+| **offset** **x:** / **y:** | 100 px, 0 px | the distance from one copy to the next, -1000 to 1000 px |
+| **Number of copies** | 1 | how many copies |
+| **Auto-connection** | off | each copied symbol is wired to the free terminals in line with its own, the way the automatic connection of §1 would; the wires are numbered |
+| **Self-numbering of elements** | off | the copied symbols take the next numbers of their numbering, copy by copy |
+| **Self-numbering of conductors** | off | the wires of the copied symbols are numbered |
+
+**OK** places them all in one undo step, *Multi-paste*; **Cancel** removes the
+preview. To repeat a block of circuit along a sheet, draw one, select it, and
+paste it as many times as needed with an x offset of one circuit width.
+
+---
+
 ## See also
 
 * [Symbols already on the sheet](placed_symbols)
@@ -180,4 +219,4 @@ lists the cables of the project. The `qet` MCP server offers the same, see
 * [Conductors](conductors)
 * [Linking wires across pages](folio_links)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (by hand: §5, a Ctrl lasso round two free terminals of a PLC module, which drew one numbered wire between them; §6 and the Connections names read from source). Sections 1-4: checked against build `b49ce16c4` on 2026-11-27 (read from source).

@@ -261,9 +261,68 @@ absent `fontsize` means "default". A `logo` cell adds `resource`.
 
 ---
 
+## 8. The template editor
+
+Templates are edited in their own window, the **title block template
+editor**. It opens from the Projects panel: double-click a template, or
+right-click it → **Edit this template**; right-click a template collection →
+**New template** starts an empty one (see [The Projects panel](projects_panel) §3).
+A template can also be dragged from the panel onto a sheet, which then uses it.
+
+**File**
+
+| Command | Key | What it does |
+|---|---|---|
+| **New** | Ctrl+N | an empty template |
+| **Open** | Ctrl+O | picks a template from the collections and the open projects (*Open a title block template*) |
+| **Open from a file** | Ctrl+Shift+O | opens a `.titleblock` file from anywhere on disk |
+| **Save** | Ctrl+S | saves where it came from |
+| **Save as** | | saves into a collection or an open project, under a name you give (*Save template as*) |
+| **Save to a file** | Ctrl+Shift+S | writes a `.titleblock` file anywhere on disk, for example to share it |
+| **Quit** | Ctrl+Q | closes the editor |
+
+**Edit**
+
+| Command | Key | What it does |
+|---|---|---|
+| **Undo**, **Redo**, **Cut**, **Copy**, **Paste** | the usual keys | on cells |
+| **Add a row**, **Add a column** | | at the end of the grid |
+| **Merge cells** | Ctrl+J | the selected cells become one spanning cell (§1) |
+| **Split cells** | Ctrl+K | a spanning cell back into its parts |
+| **Format text of cells...** | | font, colour and alignment of the selected cells or of every text cell, in one go — see [Symbol texts](symbol_texts) §5 |
+| **Manage logos** | Ctrl+T | the **Logo manager** (below) |
+| **Edit extra information** | Ctrl+Y | a free text kept in the template: *the authors of this template, its license, or any other information you may find useful* |
+
+**Display**: **Zoom In**, **Zoom out**, **Fit in view** (Ctrl+9) and **Reset
+zoom** (Ctrl+0).
+
+**Right-click on the row or column headers** of the grid:
+
+| Command | What it does |
+|---|---|
+| **Add a column (before)**, **Add a column (after)** | a new column beside this one |
+| **Add a row (before)**, **Add a row (after)** | a new row beside this one |
+| **Change this column dimension** | the column's width: absolute, or relative to the total or to what is left (§1) |
+| **Change this row dimension** | the row's height |
+| **Delete this column**, **Delete this row** | removes it |
+| **Change this preview width** | the width the editor previews the template at; the template itself does not change. Try a few widths to see how relative columns stretch |
+
+**The Logo manager** lists the logos stored in the template (*Logos embedded
+within this template:*). **Add a logo** takes an SVG or a bitmap (PNG, JPG,
+GIF, XPM); a name already used asks whether to **Replace** it or **Rename**
+the new one. **Export this logo** writes it back to a file, **Remove this
+logo** deletes it, and **Rename** changes its name; a cell showing the logo
+refers to it by that name (§4).
+
+The editor's keys are also listed in [Keyboard-only control](keyboard_control),
+and every key can be changed in *Settings → Customize... → Shortcuts*,
+category **Title block template editors**.
+
+---
+
 See also: **[Variables & formulas](variables)** ·
 **[Auto-numbering](autonumbering)** ·
 [Project XML](project_XML) ·
 **[Title block alignment](title_block_alignment)**
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7d5728e20` on 2026-12-05 (read from source: §8, the editor's menus, keys and dialogs from `sources/titleblock/`; not run). Sections 1-7: checked against build `b49ce16c4` on 2026-11-27 (read from source).
