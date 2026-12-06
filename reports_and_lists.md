@@ -44,11 +44,6 @@ A strip terminal whose pin repeats its number is written `-X1:2`, not `-X1:2:2`.
 
 ### Which sheet number the lists show
 
-> **Status: pending.** This subsection describes
-> [PR #2092](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2092),
-> not yet merged. Until it lands, every list shows the sheet's position in the
-> project. This notice will come out once it does.
-
 The **Sheet** columns, and **First sheet** in the potential list, name a sheet
 in one of two ways. Which one depends on the sheet's number (the **Sheet:**
 field of its title block) and on *Use sheet numbers instead of their position
@@ -235,4 +230,4 @@ Added in #1639.
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
 
-> Checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
+> Checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2092 merged, plus PR #2099; full suite 375/375, `tst_projectreports` included; the not-yet-merged notice taken out). Earlier: checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.

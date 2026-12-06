@@ -80,12 +80,6 @@ Added in #2000.
 
 ## 4. The sheets each revision changed
 
-> **Status: pending.** This section describes
-> [PR #2093](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2093),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This notice will come
-> out once it does.
-
 A revision can say which sheets it changed, as older drawing sets do in their
 sheet list: one column per revision, an X on each sheet it changed.
 
@@ -103,12 +97,6 @@ sheet list: one column per revision, an X on each sheet it changed.
   separated by a space.
 
 ## 5. An open revision ticks the sheets edited
-
-> **Status: pending.** This section describes
-> [PR #2094](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2094),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This notice will come
-> out once it does.
 
 Ticking by hand is easy to forget after days of work on many sheets. A
 revision can instead be **open**: every sheet edited while it is open is
@@ -129,17 +117,12 @@ revision** has none.
   (search and replace, a script, a terminal strip) changes its items.
 - A table, a cross-reference or a folio report changing because of an edit on
   another sheet does not tick its own sheet.
-- Undoing an edit keeps the tick. Opening the project ticks nothing.
+- Undoing an edit keeps the tick. Opening the project, or a drag cancelled
+  with Escape, ticks nothing.
 - Saved as `state="open"` or `state="closed"` on the revision. A revision
   without a state, typed in or from an older project, is never ticked.
 
 ## 6. Closing a revision locks the project
-
-> **Status: pending.** This section describes
-> [PR #2095](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2095),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This notice will come
-> out once it does.
 
 **Close the revision** asks what the revision was:
 
@@ -150,6 +133,7 @@ open, the project is **locked**:
 
 - its sheets cannot be edited, as when a project is read-only;
 - its title says `[revision A closed]`;
+- **Undo** and **Redo**, and the Undo panel, are off until it is unlocked;
 - it can still be saved;
 - **Project properties → Revisions** still works: **Start a revision**, or
   **Reopen** on a closed one, unlocks it.
@@ -161,12 +145,6 @@ as it did. Adding a row with **Add a revision** after a closed one unlocks the
 project too.
 
 ## 7. Who edited it, and the changes on screen
-
-> **Status: pending.** This section describes
-> [PR #2096](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2096),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This notice will come
-> out once it does.
 
 **Settings → Configure QElectroTech → General → Projects → User name** is the
 name written on revisions. Left empty, your login name is used (it shows in
@@ -218,4 +196,4 @@ Added in #2005.
 [Plants and locations](plants_and_locations) · [Title block templates](title_blocks) ·
 [Project database](project_database) · [Variables & formulas](variables)
 
-> Checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
