@@ -212,6 +212,20 @@ The tooltip of the list says so: *Choosing IEC writes cross references and
 folio reports as /3.B2, and /.B2 on the same sheet, where they are still as
 QElectroTech gives them.*
 
+### IEC wire text side
+
+> **Status: pending.** Everything in this section describes
+> [PR #2116](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2116),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+Choosing **IEC** also puts the text of new wires above a horizontal wire and to
+the left of a vertical one (IEC 61082-1, 7.1.3.5), where it is still below and
+to the right. The tooltip of the list says so. See
+[Where the wire text goes](conductors) for this and for moving the texts of the
+wires already drawn.
+
 ### Saving over a newer project
 
 When a project was saved by a newer QElectroTech and you press save in an older
@@ -227,4 +241,4 @@ Added in #2005.
 [Plants and locations](plants_and_locations) · [Title block templates](title_blocks) ·
 [Project database](project_database) · [Variables & formulas](variables)
 
-> Checked against build `3a105a86f` on 2026-12-07 (section IEC cross references: ctest `tst_xrefsamefolio::dialogFollowsTheStandardPicked` and `openingTheDialogChangesNothing` on the PR #2105 branch, labels and tooltip read from source). Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `1f5c455c0` on 2026-12-08 (section IEC wire text side: by hand on that build, the tooltip and the New sheet defaults after choosing IEC; ctest `tst_wiretextside`). Earlier: checked against build `3a105a86f` on 2026-12-07 (section IEC cross references: ctest `tst_xrefsamefolio::dialogFollowsTheStandardPicked` and `openingTheDialogChangesNothing` on the PR #2105 branch, labels and tooltip read from source). Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

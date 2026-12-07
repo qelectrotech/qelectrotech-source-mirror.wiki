@@ -905,6 +905,119 @@ Added in #1940, #2004, #1894, #1834, #1826.
 
 ---
 
+## 18. Where the wire text goes (IEC 61082-1, 7.1.3.5)
+
+IEC 61082-1 (clause 7.1.3.5) asks that a text on a connecting line does not
+touch or cross a line, and that it stands **above** a horizontal line and **to
+the left** of a vertical one. QElectroTech puts a wire's text in the middle of
+its longest straight stretch, **below** a horizontal wire and **to the right**
+of a vertical one, whatever other wire crosses there. Each wire keeps its own
+side in its properties, under *Position and rotation of the conductor text*
+(**Horizontal at the top** / **Horizontal down**, **Vertical left** /
+**Vertical right**). A text you moved by hand stays where you put it.
+
+Three settings, all off until you choose them, bring the placement to IEC.
+They build on [the project's drawing standard](revisions_and_documents).
+
+### IEC side for new wires
+
+> **Status: pending.** Everything in this section describes
+> [PR #2116](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2116),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+Choosing **IEC** under *Project properties → General → Drawing standard:*
+also sets *Position and rotation of the conductor text* to **Vertical left** and
+**Horizontal at the top**:
+
+- on the *New sheet → Conductor* page, the defaults new sheets start with, as
+  soon as IEC is chosen;
+- in each existing sheet's own defaults, when you press **OK**. A wire drawn on
+  a sheet takes that sheet's defaults, so this is what new wires get.
+
+Only a side still at the old default (below, right) changes; a side you chose
+is kept. Choosing **As before** or **NFPA** again puts back below and right
+where a side is still on the IEC one. Opening the dialog and pressing **OK**
+without choosing in the list changes nothing. Wires already drawn keep their
+side: see the next section.
+
+![The New sheet, Conductor page after choosing IEC: Vertical left and Horizontal at the top](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-side-iec-defaults.png)
+
+### Moving the texts of existing wires
+
+> **Status: pending.** Everything in this section describes
+> [PR #2117](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2117),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+Under the drawing standard, **Move the texts of the existing wires there too**
+is enabled when IEC is chosen. Ticked, **OK** puts the text of every wire of
+the project that is still below or to the right above or to the left. It is
+one step on the undo stack, *Move the texts of N wire(s) to the IEC side*, so
+**Edit → Undo** puts them all back.
+
+- A side you chose, and a text you moved by hand, stay as they are.
+- The box is an action, not a setting: it is not saved, and it is unticked
+  the next time the dialog opens.
+- A text moved above or to the left can land on a text of a symbol, as the
+  small 50 below does on the reference under `dcy`. Only other wires are
+  avoided ([next section](#keep-wire-texts-off-other-wires)); move such a text
+  by hand.
+
+![Project properties, General: Drawing standard IEC, with Move the texts of the existing wires there too ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-side-dialog.png)
+
+Sheet 5 of the example `affuteuse_250h.qet`, before and after. The small wire
+numbers (15, 16, 17, 19, 50, 35) went above or to the left. The large 15, 21,
+22, 23 are terminal labels, not wire texts, and stay. The cross references read
+`/.C2` because IEC was chosen (see
+[IEC cross references](revisions_and_documents)).
+
+![Sheet 5 of affuteuse_250h.qet before: wire numbers below and to the right of their wires](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-side-before.png)
+
+![Sheet 5 of affuteuse_250h.qet after: the wire numbers QElectroTech placed are above and to the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-side-after.png)
+
+### Keep wire texts off other wires
+
+> **Status: pending.** Everything in this section describes
+> [PR #2118](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2118),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+*Project properties → General* has **Keep wire texts off other wires**, off by
+default. Ticked, a wire text that QElectroTech placed and that crosses or
+touches a wire of another potential slides along its own straight stretch, 5 px
+at a time on either side, to the nearest place where it crosses none.
+
+- With no free place along the stretch, the text stays in the middle.
+- Wires of the text's own potential, which carry the same number, are not in
+  the way.
+- A text moved by hand stays where you put it.
+- Drawing or moving a wire across a text slides that text off it too.
+- Only wires are avoided, not symbols or other texts.
+- It is stored as the project property `wire_texts_clear` (`true`) only when
+  ticked, so a project without it opens, saves and looks as before. Ticking or
+  unticking it places the texts of the open sheets again. It is a setting of
+  the project, not an edit, so it is not on the undo stack; untick it to go
+  back.
+
+Sheet 20 of the example `industrial.qet`: the text **0VDC** stood over the
+vertical 24V2 wire (top); with the box ticked it moves left, clear of it
+(bottom):
+
+![industrial.qet sheet 20, box off: the text 0VDC is crossed by a vertical wire](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-clear-off.png)
+
+![industrial.qet sheet 20, box on: 0VDC moved left of the vertical wire](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-clear-on.png)
+
+The [Texts on wires check](drawing_to_scale) still reports a text over a wire,
+for instance one moved by hand.
+
+Added in #2116, #2117, #2118.
+
+---
+
 ## See also
 
 - **[User manual](user_manual)** — the walkthrough for drawing wires
@@ -921,4 +1034,4 @@ Added in #1940, #2004, #1894, #1834, #1826.
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
+> Checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
