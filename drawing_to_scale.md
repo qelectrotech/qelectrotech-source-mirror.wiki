@@ -174,6 +174,31 @@ To draw them at the ISO 128-20 widths whatever M is, open **Project → Project 
 - A wire number over a wire of its own potential is not reported. A text over another potential is reported once, however many of its wires it crosses.
 - In a project drawn in pixels both checks are off. They can be switched on or off per project like the others, see [Check settings of a project](project_languages_and_checks#7-check-settings-of-a-project).
 
+### Twice the text height between wires
+
+> **Status: pending.** Everything in this section describes
+> [PR #2109](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2109),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+IEC 61082-1 (7.1.3.4) asks, where a text is placed between two parallel wires, for **at least twice the height of the text, and not less than 2 M**. The **Wire clearances** check above asks 2 M; with this change it asks the larger of the two:
+
+| Text between the wires | Capital height h | 2 × h | The check asks (M = 2.5 mm) |
+|---|---|---|---|
+| Default 9 pt | about 2.1 mm | about 4.1 mm | 2 M = 5.0 mm, as before |
+| 14 pt | about 3.2 mm | about 6.4 mm | 6.4 mm |
+| 18 pt | about 4.1 mm | about 8.3 mm | 8.3 mm |
+
+- h is the capital height (ISO 3098) of the **tallest** text between the two wires, over the stretch where they run side by side. Words set larger inside a free text count at their own size.
+- When 2 × h is the limit, the finding says so: `Wire and Wire are 5.0 mm apart with a text between them, less than twice its height (6.4 mm)`. If the two numbers would read the same to 0.1 mm, both are given to 0.01 mm.
+- When 2 M is the limit the finding reads as before, and findings you accepted stay accepted.
+- In mm the heights grow with M, like every other length: the 18 pt text asks 16.5 mm at M = 5.
+
+![A 14 pt text "400 V" between two bus wires 2 M (5.0 mm) apart, the two wires selected from the finding](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-to-scale-clearance-text-between.png)
+
+![The Wire clearances group of the Check panel with the finding: Wire and Wire are 5.0 mm apart with a text between them, less than twice its height (6.4 mm)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-to-scale-clearance-text-height-finding.png)
+
 ### Line widths check
 
 > **Status: pending.** Everything in this section describes
@@ -230,6 +255,6 @@ A third check, **Line widths**, is listed in a millimetre project and not offere
 - **[CLI reference](cli_reference)** - `--export-pdf`
 - **[Conductors](conductors)** - wire properties
 
-> Checked against build `22fabe8a7` on 2026-12-07 (sections Sheet shape widths in mm, Symbol line weights at ISO widths and Line widths check: by hand on `affuteuse_250h.qet` at M = 5 on the PR #2108 branch, where the screenshots were taken: the presets and the 0.1 mm minimum of a rectangle, the option greyed in pixels and redrawing the symbols when ticked, and the two Line widths findings; ctest `tst_shapewidthmm`, `tst_symbolweightsmm` and `tst_linewidthcheck`, full suite 379/379 on `20bfe628b`). Earlier: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
+> Checked against build `5b248823d` on 2026-12-07 (section Twice the text height between wires: by hand on `affuteuse_250h.qet` at M = 2.5 with a 14 pt text between the bus wires of sheet 2, on the PR #2109 branch, where the screenshots were taken; ctest `tst_clearancecheck`, full suite 376/376). Earlier: checked against build `22fabe8a7` on 2026-12-07 (sections Sheet shape widths in mm, Symbol line weights at ISO widths and Line widths check: by hand on `affuteuse_250h.qet` at M = 5 on the PR #2108 branch, where the screenshots were taken: the presets and the 0.1 mm minimum of a rectangle, the option greyed in pixels and redrawing the symbols when ticked, and the two Line widths findings; ctest `tst_shapewidthmm`, `tst_symbolweightsmm` and `tst_linewidthcheck`, full suite 379/379 on `20bfe628b`). Earlier: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
 > the to-scale options of the print window. Printed and exported output and the two
 > checks are taken from the program source.
