@@ -222,6 +222,6 @@ A third check, **Line widths**, is listed in a millimetre project and not offere
 - **[CLI reference](cli_reference)** - `--export-pdf`
 - **[Conductors](conductors)** - wire properties
 
-> Checked against build `20bfe628b` on 2026-12-07 (sections Sheet shape widths in mm, Symbol line weights at ISO widths and Line widths check: ctest `tst_shapewidthmm`, `tst_symbolweightsmm` and `tst_linewidthcheck` on the PR #2108 branch, full suite 379/379; labels and tooltips read from source). Earlier: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
+> Checked against build `22fabe8a7` on 2026-12-07 (sections Sheet shape widths in mm, Symbol line weights at ISO widths and Line widths check: by hand on `affuteuse_250h.qet` at M = 5 on the PR #2108 branch: the presets and the 0.1 mm minimum of a rectangle, the option greyed in pixels and redrawing the symbols when ticked, and the two Line widths findings; ctest `tst_shapewidthmm`, `tst_symbolweightsmm` and `tst_linewidthcheck`, full suite 379/379 on `20bfe628b`). Earlier: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
 > the to-scale options of the print window. Printed and exported output and the two
 > checks are taken from the program source.
