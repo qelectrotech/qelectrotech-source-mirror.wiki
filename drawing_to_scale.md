@@ -125,6 +125,8 @@ Lines, rectangles, ellipses and polygons drawn on a folio take their width the s
 - With several shapes of different widths selected, the box shows **Various**. Changing something else, such as the colour, leaves each shape's width as it was; typing a width sets it on all of them.
 - What is stored is still the width in pixels, so the file stays readable by older versions.
 
+![The width box of a rectangle at M = 5 showing 0.50 mm, with the Preset list open: 0.18, 0.25, 0.35, 0.50, 0.70 and 1.00 mm](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-to-scale-shape-width-presets.png)
+
 In a project drawn in pixels the shape width box is unchanged.
 
 ### Symbol line weights at ISO widths
@@ -144,6 +146,10 @@ Symbols are drawn with five line weights. In a millimetre project **thin** is 0.
 | High | 5 px | 1.25 mm | 2.5 mm | **1.0 mm** |
 
 To draw them at the ISO 128-20 widths whatever M is, open **Project → Project properties**, page **General**, and tick **Symbol lines at ISO widths (0.25 / 0.5 / 1.0 mm)** under **Drawing scale**. Strong is then twice Normal, as ISO 128-20 asks.
+
+![Project properties, General page: Drawing scale Millimetres, Module M, and the Symbol lines at ISO widths checkbox with its tooltip](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-to-scale-symbol-iso-widths-option.png)
+
+![A motor symbol at M = 5 with Symbol lines at ISO widths off (left, Normal lines 0.5 mm) and on (right, 0.25 mm)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-to-scale-symbol-weights-off-on.png)
 
 - The box can only be ticked when the drawing scale is **Millimetres**. It is **off** by default, so an existing millimetre project looks as it did.
 - Ticking or clearing it redraws every symbol of the project at once.
@@ -182,6 +188,8 @@ A third check, **Line widths**, is listed in a millimetre project and not offere
 |---|---|
 | A width that is not in the ISO 128-20 series 0.13, 0.18, 0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0 mm (within 0.01 mm). | `Wire width 0.30 mm is not an ISO 128-20 width` |
 | Two widths used on one folio that are closer than 2:1. | `Line widths 0.25 mm and 0.35 mm: thick lines must be at least twice thin ones (ISO 128-20)` |
+
+![The Check panel with the Line widths findings for a 0.30 mm rectangle next to 0.50 mm wires: the off-series width, and the pair closer than 2:1 with its wires listed](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-to-scale-line-widths-check.png)
 
 - The series grows in rounded steps of about √2, so two widths **of the series** count as 2:1 when they are two steps apart: 0.18 with 0.35, 0.25 with 0.5 and 0.13 with 0.25 are fine; 0.25 with 0.35 is not. A width off the series needs a real 2:1.
 - Each folio gets at most one 2:1 finding, for its closest pair. Fix that pair and run the check again to see the next one.
@@ -222,6 +230,6 @@ A third check, **Line widths**, is listed in a millimetre project and not offere
 - **[CLI reference](cli_reference)** - `--export-pdf`
 - **[Conductors](conductors)** - wire properties
 
-> Checked against build `22fabe8a7` on 2026-12-07 (sections Sheet shape widths in mm, Symbol line weights at ISO widths and Line widths check: by hand on `affuteuse_250h.qet` at M = 5 on the PR #2108 branch: the presets and the 0.1 mm minimum of a rectangle, the option greyed in pixels and redrawing the symbols when ticked, and the two Line widths findings; ctest `tst_shapewidthmm`, `tst_symbolweightsmm` and `tst_linewidthcheck`, full suite 379/379 on `20bfe628b`). Earlier: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
+> Checked against build `22fabe8a7` on 2026-12-07 (sections Sheet shape widths in mm, Symbol line weights at ISO widths and Line widths check: by hand on `affuteuse_250h.qet` at M = 5 on the PR #2108 branch, where the screenshots were taken: the presets and the 0.1 mm minimum of a rectangle, the option greyed in pixels and redrawing the symbols when ticked, and the two Line widths findings; ctest `tst_shapewidthmm`, `tst_symbolweightsmm` and `tst_linewidthcheck`, full suite 379/379 on `20bfe628b`). Earlier: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
 > the to-scale options of the print window. Printed and exported output and the two
 > checks are taken from the program source.
