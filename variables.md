@@ -58,6 +58,49 @@ Both then read naturally in a label, which is why the difference goes unnoticed
 until someone changes the sheet field and every element label changes shape with
 it. If you want the number, use `%f`.
 
+### `%sf` and `%sF`: leave the sheet out on the same sheet
+
+> **Status: pending.** Everything in this section describes
+> [PR #2105](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2105),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+IEC 61082-1 (clause 5.8) writes a cross reference as `/sheet.cell`, such as
+`/3.B2`, and leaves the sheet out when the target is on the same sheet as the
+reference: `/.B2`. `%f` is always filled in, so `/%f.%l%c` cannot do that.
+`%sf` and `%sF` can:
+
+| Variable | Target on another sheet | Target on the same sheet |
+|---|---|---|
+| `%sf` | the sheet index, as `%f` | nothing |
+| `%sF` | the sheet field, as `%F` | nothing |
+
+With the target on sheet 3, cell B2:
+
+```
+/%sf.%l%c   on sheet 5  →  /3.B2
+/%sf.%l%c   on sheet 3  →  /.B2
+(/%sf.%l%c) on sheet 3  →  (/.B2)
+```
+
+"The same sheet" means the sheet the text is drawn on:
+
+| Text | Drawn on | Points at |
+|---|---|---|
+| contact list under a coil (master label) | the coil's sheet | each contact |
+| reference at a contact (slave label) | the contact's sheet | its coil |
+| sheet reference arrow (*Sheet references* tab) | the arrow's sheet | the arrow it is linked to |
+| PLC cross reference | the sheet of the PLC card or of the channel | the other one |
+
+Anywhere else, such as an element label or a conductor text, there is no
+other place, so `%sf` and `%sF` give the same as `%f` and `%F`.
+
+Both are listed under the label fields of *Project properties → New sheet →
+Cross-references* and *Sheet references*. Choosing **IEC** as the
+[drawing standard](revisions_and_documents) fills those fields with
+`/%sf.%l%c` for you.
+
 ### `%c` counts from 0 or 1 depending on a preference
 
 The column number comes out one lower when the *columns start at 0* preference
@@ -244,3 +287,5 @@ Two consequences:
 See also: **[Linking elements](element_linking)** ·
 **[The project database](project_database)** ·
 [Project XML](project_XML)
+
+> Checked against build `3a105a86f` on 2026-12-07 (section `%sf` and `%sF` only: ctest `tst_xrefsamefolio`, full suite 377/377, and `--export-svg` of `examples/affuteuse_250h.qet` with the labels set to `/%sf.%l%c`, which drew `/.D5`, `(/.I11)` and `/2.E11` on sheet 5).

@@ -181,6 +181,37 @@ where an older QElectroTech keeps it when it saves the project. A value this
 QElectroTech does not know is kept as typed and treated as As before; the list
 shows it and keeps it unless you choose another.
 
+### IEC cross references
+
+> **Status: pending.** Everything in this section describes
+> [PR #2105](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2105),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+Choosing **IEC** in the list also sets the cross references and sheet
+references to the form of IEC 61082-1 (clause 5.8): `/3.B2`, and `/.B2` when
+the target is on the same sheet (see [`%sf` and `%sF`](variables)).
+
+| Field (*Project properties → New sheet*) | As before | IEC |
+|---|---|---|
+| *Cross-references*, master label, every type | `%f-%l%c` | `/%sf.%l%c` |
+| *Cross-references*, slave label, every type | `(%f-%l%c)` | `(/%sf.%l%c)` |
+| *Sheet references* label | `%f-%l%c` | `/%sf.%l%c` |
+
+- Only a field still holding the value in the other column changes. A label
+  you typed yourself is kept.
+- Choosing **As before** or **NFPA** again puts back the As before values
+  where a field still holds the IEC one.
+- The fields on the *New sheet* page change as soon as IEC is chosen, so you
+  can check them before pressing **OK**. Nothing is saved until **OK**.
+- Only choosing in the list does this. Opening the dialog of a project that is
+  already IEC and pressing **OK** leaves the labels as they are.
+
+The tooltip of the list says so: *Choosing IEC writes cross references and
+folio reports as /3.B2, and /.B2 on the same sheet, where they are still as
+QElectroTech gives them.*
+
 ### Saving over a newer project
 
 When a project was saved by a newer QElectroTech and you press save in an older
@@ -196,4 +227,4 @@ Added in #2005.
 [Plants and locations](plants_and_locations) · [Title block templates](title_blocks) ·
 [Project database](project_database) · [Variables & formulas](variables)
 
-> Checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `3a105a86f` on 2026-12-07 (section IEC cross references: ctest `tst_xrefsamefolio::dialogFollowsTheStandardPicked` and `openingTheDialogChangesNothing` on the PR #2105 branch, labels and tooltip read from source). Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
