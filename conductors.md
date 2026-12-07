@@ -824,6 +824,58 @@ projects are not affected.
 
 Added in #1844.
 
+### The angled T-junctions: Thru left and Thru right (IEC 61082-1, 7.1.3.1)
+
+> **Status: pending.** Everything in this section describes
+> [PR #2119](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2119)
+> and the symbol change it brings in,
+> [qelectrotech-elements#102](https://github.com/qelectrotech/qelectrotech-elements/pull/102),
+> neither merged yet. Nothing here works until both land — check the PRs
+> before trying any of this against your own build. This section will drop
+> this notice once they do.
+
+IEC 61082-1 (clause 7.1.3.1, figures 29 and 32) draws a T-joint with a 45°
+stroke to show where the wires really meet. The slanted wire is the feed. The
+device on the branch takes both wires: the feed lands there and leaves again
+for the other side. The *Connections* toolbar's **T-junction** and
+**T-junction, mirrored** place these symbols. They are **Thru left** and
+**Thru right** in the collection, under *Electric › All-pole › Connections*.
+
+These two symbols are **Junction** symbols with this chain:
+
+| Symbol | Source (the slanted side) | Target 1 | Target 2 | Wiring list |
+|---|---|---|---|---|
+| **Thru left** | left (terminal 1) | branch (terminal 3) | right (terminal 2) | left → branch, branch → right |
+| **Thru right** | right (terminal 2) | branch (terminal 3) | left (terminal 1) | right → branch, branch → left |
+
+Before this change they were plain terminals, so each of the three wires ended
+at the T. With a device L on the left, R on the right and B on the branch of a
+Thru left, **Project → Wiring list (database)** gave three rows that end at the T:
+
+![Wiring list before: three rows, L, B and R each ending at terminals 1, 3 and 2 of the T](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-thru-before.png)
+
+Now it gives the two runs that are really wired, L to B and B to R:
+
+![Wiring list after: two rows, L to B and B to R](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-thru-after.png)
+
+The cable list and the terminal strip follow the same chain (see the table
+above). **Splice** in the same folder stays a terminal: it is a real part,
+a crimp splice, with its own label, and it belongs in the parts list.
+
+Limits:
+
+* A project keeps the copy of a symbol saved in it. A project that already has
+  Thru left or Thru right keeps the old terminal copy, and goes on placing that
+  copy, until you run **Update elements from the collections** (see
+  [Symbols already on the sheet](placed_symbols) §4).
+* After that update, the copies already on the sheet act as junctions only once
+  the project is closed and opened again.
+* *T-junction, double wire at the branch, from the left* / *from the right*
+  have no built-in symbol, so they place the one highlighted in the collection,
+  and their chain is whatever that symbol says.
+
+> Checked against build `8074bcd22` on 2026-12-08 (by hand: Thru left and Thru right with devices on all three connections, **Project → Wiring list (database)**, before and after; ctest `tst_thrujunctions`).
+
 ---
 
 ## 16. Drawing fixes
