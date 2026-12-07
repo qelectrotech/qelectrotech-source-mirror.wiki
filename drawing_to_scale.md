@@ -110,6 +110,47 @@ In a millimetre project, picking a paper size (A3, A4...) for a folio in its pro
 | **Text height** | The size boxes of independent texts, wire texts and the symbol text table show the **capital height h in mm** (ISO 3098) instead of points. The default 9 pt text is about 2.1 mm high; 2.5 mm is about 10.9 pt. Wire texts keep whole points. The default wire pages of the project and of the application stay in points. |
 | **Dimensions** | A dimension measures at the project's scale: at M = 2.5 mm, 4 px are 1 mm. |
 
+### Sheet shape widths in mm
+
+> **Status: pending.** Everything in this section describes
+> [PR #2106](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2106),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+Lines, rectangles, ellipses and polygons drawn on a folio take their width the same way as wires:
+
+- In the shape's properties the width is shown and typed in **mm**, with the same **ISO 128-20** preset list next to it: 0.18, 0.25, 0.35, 0.5, 0.7 and 1.0 mm. Picking a preset fills the box; the list then goes back to **Preset**.
+- The smallest width is **0.1 mm**, for shapes and wires alike. (A width of 0 would draw a hairline one screen pixel wide at any zoom.)
+- With several shapes of different widths selected, the box shows **Various**. Changing something else, such as the colour, leaves each shape's width as it was; typing a width sets it on all of them.
+- What is stored is still the width in pixels, so the file stays readable by older versions.
+
+In a project drawn in pixels the shape width box is unchanged.
+
+### Symbol line weights at ISO widths
+
+> **Status: pending.** Everything in this section describes
+> [PR #2107](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2107),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+Symbols are drawn with five line weights. In a millimetre project **thin** is 0.18 mm (see the table above); the others are pixel widths, so what they measure on paper depends on M:
+
+| Weight (symbol editor) | As before | At M = 2.5 | At M = 5 | With **Symbol lines at ISO widths** |
+|---|---|---|---|---|
+| Normal | 1 px | 0.25 mm | 0.5 mm | **0.25 mm** |
+| Strong | 2 px | 0.5 mm | 1.0 mm | **0.5 mm** |
+| High | 5 px | 1.25 mm | 2.5 mm | **1.0 mm** |
+
+To draw them at the ISO 128-20 widths whatever M is, open **Project → Project properties**, page **General**, and tick **Symbol lines at ISO widths (0.25 / 0.5 / 1.0 mm)** under **Drawing scale**. Strong is then twice Normal, as ISO 128-20 asks.
+
+- The box can only be ticked when the drawing scale is **Millimetres**. It is **off** by default, so an existing millimetre project looks as it did.
+- Ticking or clearing it redraws every symbol of the project at once.
+- It is saved in the project only when it is on.
+- Zoomed far out, the weights keep 1, 2 and 5 screen pixels so that outlines do not fade.
+- The symbol editor is unchanged: it draws without a project scale.
+
 ---
 
 ## 8. The two new checks
@@ -126,6 +167,27 @@ In a millimetre project, picking a paper size (A3, A4...) for a folio in its pro
 - A folio and a check report **at most 200 findings**; a last finding then says how many were left out.
 - A wire number over a wire of its own potential is not reported. A text over another potential is reported once, however many of its wires it crosses.
 - In a project drawn in pixels both checks are off. They can be switched on or off per project like the others, see [Check settings of a project](project_languages_and_checks#7-check-settings-of-a-project).
+
+### Line widths check
+
+> **Status: pending.** Everything in this section describes
+> [PR #2108](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2108),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+A third check, **Line widths**, is listed in a millimetre project and not offered in a project drawn in pixels. It looks at the widths of the **wires** and the **sheet shapes** of each folio, and reports; it never changes the drawing.
+
+| Finds | Example finding |
+|---|---|
+| A width that is not in the ISO 128-20 series 0.13, 0.18, 0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0 mm (within 0.01 mm). | `Wire width 0.30 mm is not an ISO 128-20 width` |
+| Two widths used on one folio that are closer than 2:1. | `Line widths 0.25 mm and 0.35 mm: thick lines must be at least twice thin ones (ISO 128-20)` |
+
+- The series grows in rounded steps of about √2, so two widths **of the series** count as 2:1 when they are two steps apart: 0.18 with 0.35, 0.25 with 0.5 and 0.13 with 0.25 are fine; 0.25 with 0.35 is not. A width off the series needs a real 2:1.
+- Each folio gets at most one 2:1 finding, for its closest pair. Fix that pair and run the check again to see the next one.
+- A wire is taken at the width it is drawn at: the width of its potential type when the type sets the look.
+- Shapes are skipped when they are not printed: on a hidden or non-printable layer, of a hidden kind, or a cabinet-layout surface or duct. The lines inside symbols are not looked at.
+- Accepting a finding on one folio does not hide the same finding on another. A shape from a file saved before shapes had an identity gets a new one at each load, so a finding accepted on it can come back after the project is reopened.
 
 ---
 
@@ -160,6 +222,6 @@ In a millimetre project, picking a paper size (A3, A4...) for a folio in its pro
 - **[CLI reference](cli_reference)** - `--export-pdf`
 - **[Conductors](conductors)** - wire properties
 
-> Checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
+> Checked against build `20bfe628b` on 2026-12-07 (sections Sheet shape widths in mm, Symbol line weights at ISO widths and Line widths check: ctest `tst_shapewidthmm`, `tst_symbolweightsmm` and `tst_linewidthcheck` on the PR #2108 branch, full suite 379/379; labels and tooltips read from source). Earlier: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the Drawing scale setting and
 > the to-scale options of the print window. Printed and exported output and the two
 > checks are taken from the program source.
