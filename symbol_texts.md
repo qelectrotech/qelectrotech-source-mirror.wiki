@@ -34,6 +34,115 @@ default.
 
 ---
 
+## 1a. The designation left of or above the symbol (IEC 61082-1, 7.1.6.1)
+
+> **Status: pending.** Everything in this section describes
+> [PR #2123](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2123),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+IEC 61082-1 (7.1.6.1) puts the designation of a symbol **to its left** on a
+vertical line and **above it** on a horizontal line. It never goes on the
+right: that side is kept for mechanical links and cross references. About half
+of the library symbols come with their label field on the right. Two tools
+help, and both are off until you switch them on:
+
+| Tool | Where | What it does |
+|---|---|---|
+| **Put the designation of a placed symbol on its left, or above it (IEC 61082-1, 7.1.6.1)** | *Project properties → General* | A symbol dropped from the collections with its designation on the wrong side has its texts placed left of it, or above it. |
+| **Designation side** check | *Project properties → General → Checks*, then *Project → Check project* | Lists the symbols already drawn with their designation on the wrong side. |
+
+![Project properties, General page: Put the designation of a placed symbol on its left, or above it (IEC 61082-1, 7.1.6.1), ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/symbol-texts-designation-side-setting.png)
+
+### Which line a symbol is on
+
+QElectroTech reads it from the symbol's terminals, as they face on the folio:
+
+| Terminals | Line | Designation goes |
+|---|---|---|
+| all up or down (north, south) | vertical | to the left, centred on the body |
+| all left or right (east, west) | horizontal | above, centred |
+| both ways, or none | none | nothing is checked or moved |
+
+A coil turned a quarter (Space while placing) has its terminals left and right,
+so it is on a horizontal line.
+
+### What counts as the designation
+
+Each text of the symbol that shows its label: the **label** field, or a
+composite text with `%{label}`, `%{structure_id}` or `%{structure_id_full}`.
+A text hidden only by *View › Show* still counts. A folio report has no
+designation here, because its text says where its other end is.
+
+A designation is on the **wrong side** when it starts past the middle of the
+symbol: its left edge right of the middle on a vertical line, its top below
+the middle on a horizontal one. A designation above a vertical symbol is not
+reported.
+
+### Placing
+
+With the setting ticked, placing works as follows:
+
+1. Drop a symbol from the collections and click to place it.
+2. If its designation is on the wrong side, its texts are placed with the code
+   of *Place symbol texts* (section 1):
+   - left of the symbol on a vertical line, its lines aligned right;
+   - above it, centred, on a horizontal line.
+3. A longer label later grows away from the symbol, not into it.
+
+The texts move as one block, the label with its notes, as *Place symbol texts*
+does. The move is part of the same undo step as the placing: one *Undo* takes
+the symbol away.
+
+An empty label counts too, by where its box stands. A symbol numbered or named
+after placing then fills its label in on the right side.
+
+Below, K1 was placed before the setting was ticked; K2 and K3 after, K3 turned
+a quarter:
+
+![Three coils: K1 with its designation on its right, placed before the setting was ticked; K2 with its designation on its left; K3 on a horizontal line with its designation above](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/symbol-texts-designation-side-placed.png)
+
+Symbols already on the folios do not move, and the library files do not
+change. To fix symbols already drawn, run the check, then select them and use
+*Place symbol texts* (left, or top).
+
+### The check
+
+Tick **Designation side** among the checks of *Project properties → General*,
+or right-click the check in the Check panel and choose **Switch this check on
+for this project**. It is off in every project until then, at both drawing
+scales. *Project → Check project* then lists each symbol on the wrong side:
+
+![The Check panel: Designation side (1), K1: designation to the right of a symbol on a vertical line](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/symbol-texts-designation-side-check.png)
+
+A symbol whose designation has no label of its own, written only with
+`%{structure_id}`, is named by the text it shows.
+
+### In the project file
+
+The setting is saved as `<designation_side on_placing="left_or_above"/>`, and
+the check as `DesignationSide` in the `check_rules_on` property. Each is
+written only when it is on, in `.qet`, `.qetz` and `.qetdb`. A project that
+uses neither is saved as before.
+
+### Limits
+
+- Only placing from the collections moves the designation. Paste, *Replace the symbols...* and
+  the scripting `addElement()` do not, and neither does turning a symbol after
+  it is placed: the check finds it.
+- A designation inside a text group is not checked. When placing, the group
+  moves with the block.
+- While *View › Show* hides the symbol texts, placing moves nothing, as
+  *Place symbol texts* does.
+- A contact whose cross reference sits "by alignment", and whose label has
+  neither top nor bottom alignment, gets the cross reference between the label
+  and the symbol. Library labels are top-aligned, and the placement keeps that.
+
+Added in #2123.
+
+---
+
 ## 2. From a script
 
 ```javascript
@@ -244,6 +353,6 @@ version.
 * [Title blocks](title_blocks)
 * [Drawing aids](drawing_aids)
 * [Symbols already on the sheet](placed_symbols)
-> Checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
+> Checked against build `9daebfce4` on 2026-12-08 (§1a by hand on that build: a library coil dropped with the setting off and on, turned with Space, Undo and Redo, Designation side switched on and Check project run; ctest `tst_designationside`, full suite 378/378). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
 > The toolbar of the rich text editor: checked by hand on build `7d5728e20` on 2026-12-05 (a free text opened in **Edit text**, toolbar and the Source tab's right-click menu seen); keys read from source, `richtexteditor.cpp`.
 > Earlier sections: the alignment dialog section was read from the source of build `3a06a1c6d` on 2026-12-01 (the Close button and the OK-only composite text dialog confirmed in the source); the rest was checked against build `b49ce16c4` on 2026-11-27.
