@@ -104,6 +104,72 @@ inside boxes chain, outermost first: `-B2-A1-K1`.
 
 Added in #1964.
 
+### A symbol that is not part of the box around it (`>`, IEC 61082-1, 7.1.6.5)
+
+> **Status: pending.** Everything in this section describes
+> [PR #2120](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2120),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+Sometimes a symbol has to be drawn inside a structure box that it does not
+belong to: a coil that sits in the control panel, drawn next to the field
+devices of box `+FIELD-A1` because that is where it fits on the folio.
+IEC 61082-1 (7.1.6.5) marks such a symbol with `>` in front of its
+designation.
+
+Tick **Not part of the box around it** in the symbol's properties, on the
+*Information* tab. With several symbols selected, the same tick is in the
+side panel. It is off by default.
+
+A ticked symbol:
+
+- **takes nothing from the boxes around it.** Its plant, location and product
+  levels are its own, else its folio's. Its texts, the duplicate-label check,
+  the device navigator, the terminal strips and the project database views
+  (section 6) all treat it as outside every box.
+- **is drawn with `>` in front of its designation**, in each label display
+  (section 5: label only, short, full), and in `%{structure_id}` and
+  `%{structure_id_full}`. `%{label}` stays the label as typed.
+
+A `>` already typed in front of the label by hand is taken as the mark, not
+doubled.
+
+A sheet `=FACTORY+CP1` with a box `+FIELD -A1` round two coils, label display
+*Full*. K2 not ticked, both take the box:
+
+![Two coils inside a structure box +FIELD-A1 on folio =FACTORY+CP1: K1 shows =FACTORY+FIELD-A1-K1 and K2 shows =FACTORY+FIELD-A1-K2](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/designations-outsidebox-before.png)
+
+K2 ticked: it takes its folio's place and shows `>`:
+
+![The same folio with K2 ticked: K1 still shows =FACTORY+FIELD-A1-K1, K2 shows >=FACTORY+CP1-K2](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/designations-outsidebox-after.png)
+
+![The element properties of K2, Information tab, with Not part of the box around it ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/designations-outsidebox-properties.png)
+
+Unticking it is one undo step, like any other change on that tab.
+
+| Symbol | Where the tick is |
+|---|---|
+| a device (coil, motor, …) | *Information* tab of its properties |
+| a contact linked to a coil | none: it shows its coil's name, so it follows the coil's tick |
+| a folio report | none: its name says where its other end is |
+
+In the project file the tick is the element information
+`outside_box="true"`, written only while it is ticked: a symbol nobody ticked
+is saved as before.
+
+Limits:
+
+- The tick is per symbol. There is no per-box list of symbols that are not
+  part of it.
+- The parts list, wiring list and other lists already give the whole
+  designation, so they carry no `>`.
+- `outside_box` is a name QElectroTech reads, like `label_shown` and
+  `exclude_from_bom`. A custom property of that name, made by hand in an old
+  project, is read as the tick.
+
+Added in #2120.
+
 ## 4. Higher levels: `==` and `++`
 
 `==` (higher-level function) and `++` (higher-level location) sit above the
@@ -244,4 +310,4 @@ Added in #1840, #1956, #1970, #1975.
 [Project database](project_database) · [Terminal strips](terminal_strips) ·
 [Symbol texts](symbol_texts)
 
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `e5b0e16bc` on 2026-12-08 (section 3, *A symbol that is not part of the box around it*: by hand on that build, K2 ticked and unticked in its properties with Apply and Undo, label display Full; ctest `tst_outsidebox`, full suite 378/378). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
