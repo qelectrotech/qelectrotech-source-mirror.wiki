@@ -261,7 +261,52 @@ Added in qelectrotech-elements#103.
 
 ---
 
+## 10. Placing a channel where it is used
+
+> **Status: pending.** Everything in this section describes
+> [PR #2128](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2128),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+IEC 61082-1 (7.4.7) draws each channel on the sheet where its circuit is.
+**Project → Place a PLC channel...** places it there, linked, without going
+through §3:
+
+1. Open the sheet the channel belongs on.
+2. Choose *Project → Place a PLC channel...*. The list shows the free entries
+   of every PLC card of the project: number, type, address and function.
+3. Pick an entry. *Channel symbol* shows the symbol it will be drawn with.
+4. Press **Place**, or double-click the entry.
+5. The channel follows the mouse: click where it goes. It is linked to the
+   entry in the same undo step, so one *Undo* takes it away, link and all.
+6. With **Then place the next free entry of the card** ticked (the default),
+   the next free entry follows. Press Escape or right-click to stop.
+
+![The Place a PLC channel dialog: -A1 (folio 1) with entries 3 to 8, I0.2 to I0.7, and -A2 (folio 1) with entries 2 to 4; Channel symbol: PLC channel, digital input; Then place the next free entry of the card, ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plc-place-channel-dialog.png)
+
+The symbol is the split PLC channel of the entry's type from the collection
+(§9), when the collection has it. **Choose...** picks another one, which must
+be a PLC channel symbol (§2). On a card that mixes types, each type takes its
+own symbol. Entries whose type has no symbol are left out, and the status bar
+says so.
+
+Below, I0.2 and I0.3 of -A1 were placed with two clicks and a right click:
+
+![Sheet 2 with the channels drawn before, and two new ones below them: -A1 I0.2 and -A1 I0.3](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plc-place-channel-sheet.png)
+
+| Situation | What happens |
+|---|---|
+| every entry of every card is linked | the dialog says *No PLC card of this project has a free entry.* |
+| no symbol for the entry's type | *Channel symbol* reads *none: choose a PLC channel symbol*; *Place* asks for one |
+| a symbol that is not a PLC channel is chosen | it is refused, with the reason |
+| the sheet is read-only | the status bar says so, and no dialog opens |
+
+Added in #2128.
+
+---
+
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)**
 
-> Checked against build `735bd2aef` on 2026-12-09 (§7: by hand on build `6dace9526`, a card dragged from C3 to E12 and back with Undo, and ctest `tst_plccrossref`; §8: by hand on that build, Check project on a project with two cards and a loose channel, and ctest `tst_plclooseends`; §9: the symbols of qelectrotech-elements#103 placed, linked and checked by hand, and found in the collection search).
+> Checked against build `10144e3e2` on 2026-12-09 (§10: by hand on that build, two channels placed on sheet 2 with the collection's symbols, the card's table showing them, and Undo; ctest `tst_plcchannelplacement`). Earlier: checked against build `735bd2aef` on 2026-12-09 (§7: by hand on build `6dace9526`, a card dragged from C3 to E12 and back with Undo, and ctest `tst_plccrossref`; §8: by hand on that build, Check project on a project with two cards and a loose channel, and ctest `tst_plclooseends`; §9: the symbols of qelectrotech-elements#103 placed, linked and checked by hand, and found in the collection search).
