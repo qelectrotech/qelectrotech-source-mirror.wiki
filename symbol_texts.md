@@ -50,7 +50,7 @@ help, and both are off until you switch them on:
 
 | Tool | Where | What it does |
 |---|---|---|
-| **Put the designation of a placed symbol on its left, or above it (IEC 61082-1, 7.1.6.1)** | *Project properties → General* | A symbol dropped from the collections with its designation on the wrong side has its texts placed left of it, or above it. |
+| **Put the designation of a placed symbol on its left, or above it (IEC 61082-1, 7.1.6.1)** | *Project properties → General* | A symbol placed with its designation on the wrong side has its texts placed left of it, or above it. |
 | **Designation side** check | *Project properties → General → Checks*, then *Project → Check project* | Lists the symbols already drawn with their designation on the wrong side. |
 
 ![Project properties, General page: Put the designation of a placed symbol on its left, or above it (IEC 61082-1, 7.1.6.1), ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/symbol-texts-designation-side-setting.png)
@@ -70,21 +70,25 @@ so it is on a horizontal line.
 
 ### What counts as the designation
 
-Each text of the symbol that shows its label: the **label** field, or a
-composite text with `%{label}`, `%{structure_id}` or `%{structure_id_full}`.
+Each text of the symbol that shows its label, in a text group or not: the
+**label** field, or a composite text with `%{label}`, `%{structure_id}` or
+`%{structure_id_full}`.
 A text hidden only by *View › Show* still counts. A folio report has no
 designation here, because its text says where its other end is.
 
-A designation is on the **wrong side** when it starts past the middle of the
-symbol: its left edge right of the middle on a vertical line, its top below
-the middle on a horizontal one. A designation above a vertical symbol is not
+A designation is on the **wrong side** when it stands level with the body of
+the symbol and starts past its middle: its left edge right of the middle on a
+vertical line, its top below the middle on a horizontal one. A designation
+above a vertical symbol is not
 reported.
 
 ### Placing
 
 With the setting ticked, placing works as follows:
 
-1. Drop a symbol from the collections and click to place it.
+1. Place a symbol: drop it from the collections and click, drag to drop a
+   copy on each line the drag crosses, or place the parts of a device type
+   (*One by one* or *All side by side* in the *Parts of …* question).
 2. If its designation is on the wrong side, its texts are placed with the code
    of *Place symbol texts* (section 1):
    - left of the symbol on a vertical line, its lines aligned right;
@@ -128,13 +132,12 @@ uses neither is saved as before.
 
 ### Limits
 
-- Only placing from the collections moves the designation. Paste, *Replace the symbols...* and
-  the scripting `addElement()` do not, and neither does turning a symbol after
-  it is placed: the check finds it.
-- A designation inside a text group is not checked. When placing, the group
-  moves with the block.
-- While *View › Show* hides the symbol texts, placing moves nothing, as
-  *Place symbol texts* does.
+- Only placing moves the designation: dropping from the collections, the
+  copies dropped along a drag, and the parts of a device type. Paste,
+  *Replace the symbols...* and the scripting `addElement()` do not, and neither
+  does turning a symbol after it is placed: the check finds it.
+- While *View › Show* hides the symbol texts, placing moves nothing:
+  *Place symbol texts* would move the other texts without the designation.
 - A contact whose cross reference sits "by alignment", and whose label has
   neither top nor bottom alignment, gets the cross reference between the label
   and the symbol. Library labels are top-aligned, and the placement keeps that.
@@ -353,6 +356,6 @@ version.
 * [Title blocks](title_blocks)
 * [Drawing aids](drawing_aids)
 * [Symbols already on the sheet](placed_symbols)
-> Checked against build `9daebfce4` on 2026-12-08 (§1a by hand on that build: a library coil dropped with the setting off and on, turned with Space, Undo and Redo, Designation side switched on and Check project run; ctest `tst_designationside`, full suite 378/378). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
+> Checked against build `057cad105` on 2026-12-09 (§1a, its changes of that day: ctest `tst_designationside`, 20 tests, among them a drag dropping copies, a designation in a text group and a label above a vertical symbol). Earlier: checked against build `9daebfce4` on 2026-12-08 (§1a by hand on that build: a library coil dropped with the setting off and on, turned with Space, Undo and Redo, Designation side switched on and Check project run; ctest `tst_designationside`, full suite 378/378). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
 > The toolbar of the rich text editor: checked by hand on build `7d5728e20` on 2026-12-05 (a free text opened in **Edit text**, toolbar and the Source tab's right-click menu seen); keys read from source, `richtexteditor.cpp`.
 > Earlier sections: the alignment dialog section was read from the source of build `3a06a1c6d` on 2026-12-01 (the Close button and the OK-only composite text dialog confirmed in the source); the rest was checked against build `b49ce16c4` on 2026-11-27.

@@ -112,12 +112,6 @@ In a millimetre project, picking a paper size (A3, A4...) for a folio in its pro
 
 ### Sheet shape widths in mm
 
-> **Status: pending.** Everything in this section describes
-> [PR #2106](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2106),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 Lines, rectangles, ellipses and polygons drawn on a folio take their width the same way as wires:
 
 - In the shape's properties the width is shown and typed in **mm**, with the same **ISO 128-20** preset list next to it: 0.18, 0.25, 0.35, 0.5, 0.7 and 1.0 mm. Picking a preset fills the box; the list then goes back to **Preset**.
@@ -130,12 +124,6 @@ Lines, rectangles, ellipses and polygons drawn on a folio take their width the s
 In a project drawn in pixels the shape width box is unchanged.
 
 ### Symbol line weights at ISO widths
-
-> **Status: pending.** Everything in this section describes
-> [PR #2107](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2107),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 Symbols are drawn with five line weights. In a millimetre project **thin** is 0.18 mm (see the table above); the others are pixel widths, so what they measure on paper depends on M:
 
@@ -176,12 +164,6 @@ To draw them at the ISO 128-20 widths whatever M is, open **Project → Project 
 
 ### Twice the text height between wires
 
-> **Status: pending.** Everything in this section describes
-> [PR #2109](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2109),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 IEC 61082-1 (7.1.3.4) asks, where a text is placed between two parallel wires, for **at least twice the height of the text, and not less than 2 M**. The **Wire clearances** check above asks 2 M; with this change it asks the larger of the two:
 
 | Text between the wires | Capital height h | 2 × h | The check asks (M = 2.5 mm) |
@@ -200,12 +182,6 @@ IEC 61082-1 (7.1.3.4) asks, where a text is placed between two parallel wires, f
 ![The Wire clearances group of the Check panel with the finding: Wire and Wire are 5.0 mm apart with a text between them, less than twice its height (6.4 mm)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/drawing-to-scale-clearance-text-height-finding.png)
 
 ### Line widths check
-
-> **Status: pending.** Everything in this section describes
-> [PR #2108](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2108),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 A third check, **Line widths**, is listed in a millimetre project and not offered in a project drawn in pixels. It looks at the widths of the **wires** and the **sheet shapes** of each folio, and reports; it never changes the drawing.
 

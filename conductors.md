@@ -826,13 +826,12 @@ Added in #1844.
 
 ### The angled T-junctions: Thru left and Thru right (IEC 61082-1, 7.1.3.1)
 
-> **Status: pending.** Everything in this section describes
-> [PR #2119](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2119)
-> and the symbol change it brings in,
+> **Status: pending.** Everything in this section needs the symbol change
 > [qelectrotech-elements#102](https://github.com/qelectrotech/qelectrotech-elements/pull/102),
-> neither merged yet. Nothing here works until both land — check the PRs
+> not yet merged ([PR #2119](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2119),
+> the program side, is). Nothing here works until it lands — check the PR
 > before trying any of this against your own build. This section will drop
-> this notice once they do.
+> this notice once it does.
 
 IEC 61082-1 (clause 7.1.3.1, figures 29 and 32) draws a T-joint with a 45°
 stroke to show where the wires really meet. The slanted wire is the feed. The

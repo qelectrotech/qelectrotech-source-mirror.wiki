@@ -106,12 +106,6 @@ Added in #1964.
 
 ### A symbol that is not part of the box around it (`>`, IEC 61082-1, 7.1.6.5)
 
-> **Status: pending.** Everything in this section describes
-> [PR #2120](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2120),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 Sometimes a symbol has to be drawn inside a structure box that it does not
 belong to: a coil that sits in the control panel, drawn next to the field
 devices of box `+FIELD-A1` because that is where it fits on the folio.

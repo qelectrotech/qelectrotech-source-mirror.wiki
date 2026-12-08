@@ -151,5 +151,117 @@ shape:
 
 ---
 
+## 7. The channel's cross reference follows its card
+
+> **Status: pending.** Everything in this section describes
+> [PR #2125](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2125),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+A linked channel symbol keeps where its card stands, as `%{plc_crossref}`. It
+is written when the two are linked. It now follows the card, the same way an
+ordinary contact follows its coil, when any of these change:
+
+| What changes | Example |
+|---|---|
+| the card moves | dragged from C3 to E12 |
+| the card's own information | its label |
+| the card's folio | its information, its rows and columns, its row letters |
+| the folios | put in another order, one added or removed |
+| the project | its information, or the PLC cross reference formula in *Project properties* |
+
+![The same channel symbol twice: I0.0 PUMP RUNNING (1-C3) with its card at C3, and (1-E12) once the card was dragged to E12](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plc-crossref-follows.png)
+
+The new place is written into the channel symbol, so the drawing, the project
+database and the exports agree. A drag writes it once, when the card lands in
+another cell. *Undo* of the move puts the old place back.
+
+A project saved by an older version after its card moved shows the right
+cross reference once opened. A channel symbol on a folio that is not built
+yet is put right when its folio is built.
+
+Added in #2125.
+
+---
+
+## 8. Checking for loose ends
+
+> **Status: pending.** Everything in this section describes
+> [PR #2126](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2126),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+The Check panel has a row **PLC channels** (IEC 61082-1, 7.4.7). It lists:
+
+| Finding | Means |
+|---|---|
+| `-A1, entry 4 (I0.3): no channel symbol` | no channel symbol is linked to that entry of the card |
+| `-B9: PLC channel symbol linked to no card` | the channel symbol says nothing about where its card is |
+
+It is off until you switch it on: tick **PLC channels** among the checks of
+*Project properties → General*, or right-click its row in the Check panel and
+choose **Switch this check on for this project**. Then run
+*Project → Check project*.
+
+![The Check panel: PLC channels (10), with -A1, entry 3 (I0.2): no channel symbol and the entries after it](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plc-check-loose-ends.png)
+
+A card or channel with no label is named by its symbol's name. A spare entry
+can be accepted (right-click → **Accept this finding...**). It is known by its
+address, so it stays accepted when entries are added above it.
+
+Added in #2126.
+
+---
+
+## 9. Ready-made cards and channels in the collection
+
+> **Status: pending.** Everything in this section describes
+> [qelectrotech-elements#103](https://github.com/qelectrotech/qelectrotech-elements/pull/103),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+The collection has a folder **Split PLC (cards and channels)**, under
+*Electric › All-pole › Electronics › PLC and controllers*. Every symbol in it
+is ready to link, with no authoring (§1, §2) needed:
+
+| Symbol | Kind | Comes with |
+|---|---|---|
+| PLC card, 8 digital inputs | PLC master | I/O table I0.0 … I0.7, one card terminal each |
+| PLC card, 8 digital outputs | PLC master | Q0.0 … Q0.7, one card terminal each |
+| PLC card, 4 analogue inputs | PLC master | IW0 … IW6, two card terminals each |
+| PLC card, 4 analogue outputs | PLC master | QW0 … QW6, two card terminals each |
+| PLC channel, digital input / output | PLC slave | one terminal, input above, output below |
+| PLC channel, analogue input / output | PLC slave | two terminals |
+
+A card draws its table beside it: address, function and cross reference. It
+has supply terminals L+ and M on top, and its designation above it on the
+left. Edit the addresses, functions and terminal numbers of each card in its
+properties.
+
+![Card -A1 with its table: Address, Function, Cross-reference; I0.0 PUMP RUNNING 2-D3 and I0.1 LEVEL HIGH 2-D7](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plc-split-cards.png)
+
+A channel shows:
+
+- its entry's address in its box;
+- the card's terminal numbers at its terminals;
+- the card's designation on its left (IEC 61082-1, 7.1.6.1);
+- the entry's function on its right.
+
+Its cross reference to the card is QElectroTech's own, under the designation.
+
+![Three channels: -A1 I0.0 PUMP RUNNING (1-C3), -A1 I0.1 LEVEL HIGH (1-C3), -A2 IW0 TANK LEVEL (1-F3), with terminal numbers](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plc-split-channels.png)
+
+The names are in English, French, German, Spanish, Italian, Dutch, Polish,
+Portuguese and Czech.
+
+Added in qelectrotech-elements#103.
+
+---
+
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)**
+
+> Checked against build `735bd2aef` on 2026-12-09 (§7: by hand on build `6dace9526`, a card dragged from C3 to E12 and back with Undo, and ctest `tst_plccrossref`; §8: by hand on that build, Check project on a project with two cards and a loose channel, and ctest `tst_plclooseends`; §9: the symbols of qelectrotech-elements#103 placed, linked and checked by hand, and found in the collection search).
