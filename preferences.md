@@ -106,6 +106,7 @@ QElectroTech is restarted.
 | *With "auto conductor", a drag places a connection symbol on every wire it crosses* | off | dragging a corner, T-junction or folio report places one on every wire the drag crosses, in a project with *auto conductor* but without automatic connections | [Wiring tools](wiring_tools) §2 |
 | *Dragging with Ctrl held copies the selection* | off | a Ctrl drag leaves a copy that follows the mouse and is put down at the release | [Mouse modifiers](mouse_modifiers) §2 |
 | *Duplicate: the copy follows the mouse until a click* | off | Ctrl+D hangs the copy on the mouse like a paste, instead of stamping it at the configured spacing | [Keyboard-only control](keyboard_control) |
+| *Keep 2D cabinet footprints in sync with their schematic devices* | off | links the footprints of the cabinet layout to their schematic devices by uuid: labels, article and size follow | [Cabinet layout](cabinet_layout) §4b |
 | *After placing a device's head, ask how to place the parts of its device type* | off | after the head is placed: one by one, each following the mouse; all side by side to the right of the head; or not now, which leaves them free in the Device Navigator. Off, placing the head places nothing more | [Device types](device_types) |
 
 ### Projects
@@ -114,6 +115,7 @@ QElectroTech is restarted.
 |---|---|---|---|
 | *Do not store the labels of items in the copy paste* | **on** | a pasted symbol loses its label, its label formula, its comment and its location, so that it is not a second copy of the same device. A folio report in a project with chained reports keeps them. Off, the copy keeps them | |
 | *Use sheet numbers instead of their position in the project* | **on** | the Projects panel, the results of Search and replace and the plain cross references (`folio-cell`) give each sheet its number, the one shown in its title block, instead of its place in the project (1, 2, 3…) | [Projects panel and windows](projects_panel) §2 |
+| *Automatically add standard layers to new projects*, *Define standard layers...* | **on** | a project made with File > New starts with the standard layers; the button defines that set | [Layers](layers) §6 |
 | *Number the title block columns from 0 (1 otherwise)* | off | the columns along the top of every sheet are numbered from 0 | [Navigating folios](navigating_folios) §1 |
 | *Automatic backup of projects* | *Disabled* | a backup of each open project every so many minutes (the box counts in minutes), offered after a crash (next launch) | [Saving safely](saving_safely) §4 |
 | *Allow running JavaScript scripts (Project > Run a script, and --run)* | off | lets scripts and script buttons run. A script runs with your rights; only run scripts you trust. Greyed out while the environment variable `QET_ENABLE_SCRIPTING` is set, which wins | [JavaScript Scripting](scripting) |

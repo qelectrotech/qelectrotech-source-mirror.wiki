@@ -27,6 +27,7 @@
 **[Wires per terminal](wires_per_terminal)** — limit the wires on a terminal, chain wiring instead of stars
 
 **[Printing and exporting](printing_and_export)** — paper, PDF, images, and what each path does differently
+**[PDF import](pdf_import)** — turn a PDF printed by QElectroTech back into an editable project
 
 **[Drawing to scale](drawing_to_scale)** — millimetre scale with the IEC 61082-1 module M, printing at real size
 

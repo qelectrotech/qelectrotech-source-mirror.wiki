@@ -43,10 +43,13 @@ the latest last.
 | Description | what changed |
 | Author | who made it |
 | Approved by | who approved it |
+| Sheets | the sheets the revision changed (§4) |
+| Status | *open* or *closed* when the revision was started with **Start a revision**; empty for a revision typed in (§5) |
 
 ![The Revisions page of Project properties: the buttons Add a revision and Remove above a table with columns Revision, Date, Description, Author and Approved by, holding revisions A, B and C](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/revisions-project-properties.png)
 
-The buttons **Add a revision** and **Remove** are above the table.
+The buttons are above the table: **Add a revision**, **Remove** and **Sheets...** (§4),
+then **Start a revision**, **Close the revision** and **Reopen** (§5 and §6).
 
 - **Add a revision** adds a row dated today and starts editing it.
 - **Remove** deletes the selected row.
@@ -110,8 +113,20 @@ ticked on it.
 | **Close the revision** | finishes the open revision (§6) |
 | **Reopen** | opens the selected closed revision again |
 
+![The Revisions page: revision A closed with its description Lamps moved and sheets 2, 3, and revision B just started below it, open, with its Sheets column still empty](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/revisions-start-next.png)
+
 The **Status** column says *open* or *closed*; a revision typed in with **Add a
 revision** has none.
+
+- **Start a revision** gives the new row today's date and the user's name as its
+  author (§7). The index follows the last row's: a number keeps its width
+  (`09` gives `10`, `003` gives `004`), a single letter gives the next letter in
+  its case. After `Z`, after a longer name, or after a row with no index it is left
+  empty to type.
+- **Close the revision** asks for the details (§6).
+- **Reopen** works on the selected closed revision, and only while none is open.
+- All three are greyed out when the project file is read-only. A project that is
+  only locked by a closed revision is not read-only: that is where you unlock it.
 
 - A sheet is ticked when an edit is made on it, and when an edit made elsewhere
   (search and replace, a script, a terminal strip) changes its items.
@@ -175,19 +190,37 @@ pictures) are framed in orange:
 | IEC | the project is drawn to IEC |
 | NFPA | the project is drawn to NFPA |
 
-It changes nothing by itself: features to come will follow it. It is stored as
+On its own it changes only what the sections below say. It is stored as
 the project property `drawing_standard` (`iec`, `nfpa`) inside `<properties>`,
 where an older QElectroTech keeps it when it saves the project. A value this
 QElectroTech does not know is kept as typed and treated as As before; the list
 shows it and keeps it unless you choose another.
 
-### IEC cross references
+### IEC row letters
 
-> **Status: pending.** Everything in this section describes
-> [PR #2105](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2105),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
+Under **IEC** the rows of every sheet are lettered without I and O, which read
+like 1 and 0 (IEC 61082-1, 5.7.3.4): `A` to `H`, `J` to `N`, `P` to `Z`, then
+`AA`. A sheet has eight rows (A to H) by default, so only sheets with nine or
+more rows change: the ninth row is `J` instead of `I`.
+
+![Two copies of a twelve-row sheet side by side: on the left, As before, the rows are A to L, I among them; on the right, IEC, the rows are A to H, J, K, L, M](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/revisions-iec-row-letters.png)
+
+- The letters follow the standard everywhere a cell is written: the border and the
+  rulers, cross references, `%l` in labels and report texts, the symbol positions
+  in the project database and the reports, and *Jump to element*. A row typed
+  with an I or an O is no row under IEC.
+- A label already written from `%l` keeps its text, as it does when a symbol moves.
+- **As before** and **NFPA** keep all 26 letters.
+- Choosing or leaving IEC builds no sheet: the database renames the cells of the
+  sheets not built yet. The tooltip of the list says: *With IEC the rows of the
+  folios are lettered without I and O, which read like 1 and 0. As before keeps the
+  project exactly as it always was.*
+- Rows past `Z` sort as text in cross reference lists (`AA` before `B`); that holds
+  for every standard.
+
+Added in #2100.
+
+### IEC cross references
 
 Choosing **IEC** in the list also sets the cross references and sheet
 references to the form of IEC 61082-1 (clause 5.8): `/3.B2`, and `/.B2` when
@@ -214,12 +247,6 @@ QElectroTech gives them.*
 
 ### IEC wire text side
 
-> **Status: pending.** Everything in this section describes
-> [PR #2116](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2116),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 Choosing **IEC** also puts the text of new wires above a horizontal wire and to
 the left of a vertical one (IEC 61082-1, 7.1.3.5), where it is still below and
 to the right. The tooltip of the list says so. See
@@ -241,4 +268,4 @@ Added in #2005.
 [Plants and locations](plants_and_locations) · [Title block templates](title_blocks) ·
 [Project database](project_database) · [Variables & formulas](variables)
 
-> Checked against build `1f5c455c0` on 2026-12-08 (section IEC wire text side: by hand on that build, the tooltip and the New sheet defaults after choosing IEC; ctest `tst_wiretextside`). Earlier: checked against build `3a105a86f` on 2026-12-07 (section IEC cross references: ctest `tst_xrefsamefolio::dialogFollowsTheStandardPicked` and `openingTheDialogChangesNothing` on the PR #2105 branch, labels and tooltip read from source). Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; sections 5 and 8: by hand on a demo project of three sheets, a revision started, edited on two sheets, closed with a description and the next one started, and IEC chosen on a sheet of twelve rows; the index rule, the greyed buttons and the row letters read from source). Earlier: checked against build `1f5c455c0` on 2026-12-08 (section IEC wire text side: by hand on that build, the tooltip and the New sheet defaults after choosing IEC; ctest `tst_wiretextside`). Earlier: checked against build `3a105a86f` on 2026-12-07 (section IEC cross references: ctest `tst_xrefsamefolio::dialogFollowsTheStandardPicked` and `openingTheDialogChangesNothing` on the PR #2105 branch, labels and tooltip read from source). Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

@@ -139,6 +139,7 @@ Edits in the table are not written straight away: **Apply** writes them,
 | Function | generic, phase, neutral |
 | Form | what the terminal is built as: see [A terminal's form and stage](#a-terminals-form-and-stage) |
 | LED | whether the block carries an indicator |
+| Shield | ticked for the terminal that is the screen of a cable; its Cable cell can then be linked to a project cable: see [A shield linked to a cable](#a-shield-linked-to-a-cable) |
 
 Type and function come from the terminal element's own definition — see
 **[Linking elements](element_linking)** for how an element declares them.
@@ -241,6 +242,10 @@ is greyed out. To be bridgeable, the selected real terminals must:
 6. include **at least one terminal that is not already bridged**.
 
 Fail any of the six and the operation is refused rather than partially applied.
+
+The six rules are those of the **Bridging the terminals** button. A terminal can also
+belong to several bridges at once, one per track: see
+[Two bridges at one terminal](#two-bridges-at-one-terminal).
 
 Bridges carry a colour, chosen from a fixed palette — red, blue, white, dark
 grey, black — with **dark grey** the default. The colour is a drawing
@@ -635,6 +640,229 @@ sheet. See [JavaScript Scripting](scripting#terminal-strips) (PR
 [#2050](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2050)).
 
 
+## 13. Added 5 – 14 December 2026
+
+### Breaking a long strip into parts when it is placed
+
+(PR [#2098](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2098))
+
+A strip with many terminals is drawn wider than a sheet. A project setting now
+breaks it into several drawings, each a **part** of the strip's terminals, when
+it is placed. It is **off by default**; a project that never turns it on is
+saved exactly as before.
+
+*Project → Project properties → Terminal plan* has, at the top of the page, a
+check box and a width:
+
+![The top of the Terminal plan page of the project properties: the check box Break the terminal strip ticked, with a width of 200 px beside it](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-break-setting.png)
+
+| Control | What it does |
+|---|---|
+| **Break the terminal strip** | off by default. Hover text: *A strip longer than the width below is placed as several drawings, each a part of its terminals. Without it the whole strip is always placed at once.* |
+| width (in px) | the widest a part may be, from 50 to 5000 px. It shows 300 px until you change it, and is greyed out until the box is ticked. Hover text: *The width a part of a strip does not exceed. The break falls after the last whole terminal which fits.* |
+
+* **Where the break falls.** A part takes terminals one after the other while the
+  next one still fits in the width; the break comes after the last whole
+  terminal that fits. A terminal wider than the width gets a part of its own. A
+  strip that fits is a single part.
+* **The style counts.** The two realistic styles draw wider terminals than the
+  schematic one, so the same strip can break into more parts in them. The list
+  below is worked out again when you change the **Drawing style** there.
+* **Placed drawings never move.** Changing the width, or the point of the sheet
+  a plan is placed at, does not touch a drawing already placed.
+* **Saved as** a `<strip_break width="…"/>` element with the layout, written
+  only while the box is ticked. A part is saved with the first terminal it
+  draws and how many (`first`, `count`); a drawing of a whole strip carries
+  neither, so older files read as the whole strip.
+
+### Placing a terminal plan: the list
+
+*Edit → Add → Add a terminal plan* opens **Place a terminal plan**. It replaces
+the drop-down list this dialog used to be.
+
+![The Place a terminal plan dialog with the strip =INST +CAB X2 broken into three parts, 1/3, 2/3 and 3/3, none of them placed yet](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-place-plan-dialog.png)
+
+| Part of the dialog | What it does |
+|---|---|
+| **Terminal plans of this project** (table) | one line per part of every strip, in the order of the terminal block manager. Columns **Terminal plan** (installation, location and name of the strip, for example `=INST +CAB X2`), **Section** (`2/3` is the second of three parts, `1/1` a strip that is not broken) and **Placed** (*yes* or *no*) |
+| **Search** | keeps the lines whose plan name contains the text, whatever its case |
+| **Drawing style** | **Schematic**, **Realistic (push-in)** or **Realistic (screw)**; the style the plan is placed in |
+| **Hide placed terminal strips** | leaves out the lines already placed |
+| **Place all unplaced terminal strips** | places every line not placed yet, **each part on a new sheet of its own**, in one undo step (*Place the terminal plans*). The table is greyed out while it is ticked |
+| **Position** | opens the nine-point picker (top, middle or bottom by left, centre or right) for where the plan goes on the sheet. The default is top left; it is not remembered between two openings |
+| **Place** | places the selected line on the sheet you opened the dialog from, and closes the dialog. Greyed out when the line is already placed, or when nothing is left to place |
+
+A line is **placed** when a plan already on a sheet draws terminals of that
+part, so the dialog never places the same part twice. A connector drawn as a
+device (see [Connectors](connectors)) is listed after the strips as
+`-XP1 (connector)`, and is never broken. At a point on the sheet the plan keeps
+a gap of 25 px to the drawing area, and one at the bottom keeps clear of a title
+block at the bottom edge.
+
+### Changing the drawing style of a placed plan
+
+(PR [#2141](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2141), issue #2136)
+
+The style could only be chosen when a plan was placed; changing it meant
+deleting the plan and placing it again. Now right-click a plan on a sheet and
+choose **Drawing style**:
+
+![The right-click menu of a terminal plan on a sheet, with the Drawing style submenu open: Schematic ticked, Realistic (push-in) and Realistic (screw)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-drawing-style-menu.png)
+
+* The style all the selected plans share is ticked. **Select several plans and
+  every one switches in a single undo step** (*Change the drawing style of
+  n terminal plan(s)*).
+* The three entries are greyed out, and the submenu does not appear when
+  nothing in it is usable, if the sheet is read-only, or if a selected plan is
+  **one part of a strip broken at placement**. The break was worked out for the
+  old style's width: place the plan again, and it splits for the new style.
+* The style is saved in the `draw_style` attribute as before; nothing changes in
+  existing projects.
+
+### Two bridges at one terminal
+
+(PR [#2103](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2103))
+
+A terminal can now belong to more than one bridge, for example a shorting bridge
+on `X2:1`–`X2:2` and an earth bridge on `X2:2`, `X2:4` and `X2:5`. Each bridge
+lies on one of **four tracks**, numbered 1 to 4; in the strip table the four
+narrow columns after **Stage** are those tracks, and a bridge is drawn in its
+own colour on its track.
+
+![The terminal table of strip X2 with X2:2 selected. Terminals X2:1 and X2:2 are joined by a grey bridge on track 1; X2:2, X2:4 and X2:5 by a green bridge on track 2](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-two-bridges.png)
+
+Two buttons of the strip editor work on **one selected terminal** (they stay
+idle with none or several selected). Both need your other edits applied first:
+if any are pending you get **Unapplied edits**, *Apply your terminal strip edits
+before editing a bridge.*
+
+**Create a bridge...** adds a separate bridge at the selected terminal:
+
+![The Create a bridge at X2:2 dialog: Track 3 and a grey colour on top, a list of the terminals of the strip with X2:2 ticked, and the message Select at least two terminals](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-create-bridge.png)
+
+| Control | What it does |
+|---|---|
+| **Track** | only the tracks free **across the whole span of the ticked terminals**, bridges drawn on a sheet included. The list changes as you tick terminals |
+| **Color** | the bridge colours (dark grey by default) and orange |
+| list of terminals | the terminals at the same stage as the one you started from. The one you started from is ticked and cannot be unticked |
+| **OK** | needs at least two terminals and a free track; otherwise the line under the list says why (*Select at least two terminals.*, *All four tracks are occupied across these terminals.*) |
+
+The new bridge is one undo step (*Create terminal strip bridge*). With **Bridges
+join the circuit** on (section 12) and different wire numbers on the terminals,
+it asks which number to keep, as a bridge made with **Bridging the terminals**
+does.
+
+**Edit a bridge...** changes the bridges of the selected terminal:
+
+![The Bridges of X2:2 dialog: a list of Track 1 with its terminals X2:1 and X2:2, and the terminals of the strip as check boxes](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-bridges-of-terminal.png)
+
+* The drop-down lists every bridge of the terminal by track (*Track 1: X2:1,
+  X2:2*), with its colour. Tick or untick terminals to change which it joins;
+  the others stay as they are. Taking `X2:5` out of the earth bridge leaves the
+  shorting bridge where it was.
+* The drop-down is locked while you have an unsaved change in the list.
+* A bridge **drawn on a sheet** is read-only here: the list is greyed out and the
+  dialog says *This bridge is edited in the drawing.* **Go to drawing** shows it.
+* **OK** is refused with *Another bridge occupies this track.* if the new set
+  collides with another bridge; with fewer than two terminals it says *Select at
+  least two terminals.* With **Bridges join the circuit** on, removing and adding
+  terminals in the same go is refused (*Apply removals before adding terminals
+  when bridges join potentials.*): do the removals first.
+* One undo step (*Edit terminal strip bridge*).
+
+**Bridging the terminals** and **Unbridge the terminals** work as before.
+
+### Sorting asks about the bridges
+
+(PR [#2143](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2143))
+
+**Automatic position** sorts the terminals the way the drawing is laid out and
+brings the bridges drawn on the sheets into the block. It never touched the
+bridges set in the editor, so one whose drawing had gone stayed for ever. When
+the block has any bridge, the button now asks first:
+
+![The question Delete the existing bridges? with the answers No and Yes](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-sort-question.png)
+
+* **No** (the default) sorts as it always did.
+* **Yes** deletes the block's bridges **once, the ones set by hand included**,
+  and the bridges of the drawing take their place. One undo brings the old
+  ones back whole. Only the block being sorted is touched.
+* A block with no bridge sorts without the question. A script's
+  `sortTerminalStrip` never asks and never rebuilds.
+
+### Deleting a terminal that a bridge joins
+
+(PR [#2144](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2144))
+
+Deleting a terminal symbol that a bridge of its block joins used to be refused
+with a message, and a symbol that was deleted left its terminal in the block.
+The message **Unable to delete the terminal** now ends with a question,
+*Delete the selection anyway?* (No is the default).
+
+* **Yes** deletes the symbol and takes its terminal out of the block. The
+  bridge loses it (a bridge of five joins four), and a bridge left with one
+  terminal is no bridge any more. One undo brings back the symbol, the bridge
+  and the terminal, in the place it had.
+* A terminal that is **a level of a multi-level terminal** is still refused,
+  with the message only, since which level goes with the symbol is not decided.
+  Unbridge it and remove its levels in the terminal block manager first.
+
+### A shield linked to a cable
+
+(PRs [#2110](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2110) and [#2133](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2133))
+
+In the strip table, tick **Shield** on a terminal that is the screen of a cable,
+and its **Cable** cell becomes a drop-down of the project's cables.
+
+* The first, empty entry keeps free text, as before. Choosing a cable **links**
+  the shield to it: the cell shows the cable's name, and when the cable is
+  renamed the shield follows, in the manager and on the plan. A cable with no
+  name, or one whose name is shared, is listed with its uuid in brackets.
+* The shield uses **no core**: its **Cable wire colour / number** cell is empty
+  and cannot be edited.
+* Typing a name in the cell instead, or unticking **Shield**, removes the link.
+  A cable name typed by hand and existing projects behave as they did.
+* If the linked cable is deleted, the terminal goes back to the cable name and
+  target that were typed by hand before; with none typed, both cells are empty.
+
+### A wire that ends on a folio report is named by what is beyond it
+
+(PRs [#2130](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2130) and [#2142](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2142))
+
+A wire that is no core of a cable and ends on a folio report (an arrow to
+another sheet) used to be named by the report itself, or by nothing, so the stub
+of the wire on a plan (*Draw the wires of a terminal strip above it*, section
+10) had no target, and the **Internal target** column of the
+[terminal list](reports_and_lists#the-terminal-list) was empty. It is now named
+by where it really goes, as a core of a cable already was:
+
+* The name is looked up at the **far side of the linked report**: the report's
+  partner, then the wires there. A chain of reports is followed, and one that
+  leads back to where it came from ends instead of circling.
+* A report with nothing beyond it, a dead end, does not end the search: the
+  other wires of the point are tried, and **a device's name wins** over the
+  name of a dead end.
+* **One name per wire**: where several devices are found, the **first in the
+  drawing** names the wire, the topmost and then the leftmost. It no longer
+  depends on the order of the wires in the file, so the name does not change
+  when the file is saved again.
+* A terminal of a strip is named by its label (`X3:29`); anything else by its
+  device and terminal (`K1:A1`).
+* A report linked to nothing, or to a partner with no wire of its own, gives
+  nothing to go on: the wire is named as before. Cables keep their targets.
+  Saved files are untouched; only the name shown in the plan and the lists
+  changes.
+
+### Scripts
+
+A script can list a strip's bridges, create one on a free track, read and set the
+default font size and terminal width of the plan, draw a plan in a given style
+and change the style of a plan already on a sheet (PRs
+[#2111](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2111),
+[#2141](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2141)).
+See [JavaScript Scripting](scripting#terminal-strips).
+
+
 ---
 
 See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbols-terminals)** (the Terminals tab) · **[Conductors](conductors)** — the wire properties, and the Cable field ·
@@ -645,5 +873,6 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand: the **Project** menu entry and the **Bridges join the circuit** box in *Project properties → General* were opened on that build and found unticked by default; the effect on wire numbers, the number question and the exclusions are taken from the program source and the PR). Sections 1–11: checked against build `3a06a1c6d` on 2026-12-01 and earlier.
+> Checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Section 13 by hand on that build: the **Break the terminal strip** box ticked at 200 px in *Project properties → Terminal plan* and **Place a terminal plan** opened on a 21-terminal strip (three parts, `1/3` to `3/3`; one part placed, `1/1`, with the box off); the **Drawing style** submenu of a placed plan; **Create a bridge...** and **Edit a bridge...** on `X2:2` with two bridges at it; the **Delete the existing bridges?** question from **Automatic position**. Every label and default read from the source. Not run by hand: the shield link (read from `terminalstripmodel.cpp`), the question before deleting a bridged terminal (`qetdiagrameditor.cpp`), the report naming (`realterminal.cpp`).
+> Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Project** menu entry and the **Bridges join the circuit** box in *Project properties → General* were opened on that build and found unticked by default; the effect on wire numbers, the number question and the exclusions are taken from the program source and the PR). Sections 1–11: checked against build `3a06a1c6d` on 2026-12-01 and earlier.
 > The Terminal manager window: checked by hand on build `7d5728e20` on 2026-12-05 (opened from Lists on `examples/industrial.qet`, toolbar and explorer seen); what Remove, Reload, Apply and Reset do read from source, `terminalstripeditorwindow.cpp`.

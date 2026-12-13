@@ -45,11 +45,20 @@ A workflow that works:
 
 ## 2. Order of columns and rows
 
-In the project's own properties, **Origin (of a coordinate system)** chooses
+In **Project properties → General**, **Cell numbering starts from:** chooses
 the corner the cells are counted from: **Top-Left** (the default), **Top-Right**,
 **Bottom-Left** or **Bottom-Right**. Column numbers and row letters on the
 border follow it, and so do the **cross-references** and *Jump to cell*, which
 use the same count. This replaces the old reverse column / row switches.
+
+Changing the corner opens every sheet of the project once, so that each symbol's
+cell is counted from the new corner at once: *Jump to element*, the reports and
+`--query` show the new cells even for sheets you had not opened. On a large
+project the **OK** takes a moment. Nothing happens until the corner is changed,
+and files save exactly as before. Fixed in #2101.
+
+Under the IEC drawing standard the row letters skip I and O; see
+[Revisions, document kinds and drawing standard](revisions_and_documents#8-the-projects-drawing-standard).
 
 ---
 
@@ -99,19 +108,7 @@ Findings are listed by check, each with its **Folio** and **Cell**. Double-click
 | **Wire clearances** | Parallel wires closer than 1 M, or 2 M with a text between them. On by default only in a project drawn to scale. See [Drawing to scale](drawing_to_scale#8-the-two-new-checks). |
 | **Texts on wires** | A wire text or free text that crosses a wire other than its own. On by default only in a project drawn to scale. See [Drawing to scale](drawing_to_scale#8-the-two-new-checks). |
 
-> **Status: pending.** This paragraph describes
-> [PR #2123](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2123),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This paragraph will drop
-> this notice once it does.
-
 **Designation side** (IEC 61082-1, 7.1.6.1): a symbol whose designation stands to its right on a vertical line, or below it on a horizontal one. Off in every project until switched on (section 7). See [Symbol texts](symbol_texts#1a-the-designation-left-of-or-above-the-symbol-iec-61082-1-7161).
-
-> **Status: pending.** This paragraph describes
-> [PR #2126](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2126),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This paragraph will drop
-> this notice once it does.
 
 **PLC channels** (IEC 61082-1, 7.4.7): an entry of a PLC card's I/O table with no channel symbol linked to it, and a PLC channel symbol linked to no card. Off in every project until switched on (section 7). See [PLC modules](plc_modules#8-checking-for-loose-ends).
 
@@ -194,6 +191,6 @@ Added in #2008.
 * [Wires per terminal](wires_per_terminal)
 * [Conductors](conductors)
 
+> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 2: the label **Cell numbering starts from:** read from source and seen in Project properties on that build; the stale cells fix read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
 > Checked against build `735bd2aef` on 2026-12-09 (the PLC channels paragraph: switched on and run with Check project on that build). Earlier: checked against build `9daebfce4` on 2026-12-08 (the Designation side paragraph: switched on in Project properties and run with Check project on that build).
 > Checked against build `3a06a1c6d` on 2026-12-01 (the two drawing-scale checks, read from the source; the rest as checked before).
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

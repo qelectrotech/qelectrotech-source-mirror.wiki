@@ -124,6 +124,39 @@ The print window offers the same groups (section 9).
 
 The group **Without device tags** shows everything except layer `400`.
 
+The table is the set QElectroTech ships. You can define your own set and have it put in every new project, see the next section.
+
+### Your own standard layers, and new projects
+
+(PR [#2156](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2156)) **Settings > Configure QElectroTech > General > Projects**, at the bottom, has a group **Layers**:
+
+![The Layers group of the Projects tab: the tick box Automatically add standard layers to new projects, ticked, and the button Define standard layers...](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/layers-standard-settings.png)
+
+| Control | What it does |
+|---|---|
+| **Automatically add standard layers to new projects** | **on by default**. A project made with **File > New** starts with the standard set already loaded, as if you had pressed **Load standard layers** in it. Taken when you press **OK** of the settings |
+| **Define standard layers...** | opens the dialog below. What you set there is what **Load standard layers** in the Layers dialog loads, in every project, and what the tick box above adds to new projects |
+
+Only a project made with **File > New** gets the layers. A project you open, one made from a project template and one made without the interface (command line, scripts) are left alone, so an older `.qet` is saved unchanged.
+
+![The Define standard layers dialog: the built-in layers 10 to 80 marked with an asterisk, then the layers 100 to 400 of the shipped set, with their description, colour, show, print and locked columns](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/layers-define-standard.png)
+
+The dialog lists, in one table, the eight built-in layers `10` to `80` (marked with `*`; the footnote says "* Standard layers cannot be renamed or removed.") and your standard layers `100` and up. It starts from the set in force, which is the shipped one until you save your own.
+
+| Control | What it does |
+|---|---|
+| **Filter** | hides rows whose layer name or description does not contain the text |
+| **Description** | edit in the cell. On a built-in layer it is the text a new project shows for it (an empty description leaves the project's own) |
+| **Color** | click for a colour dialog (**Layer color for "<layer>"**); right-click for **Reset to individual color** (the button reads **Default**: each item keeps its own colour) or **Choose color...** |
+| **Show**, **Print**, **Locked** | the layer's state when a project loads the set, built-in layers included |
+| **Add new layer...** | asks for a name (for example `100` or `Dimensions`) and then an optional description. A name that is a built-in layer, or already in the list, is refused |
+| **Rename layer...**, **Remove layer** | for your own layers; greyed out for the built-in ones |
+| **Import...**, **Export...** | read or write the list as CSV or XML (**Layer files**), the same formats as section 6's Import and Export. An import replaces the list in the dialog; nothing is kept until **OK** |
+| **Reset to defaults** | the shipped list again; on **OK** your saved set is dropped and the shipped one is back |
+| **OK**, **Cancel** | **OK** saves the set in your settings at once (not at the settings dialog's OK); **Cancel** discards the changes |
+
+When a set is loaded into a project the built-in layers take the description, colour, show, print and locked state from the set (an empty description keeps the project's); your layers are added, and a layer of the project with the same name is kept, its description filled in if empty. The groups are added as before. The set is kept per user, not in a project file.
+
 **Export...** writes the layers to a file you name; **Import...** reads one.
 
 | Format | Extension | Holds |
@@ -185,6 +218,8 @@ Layers are saved in the project file, as a `layers` block with the layers, their
 - **[Printing and exporting](printing_and_export)**
 - **[Element editor](element_editor)**: a symbol's default layer
 - **[Pictures on a sheet](pictures)**
+
+> Checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14, by hand: the Layers group in Configure QElectroTech > General > Projects (tick box on by default) and the Define standard layers dialog were opened and read, with the asterisks on layers 10 to 80 and the footnote. Not run: saving a set, Import, Export, Reset to defaults and the effect on a new project, which are read from `drawinglayers.cpp`, `layersdialog.cpp` and `QETDiagramEditor::newProject()`.
 
 > Checked against build `3a06a1c6d` on 2026-12-01 (by hand): Project > Layers..., the
 > right-click Assign to layer menu and the Layer field of the selection properties.

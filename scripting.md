@@ -334,7 +334,13 @@ A script can build a terminal strip (`addTerminalStrip`, `addTerminalToStrip`, `
 | `qet.setStripTerminalProperty(strip, terminal, property, value)` | sets `type` (`generic`, `fuse`, `sectional`, `diode`, `ground`, `antiparallel_diodes`, `resistor`, `varistor`, `test_socket`, `diode_reversed`) or `function` (`generic`, `phase`, `neutral`). An unknown word is refused |
 | `qet.ungroupTerminals(strip, [terminals])` | gives each terminal a position of its own again. Refused when none of them is grouped |
 | `qet.unbridgeTerminals(strip, [terminals])` | takes terminals off their bridge. Refused unless they are on one bridge made in the strip, next to each other, at an end of it |
-| `qet.addTerminalStripDrawing(folio, strip, x, y)` | draws the strip on a sheet with its top left corner at `x, y`, as *Add a terminal plan* does |
+| `qet.addTerminalStripDrawing(folio, strip, x, y [, style])` | draws the strip on a sheet with its top left corner at `x, y`, as *Add a terminal plan* does. The optional `style` is `schematic` (the default), `realistic_push_in` or `realistic_screw`; any other name is refused and logged. The whole strip is drawn: a script does not place the parts of a strip broken at placement |
+| `qet.terminalStripDrawings(folio)` | the terminal plans on a sheet, top to bottom then left to right, one line each: `index: 'name' at (x, y), style`. The index is the one `setTerminalStripDrawingStyle` takes |
+| `qet.setTerminalStripDrawingStyle(folio, index, style)` | changes the style of a plan on the sheet, in one undo step, as the right-click **Drawing style** menu does. True when the plan has the style afterwards, also when it had it already. False for an unknown style or index, and for one part of a strip broken at placement (place it again to change its style) |
+| `qet.stripBridges(strip)` | the bridges of a strip, one object each: `uuid`, `color` (`#rrggbb`), `track` (1 to 4), `automatic` (true when the bridge comes from the drawing, so it cannot be edited in the strip) and `elements` (the uuids of the terminal symbols it joins). A terminal that two bridges share is in both |
+| `qet.addStripPlanBridge(strip, [terminals], color, track)` | adds a separate bridge on the given track, as **Create a bridge...** does, in one undo step. It returns the new bridge's uuid, or an empty string when the colour is not valid, fewer than two terminals are given, a terminal index is not a whole number, or the track is not free across the terminals (see [Two bridges at one terminal](terminal_strips#two-bridges-at-one-terminal)). It never asks the wire number question that the dialog asks when bridges join the circuit |
+| `qet.terminalStripLayoutProperties()` | the plan's default layout: `font_pixel_size` and `terminal_width` (the width of the first level's terminal rectangle) |
+| `qet.setTerminalStripLayoutProperty(property, value)` | sets `font_pixel_size` (a whole number up to 99) or `terminal_width` (a number up to 1000; every level's terminal rectangle gets it), in one undo step. A value that is not a positive number, or an unknown property, returns false |
 
 ```js
 // strip_tidy.js: rename the first strip, mark its first terminal as a fuse, draw it on sheet 0
@@ -354,6 +360,88 @@ QET_ENABLE_SCRIPTING=1 qelectrotech --run strip_tidy.js panel.qet
 The same operations are not yet tools of the [MCP server](mcp_server).
 
 Added in #2050.
+
+### Cables
+
+(PR [#2112](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2112); drawing a cable from a script began in [Wiring tools](wiring_tools#4-a-cable-across-wires-from-a-script))
+
+A cable is named by the uuid `qet.addCable` or `qet.cables()` gives. Every call
+below is one undo step and returns `false` or an empty value, with the reason in
+the log, when it cannot be done.
+
+| Call | Does |
+|---|---|
+| `qet.cableProperties(cable)` | an object with the cable's fields: `designation`, `type`, `manufacturer`, `manufacturer_reference` (the **Part number** of the cable's properties), `comment`, `installation`, `location`, `length`, `show_designation`, `show_type`, `show_installation`, `show_location`, `show_length`, `text_offset_x`, `text_offset_y`, `core_offset_x`, `core_offset_y`, and the text formats `font.<text>` and `alignment.<text>` where `<text>` is `designation`, `type`, `installation`, `location` or `length`; the core colours have `font.cores` only. Offsets are in sheet units, an alignment is `left`, `center`, `right` or `default`. An unknown cable gives an empty object |
+| `qet.setCableProperty(cable, property, value)` | sets one of those fields, through the undo command the cable's properties dialog uses. `show_*` takes `"true"` or `"false"`, offsets a number, `font.*` a font description (empty = the default). An empty `designation`, an unknown property or a value that does not parse returns false and changes nothing. Setting `type` changes the text only, not the cores or their assignments |
+| `qet.cableParts(cable)` | the sections of the cable: `uuid`, `diagram` (the sheet's uuid), `x1`, `y1`, `x2`, `y2` |
+| `qet.addCablePart(folio, cable, [cores], x1, y1, x2, y2 [, [wires]])` | draws **another section** of an existing cable on a sheet. It returns the new section's uuid |
+| `qet.addCable(folio, designation, type, colors, length, x1, y1, x2, y2 [, [wires]])` | as in [Wiring tools](wiring_tools#4-a-cable-across-wires-from-a-script), with the optional last argument |
+
+The optional list of wire uuids (`[wires]`) chooses which of the wires the line
+crosses take part. Each wire named must be crossed and named only once; the
+others are left alone. Without it, every wire crossed is taken, as before. The
+cores of a section follow the order of the selected wires **along the line**.
+
+For `addCablePart`, `[cores]` holds the zero-based number of the core for each
+selected wire, in that same order. Give a core only once, and one the cable does
+not already use; a wire that already belongs to a cable is refused. With both
+`[cores]` and `[wires]` omitted or empty the section is an **unassigned
+continuation**, a line with no core on it, for a cable that carries on over a
+second sheet.
+
+```js
+// a two-core cable across wires 1701 and 1702 on sheet 16: the first section takes
+// only the wire the first uuid names, a second section on the same sheet the other
+var w1 = "{d1339271-92a0-5014-af05-4d26c1abaef0}", w2 = "{a7f10de3-611f-5ccc-8cb4-712753cc42d3}";
+var cable = qet.addCable(16, "W9", "LIYCY 2x0,75", ["br", "wh"], "5 m", 140, 480, 300, 480, [w1]);
+qet.setCableProperty(cable, "manufacturer", "Example Cables Ltd");
+qet.setCableProperty(cable, "manufacturer_reference", "EC-2075");
+qet.addCablePart(16, cable, [1], 140, 300, 300, 300, [w2]);   // core 1 on the other wire
+qet.log(JSON.stringify(qet.cableParts(cable)));
+```
+
+### A sheet's title block fields
+
+`qet.folioProperty(folio, property)` and `qet.setFolioProperty(folio, property,
+value)` read and set one field of a sheet's title block: `title`, `author`,
+`filename`, `plant`, `locmach`, `indexrev`, `folio` and `template`. Not
+`version`, which QElectroTech rewrites on every save. Each set is the undo step
+the title block dialog uses, so one **Ctrl+Z** takes it back.
+
+PR [#2140](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2140)
+adds **`date`**. A date is a value and a mode (a fixed date, or the current
+date), so it takes the words the project file writes:
+
+| Value | Sets |
+|---|---|
+| `yyyyMMdd`, for example `20261214` (the ISO form `2026-12-14` is accepted too) | a fixed date |
+| `today` | a fixed date, today's, worked out now |
+| `now` | the mode **use the current date**: the title block shows the day the project is opened or printed |
+| `null` (or an empty string) | no date |
+
+Reading `date` gives `yyyyMMdd`, `now` or `null`. Setting `today` therefore reads
+back as today's `yyyyMMdd`, not as the word. Any other value logs a message and
+returns false. Changing only the mode, fixed or current, with the same day, now
+counts as a change: before, the mode was lost on its way through undo and the
+change dropped as "no change", in the title block dialog too.
+
+```js
+for (var i = 0; i < qet.folioCount(); i++) qet.setFolioProperty(i, "date", "today");
+qet.save("");
+```
+
+Before this a script could only stamp the file with `qet.setTitleBlock`, which
+rewrites the file behind the open project.
+
+### A table's query
+
+`qet.tableQuery(folio, table)` returns the saved query of a table drawn from the
+project database (empty for another kind of table), and
+`qet.setTableQuery(folio, table, query)` replaces it, keeping the table's
+position and format, in one undo step. The query goes through the same read-only
+gateway as `qet.query`: one the gateway rejects, an empty one, or a table that is
+not a database table returns false. `table` is the index `qet.tables(folio)`
+shows.
 
 ### Where a symbol, a terminal or a wire is
 
@@ -586,8 +674,9 @@ from your own build, so it is always right for it.
 | free texts | `texts`, `textIndex`, `addText`, `textContent`, `setTextContent`, `setTextColor`, `setTextRotation`, `deleteText` |
 | shapes | `shapes`, `shapeIndex`, `addShape`, `shapeProperty`, `setShapeProperty`, `deleteShape`, `addPolygon`, `shapePolygon`, `setShapePolygon`, `addPath`, `shapePathNodes`, `setShapePathNodes`, `setShapeClosed` |
 | pictures | `images`, `imageIndex`, `addImage`, `addPdfPage`, `setImageScale`, `setImageRotation`, `cropImage`, `imageCrop`, `deleteImage` |
-| tables on a sheet | `tables(folioIndex)`, `tableIndex`, `addTable`, `setTablePosition`, `deleteTable` |
-| terminal strips | `terminalStrips`, `addTerminalStrip`, `removeTerminalStrip`, `addTerminalToStrip`, `removeTerminalFromStrip`, `stripRealTerminals`, `stripTerminals`, `terminalStripProperty`, `setTerminalStripProperty`, `setStripTerminalProperty`, `groupTerminals`, `ungroupTerminals`, `bridgeTerminals`, `unbridgeTerminals`, `sortTerminalStrip`, `addTerminalStripDrawing` |
+| tables on a sheet | `tables(folioIndex)`, `tableIndex`, `addTable`, `tableQuery`, `setTableQuery`, `setTablePosition`, `deleteTable` |
+| cables | `addCable`, `cables`, `cableProperties`, `setCableProperty`, `cableParts`, `addCablePart` |
+| terminal strips | `terminalStrips`, `addTerminalStrip`, `removeTerminalStrip`, `addTerminalToStrip`, `removeTerminalFromStrip`, `stripRealTerminals`, `stripTerminals`, `terminalStripProperty`, `setTerminalStripProperty`, `setStripTerminalProperty`, `groupTerminals`, `ungroupTerminals`, `bridgeTerminals`, `unbridgeTerminals`, `sortTerminalStrip`, `stripBridges`, `addStripPlanBridge`, `terminalStripLayoutProperties`, `setTerminalStripLayoutProperty`, `addTerminalStripDrawing`, `terminalStripDrawings`, `setTerminalStripDrawingStyle` |
 | auto-numbering | `autoNums`, `addAutoNum`, `removeAutoNum`, `renameAutoNum`, `useConductorAutoNum`, `useElementAutoNum`, `numberElement`, `renumberElementAutoNum`, `freeElementNumbers`, `assignElementNumber`, `assignElementAutoNum` |
 | the project database | `tables()`, `query`, `queryError` (read-only `SELECT`; see [the project database](project_database)) |
 | plants and locations | `renamePlant`, `renameLocation` |
@@ -722,4 +811,5 @@ change of mind shows up in one obvious place:
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand: `mirrorElement`, `elementMirror`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `setConductorPathBetween`, `exportCableList`, `saveFromDatabase` and `QET_SCRIPT_TIMEOUT_MS` run with `--run` on `examples/industrial.qet`; the terminal strip methods: read from source, not run). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Run headless with `--run` on a copy of `examples/industrial.qet` with a 21-terminal strip in it: `setFolioProperty` / `folioProperty` with `date` (`today`, `20261214`, `now`, `null`, a bad value, one undo); `terminalStripLayoutProperties` and `setTerminalStripLayoutProperty`; `addTerminalStripDrawing` with a style, `terminalStripDrawings`, `setTerminalStripDrawingStyle` (also with an unknown style); `stripBridges` and `addStripPlanBridge` (two bridges at one terminal); `addCable` with a wire list, `cableProperties`, `setCableProperty`, `addCablePart` and `cableParts`. `tableQuery` and `setTableQuery` read from source, not run.
+> Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: `mirrorElement`, `elementMirror`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `setConductorPathBetween`, `exportCableList`, `saveFromDatabase` and `QET_SCRIPT_TIMEOUT_MS` run with `--run` on `examples/industrial.qet`; the terminal strip methods: read from source, not run). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

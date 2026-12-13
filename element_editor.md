@@ -46,6 +46,7 @@ One toolbar button per primitive type:
 | Text | a fixed label, not editable once placed on a diagram |
 | Dynamic text field | a text item that **can** be edited per-instance on a diagram — this is what element information and formula variables attach to, see **[Variables & formulas](variables)** |
 | Terminal | a connection point |
+| Picture | a PNG, JPEG or SVG file kept inside the element, section 12 (**Add a picture**) |
 
 ### Placing terminals
 
@@ -374,6 +375,53 @@ The setting is kept in the symbol's definition as the kind information `takes_co
 
 ---
 
+## 12b. Added 6 – 14 December 2026
+
+### A picture in a symbol
+
+(PR [#2160](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2160), preview cache: commit `d50fa2bf9`) A symbol can hold a **picture** next to its lines, shapes and texts: a manufacturer's logo, or a front view of the device. The picture is stored **inside the element file**, so every project that places the symbol carries it, and it is drawn on the sheet, in the collection preview, on paper and in PDF. (A picture put on a sheet by itself is a different thing, see [Pictures on a sheet](pictures).)
+
+![The element editor with a symbol that holds a logo picture: the picture is selected and its properties are listed under the parts list](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-picture.png)
+
+**Adding one.** Click **Add a picture** in the toolbar at the left (the status bar says "Add a PNG, JPEG or SVG picture, saved inside the element") and choose a file (**Pictures**: `*.png *.jpg *.jpeg *.svg`; the folder is remembered). The picture then hangs on the mouse by its top left corner, on the grid; a left click puts it down and selects it, a right click cancels. It arrives at most 100 units on its longest side, with the proportions of the file.
+
+**Two questions about big files.**
+
+| File | What happens |
+|---|---|
+| a PNG or JPEG longer than **2048 pixels** on its longest side | "Large picture": make it at most 2048 pixels? **Yes** shrinks it (JPEG kept at quality 90), **No** keeps it, **Cancel** adds nothing. SVG files are never shrunk |
+| a file (after that) over **1 MB** | a second "Large picture" warning that every project using the symbol grows by as much; the default answer is **No** |
+| a file that is no readable PNG, JPEG or SVG | "This file is not a PNG, JPEG or SVG picture that can be read." |
+
+**Editing one.** Select it in the drawing or in the parts list (it is listed as `image`); its properties show the kind, size in pixels and size in kB ("PNG picture, 160 x 100, 2 kB") and:
+
+| Field | Meaning |
+|---|---|
+| **X**, **Y** | the top left corner of the picture, before it is turned |
+| **Width**, **Height** | the size in drawing units; changing one resizes about the centre |
+| **Angle** | rotation in degrees |
+| **Opacity** | 0 to 100 % |
+| **Keep proportions** | on by default: the handles and the size boxes keep the proportions of the file |
+| **Mirrored** | flips the picture left to right |
+| **Restore proportions** | gives the picture the proportions of its file again |
+| **Replace the picture...** | another file in the same box; with **Keep proportions** on, the box takes the new file's proportions, with the same width and centre |
+
+Each change is one undo step, and a picture is moved, copied, deleted and layered like any other part.
+
+**Where it shows.**
+
+| Place | Result |
+|---|---|
+| the sheet, the collection preview, a printout, a PDF | the picture, drawn in its own colours: the "draw the symbol in the colour of its wire" option of section 12 does not tint it |
+| the [DXF export](dxf) | its frame, a closed outline; no picture |
+| the project database and the saved element | an `<image>` part with `x`, `y`, `width`, `height`, `rotation`, `format`, `uuid`, and `mirror`, `opacity`, `keep_ratio` only when they are not the defaults; the file itself as base64 text |
+
+**Older versions.** A symbol without a picture is saved exactly as before. A version without this feature draws the symbol without the picture, and drops it when you save the symbol from its own element editor: do not edit a symbol with a picture in an older version.
+
+**The preview cache.** The collection panel keeps a cache of previews that **every QElectroTech installed on the computer shares**, keyed by the symbol's path and uuid. A version that cannot draw pictures would otherwise show a preview without the picture, and this one a stale preview after a picture was added. A symbol that holds a picture is therefore cached under its own key (made from its uuid), both when the collection reads it and when the element editor saves it; a symbol without a picture keeps its key and its cached preview.
+
+---
+
 ## 13. The menus, command by command
 
 The symbol editor has four menus: **File**, **Edit**, **Display** and
@@ -464,5 +512,5 @@ See also: **[Linking elements](element_linking)** ·
 **[Generic devices](generic_devices)** — a box symbol without the editor ·
 **[Symbols already on the sheet](placed_symbols)** — update placed copies after an edit
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14: section 12b was run by hand: a symbol with a PNG picture was opened in the element editor, the picture selected, and its properties panel read; the labels, the limits (2048 pixels, 1 MB) and the cache key are from `imageeditor.cpp`, `eseventaddimage.cpp` and `elementscollectioncache.cpp`. The placing by click, the two size questions and the DXF frame were not run. Earlier sections: checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
 > §13 checked by hand on build `7d5728e20` on 2026-12-05: the four menus, their keys and greyed-out entries, opened on `relais_niveau.elmt`; the effects of Paste, Rotation, Fine-Rotation, Mirror, Flip, the right-click menu and the status-bar buttons read from source (`qetelementeditor.cpp`, `elementview.cpp`, `editorcommands.cpp`).

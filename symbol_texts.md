@@ -36,12 +36,6 @@ default.
 
 ## 1a. The designation left of or above the symbol (IEC 61082-1, 7.1.6.1)
 
-> **Status: pending.** Everything in this section describes
-> [PR #2123](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2123),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 IEC 61082-1 (7.1.6.1) puts the designation of a symbol **to its left** on a
 vertical line and **above it** on a horizontal line. It never goes on the
 right: that side is kept for mechanical links and cross references. About half

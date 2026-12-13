@@ -53,6 +53,24 @@ Each new symbol takes over from the one it replaces:
 
 ![The dialog Replace the symbols... opens: Open an element, a tree of the collections to pick the new symbol from](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/placed-symbols-replace-dialog.png)
 
+### Finding the new symbol: search and "Only symbols that fit"
+
+(PR [#2154](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2154)) The dialog that picks the new symbol (its title is **Open an element**) has a **Search...** field above the tree and, for this command only, an **Only symbols that fit** box.
+
+![The Replace the symbols dialog with the search "fuse" typed and Only symbols that fit ticked: the tree shows only the matching symbols, with their folders open](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/symbol-dialog-search.png)
+
+| Control | What it does |
+|---|---|
+| **Search...** | filters the tree as you type, 300 ms after the last key. Under three letters nothing changes. Several words joined with `+` find any of them. What matches is shown with its folders open, the rest is hidden; the field has a clear button |
+| Down arrow in the field | moves into the tree |
+| a symbol selected with the arrow keys | is picked as a click picks it, so Search, Down and Enter works |
+| Enter | opens the picked symbol. When the dialog opens a symbol, the first symbol a search finds is picked for you |
+| **Only symbols that fit** | shows only symbols of **the same kind** as the selected ones, with or without a search: terminals for a terminal, a coil for a coil, a contact for a contact. The kind is the symbol's type (simple, master, slave, terminal...); if the selection mixes kinds, every kind is offered. **Off by default**, and the choice is remembered |
+
+The number of connections is not part of "fit": a two-terminal terminal can be replaced by a four-terminal one, and the wires are carried over as described above.
+
+The same search field is in every dialog that picks a symbol from the collections (opening a symbol in the symbol editor, for instance); only **Only symbols that fit** is specific to replacing. **Only symbols that fit** reads the kind of every symbol, so it takes longer in a big collection.
+
 A terminal at the same point comes first. A terminal that moved is found by its
 name. A wire that finds no terminal on the new symbol is removed, and a message
 says how many. Undo brings the old symbol and its wires back.
@@ -229,5 +247,7 @@ Added in #2015.
 * [Symbol texts](symbol_texts)
 * [Terminal strips](terminal_strips)
 * [Preferences reference](preferences)
+
+> Checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14 for the search and **Only symbols that fit** (by hand: a step was selected in `grafcet.qet`, Replace the symbols opened, the search typed with the box ticked on a small collection; the unticked default and the unfiltered result were seen too). Not run: the Down and Enter keys, the `+` search and a selection of mixed kinds, which are read from `elementdialog.cpp`.
 
 > Checked against build `3a06a1c6d` on 2026-12-01 (by hand: section 6, the Terminals tab, was run on that build; where the per-copy name is used and the undo steps were read from source; the earlier sections were checked on build `b49ce16c4`).

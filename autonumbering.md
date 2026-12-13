@@ -19,6 +19,10 @@ Source: `sources/autoNum/` — `numerotationcontext.cpp`,
 `numerotationcontextcommands.cpp`, `assignvariables.cpp`, and `ui/` for the
 editors; `sources/conductorautonumerotation.cpp` for conductors.
 
+A project can also number its wires by a plain pattern such as `{page}.{n:2}`,
+without schemes: **Project → Wire numbers by pattern...**, described in
+[Conductors](conductors#19-wire-numbers-by-a-pattern).
+
 ---
 
 ## 1. A scheme is an ordered list of parts
@@ -268,4 +272,4 @@ See also: **[Variables & formulas](variables)** ·
 **[Terminal strips](terminal_strips)** ·
 [Project XML](project_XML)
 
-> Checked against build `7d5728e20` on 2026-12-05 (read from source: the Numbering menu section added that day, from `terminalnumberingdialog.ui`, `cablenumberingdialog.cpp` and `qetdiagrameditor.cpp`; not run). The rest of the page has no receipt.
+> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; the pointer to wire numbers by pattern near the top: read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (read from source: the Numbering menu section added that day, from `terminalnumberingdialog.ui`, `cablenumberingdialog.cpp` and `qetdiagrameditor.cpp`; not run). The rest of the page has no receipt.

@@ -294,6 +294,84 @@ brings the folio back with the link as it was. Nothing is unlinked, and files op
 unchanged. Added in #1931.
 
 
+## 11. Star folio reports and pair cross-references
+
+Two more kinds of cross-reference, both chosen per symbol. A symbol that is
+neither keeps working exactly as before, and a project that uses neither saves as
+before: the two are written as attributes only when set.
+
+### A star folio report
+
+A folio report is linked to one report of the other kind. A supply such as `+24V`
+that goes out to many sheets needs more: make the report a **star**.
+
+1. Select the folio report (the going or the coming arrow) and open **Selection
+   properties → Sheet reference**.
+2. Tick **Star: link every report of this name on the other folios** under the
+   list.
+
+![A star going arrow on sheet 1 after the box is ticked: its text reads 2-B2 3-B2, the Star box is ticked and the panel says This element is already linked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/folio-links-star-report.png)
+
+One undo step (*Star folio report*) ticks the box and links the star to every report
+that fits: a **free** report of the **other kind**, on **another sheet**, with the
+**same name**. The name is the report's label; failing that, the function of the
+wire on its terminal; failing that, that wire's number. The star's own text names
+every report it is linked to (`2-B2 3-B2`), in sheet order, each as the project's
+report formula writes it. Each partner shows the star's position as before
+(`1-B5`).
+
+![Sheet 2: the coming arrow linked to the star shows 1-B5, the position of the star on sheet 1](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/folio-links-star-partner.png)
+
+- While the star is ticked its list stays open, so a report added later can be
+  linked by hand.
+- A report that is itself a star is never found as a partner, and the reports a
+  star finds are always on other sheets than its own.
+- With chaining on (see above), a star takes the free reports of its key first.
+- Clearing the box (*Folio report with one partner*) keeps the first link and lets
+  go of the others; undo takes them all back.
+- A sheet that is not built yet is built only when its report rows could carry
+  that name, so ticking the box does not open every sheet of a large project.
+- Saved as `reportStar="true"` on the report, written only when set.
+
+### A pair cross-reference
+
+A contact wired on one sheet can be drawn once more on another, **as a drawing
+only**: a second symbol of the same contact, joined to the same coil with the
+same contact group. It is a *pair cross-reference*, as in EPLAN.
+
+1. Select a linked contact (not a PLC slave) and open **Selection properties →
+   Cross-reference (slave)**.
+2. Press **Show as pair cross-reference...** and choose the sheet in **Folio to
+   show the contact on:** (listed as `number - title`, the contact's own sheet
+   first).
+
+The copy appears at the same place on that sheet, or beside the contact when you
+choose its own sheet, selected, in one undo step (*Pair cross-reference of K1*).
+The button reports why it cannot: *Link the contact to its coil or main function
+first*, *The project is read-only*, or *The symbol of the contact cannot be built*.
+
+What makes it a drawing only:
+
+- The coil's contact mirror, its counts and the lists do not see the copy; the
+  coil keeps the contacts it had.
+- The copy follows the label and terminal names of its contact. It takes no wire
+  (its terminals cannot be joined), and a copy pasted on its own comes in as an
+  ordinary contact.
+- The two point at each other. The copy's cross-reference shows where its contact
+  is, and the contact's adds where its copies are, after a space. Both follow the
+  project's slave label, including the IEC `/.B2` form (see
+  [Revisions, document kinds and drawing standard](revisions_and_documents)).
+- On the copy the same button reads **Go to the real contact (this is its pair
+  cross-reference)** and shows it. Its **Unlink** button is hidden: delete the
+  copy instead.
+- If its contact is deleted, the copy's text shows `(?)` and the button reads
+  **Make it an ordinary contact (its real contact is gone)**: one undo step that
+  turns it into a plain contact to link again.
+- Saved as `pairOf` (the uuid of the real contact) on the copy, written only when
+  set. A copy keeps its contact group and terminal names through save and reopen.
+
+Added in #2080.
+
 ---
 
 See also: **[Linking elements](element_linking)** ·
@@ -303,4 +381,4 @@ See also: **[Linking elements](element_linking)** ·
 **[Auto-numbering](autonumbering)** ·
 **[Automating QElectroTech](api_reference)**
 
-> Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 11: by hand on a demo project of three sheets, the Star box ticked and both texts read; the pair cross-reference button, its dialog and messages read from source, not run). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

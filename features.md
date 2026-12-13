@@ -142,6 +142,7 @@ Beyond electrical diagrams, QET handles:
 ### Multiple Format Support
 
 - **PDF** — Professional documents for sharing, archiving, printing
+- **PDF import and the project inside the PDF** — a PDF printed by QElectroTech can be turned back into a project from the command line; the export can carry the project, folio bookmarks and a blinking frame on jump targets — see [PDF import](pdf_import) and [Printing and exporting](printing_and_export#the-project-file-inside-the-pdf)
 - **SVG** — Vector format, editable in other design tools
 - **Smaller SVGs with photos** — the *SVG: smaller pictures* option (or `--svg-small-pictures`) stores each picture at four times its size on the sheet instead of full resolution — see [Printing and exporting](printing_and_export)
 - **PNG/JPG/BMP** — Raster formats for web and documents

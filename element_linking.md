@@ -212,6 +212,11 @@ the `state` vocabulary.
 `number` is what makes a master's contact tally larger than its slave count —
 see the `max_slaves` note above.
 
+A contact can also be drawn a second time on another sheet as a drawing only, a
+*pair cross-reference*; the copy is linked to the same coil but is not counted in
+its contact mirror. See
+[Linking wires across pages](folio_links#11-star-folio-reports-and-pair-cross-references).
+
 ---
 
 ## 4. Terminal elements
@@ -326,3 +331,5 @@ See also: [Elements XML](elements_XML) ·
 [kindInformations](elements_child_kindInformations) ·
 [elementInformations](elements_child_elementInformations) ·
 [definition attribute](elements_definition_attribute)
+
+> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; the paragraph on pair cross-references in section 3: read from source). The rest of the page has no receipt.

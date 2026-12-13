@@ -311,9 +311,12 @@ See also: **[Importing EPLAN parts](edz_import)** ·
 **[The project database](project_database)**
 
 Single parts from manufacturers (not whole projects) are on the
-**[Part import](part_import)** page.
+**[Part import](part_import)** page. A PDF that QElectroTech printed or
+exported can be turned back into a project with the command-line
+**[PDF import](pdf_import)**.
 
-> Checked against build `7d5728e20` on 2026-12-05 (the See also line only). The rest of the page: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the menu, the consent
+> Checked against upstream master `98d04e2a9` on 2026-12-14 (the See also lines only).
+> Earlier: checked against build `7d5728e20` on 2026-12-05 (the See also line only). The rest of the page: checked against build `3a06a1c6d` on 2026-12-01 (by hand): the menu, the consent
 > notice and the WSCAD dialog were opened, and a small self-made EPLAN project and
 > WSCAD project were converted with the command-line programs. The FluidSIM and
 > sPlan sections are taken from the program source and its documentation.

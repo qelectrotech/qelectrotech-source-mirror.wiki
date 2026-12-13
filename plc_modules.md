@@ -153,12 +153,6 @@ shape:
 
 ## 7. The channel's cross reference follows its card
 
-> **Status: pending.** Everything in this section describes
-> [PR #2125](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2125),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 A linked channel symbol keeps where its card stands, as `%{plc_crossref}`. It
 is written when the two are linked. It now follows the card, the same way an
 ordinary contact follows its coil, when any of these change:
@@ -186,12 +180,6 @@ Added in #2125.
 ---
 
 ## 8. Checking for loose ends
-
-> **Status: pending.** Everything in this section describes
-> [PR #2126](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2126),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 The Check panel has a row **PLC channels** (IEC 61082-1, 7.4.7). It lists:
 
@@ -262,12 +250,6 @@ Added in qelectrotech-elements#103.
 ---
 
 ## 10. Placing a channel where it is used
-
-> **Status: pending.** Everything in this section describes
-> [PR #2128](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2128),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 IEC 61082-1 (7.4.7) draws each channel on the sheet where its circuit is.
 **Project → Place a PLC channel...** places it there, linked, without going

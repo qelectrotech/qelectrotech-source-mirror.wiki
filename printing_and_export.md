@@ -30,6 +30,9 @@ these options:
 | **Draw terminals** | off | the small terminal marks on elements |
 | **Draw the names of the terminals** | off | their labels |
 | **Enter the component details** | off | **PDF only** — see below |
+| **Include the project file** | off at every export | **PDF only** — attaches the project to the PDF, see *The project file inside the PDF* |
+| **Mark the target of a jump** | off, remembered | **PDF only** — a red frame around the target of a cross-reference jump, see *Marking the target of a jump* |
+| **Add a bookmark for each folio** | off, remembered | **PDF only** — one bookmark per folio, see *Bookmarks* |
 
 A project drawn in millimetres also gets **To scale** and **Centre on the sheet**, which print at real size and never shrink a sheet: see **[Drawing to scale](drawing_to_scale)**.
 
@@ -82,6 +85,64 @@ export's — changing one does not change the other.
   **Enter the component details** (only shown when the output is a PDF) and each
   element's information fields are attached to it as a PDF annotation a reader
   can open. Sheet reports and slave elements are skipped.
+
+### The project file inside the PDF
+
+Tick **Include the project file** (only shown when the output is a PDF) and the
+PDF carries the project as an attachment named `<project>.qet`, the same file
+**File → Save a copy for an older QElectroTech** writes. A PDF viewer lists it
+among the attachments. The
+**[PDF import](pdf_import)** reads such a PDF by simply writing the attached
+project back, byte for byte, instead of recognising symbols.
+
+- **Whoever gets the PDF gets the whole project**, all folios. The box's tooltip
+  says so, and the box starts **unticked at every export**: it is the one PDF
+  option that is not remembered.
+- Qt writes the PDF first; the attachment is added afterwards as an incremental
+  update, so what Qt wrote is left as it was. If the attachment cannot be written,
+  the PDF stays as Qt wrote it and the window says *The PDF was written, but the
+  project file could not be put into it.* On the command line the message is
+  `Could not put the project into <file>.` and the exit code is 1.
+- The file grows by the size of the project.
+- From a script: `qelectrotech --export-pdf --embed-project project.qet out.pdf`.
+  With `SOURCE_DATE_EPOCH` set the PDF is still the same, byte for byte, every
+  time.
+
+### Bookmarks
+
+**Add a bookmark for each folio** gives the PDF one bookmark per folio, in
+folio order, and the PDF opens with the bookmarks pane shown. A bookmark reads
+**folio number + title**: the folio number the title block shows, or the
+folio's position in the project when that is empty, then a space and the
+folio's title. A folio without a title gets the number alone. In the window the
+bookmarks are those of the sheets ticked in **Sheets to print**; on the command
+line, `--bookmarks`, one for every folio. The box is remembered.
+
+### Marking the target of a jump
+
+Cross-references in a PDF jump to the page and place of their target. With
+**Mark the target of a jump** ticked, a **red frame blinks around the target**
+(every 500 ms, for 5 seconds) after the jump, so you see which contact on the
+page was meant. From a script: `--mark-jump-targets`. The box is remembered.
+
+- It works in Acrobat, Chrome and Edge. The PDF then holds form fields and
+  JavaScript, which is what draws the frame; a viewer without JavaScript still
+  jumps, without the frame.
+- A **PDF/A** file never gets the frames (PDF/A allows no JavaScript).
+- **Folio report arrows are links**, with or without this box: a linked
+  arrow leads to its other end, as a double click on it does in the editor. Before,
+  only the label next to the arrow was a link.
+
+![Export to PDF: the three PDF-only boxes ticked](images/pdf-export-options.png)
+
+The three switches go together:
+
+```bash
+qelectrotech --export-pdf project.qet out.pdf --embed-project --bookmarks --mark-jump-targets
+```
+
+On any export other than `--export-pdf` each of them is reported on stderr
+(`--embed-project applies to --export-pdf only; ignored.`) and has no effect.
 
 ### Portrait and landscape sheets in one PDF
 
@@ -321,6 +382,7 @@ documents folder, and falls back to it if the saved folder no longer exists.
 
 ## See also
 
+- **[PDF import](pdf_import)** — turning a PDF made here back into a project
 - **[CLI reference](cli_reference)** — the same exports from a script, plus the
   CSV ones (parts list, wiring list, nets)
 - **[DXF import & export](dxf)** — two unrelated features sharing a format
@@ -329,6 +391,7 @@ documents folder, and falls back to it if the saved folder no longer exists.
 - **[Conductors](conductors)** — the colour options the exports honour
 - **[User manual](user_manual)** — the walkthrough
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand: the preview toolbar, *Print options* and *Export to PDF* opened on `examples/industrial.qet`, nothing printed; what each button does read from source, `projectprintwindow.cpp`).
+> Checked against upstream master `98d04e2a9` on 2026-12-14 (build-fast of that tree: *Export to PDF* opened on `examples/industrial.qet` and the three new boxes ticked; the command-line PDFs of `examples/schema_indus.qet` made with `--embed-project --bookmarks --mark-jump-targets` and the attachment read back by the PDF import; the labels, defaults, bookmark text, 500 ms / 5 s timing and the PDF/A rule read from `projectprintwindow.cpp`, `cli_export.cpp`, `pdf_links.cpp`).
+> Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the preview toolbar, *Print options* and *Export to PDF* opened on `examples/industrial.qet`, nothing printed; what each button does read from source, `projectprintwindow.cpp`).
 > Earlier: checked against build `3a06a1c6d` on 2026-12-01 (the sentence on printing to scale; the rest of the page as checked before).
 > Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

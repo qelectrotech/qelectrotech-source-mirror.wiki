@@ -60,12 +60,6 @@ it. If you want the number, use `%f`.
 
 ### `%sf` and `%sF`: leave the sheet out on the same sheet
 
-> **Status: pending.** Everything in this section describes
-> [PR #2105](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2105),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 IEC 61082-1 (clause 5.8) writes a cross reference as `/sheet.cell`, such as
 `/3.B2`, and leaves the sheet out when the target is on the same sheet as the
 reference: `/.B2`. `%f` is always filled in, so `/%f.%l%c` cannot do that.

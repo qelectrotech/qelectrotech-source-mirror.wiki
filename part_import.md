@@ -38,7 +38,7 @@ The editor has a top-level menu **Part import**, between **Display** and
 
 ## 2. The Import part dialog (PR [#2025](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2025))
 
-**Part import > Import part...** opens a file dialog at once. Choose the file
+**Part import > Import part...** opens a file dialog at once. For an `.edz` the dialog only collects the file, the folder and the terms tick; **Import** then opens the **Import EPLAN parts** dialog ([EPLAN part import](edz_import) section 2) where the rest is chosen (PR [#2161](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2161), commit `9617619d4`). Choose the file
 (filter **Parts**: `*.zip *.edz *.dxf *.dwg *.aasx`). If you cancel it, the
 import dialog stays open and offers **Change...** (a file) and **Folder...**
 (an unpacked Data Portal package, which a file dialog cannot pick).
@@ -56,7 +56,7 @@ import dialog stays open and offers **Change...** (a file) and **Folder...**
 | **Also reproduce the manufacturer's drawing (DXF, macro)** | off by default, see below |
 | **I have read this and take the responsibility.** | must be ticked; until then **Import** stays disabled and the line **Still missing:** names what is left |
 
-**What you get by default: the technical data, with a generic symbol.** Unless
+**What you get by default: the technical data, with a generic symbol** (for an `.edz` the choice is made in the dialog that opens, see section 3). Unless
 you tick **Also reproduce the manufacturer's drawing (DXF, macro)**, QElectroTech
 takes over only the facts (manufacturer, order and type number, description,
 terminals with their descriptions, PLC channels) and draws its own plain symbol
@@ -82,7 +82,7 @@ publish the elements made from them.
 |---|---|---|
 | **EPLAN Data Portal DXF package** (`MAC_<part>.zip`, or the unpacked folder) | part data from `commercialdata.csv` (manufacturer, order and type number, description, product group). One generic element per multi-line schematic variant of each article | every DXF variant of every article becomes an element: multi-line schematic, single-line, overview and panel layout |
 | **A single EPLAN DXF** (e.g. a manufacturer download) | connection points are recognised by the EPLAN attribute tags, drawn as a generic symbol. A DXF without connection points is refused | the DXF drawing. EPLAN black-box frames (one per part of a multi-part device) give one element per frame, named after what its terminals do; a drawing without terminals is imported as a panel layout |
-| **An EPLAN part (`.edz`)** | the generic element of the [EPLAN part import](edz_import) and, where the part carries the manufacturer's EPLAN window macro (`.ema`), one generic element per multi-line variant that has terminals | the macro's variants drawn as the manufacturer draws them, plus the 2D panel layout |
+| **An EPLAN part (`.edz`)** | opens the **Import EPLAN parts** dialog of the [EPLAN part import](edz_import) for the file: you choose the parts and the variants (multi-line, overview, single-line, panel layout) and see a preview. That dialog has its own **Reproduce the manufacturer's drawings** box, **ticked** at first; the box of this dialog does not apply to an `.edz` | the same dialog; with its box ticked the macro's variants are drawn as the manufacturer draws them, macro pictures become picture parts, and the 2D panel layout and the product picture are made |
 | **AutoCAD DWG** (e.g. WSCAD Universe "Download DWG") | the terminals found in the drawing as a generic symbol; a DWG without terminals is refused | the drawing itself; one without terminals is imported as a graphic ("Panel layout") |
 | **Asset Administration Shell (`.aasx`)** | the part data only, see section 5 | see section 5 |
 
@@ -123,8 +123,8 @@ SHA-256 over the definition).
 | The file was not written by the import (no fingerprint) | kept |
 | Forced (`--force`, command line only) | overwritten, but it keeps its uuid, names, element information and the uuids of its terminals, so symbols already placed in projects stay connected after **Update element** |
 
-The dialog has no force option; to overwrite edited elements use the command
-line. A macro package import works differently, see section 7.
+This dialog has no force option; to overwrite edited elements use the command
+line. The **Import EPLAN parts** dialog that opens for an `.edz` has one: **Also overwrite elements edited since an earlier import**. A macro package import works differently, see section 7.
 
 ## 5. Asset Administration Shell packages (`.aasx`) (PR [#2027](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2027))
 
@@ -267,6 +267,8 @@ See also: **[Importing EPLAN parts (.edz)](edz_import)** ·
 **[Importing projects from other CAD programs](importing_projects)** ·
 **[Linking elements](element_linking)** ·
 **[The project database](project_database)**
+
+> Checked against upstream master `98d04e2a9` on 2026-12-14 for the `.edz` rows only: in **Part import > Import part...** a made-up `.edz` was chosen, the terms ticked and **Import** pressed; the **Import EPLAN parts** dialog opened. The rest of the page is as checked above.
 
 > Checked against build `7d5728e20` on 2026-12-05 (by hand): the **Part import** menu was opened, and
 > the **Import part...** dialog was filled with a real EPLAN part (`.edz`) and run into the user

@@ -16,6 +16,7 @@ The menu, in the order of the walk-through below:
 | **Insert mounting surface...** | [2](#2-the-mounting-surface) |
 | **Insert DIN rail...**, **Insert cable duct...**, **Insert DIN rails and cable ducts...** | [3](#3-din-rails-and-cable-ducts) |
 | **Place devices from the schematic...**, **Place terminal strips...** | [4](#4-devices-and-terminal-strips) |
+| keeping a footprint linked to its schematic device (a setting) | [4b](#4b-footprints-linked-to-their-schematic-devices) |
 | **Insert cut-out...**, **Insert keep-out area**, **Drilling view** | [5](#5-cut-outs-keep-out-areas-and-the-drilling-view) |
 | **Layout check** | [6](#6-the-layout-check) |
 | **Export drilling patterns (DXF)...**, **Export wire list (CSV)...** | [7](#7-exports-dxf-and-wire-list) |
@@ -71,6 +72,60 @@ The sizes come from the device's informations (table in [section 10](#10-element
 **Place terminal strips...** lists the terminal strips of the project with their number of terminals and **Length mm**. The length is the sum of the widths of the terminals in the terminal strip editor (see [terminal_strips](terminal_strips)); a terminal without a width counts as the editor's reference width. **Height of the terminals** says how far they reach across the rail. A strip with no DIN rail that has room for it is reported.
 
 **Holes.** A device screwed to the plate leaves the holes of a drilling pattern its symbol may hold (a `<drillingpatterns>` block in the element definition, written by hand; the information `mount_variant` names the pattern to use, otherwise the DIN rail one on a rail, otherwise the first one with holes). A device on a DIN rail leaves no holes. A hole outside the surface or in a keep-out area is left out, with a warning.
+
+## 4b. Footprints linked to their schematic devices
+
+(PRs [#2104](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2104) and [#2134](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2134)) By default a footprint placed by **Place devices from the schematic...** is a copy: it only remembers the device's label in `panel_of`, so renaming the device or changing its article leaves the footprint as it was. A setting links the two by the device's uuid instead.
+
+![The Mouse and input tab of Configure QElectroTech with Keep 2D cabinet footprints in sync with their schematic devices ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cabinet-footprint-setting.png)
+
+Tick **Settings > Configure QElectroTech > General > Mouse and input > Drawing and moving > Keep 2D cabinet footprints in sync with their schematic devices**. It is **off by default** and applies to the whole program (the key is `diagrameditor/sync_panel_footprints`). A project that never uses it, or a footprint placed while it was off, is saved as before.
+
+### What the link is
+
+With the setting on, **Place devices from the schematic...**:
+
+- writes the device's uuid into each footprint (`panel_source_uuid`) and copies its **Manufacturer**, **Order number** and **Internal number**;
+- lists two devices that carry the same label separately, and marks one "(already placed)" by its uuid, not by its label;
+- takes the size from the device's own **Width [mm]** and **Height [mm]** information when they are filled in, before `width_mm` and `height_mm` of section 10.
+
+A link is made only to a device placed once in the project. A footprint made by an older version (placed from the generated `cabinet_layout` drawings, without a link) is still found through its `panel_of` label, as long as exactly one schematic device carries it.
+
+### What follows what
+
+| You change | On the schematic device | On its footprints |
+|---|---|---|
+| the **Label** of the device | the new label | the same label, in the same undo step |
+| the **Label** of a footprint | the label is written to the device | the new label |
+| the device's **numbering formula** or an automatic renumbering | the new number | the footprint takes it |
+| the label of a footprint whose device **has a numbering formula** | unchanged; the status bar says "<label> follows a numbering formula. Change its numbering on the schematic." | the old label comes back |
+| the **Order number**, **Internal number** or **Manufacturer** | the new value | the footprint looks for the drawing of the new article (below) |
+| **Width [mm]** or **Height [mm]** | the new value | each footprint is resized in place (below) |
+
+Every row is one undo step that covers both drawings.
+
+### Changing the article
+
+The number used to look for a drawing is the **Internal number** if that is what changed, else the **Order number**; a changed **Manufacturer** uses the Internal number if the device has one, else the Order number. The footprint is replaced by a drawing that:
+
+- belongs to this project (a footprint already placed on a layout, or one stored in the project's own collection),
+- is a footprint drawing without terminals,
+- carries the same manufacturer and the same number, with a known width and height,
+- was made at the **same scale** as the mounting surface the footprint is on.
+
+If **exactly one** such drawing exists, the footprint takes it and keeps its **position, rotation, uuid and text fields**; other footprints that use the old drawing are not touched. The old article stays in the project, so changing back finds the old drawing again.
+
+If none or several match, nothing is replaced, the footprint keeps its drawing and is marked as waiting for the new reference, and the status bar says for 12 seconds "<label>: no unique 2D footprint for <manufacturer number>. The previous drawing was kept."
+
+### Resizing from the article
+
+Editing **Width [mm]** or **Height [mm]** of the device scales each linked footprint **that has no terminals** to the new size. It keeps its insertion point and its rotation, and its text fields move with the new size. Undo restores the old size in both views. The size is stored per footprint, so another device that uses the same drawing keeps its own dimensions. If a size is not a positive number, nothing is resized.
+
+### When the device goes
+
+If the schematic device is deleted, the footprint keeps its link, so undoing the deletion reconnects them. Until then the footprint takes a label typed on it alone, and the status bar says "The schematic device of <label> could not be identified." Saving a footprint drawing from the symbol editor keeps its stored article references, so the drawing can still be found afterwards.
+
+---
 
 ## 5. Cut-outs, keep-out areas and the drilling view
 
@@ -213,10 +268,11 @@ The scripting API has the same steps (see [scripting](scripting)): `qet.addPanel
 - Hole checks treat round holes only; a device with no `clearance_mm` is not checked for space.
 - The heat balance assumes even power loss, mixed air inside and sea level, and ignores the floor. It is a planning value only.
 - The drilling view is not saved.
-- Devices come one per label; a device without `width_mm` and `height_mm` is not placed.
+- Devices come one per label (one per device with the link of section 4b on); a device without `width_mm` and `height_mm` is not placed.
+- The link of section 4b works only for a device placed once, replaces a drawing only by one already in the project, and resizes only footprints without terminals. It is off until the setting is ticked, and a footprint placed while it was off has no uuid link.
 
 ## See also
 
-[Terminal strips](terminal_strips) · [DXF import & export](dxf) · [Scripting](scripting) · [Drawing to scale](drawing_to_scale)
+[Preferences](preferences) · [Terminal strips](terminal_strips) · [DXF import & export](dxf) · [Scripting](scripting) · [Drawing to scale](drawing_to_scale)
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand): in the example project `cabinet_layout_3d.qet` I opened the Cabinet layout menu, the Build cabinet layout window, Layout check (with a device pushed onto its neighbour, then undone), the 3D view (no Open CASCADE in this build) and the Heat balance dialog with power loss values typed in. Not run by hand: inserting parts, placing devices, the DXF and wire list exports, Assign STEP model, glTF export and any STEP model display. These are taken from the program source.
+> Checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14: section 4b is read from `sources/panel/panelfootprint.cpp`, `panelbuilder.cpp` and the settings page; the setting's place and its default (off) were seen in the program, and the link itself was not run by hand. Earlier sections: checked against build `7d5728e20` on 2026-12-05 (by hand: in the example project `cabinet_layout_3d.qet` I opened the Cabinet layout menu, the Build cabinet layout window, Layout check (with a device pushed onto its neighbour, then undone), the 3D view (no Open CASCADE in this build) and the Heat balance dialog with power loss values typed in. Not run by hand: inserting parts, placing devices, the DXF and wire list exports, Assign STEP model, glTF export and any STEP model display. These are taken from the program source).

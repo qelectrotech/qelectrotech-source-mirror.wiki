@@ -873,6 +873,8 @@ Limits:
   have no built-in symbol, so they place the one highlighted in the collection,
   and their chain is whatever that symbol says.
 
+> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 19: by hand on a demo project of three sheets, the menu path, the dialog, **Number wires now** and the end text tick box were used and their labels and defaults read from source; the rule for the reserve and the stored property names read from source). Section 17, cable types (#2113, #2115): by hand on that build, the **Cable** window opened after drawing a cable line across two wires, **Edit entry** filled in with a manufacturer and an order number and saved, the two new columns seen in the list; the labels read from `cablecreatedialog.cpp` and `cabletypelist.cpp`; the remembered layout read from source, not tried across a restart. Earlier: checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
+
 > Checked against build `8074bcd22` on 2026-12-08 (by hand: Thru left and Thru right with devices on all three connections, **Project → Wiring list (database)**, before and after; ctest `tst_thrujunctions`).
 
 ---
@@ -932,6 +934,60 @@ in the same undo step. The two are taken as a pair: a line with both cells empty
 or picking the same type again, keeps what the cable has, so a part number typed
 by hand is not wiped. A type file without these columns behaves as before.
 
+### Manufacturer and order number when editing cable types
+
+(PR [#2113](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2113))
+
+The **Cable** window that opens when you draw a cable line (*Edit > Add > Draw a
+cable*), or when you change a cable's type, lists the cable types in its **New
+cable** tab. **New entry** adds a type to the cable type file and **Edit entry**
+rewrites the selected one. Both open the same form, now with five fields:
+
+![The Edit entry form of a cable type: Designation LIYCY 2x0,75, Number of cores 2, Core colors br,wh, Manufacturer Example Cables Ltd and Order number EC-2075](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-cable-type-edit-entry.png)
+
+| Field | Column of the file | Notes |
+|---|---|---|
+| **Designation** | `designation` | the name of the type |
+| **Number of cores** | `cores` | 0 (shown as a dash) means the file does not say |
+| **Core colors** | `core_colors` | one colour per core, separated by commas, in the order of the cores |
+| **Manufacturer** | `manufacturer` | new |
+| **Order number** | `manufacturer_reference` | new. This is the label of the field and of the column in the type list; on the cable's own properties the same value is called **Part number** |
+
+Fields left empty stay empty in the file. **Save** writes the file, **Cancel**
+leaves it exactly as it was. The new columns show in the list of types:
+
+![The New cable tab of the Cable window: three cable types, the first with the manufacturer Example Cables Ltd and the order number EC-2075 in two extra columns](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-cable-type-window.png)
+
+* **A cable taken from that type copies the two values** (see the section above),
+  and they then belong to that cable: editing one cable's manufacturer or part
+  number leaves the type file and the other cables alone.
+* **An older type file** has only the three columns. Saving an entry that has a
+  manufacturer or an order number **adds the missing columns** to the file; an
+  entry with neither leaves the file's columns as they are. Columns you added
+  yourself, and the cells in them, are kept, and so is the file's separator.
+* The file is the one chosen in *Configure QElectroTech > General*, **Cable type
+  list file** (see [Preferences](preferences)); the form writes to it directly.
+
+### The cable window remembers its layout
+
+(PR [#2115](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2115))
+
+A column widened in the list of types, for example to read the core colours,
+was back at its default width the next time, and the window at its default size.
+Both now come back the way you left them, also after a restart, and so does the
+**order the list was sorted in**.
+
+* It is remembered when the window closes, whether by **OK**, **Cancel** or the
+  close button, and used the next time it opens. There is nothing to switch on.
+* The column layout is kept **only for a type file with the same number of
+  columns**: a layout saved for five columns says nothing about where the
+  columns of a ten column file stand, so it is left out then.
+* The window never opens bigger than the screen it opens on.
+* Only this list: the columns of the **Existing cables** tab are not remembered,
+  and nothing changes in drawings or project files. The layout is kept in the
+  settings file under `cable-management/cable-type-list-header`,
+  `cable-type-list-width` and `cable-type-list-height`.
+
 ### Cable text fonts
 
 *Configure QElectroTech > General > texts*, group **Cable texts**, has one row for
@@ -952,7 +1008,10 @@ keeps it. The button that set all five at once is gone.
   one end, named after the strip, so the cable reads `-X1` to `M1`. A terminal not
   yet in a strip belongs to the strip its label names (`X1:2` is in `X1`) (#1826).
 
-Added in #1940, #2004, #1894, #1834, #1826.
+Added in #1940, #2004, #1894, #1834, #1826, #2113, #2115.
+
+From a [script](scripting#cables): read and edit a cable's manufacturer, part
+number and text settings, and draw further sections of a cable (#2112).
 
 ---
 
@@ -972,12 +1031,6 @@ They build on [the project's drawing standard](revisions_and_documents).
 
 ### IEC side for new wires
 
-> **Status: pending.** Everything in this section describes
-> [PR #2116](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2116),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 Choosing **IEC** under *Project properties → General → Drawing standard:*
 also sets *Position and rotation of the conductor text* to **Vertical left** and
 **Horizontal at the top**:
@@ -996,12 +1049,6 @@ side: see the next section.
 ![The New sheet, Conductor page after choosing IEC: Vertical left and Horizontal at the top](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-side-iec-defaults.png)
 
 ### Moving the texts of existing wires
-
-> **Status: pending.** Everything in this section describes
-> [PR #2117](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2117),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 Under the drawing standard, **Move the texts of the existing wires there too**
 is enabled when IEC is chosen. Ticked, **OK** puts the text of every wire of
@@ -1030,12 +1077,6 @@ numbers (15, 16, 17, 19, 50, 35) went above or to the left. The large 15, 21,
 ![Sheet 5 of affuteuse_250h.qet after: the wire numbers QElectroTech placed are above and to the left](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-side-after.png)
 
 ### Keep wire texts off other wires
-
-> **Status: pending.** Everything in this section describes
-> [PR #2118](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2118),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 *Project properties → General* has **Keep wire texts off other wires**, off by
 default. Ticked, a wire text that QElectroTech placed and that crosses or
@@ -1069,11 +1110,128 @@ Added in #2116, #2117, #2118.
 
 ---
 
+## 19. Wire numbers by a pattern
+
+The numbering of §13 and [Auto-numbering](autonumbering) builds a wire number from
+counters and parts. **Project → Wire numbers by pattern...** is a shorter way
+for projects that number wires the way many drawing sets do: write the number
+as a pattern, such as `{page}.{n:2}`, which gives `200.01`, `200.02`... on sheet
+200. Nothing changes for a project that never opens the dialog: the settings
+are stored only once they differ from the defaults.
+
+![The Wire numbers by pattern dialog: the pattern {page}.{n:2}, a counter that starts again on each folio, and a preview listing six wires without a number and the numbers 1.01, 1.02, 2.01, 2.02, 3.01 and 3.02 they would get](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-wire-number-pattern.png)
+
+### The pattern
+
+A pattern is free text with fields in braces. It needs the counter `{n}`; any
+other text is written as typed.
+
+| Field | Written as |
+|---|---|
+| `{page}` | the sheet's number: its title block **Sheet** field up to a `/`, so `%id/%total` gives `1`, not `1/3`. A sheet with no number gives its position |
+| `{column}` | the column number where the wire starts (empty for a wire starting outside the border) |
+| `{row}` | the row letter where the wire starts (without I and O under IEC, see [Revisions, document kinds and drawing standard](revisions_and_documents)) |
+| `{location}` | the sheet's location (`+`), without the `+` |
+| `{plant}` | the sheet's plant (`=`), without the `=` |
+| `{n}` | the counter |
+| `{n:3}` | the counter with at least three digits (`001`); nine digits at most |
+| `{n:A}`, `{n:a}` | the counter in letters: `A`, `B` ... `Z`, `AA`; `a`... in lower case |
+
+A wire *starts* at its left end for a numbering by columns and at its upper end
+for one by rows. The dialog says what is wrong when a pattern has an unknown field
+(*Unknown field {x}*), no counter (*The pattern needs the counter {n}*) or a
+counter wider than nine digits; nothing is saved or numbered until it is right.
+
+### The dialog
+
+| Field | Meaning |
+|---|---|
+| **New wires take their number from the pattern** | off by default. Ticked, a wire you draw is numbered by the pattern instead of the conductor numbering chosen for the sheet (see below) |
+| **Pattern:** | default `{page}.{n:2}` |
+| **Counter:** | **Starts again on each folio** (default), **Starts again in each location (+)**, or **One counter for the project** |
+| **Reserve per folio:** | numbers left free after each sheet, for wires drawn there later, so the next sheets keep their numbers. It only matters for a counter that goes on over several sheets (location or project) |
+| **Order on the folio:** | **By columns (left to right)** (default) or **By rows (top down)** |
+| **Numbering:** | **Fixed: numbers stay, new wires take the first free one** (default) or **Recalculate: number every wire anew, in order** |
+| **First number:** | where a counter starts, default 1 |
+
+Below the fields a **Now / New** list previews what **Number wires now** would
+change, one line per potential (**(none)** where the wire has no number yet), or
+says **Every wire already has its number**. The buttons:
+
+- **Number wires now** keeps the settings and numbers the wires of the whole
+  project at once, as one undo step (*Number wires by pattern*). It is greyed
+  out while the pattern is wrong or the project is read-only.
+- **OK** keeps the settings and closes the dialog; **Cancel** keeps nothing.
+
+### Fixed and recalculate
+
+Wires joined through terminals, junctions and folio reports are one potential
+and carry **one number**.
+
+- **Fixed** keeps every number a wire has. A wire without one gets the first
+  number of its sheet that no other wire uses.
+- **Recalculate** numbers every wire anew, in the order chosen. It keeps what the
+  pattern could not have written: a text typed by hand (`PE`, `N`, `L1`, `+24V`),
+  a number below **First number**, and any wire with **Freeze label**.
+- A pattern made only of fields, such as `{n:A}`, cannot tell its numbers from
+  names typed by hand (`PE` is also a counter value). With **Recalculate** the
+  dialog then says so; freeze the wires you want to keep.
+
+### New wires
+
+With **New wires take their number from the pattern** ticked, a new wire takes
+the first free number of its sheet, in both modes, inside the undo step that adds
+the wire. No other wire changes. Only its sheet is read (and, for a counter over a
+location or the project, the sheets before it).
+
+### Where it is stored
+
+Seven project properties, written only when the settings are not the defaults:
+`wire_number_pattern`, and the same name with `_active`, `_scope` (`folio`,
+`location`, `project`), `_reserve`, `_order` (`columns`, `rows`), `_mode`
+(`fixed`, `recalculate`) and `_start`. The project properties table does not
+list them, and saving it keeps them.
+
+### Examples
+
+| Pattern | Counter | Gives |
+|---|---|---|
+| `{page}.{n:2}` | each folio | `1.01`, `1.02`... then `2.01`... |
+| `{page}-{n:A}` | each folio | `3-A`, `3-B`... |
+| `W{n:3}` | project | `W001`, `W002`... across all sheets |
+| `{plant}{location}.{n}` | each location | counts again in each location |
+
+Added in #2079.
+
+### Text at each end of the wire
+
+The number sits once on a wire. To read it where the wire lands on a terminal,
+open the conductor properties (double-click a wire) and tick **Text at each end of
+the conductor** on the Multiline tab, under *The stroke replaces the conductor's
+text*. Its tooltip: *The conductor's text is also written at each end of the
+conductor, along its direction.*
+
+![The Multiline tab of the conductor properties, with the box Text at each end of the conductor ticked](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-wire-end-text-option.png)
+
+![A wire numbered 1.02 with its number written again at both ends, along the wire](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-wire-end-text.png)
+
+- Off by default, and a wire's own setting: it is saved as `end_labels="1"`, only
+  when set, so other projects save as before. **Apply properties to all conductors
+  of this potential** applies as for the other options.
+- It needs a multiline wire with a number; the placeholder `_` is not written.
+- The text runs along the wire just above it, with the wire's font and colour,
+  never upside down; on a vertical wire it reads from bottom to top.
+- It is shown and hidden with the wire numbers (*Display → Display → Conductor texts*).
+
+Added in #2079.
+
+---
+
 ## See also
 
 - **[User manual](user_manual)** — the walkthrough for drawing wires
 - **[Wires per terminal](wires_per_terminal)** — an optional limit on wires per terminal ([PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272))
-- **[Auto-numbering](autonumbering)** — how wire numbers are generated and frozen
+- **[Auto-numbering](autonumbering)** — how wire numbers are generated and frozen; §19 here numbers them by a pattern
 - **[Linking wires across pages](folio_links)** — sheet reports
 - **[Terminal strips](terminal_strips)** — where conductors land on real terminals
 - **[Connectors](connectors)** — plugs and sockets with their pins
@@ -1084,5 +1242,3 @@ Added in #2116, #2117, #2118.
   every wire number for a while (*Display ▸ Display ▸ Conductor texts*)
 - **[CLI reference](cli_reference)** — the export commands above
 - **[Mouse modifiers](mouse_modifiers)** — Ctrl while dragging, and the rest
-
-> Checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.

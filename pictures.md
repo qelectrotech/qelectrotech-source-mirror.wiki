@@ -259,12 +259,14 @@ A picture also appears in the project database's `image` table and in
 | DXF export | pictures become outline boxes: see **[DXF import & export](dxf)** |
 | Label styling | the label uses the sheet text font; no per-label font, colour or position |
 | Large photos in SVG | an SVG export stores every picture at full resolution unless **SVG: smaller pictures** is ticked — see **[Printing and exporting](printing_and_export)** |
+| Pictures inside symbols | a picture drawn in the symbol editor is part of the symbol, not of the sheet: see **[Using the element editor](element_editor)** section 12b |
 | No link to the source file | changing the file on disk does not update the project; use **Replace the image...** |
 
 ---
 
 ## See also
 
+- **[Using the element editor](element_editor)** — a picture inside a symbol (section 12b)
 - **[Mouse modifiers](mouse_modifiers)** — Shift, Ctrl and Alt while dragging
 - **[Aligning items](aligning_items)** — putting pictures back on the grid
 - **[Grouping items](grouping_items)** — keeping a picture with the symbols or

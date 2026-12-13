@@ -162,11 +162,13 @@ var uuid = qet.addCable(0, "W1", "LiYY 4x1", ["BN", "BU", "BK", "GNYE"], "12 m",
 | `coreColors` | colours, in order along the line |
 | `length` | the length, as text |
 | `x1, y1, x2, y2` | the two ends of the line |
+| `conductorUuids` (optional) | the uuids of the crossed wires that take part; the others are left alone. Each must be crossed, and named once. Omitted, every wire crossed is taken |
 
 It returns the cable's uuid, or an empty string. A wire already held by another
 cable is **not** taken from it: the call is refused, because a script cannot
 answer the question the tool's dialog asks (whether to move it). `qet.cables()`
-lists the cables of the project. The `qet` MCP server offers the same, see
+lists the cables of the project. Reading and editing a cable afterwards, and drawing
+further sections of it, are in [Scripting](scripting#cables). The `qet` MCP server offers the same, see
 [MCP server](mcp_server) and [Scripting](scripting).
 
 ---
