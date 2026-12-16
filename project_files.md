@@ -24,7 +24,7 @@ and made the default in #1472; the discussion behind it is
 
 | You… | QElectroTech… |
 |---|---|
-| save a **new project** | asks for a name in **Save as**, with the file type **Zipped project QElectroTech (*.qetz)** selected |
+| save a **new project** | asks for a name in **Save as**, with the file type **Zipped project QElectroTech (*.qetz)** selected, unless you chose another start (below) |
 | save a project **opened from a `.qetz`** | writes the `.qetz` again |
 | save a project **opened from a `.qet`** | writes `name.qetz` **beside** `name.qet` and leaves the `.qet` as it was. The project is then the `.qetz` |
 | choose **File → Save as** | lets you pick either file type |
@@ -49,6 +49,27 @@ first; **Cancel** saves nothing.
 The automatic backup (*Automatic backup of projects* in **Settings →
 Configure QElectroTech → General**) saves the same way, without the message:
 a project opened from a `.qet` gets its `.qetz` beside it.
+
+### The file type Save As starts on
+
+*Save as* always offers **Zipped project QElectroTech (\*.qetz)** and
+**Project QElectroTech (\*.qet)**, and **Project QElectroTech, one database
+file (\*.qetdb)** while that format is switched on. For a new project, the one
+that is selected when the dialog opens (and the suffix of the name it proposes,
+`untitled.qetz`) can be changed in **Settings → Configure QElectroTech →
+General → Projects**, with **File type Save As starts on for a new project**:
+
+| Choice | Save As starts on |
+|---|---|
+| **Zipped project (.qetz)** (the default) | `.qetz` |
+| **Project (.qet)** | `.qet`, the single XML file |
+| **One database file (.qetdb)** | `.qetdb`. Only while **Offer saving a project as one database file, .qetdb (experimental)** is ticked; otherwise the entry is greyed out. If you had chosen it and untick the box, the choice is kept but Save As starts on `.qetz` until the box is ticked again |
+
+It only decides where the dialog starts: you can pick another file type in
+the dialog each time. It applies to a project that has no file yet. A project
+that was opened from a file starts on `.qetz`, as in the table above.
+
+![The Projects tab of the General settings with the box Offer saving a project as one database file ticked and the list File type Save As starts on for a new project open, showing One database file (.qetdb), Zipped project (.qetz) selected, and Project (.qet)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/preferences-save-as-start-format.png)
 
 ### A read-only folder
 
@@ -390,4 +411,5 @@ Added in #2007.
 - **[Pictures on a sheet](pictures)**
 - **[FAQ](faq)**
 
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: the **File type Save As starts on for a new project** list in *Settings → Configure QElectroTech → General → Projects*, with `.qetdb` ticked on. The greyed-out `.qetdb` entry and the fallback to `.qetz`, and which type the Save As dialog opens on, read from `generalconfigurationpage.cpp` and `projectview.cpp`, not run.
 > Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

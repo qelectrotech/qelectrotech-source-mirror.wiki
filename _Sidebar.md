@@ -119,6 +119,8 @@
 
 **[Designations and structure boxes](designations_and_structure_boxes)** — IEC 81346 names, structure boxes, ==/++ levels, folio groups, company prefixes
 
+**[Folio groups](folio_groups)** — groups and sub-groups of folios with levels, the Projects panel tree, Group properties, print or export one group, summary headings
+
 **[Revisions, document kinds and drawing standard](revisions_and_documents)** — revision list and table, IEC 61355 document kind, project standard
 
 **[Importing EPLAN parts (.edz)](edz_import)** — EPLAN Data Portal

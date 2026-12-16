@@ -102,6 +102,8 @@ qet.exportNets(output)
 qet.exportLinks(output)
 qet.exportInfo(output)                       // output may be "" for stdout
 qet.exportCableList(output)
+qet.exportTerminalList(output)
+qet.exportQuery(sql, output)
 qet.setTitleBlock(output, ["revision=B", "date=today"])
 qet.save(output)                             // output may be "" to save in place
 ```
@@ -112,6 +114,37 @@ All return `true`/`false`.
 cable list (every cable of the project, every column) as CSV from the project
 **in memory**, the same file the cable list's own CSV export writes, so it does
 see a script's unsaved edits. There is no command-line flag for it.
+
+`exportTerminalList()` and `exportQuery()` are in the same group: they too
+write from the project **in memory**, so they see unsaved edits, and neither
+has a command-line flag.
+
+* **`qet.exportTerminalList(output)`** writes the terminal list as CSV, the
+  same file **Project → Export the terminal list to CSV format** writes when
+  you leave its columns and options at their defaults: every column, the
+  header line, the rows ordered by label (not in plan order). See
+  [Reports and lists](reports_and_lists#the-terminal-list). It returns `false`
+  (and logs the reason) when there is no project or the file cannot be written.
+* **`qet.exportQuery(sql, output)`** writes the rows of a database query as CSV.
+  The SQL goes through the same read-only check as `qet.query()`: anything that
+  is not a single `SELECT` (or `WITH ... SELECT`) is refused and **no file is
+  written**; `qet.queryError()` says why. See
+  [the project database](project_database) for the tables and views.
+
+Both write the CSV the way every other CSV export of the program does: UTF-8
+with a byte-order mark, `;` between fields, every field in double quotes. The
+file is written whole or not at all. `exportQuery()` starts the file with one
+line of column names, in the order the query names them, so an empty result is a
+file with that line and no rows. A query that returns more than **100000 rows**
+writes **no file** (unlike `qet.query()`, which returns the first 100000 and
+sets `queryError()`): a cut list under a complete-looking name is worse than
+none, so add a `LIMIT` or a `WHERE`.
+
+```js
+qet.exportQuery("SELECT label, manufacturer_reference FROM element_nomenclature_view "
+              + "ORDER BY label", "parts.csv")
+    || qet.log("export failed: " + qet.queryError());
+```
 
 **Important, and worth reading twice:** every export method above re-opens
 the project fresh from its file on disk. **They never see edits a script made
@@ -513,7 +546,20 @@ qet.routeConductorBetween(folioIndex, elementUuidA, terminalIndexA,
 qet.setConductorPathBetween(folioIndex, elementUuidA, terminalIndexA,
                                         elementUuidB, terminalIndexB, "x,y;x,y;…")
 // -> "set", "kept", or "" if there is no such wire or a corner is not x,y
+
+// the first three again, the wire named by its uuid (qet.conductorUuids(folioIndex))
+qet.conductorSegmentsByUuid(folioIndex, conductorUuid)
+qet.moveConductorSegmentByUuid(folioIndex, conductorUuid, segmentIndex, dx, dy)
+qet.routeConductorByUuid(folioIndex, conductorUuid)
 ```
+
+The three `...ByUuid` calls do what `conductorSegments()`,
+`moveConductorSegment()` and `routeConductor()` do (below), for the wire
+`conductorUuid` from `qet.conductorUuids()`. Use them when a terminal carries
+more than one wire, where a terminal index cannot say which. A wire that is not
+found gives `[]`, `false` or `""` and a line in the log; the two that change the
+wire also refuse a read-only project. `routeConductorByUuid()` answers
+`"routed"` or `"no-route"` like `routeConductor()`.
 
 - **`conductorSegments()`** lists the wire's segments. A `static` segment is
   the short one fixed to a terminal; it has no handle in the editor and cannot
@@ -537,7 +583,11 @@ qet.setConductorPathBetween(folioIndex, elementUuidA, terminalIndexA,
   the log.
 - **`setConductorPathBetween()`** gives the wire joining two terminals the
   path you name instead of working one out: the corners as `"x,y;x,y"` in
-  sheet coordinates, listed from terminal A's side. The result is the path a
+  sheet coordinates, listed from terminal A's side. Pairs are separated by `;`
+  or by a space, and a pair may be written `x, y`: `"760,520;740,520;740,580;760,580"`,
+  `"760,520 740,520 740,580 760,580"` and `"760, 520; 740, 520; 740, 580; 760, 580"` are the same four corners. A first
+  or last point that lies on a terminal itself is taken once. A corner that is
+  not two numbers makes the call return `""` and the log says what it expected. The result is the path a
   hand drag would leave, one undo step, saved with the project. A corner within
   one unit of the previous point's x or y is put exactly on it, so rounded
   coordinates still give straight runs. `"kept"` is not a failure either: the
@@ -664,12 +714,12 @@ from your own build, so it is always right for it.
 | Acts on | Calls |
 |---|---|
 | the project and its sheets | `projectTitle`, `setProjectTitle`, `filePath`, `folioCount`, `currentFolio`, `folioTitle`, `setFolioTitle`, `folioUuid`, `folioIndex`, `addFolio`, `insertFolio`, `removeFolio`, `folioProperty`, `setFolioProperty`, `folioBorder`, `setFolioBorder`, `folioPresets`, `titleBlockTemplates`, `embedTitleBlockTemplate` |
-| export and save | `exportPdf`, `exportPng`, `exportSvg`, `exportDxf`, `exportCables`, `exportWires`, `exportBom`, `exportWiring`, `exportNets`, `exportLinks`, `exportInfo`, `exportCableList`, `setTitleBlock`, `save`, `saveFromDatabase` |
+| export and save | `exportPdf`, `exportPng`, `exportSvg`, `exportDxf`, `exportCables`, `exportWires`, `exportBom`, `exportWiring`, `exportNets`, `exportLinks`, `exportInfo`, `exportCableList`, `exportTerminalList`, `exportQuery`, `setTitleBlock`, `save`, `saveFromDatabase` |
 | symbols | `elementCount`, `elementUuids`, `elementName`, `addElement`, `setElementPosition`, `moveElement`, `rotateElement`, `mirrorElement`, `elementMirror`, `deleteElement`, `duplicateElements`, `elementGeometry`, `elementInfo`, `setElementInfo`, `elementLabel`, `setElementLabel` |
 | terminals | `elementTerminals`, `terminalIndex`, `terminalPosition` |
 | a symbol's text fields | `elementTexts`, `elementTextIndex`, `addElementText`, `elementTextProperty`, `setElementTextProperty`, `elementTextGeometry`, `deleteElementText` |
 | wires | `conductorCount`, `conductors`, `conductorUuids`, `conductorEnds`, `addConductor`, `deleteConductor`, `conductorProperty`, `setConductorProperty`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `conductorDefault`, `setConductorDefault` |
-| a wire's path | `conductorPath`, `conductorSegments`, `moveConductorSegment`, `routeConductor`, `routeConductorBetween`, `setConductorPathBetween` |
+| a wire's path | `conductorPath`, `conductorSegments`, `moveConductorSegment`, `routeConductor`, `routeConductorBetween`, `setConductorPathBetween`, `conductorSegmentsByUuid`, `moveConductorSegmentByUuid`, `routeConductorByUuid` |
 | cross-references and PLC | `elementLinkType`, `linkedElements`, `linkElements`, `unlinkElement`, `elementLinkGroupIndex`, `plcIOs`, `addPlcIO`, `setPlcIO`, `removePlcIO` |
 | free texts | `texts`, `textIndex`, `addText`, `textContent`, `setTextContent`, `setTextColor`, `setTextRotation`, `deleteText` |
 | shapes | `shapes`, `shapeIndex`, `addShape`, `shapeProperty`, `setShapeProperty`, `deleteShape`, `addPolygon`, `shapePolygon`, `setShapePolygon`, `addPath`, `shapePathNodes`, `setShapePathNodes`, `setShapeClosed` |
@@ -678,7 +728,7 @@ from your own build, so it is always right for it.
 | cables | `addCable`, `cables`, `cableProperties`, `setCableProperty`, `cableParts`, `addCablePart` |
 | terminal strips | `terminalStrips`, `addTerminalStrip`, `removeTerminalStrip`, `addTerminalToStrip`, `removeTerminalFromStrip`, `stripRealTerminals`, `stripTerminals`, `terminalStripProperty`, `setTerminalStripProperty`, `setStripTerminalProperty`, `groupTerminals`, `ungroupTerminals`, `bridgeTerminals`, `unbridgeTerminals`, `sortTerminalStrip`, `stripBridges`, `addStripPlanBridge`, `terminalStripLayoutProperties`, `setTerminalStripLayoutProperty`, `addTerminalStripDrawing`, `terminalStripDrawings`, `setTerminalStripDrawingStyle` |
 | auto-numbering | `autoNums`, `addAutoNum`, `removeAutoNum`, `renameAutoNum`, `useConductorAutoNum`, `useElementAutoNum`, `numberElement`, `renumberElementAutoNum`, `freeElementNumbers`, `assignElementNumber`, `assignElementAutoNum` |
-| the project database | `tables()`, `query`, `queryError` (read-only `SELECT`; see [the project database](project_database)) |
+| the project database | `tables()`, `query`, `queryError`, `exportQuery` (read-only `SELECT`; see [the project database](project_database)) |
 | plants and locations | `renamePlant`, `renameLocation` |
 | checks, search | `checkContinuity`, `searchAndReplace` |
 | undo | `undo`, `redo`, `canUndo`, `canRedo` |
@@ -811,5 +861,6 @@ change of mind shows up in one obvious place:
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion
 
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand with `--run`: `exportTerminalList`, `exportQuery` (a `SELECT`, an empty result, a `DELETE` refused with no file, a result past 100000 rows refused with no file), `conductorSegmentsByUuid`, `routeConductorByUuid`, `moveConductorSegmentByUuid`, and the three corner formats of `setConductorPathBetween` on `examples/industrial.qet`. The CSV bytes (byte-order mark, `;`, quoted fields) were read from `bomexport.cpp` and seen in the files.
 > Checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Run headless with `--run` on a copy of `examples/industrial.qet` with a 21-terminal strip in it: `setFolioProperty` / `folioProperty` with `date` (`today`, `20261214`, `now`, `null`, a bad value, one undo); `terminalStripLayoutProperties` and `setTerminalStripLayoutProperty`; `addTerminalStripDrawing` with a style, `terminalStripDrawings`, `setTerminalStripDrawingStyle` (also with an unknown style); `stripBridges` and `addStripPlanBridge` (two bridges at one terminal); `addCable` with a wire list, `cableProperties`, `setCableProperty`, `addCablePart` and `cableParts`. `tableQuery` and `setTableQuery` read from source, not run.
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: `mirrorElement`, `elementMirror`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `setConductorPathBetween`, `exportCableList`, `saveFromDatabase` and `QET_SCRIPT_TIMEOUT_MS` run with `--run` on `examples/industrial.qet`; the terminal strip methods: read from source, not run). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

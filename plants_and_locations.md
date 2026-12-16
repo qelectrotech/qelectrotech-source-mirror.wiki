@@ -110,7 +110,8 @@ something new.
 [Search & Replace](search_and_replace) · [Title block templates](title_blocks) ·
 [Variables & formulas](variables) · [Auto-numbering](autonumbering) ·
 [Designations and structure boxes](designations_and_structure_boxes) ·
-[Revisions and document kinds](revisions_and_documents)
+[Revisions and document kinds](revisions_and_documents) ·
+[Folio groups](folio_groups)
 
 Changes: PRs [#1969](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1969) (list),
 [#1974](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1974) (rename),

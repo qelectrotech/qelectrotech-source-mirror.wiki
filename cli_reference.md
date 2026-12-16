@@ -209,7 +209,7 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 
 | Flag | Output |
 |---|---|
-| `--export-pdf` | one PDF, all sheets; add `--embed-project` to attach the project to it, `--bookmarks` for one bookmark per folio, `--mark-jump-targets` for a blinking red frame around the target of a cross-reference jump — the same as the three boxes of *Export to PDF*, see **[Printing and exporting](printing_and_export#the-project-file-inside-the-pdf)**. A PDF made with `--embed-project` can be turned back into the project with the **[PDF import](pdf_import)** |
+| `--export-pdf` | one PDF, all sheets; add `--embed-project` to attach the project to it, `--bookmarks` for one bookmark per folio, `--mark-jump-targets` for a blinking red frame around the target of a cross-reference jump, `--link-report-arrows` to make the arrow of a linked folio report a link too (the label is one anyway) — the same as the four boxes of *Export to PDF*, see **[Printing and exporting](printing_and_export#the-project-file-inside-the-pdf)**. A PDF made with `--embed-project` can be turned back into the project with the **[PDF import](pdf_import)** |
 | `--export-png` / `--export-svg` | a directory, one image per sheet; add `--svg-small-pictures` to `--export-svg` to store each picture at four times the size it is shown instead of its full resolution, the same as **SVG: smaller pictures** in the export dialog — see **[Printing and exporting](printing_and_export)** |
 | `--export-dxf` | a directory, one DXF per sheet; add `--dxf-blocks` to write symbols as DXF blocks, `--dxf-attributes` to also make their texts block attributes — see **[DXF import & export](dxf)** |
 | `--export-bom` | CSV bill of materials (parts list); add `--no-slaves` to leave contact blocks and other slave symbols out, `--no-junctions` to leave junctions out — see **[Building a nomenclature query](nomenclature_query)** |
@@ -232,6 +232,20 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 Plus `--show-terminals`, which paints terminal markers into PDF/PNG/SVG/DXF
 output.
 
+**One folio group only** (`--export-pdf`, `--export-png`, `--export-svg`, `--export-dxf`):
+
+| Flag | Does |
+|---|---|
+| `--folio-group G` | exports only the folios of the folio group `G`, including those of its levels below (`"Packing line"` picks `"Packing line / Cabinet CP1"` too). A folio's group is its own, else its plant |
+| `--folio-subgroup S` | with `--folio-group`, only the folios of that sub-group (its own, else its location) |
+
+```bash
+qelectrotech --export-pdf --folio-group "Packing line / Cabinet CP1" project.qet cp1.pdf
+qelectrotech --export-png --folio-group "Packing line / Cabinet CP1" --folio-subgroup Power project.qet out_dir
+```
+
+A name that matches no folio exits with `2` and lists the project's groups, as flags you can copy. `--folio-subgroup` without `--folio-group`, either flag without a name or given twice, and either flag on another export exit with `2`. Image files keep the folio's number in the whole project, so a folio has the same file name with or without the flag. See **[Folio groups](folio_groups#5-printing-or-exporting-one-group)**.
+
 **`--export-wiring` columns**, one row per wire, sorted by sheet then wire
 number:
 
@@ -251,7 +265,7 @@ terminal each end is on. They were added as the last four columns
 ([PR #1248](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1248),
 2 October 2026), so a reader of the older columns is not disturbed.
 
-The three PDF switches (`--embed-project`, `--bookmarks`, `--mark-jump-targets`)
+The four PDF switches (`--embed-project`, `--bookmarks`, `--mark-jump-targets`, `--link-report-arrows`)
 are switches, not positional arguments: they may stand anywhere on the command line. On
 any export other than `--export-pdf` they are reported on stderr and ignored.
 
@@ -754,5 +768,6 @@ qelectrotech myproject.qet > output.log 2>&1
 ---
 
 **Ready to automate?** See **[API Reference](api_reference)** for scripting, or ask on **[Forum](https://qelectrotech.org/forum/)** for CLI help!
-> Checked against upstream master `98d04e2a9` on 2026-12-14 (build-fast of that tree: `--export-pdf` run with and without `--embed-project --bookmarks --mark-jump-targets` on `examples/schema_indus.qet`; flag names read from `cli_export.cpp`).
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand, `--export-png` with `--folio-group` and `--folio-subgroup` on a project with groups (4 folios exported, the file numbers are those of the whole project), the exit-2 cases (unknown group with its list, `--folio-subgroup` alone, `--folio-group` on `--export-bom`); `--link-report-arrows` read from `cli_export.cpp` only.
+> Earlier: checked against upstream master `98d04e2a9` on 2026-12-14 (build-fast of that tree: `--export-pdf` run with and without `--embed-project --bookmarks --mark-jump-targets` on `examples/schema_indus.qet`; flag names read from `cli_export.cpp`).
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the flags added on 2026-12-05, run on that build; see the pages each row links to). Earlier sections: checked against build `b49ce16c4` on 2026-11-27 (read from source).

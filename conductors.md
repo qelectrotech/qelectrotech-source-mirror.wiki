@@ -478,6 +478,54 @@ Added in #2014.
 
 Both are per project, and both are toggles you can leave off.
 
+### Wire numbers when a symbol splits a numbered wire
+
+(PR [#2175](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2175))
+
+With **Automatic disconnection of conductor(s)** on and an automatic wire
+numbering active, a fuse, a contact or any other symbol that parts the potential
+can be put on a wire that already has a number. That makes two potentials, but
+until now both halves kept the old number. The setting **When a symbol put on a
+numbered wire splits it** says what happens. It is in *Settings > Configure
+QElectroTech > General > Projects* (group **Terminal strips and conductors**), and
+it is kept in the application's settings, not in the project. Its entries are in
+[Preferences](preferences).
+
+| Entry | The two halves of the wire |
+|---|---|
+| **Both sides keep the number** (default) | keep the old number, as before |
+| **Ask each time** | the question below is asked |
+| **The top or left side keeps it** | the top half of a vertical wire, or the left half of a horizontal one, keeps the number; the other half gets a new one |
+| **The bottom or right side keeps it** | the other way round |
+| **Both sides get new numbers** | each half gets a new number from the numbering |
+
+**The question.** Under *Ask each time* a dialog, **Numbers of a split wire**,
+says: *"<symbol>" was put on wire <number> and parts it in two potentials. Which
+numbers should the two sides take?* It shows one small picture of the wire for
+each answer (**The left side keeps the number** or **The top side keeps the
+number**, **The right side keeps the number** or **The bottom side keeps the
+number**, **Both sides get new numbers**), with the new numbers in blue and the
+other wires of a side following its number. An answer that cannot be done, for
+instance because a side has a frozen number, is greyed out; a side with a frozen
+number keeps it whatever you answer. When the symbol was put on several wires at
+once, the answer goes for all of them. Tick **Remember my choice** and the answer
+is stored in the setting above and not asked again; you change it there.
+**Cancel** leaves the number on both sides.
+
+![The Numbers of a split wire dialog: Fuse 1p was put on wire W1, three small pictures of the wire for the answers The top side keeps the number, The bottom side keeps the number and Both sides get new numbers, the new numbers in blue, and a Remember my choice box](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-split-wire-numbers.png)
+ One undo takes the symbol, the new
+numbers and the wires back together.
+
+* **Terminal blocks never change the number.** A terminal block put on a
+  numbered wire keeps the number on both sides, whatever the setting.
+* **Wires laid in one step.** With automatic numbering on, wires laid in one step
+  used to read the counter all before it moved and so got the same number
+  (`1.1`, `1.1`, `1.1`, `1.1`). Each now
+  gets its own number, and one undo still removes them all.
+* Nothing is stored in the project.
+
+See also [Auto-numbering](autonumbering).
+
 ---
 
 ## 9. Hops where wires cross
@@ -593,6 +641,36 @@ A wire that is a core of a cable gets its section, colour and conductor type
 from the cable. The properties dialog locks the three fields and shows a **❗**
 beside each; resting the mouse on it says why. They are cleared when a wire
 becomes a core. A wire that belongs to no cable is unchanged.
+
+The locked **Conductor color** field is not left blank: it shows, in grey, the
+colour the cable gives that core, taken from the cable field the wire gets
+(`-W12:BK` shows `BK`), with its swatch when the colour is a known one. It is
+only shown. It is never read back into the wire, so the wire's own colour is
+used again once it stops being a core.
+
+![The Conductor color field of a wire that is a core of a cable: locked, with a brown swatch and BN in grey, and a cable field reading WW1:BN](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-core-color-locked.png)
+
+### Drawing the cores of a cable in their core color
+
+(PR [#2173](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2173))
+
+A core of a cable has no colour of its own, but a core in a cable is a colour
+(black, blue, green-yellow), and that colour showed nowhere on the wire, which
+stayed in its own drawn colour. Tick **Draw the cores of a cable in their core
+color** in *Settings > Configure QElectroTech > General > Appearance* (group
+**Drawing on the sheet**, see [Preferences](preferences)) and a wire that is a
+core of a cable is drawn in the colour its cable gives it.
+
+![The same two wires of a cable with the setting off (left, both drawn black) and on (right, the BN core brown and the BU core blue)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-cores-drawn-off-on.png)
+
+* **Off by default.**
+* A core is drawn in its colour when the colour is an IEC 60757 code (`BK`,
+  `GNYE`, see section 10) or a DIN 47100 short (`sw`, `gnge`). A core of two
+  colours is drawn striped. A core whose colour is not recognised is drawn as
+  before.
+* Nothing is stored. The setting is in the application's settings, not in the
+  project, and unticked every wire is drawn in its own colour again. A
+  potential type the project draws from (section 12) still wins over it.
 
 A core also takes nothing from its potential: entering a text on one side of a
 pass-through terminal no longer overwrites the cable's own fields on the core on
@@ -826,13 +904,6 @@ Added in #1844.
 
 ### The angled T-junctions: Thru left and Thru right (IEC 61082-1, 7.1.3.1)
 
-> **Status: pending.** Everything in this section needs the symbol change
-> [qelectrotech-elements#102](https://github.com/qelectrotech/qelectrotech-elements/pull/102),
-> not yet merged ([PR #2119](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2119),
-> the program side, is). Nothing here works until it lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 IEC 61082-1 (clause 7.1.3.1, figures 29 and 32) draws a T-joint with a 45°
 stroke to show where the wires really meet. The slanted wire is the feed. The
 device on the branch takes both wires: the feed lands there and leaves again
@@ -873,7 +944,8 @@ Limits:
   have no built-in symbol, so they place the one highlighted in the collection,
   and their chain is whatever that symbol says.
 
-> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 19: by hand on a demo project of three sheets, the menu path, the dialog, **Number wires now** and the end text tick box were used and their labels and defaults read from source; the rule for the reserve and the stored property names read from source). Section 17, cable types (#2113, #2115): by hand on that build, the **Cable** window opened after drawing a cable line across two wires, **Edit entry** filled in with a manufacturer and an order number and saved, the two new columns seen in the list; the labels read from `cablecreatedialog.cpp` and `cabletypelist.cpp`; the remembered layout read from source, not tried across a restart. Earlier: checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the **…** menu of a cable type's **New entry** form (two colours picked, the menu staying open), a cable drawn across two wires, the **Draw the cores of a cable in their core color** box ticked in *Configure QElectroTech > General > Appearance* (before and after on the same folio), the locked **Conductor color** field of a core, and the **Numbers of a split wire** question when a fuse was dropped on a numbered wire with the setting on *Ask each time*. Read from source, not run: the other four entries of the setting, **Remember my choice**, the frozen-number note, the DIN 47100 shorts and striped two-colour cores, and the wires laid in one step.
+> Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 19: by hand on a demo project of three sheets, the menu path, the dialog, **Number wires now** and the end text tick box were used and their labels and defaults read from source; the rule for the reserve and the stored property names read from source). Section 17, cable types (#2113, #2115): by hand on that build, the **Cable** window opened after drawing a cable line across two wires, **Edit entry** filled in with a manufacturer and an order number and saved, the two new columns seen in the list; the labels read from `cablecreatedialog.cpp` and `cabletypelist.cpp`; the remembered layout read from source, not tried across a restart. Earlier: checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
 
 > Checked against build `8074bcd22` on 2026-12-08 (by hand: Thru left and Thru right with devices on all three connections, **Project → Wiring list (database)**, before and after; ctest `tst_thrujunctions`).
 
@@ -967,6 +1039,28 @@ leaves it exactly as it was. The new columns show in the list of types:
   yourself, and the cells in them, are kept, and so is the file's separator.
 * The file is the one chosen in *Configure QElectroTech > General*, **Cable type
   list file** (see [Preferences](preferences)); the form writes to it directly.
+
+### Picking the core colors
+
+(PR [#2172](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2172))
+
+Beside the **Core colors** field of **New entry** and **Edit entry** is a **…**
+button (hover text: *Add the colors of the cores, in the order of the cores*). It
+opens the same IEC 60757 colours as the wire colour menu (section 10), each with
+its swatch.
+
+![The New entry form of a cable type with Core colors BN,BU and the menu of the ... button open: the IEC 60757 colors with their swatches, then Remove the last color and Clear](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-core-colors-menu.png)
+
+* Each click adds **one core** at the end of the field, after a comma, and the
+  menu stays open for the next, so the order of your clicks is the order of the
+  cores. A colour may come twice.
+* **Remove the last color** takes the last core off again (this also stays
+  open). **Clear** empties the field and closes the menu.
+* The field is still free text: what you type, for instance `br,sw,gr`, is kept
+  as typed, and so is a field you never touch the button for. The placeholder
+  shows the IEC form, `BN,BK,GY,BU,GNYE`, which is what the menu writes.
+* Nothing new is stored: the cable type file has the same `core_colors` column as
+  before, so it opens in older versions.
 
 ### The cable window remembers its layout
 

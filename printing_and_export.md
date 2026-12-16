@@ -18,7 +18,7 @@ different defaults.
 with the output format set to PDF. Everything below applies to both.
 
 You get a sheet list (**Sheets to print**) with **Check all** / **Uncheck all**, a live preview, and
-these options:
+these options. When the project has [folio groups](folio_groups), a list **Check one group...** under **Uncheck all** ticks the sheets of one group or sub-group and unticks the rest: see *Printing one folio group* below.
 
 | Option | Default | Effect |
 |---|---|---|
@@ -33,6 +33,7 @@ these options:
 | **Include the project file** | off at every export | **PDF only** — attaches the project to the PDF, see *The project file inside the PDF* |
 | **Mark the target of a jump** | off, remembered | **PDF only** — a red frame around the target of a cross-reference jump, see *Marking the target of a jump* |
 | **Add a bookmark for each folio** | off, remembered | **PDF only** — one bookmark per folio, see *Bookmarks* |
+| **Make the folio report arrows links** | off, remembered | **PDF only** — the arrow of a linked folio report leads to the other end, see *Marking the target of a jump* |
 
 A project drawn in millimetres also gets **To scale** and **Centre on the sheet**, which print at real size and never shrink a sheet: see **[Drawing to scale](drawing_to_scale)**.
 
@@ -77,9 +78,10 @@ export's — changing one does not change the other.
 
 ### Two things a QElectroTech PDF does that people do not expect
 
-- **Cross-references become clickable.** Cross-references and sheet reports are
-  turned into internal hyperlinks, so clicking a reference in the PDF jumps to
-  the sheet it points at. This happens automatically, on both the GUI and the
+- **Cross-references become clickable.** Cross-references and the labels of
+  sheet reports are turned into internal hyperlinks, so clicking a reference in
+  the PDF jumps to the sheet it points at. (The arrow of a sheet report is a
+  link only if you tick **Make the folio report arrows links**, below.) This happens automatically, on both the GUI and the
   command-line path — nothing to switch on.
 - **Component information can be attached as pop-up annotations.** Tick
   **Enter the component details** (only shown when the output is a PDF) and each
@@ -129,20 +131,48 @@ page was meant. From a script: `--mark-jump-targets`. The box is remembered.
   JavaScript, which is what draws the frame; a viewer without JavaScript still
   jumps, without the frame.
 - A **PDF/A** file never gets the frames (PDF/A allows no JavaScript).
-- **Folio report arrows are links**, with or without this box: a linked
-  arrow leads to its other end, as a double click on it does in the editor. Before,
-  only the label next to the arrow was a link.
 
-![Export to PDF: the three PDF-only boxes ticked](images/pdf-export-options.png)
+### Making the folio report arrows links
 
-The three switches go together:
+In a PDF, the **label** next to a linked folio report is always a link to its
+other end. With **Make the folio report arrows links** ticked (tip: *The arrow
+of a linked folio report leads to the report at the other end too, not only its
+label.*), the **arrow itself** is a link as well, as a double click on it is in
+the editor. The box is off by default, so a PDF has the links it always had
+unless you ask. It is remembered, and only shown when the output is a PDF.
+From a script: `--link-report-arrows`. It is independent of **Mark the target
+of a jump** and works without it.
+
+![Export to PDF: the PDF-only boxes ticked](images/pdf-export-options.png)
+
+The four switches go together:
 
 ```bash
-qelectrotech --export-pdf project.qet out.pdf --embed-project --bookmarks --mark-jump-targets
+qelectrotech --export-pdf project.qet out.pdf --embed-project --bookmarks --mark-jump-targets --link-report-arrows
 ```
 
 On any export other than `--export-pdf` each of them is reported on stderr
 (`--embed-project applies to --export-pdf only; ignored.`) and has no effect.
+
+### Printing one folio group
+
+When the project has [folio groups](folio_groups) (a group typed in the
+folio properties, or just a plant), a list sits under **Uncheck all**. Its
+first line is **Check one group...**; the others are the groups, each followed
+by its sub-groups, with the number of folios each picks. Choosing a line
+**ticks the sheets of that group and unticks all the others**; the list goes
+back to *Check one group...* and you can still tick single sheets. Choosing a
+group picks the sheets of its levels below it too (*Packing line* picks
+*Packing line / Cabinet CP1*). Sheets with no group are picked by **Check
+all** only. There is no list when the project has no groups and no plants.
+
+![The print window with the list Check one group... opened under Uncheck all](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/folio-groups-print-list.png)
+
+From a script, `--folio-group "Packing line / Cabinet CP1"` (and
+`--folio-subgroup`) does the same for `--export-pdf`, `--export-png`,
+`--export-svg` and `--export-dxf`: see [Folio groups](folio_groups#5-printing-or-exporting-one-group)
+and [CLI reference](cli_reference). The image dialog **File → Export** has
+no group list yet.
 
 ### Portrait and landscape sheets in one PDF
 
@@ -240,6 +270,7 @@ that sets them for a paper size in one click:
   sheet again.** A template too tall for the paper leaves it at **Custom**.
 - **Nothing new is saved.** The project stores the columns and rows as it
   always has; older versions open the sheet at the same size.
+- **Keep the number of columns and rows** (the tick box under the paper size and orientation, off by default, remembered) changes what picking a paper does. By default the cells keep their size and their number changes. Ticked, the number of columns and rows stays as it is and each cell grows or shrinks to fill the paper, in whole pixels (the sheet can end up to a pixel per cell short of the paper). The drawing on the sheet keeps its size and place. Tip: *When a paper format is chosen, keep the number of columns and rows and make them wider or narrower to fill the paper, instead of keeping their size and changing their number.* Ticking or unticking it after a paper was picked fits the sheet again; it is on the new-sheet defaults too.
 
 The same box is on the defaults for new sheets: **Project → Project
 properties**, page **New sheet**, for the current project, and **Settings →
@@ -391,7 +422,8 @@ documents folder, and falls back to it if the saved folder no longer exists.
 - **[Conductors](conductors)** — the colour options the exports honour
 - **[User manual](user_manual)** — the walkthrough
 
-> Checked against upstream master `98d04e2a9` on 2026-12-14 (build-fast of that tree: *Export to PDF* opened on `examples/industrial.qet` and the three new boxes ticked; the command-line PDFs of `examples/schema_indus.qet` made with `--embed-project --bookmarks --mark-jump-targets` and the attachment read back by the PDF import; the labels, defaults, bookmark text, 500 ms / 5 s timing and the PDF/A rule read from `projectprintwindow.cpp`, `cli_export.cpp`, `pdf_links.cpp`).
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: *Export in pdf* opened on a project with groups, **Check one group...** list opened and a group chosen, the four PDF-only boxes ticked (the new **Make the folio report arrows links** is last); `--folio-group` on the command line. Read from source only: the effect of **Make the folio report arrows links** in the PDF (`pdf_links.cpp`) and of **Keep the number of columns and rows** (`borderpropertieswidget.cpp`, the box was not clicked). Not run: a printed or saved PDF.
+> Earlier: checked against upstream master `98d04e2a9` on 2026-12-14 (build-fast of that tree: *Export to PDF* opened on `examples/industrial.qet` and the three new boxes ticked; the command-line PDFs of `examples/schema_indus.qet` made with `--embed-project --bookmarks --mark-jump-targets` and the attachment read back by the PDF import; the labels, defaults, bookmark text, 500 ms / 5 s timing and the PDF/A rule read from `projectprintwindow.cpp`, `cli_export.cpp`, `pdf_links.cpp`).
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the preview toolbar, *Print options* and *Export to PDF* opened on `examples/industrial.qet`, nothing printed; what each button does read from source, `projectprintwindow.cpp`).
 > Earlier: checked against build `3a06a1c6d` on 2026-12-01 (the sentence on printing to scale; the rest of the page as checked before).
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Earlier: checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

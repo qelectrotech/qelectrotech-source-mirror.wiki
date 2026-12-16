@@ -10,8 +10,11 @@ one and generates a QET element from it.
 > drawings (variants of the macro, pictures), not only a generic symbol
 > ([PR #2161](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2161)).
 > That is a choice in the import dialog, with a warning about the terms of use
-> (§3). With it off, the result is still a working, correctly labelled element
-> with the right terminals.
+> (§2). With it off, the result is still a working, correctly labelled element
+> with the right terminals. **Since 16 December 2026** the dialog is stricter
+> ([PR #2170](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2170)):
+> you must tick the terms box before **Import** works, and the drawings and the
+> product picture are off every time the dialog opens.
 
 Source: `sources/import/edz/` and `sources/import/eplandxf/` — the module carries
 its own developer README, which this page is based on.
@@ -49,14 +52,20 @@ layout asks for the 3D macro, and the PDFs never.
 | Box | Default | Makes |
 |---|---|---|
 | **Multi-line schematic** | on | one element per multi-line variant of each macro |
-| **Overview** | on | the overview variants. Not wired: its connection points become texts. Needs the drawings box below |
+| **Overview** | on | the overview variants. Not wired: its connection points become texts. Needs the drawings box below (greyed while it is off) |
 | **Single-line** | off | the single-line variants |
-| **Panel layout** | on | the 2D panel layout; a layout of **more than 500 parts** becomes one transparent picture at the article's size. Needs the drawings box |
-| **Product picture (reduced to 1024 px)** | on | the manufacturer's product photo as an element of its own. Needs the drawings box |
+| **Panel layout** | on | the 2D panel layout; a layout of **more than 500 parts** becomes one transparent picture at the article's size. Needs the drawings box (greyed while it is off) |
+| **Product picture (reduced to 1024 px)** | off, every time | the manufacturer's product photo as an element of its own. It has its own warning and does not need the drawings box |
 | **A device split over several symbols also as one element** | off | a module drawn as two symbols (A1–A9 and B1–B9) also as one element with all parts side by side |
 | **Into subfolders manufacturer / category / type** | on | `<manufacturer>/<category>/<type>` below the folder; **Category** defaults to `General` |
 
-**Reproduce the manufacturer's drawings (macros, pictures).** Ticked at first in this dialog, and remembered. Unticked, you get only generic symbols from the part data and the three boxes marked "needs the drawings box" are greyed. Ticked, the macro's own drawing is taken: EPLAN's text sizes, the black box frames dashed, the terminals moved onto the edge of the box they face. A red warning stays in view while it is ticked: the drawings are protected works of their owner; reproduce them only where the source's terms of use allow it, and do not redistribute the elements.
+**Reproduce the manufacturer's drawings (macros).** Off every time the dialog opens; the choice is no longer remembered, so you turn it on knowingly each time. Unticked, you get only generic symbols from the part data, and **Overview** and **Panel layout** are greyed. Ticked, the macro's own drawing is taken: EPLAN's text sizes, the black box frames dashed, the terminals moved onto the edge of the box they face. A red warning appears while it is ticked: the drawings are protected works of their owner; reproduce them only where the source's terms of use allow it, and do not redistribute or publish the elements.
+
+**Product picture (reduced to 1024 px).** Also off every time, with a red warning of its own when ticked (the picture is the manufacturer's photograph or rendering). It is independent of the drawings box: you can take the picture without the macros.
+
+**The terms.** Below the two boxes the dialog shows the terms: manufacturer data (from the EPLAN Data Portal, a manufacturer's website or any other source) is subject to the terms of use of that source; you are responsible for complying with them; the elements imported from it must not be redistributed or published unless the source allows it; QElectroTech ships no manufacturer data. The words are the same as in **Part import > Import part...**. **Import** stays greyed until at least one part is ticked **and** you have ticked **I have read this and take the responsibility.** (The box is also off each time the dialog opens; **Preview** needs no tick.)
+
+![The Import EPLAN parts dialog with the drawings box and the product picture box ticked and their red warnings showing, the terms text and the unticked terms box below](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/edz-import-terms.png)
 
 **Pictures in a macro** (a logo or photo the macro carries) become **picture parts** of the element (see [the element editor](element_editor) section 12b); the product photo is its own element.
 
@@ -64,7 +73,7 @@ layout asks for the 3D macro, and the PDFs never.
 
 **Preview** builds what the import would make into a temporary folder and shows each element as a thumbnail with its name (double-click: the element in full size). **Import** writes the elements and shows the **EPLAN import report** (**Save…** keeps it as a text file). A change to any option clears the preview.
 
-**Part import.** **Part import > Import part...** on an `.edz` (commit `9617619d4`) now asks for the same source and the **I have read this and take the responsibility.** tick as for any part, then, on **Import**, opens this dialog for that file, with the folder you chose under **Import into**. The old way (one generic symbol, no choice of variants) is gone for an `.edz`; the **Also reproduce the manufacturer's drawing** box of the Part import dialog no longer matters for it, the box of this dialog does. Category and options are asked here.
+**Part import.** **Part import > Import part...** on an `.edz` (commit `9617619d4`) now asks for the same source and the **I have read this and take the responsibility.** tick as for any part, then, on **Import**, opens this dialog for that file, with the folder you chose under **Import into**. The old way (one generic symbol, no choice of variants) is gone for an `.edz`; the **Also reproduce the manufacturer's drawing** box of the Part import dialog no longer matters for it, the box of this dialog does. Category and options are asked here, and so are the drawings, product picture and terms boxes of this dialog.
 
 ---
 
@@ -105,15 +114,14 @@ cannot answer it for you. If in doubt, ask EPLAN or the manufacturer directly.
 
 What QET's reader itself does: by default it parses only the portable, factual part data
 — pin designations, order numbers, manufacturer names. The manufacturer's drawings and
-pictures are reproduced only when you tick *Reproduce the manufacturer's drawings*, which
-shows the warning of section 2 and leaves the terms of use to you. That is a description of what
+pictures are reproduced only when you tick *Reproduce the manufacturer's drawings (macros)* or *Product picture*, each of which shows its warning (section 2), and the import only runs after you have ticked *I have read this and take the responsibility.* The terms of use are left to you. The report that follows an import says that the elements are for your own projects and must not be added to the QElectroTech collection or redistributed. That is a description of what
 the code does, not legal advice about your specific situation.
 
 ---
 
 ## 4b. Command line
 
-`qelectrotech --import-eplan part.edz <collection_dir> --manufacturer M --type T`, with `--part KEY` (repeatable, only this part), `--overview`, `--single-line`, `--no-panel-layout`, `--product-picture`, `--merge-split`, `--manufacturer-graphics` and `--force`. On the command line the drawings stay **off** unless `--manufacturer-graphics` is given, and `--product-picture` works only with it. See [Part import](part_import) section 8.
+`qelectrotech --import-eplan part.edz <collection_dir> --manufacturer M --type T`, with `--part KEY` (repeatable, only this part), `--overview`, `--single-line`, `--no-panel-layout`, `--product-picture`, `--merge-split`, `--manufacturer-graphics` and `--force`. On the command line the drawings stay **off** unless `--manufacturer-graphics` is given. `--product-picture` works on its own, without `--manufacturer-graphics`; it prints its own warning about the picture's terms of use, as `--manufacturer-graphics` does for the drawings. See [Part import](part_import) section 8.
 
 ## 5. How it fits together
 
@@ -143,4 +151,5 @@ The **[Part import](part_import)** menu (*Part import > Import part...*) takes
 this kind of file too, and opens the dialog of section 2 for an `.edz`; together with Data Portal DXF packages, DXF, DWG, `.aasx`
 and manufacturer macro packages, and re-imports safely.
 
-> Checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14, by hand: a made-up zipped `.edz` of two parts (macros with a logo, a picture) was chosen in **Part import > Import part...**, which opened the **Import EPLAN parts** dialog; **Preview** was run and the thumbnails read. Import itself, the report, the 7-Zip route, the 500-part panel picture, the command-line options and the overwrite rule were not run: they are read from `edzimportdialog.cpp`, `eplanpartimporter.cpp` and `cli_export.cpp`.
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand, a made-up zipped `.edz` (one part, no macros) was chosen in **Part import > Import part...**, which opened the **Import EPLAN parts** dialog: **Reproduce the manufacturer's drawings (macros)**, **Product picture (reduced to 1024 px)** and **I have read this and take the responsibility.** were all unticked on opening, **Import** was greyed, ticking the first two showed their red warnings, and **Overview** and **Panel layout** were ticked but greyed while the drawings box was off. Not run: **Import** itself with the terms ticked, a real manufacturer package, the command line (`--product-picture` without `--manufacturer-graphics` is read from `cli_export.cpp`), the remembered-or-not behaviour across two openings (read from `saveSettings()`, which stores neither box).
+> Earlier: checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14, by hand: a made-up zipped `.edz` of two parts (macros with a logo, a picture) was chosen in **Part import > Import part...**, which opened the **Import EPLAN parts** dialog; **Preview** was run and the thumbnails read. Import itself, the report, the 7-Zip route, the 500-part panel picture, the command-line options and the overwrite rule were not run: they are read from `edzimportdialog.cpp`, `eplanpartimporter.cpp` and `cli_export.cpp`.

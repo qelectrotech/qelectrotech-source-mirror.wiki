@@ -241,33 +241,19 @@ Added in #1875.
 ## 7. Folio groups
 
 A folio can have a **group** and a **sub-group**, for example "Lists" and
-"Material list". Type them in the folio properties as **Folio group:** and
+"Material list", typed in the folio properties as **Folio group:** and
 **Folio sub-group:**. Left empty, the group is the folio's plant (=) and the
 sub-group its location (+), so a project already organised by plant and
-location needs nothing typed.
+location needs nothing typed. Names can have levels (`PlantA / LocX`).
 
-| Where | What |
-|---|---|
-| Title blocks | `%{folio_group}`, `%{folio_subgroup}` |
-| Summary table | "Folio group" and "Folio sub-group" are offered as columns (not added to an existing summary) |
-| `qet_folios` view | `folio_group` and `folio_subgroup`, after `folio_uuid` |
-| Settings → General → Projects, group *Folios and macros* | **A new folio takes the group and sub-group of the folio before it** (off by default) |
-| Settings → General → Projects, group *Folios and macros* | **List folios by group and sub-group in the Projects panel** (off by default) |
+They are available as `%{folio_group}` and `%{folio_subgroup}` in title
+blocks, as columns of the summary table and as `folio_group` and
+`folio_subgroup` in the `qet_folios` view. They sort the Projects panel into a
+tree, set a field on a whole group at once (**Group properties...**), pick the
+folios to print or export (`--folio-group`) and give the summary heading rows.
+All of it is on **[Folio groups](folio_groups)**.
 
-- A new folio takes only a group typed on the folio before. A folio whose
-  group is just its plant leaves the new folio with its own plant. The first
-  folio has none before it. Undo and redo carry the values.
-- With the panel setting on, the Projects panel lists the folios under their
-  group, then their sub-group. A level appears only where it splits the folios;
-  a project with no groups, or one place, stays flat.
-- Folio order does not change. Group rows come in the order of their first
-  folio, so **Move up/down** can change folio numbers without the row moving
-  when its neighbour is in another group.
-- Changing a folio's group moves it at once. Folded rows stay folded and the
-  selection is kept.
-- Group and sub-group are saved only when typed.
-
-Added in #1808, #1811, #1816, #1965.
+Added in #1808, #1811, #1816, #1965, #2184, #2186, #2187, #2188.
 
 ## 8. Prefixes of the company collection
 
@@ -301,7 +287,8 @@ Added in #1840, #1956, #1970, #1975.
 
 [Plants and locations](plants_and_locations) · [Revisions and document kinds](revisions_and_documents) ·
 [Title block templates](title_blocks) · [Variables & formulas](variables) ·
-[Project database](project_database) · [Terminal strips](terminal_strips) ·
+[Project database](project_database) · [Folio groups](folio_groups) · [Terminal strips](terminal_strips) ·
 [Symbol texts](symbol_texts)
 
-> Checked against build `e5b0e16bc` on 2026-12-08 (section 3, *A symbol that is not part of the box around it*: by hand on that build, K2 ticked and unticked in its properties with Apply and Undo, label display Full; ctest `tst_outsidebox`, full suite 378/378). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: §7 shortened to a summary that points to [Folio groups](folio_groups); read from source and the page's own checks, nothing in the program was run for this change.
+> Earlier: checked against build `e5b0e16bc` on 2026-12-08 (section 3, *A symbol that is not part of the box around it*: by hand on that build, K2 ticked and unticked in its properties with Apply and Undo, label display Full; ctest `tst_outsidebox`, full suite 378/378). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

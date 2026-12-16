@@ -1,6 +1,6 @@
 # Project languages, cell numbering and duplicate checks
 
-Project-level features added between 15 October and 26 November 2026.
+Project-level features added between 15 October and 17 December 2026.
 
 | Feature | Section |
 |---|---|
@@ -11,6 +11,7 @@ Project-level features added between 15 October and 26 November 2026.
 | Wires that go nowhere | [5](#5-open-wire-ends) |
 | Wires of different potential types on one potential | [6](#6-potential-types) |
 | Keep check choices, switch checks off, accept findings per project | [7](#7-check-settings-of-a-project) |
+| Nine more checks: loose contacts, unlabelled devices, PLC addresses, strips, cables, free terminals, interlocks, wire sizes, RCDs; fixes from the context menu | [8](#8-nine-more-checks-and-their-fixes) |
 
 ---
 
@@ -124,6 +125,8 @@ The panel's **Options** menu has three choices for **Symbols with no wire**:
 
 The old check windows keep working and are unchanged.
 
+Nine more checks are listed in [section 8](#8-nine-more-checks-and-their-fixes), with the fixes the panel can make.
+
 Added in #1967, #1991, #2011.
 
 ---
@@ -180,6 +183,48 @@ Added in #2008.
 
 ---
 
+## 8. Nine more checks and their fixes
+
+The Check panel also runs these nine checks (#2081). Three of them are off in every project until you switch them on (as **Designation side** and **PLC channels** are). Switch a check on in **Project properties → General → Checks**, where each check has a box under *Checks the Check panel runs on this project:*, or right-click the check in the panel and choose **Switch this check on for this project**. A check that is switched off is listed as *`<check>`: switched off for this project*.
+
+| Check | On by default | Looks for |
+|---|---|---|
+| **Contacts without their device** | yes | A contact (a slave symbol) linked to no coil or main function, so its cross-reference is empty. Contacts that **Device types** already lists and PLC channels are left out. |
+| **Devices without a label** | yes | A coil, protective device, PLC card or other main function with no label: no contact can point to it and no list can name it. |
+| **PLC channels without an address** | yes | A PLC channel linked to a card but to none of its channels, a channel whose row on the card has no address, and a row of a card that a cross-reference uses but that has no address. |
+| **Terminals in no terminal strip** | yes | Strip terminals that belong to no terminal strip, one finding per strip label (`X1`), because the terminal strip editor and its lists leave them out. |
+| **Cables without a target** | yes | A cable with no label, a cable none of whose cores is on a wire, a core on a wire that no longer exists, and a core that ends at a symbol with no label (a cable list could not say where it goes). |
+| **Unconnected terminals** | **off** | A terminal left free on a symbol that has wires, and a strip terminal wired on one side only. A spare contact is often free on purpose, which is why it is off by default. A symbol with no wire at all is **Symbols with no wire**'s finding, and folio reports and junctions are **Open wire ends**'. |
+| **Interlocks and self-holding** | yes | The control circuit read as a graph. Two contactors whose main contacts would short-circuit the supply if both pull in must each have a normally closed contact of the other in their coil circuit (IEC 60204-1, 9.3.4); it reports pairs that can pull in together, pairs interlocked in one direction only and pairs kept apart only by push-buttons. Also a contactor that holds itself through its own contact with nothing to switch it off, and a loop of coils with no stable state. |
+| **Wires too thin for their protection** | **off** | A wire behind a protective device whose rated current In is above the current-carrying capacity Iz of the wire (IEC 60364-4-43, 433.1). Iz is taken for PVC insulated copper, single cores in a duct (method B1), three loaded conductors, 40 °C. In is the device's current rating, else read from its designation (`C16`, `10 A`). |
+| **Residual current devices** | **off** | RCDs in series that are not selective (the one in front must be of type S, with at least three times the rated residual current of the other), and socket-outlets with no RCD of at most 30 mA in front (IEC 60364-4-41, 411.3.3), read from the names and texts of the symbols. |
+
+The unticked-by-default ones are off because the answer depends on things the drawing does not say: another installation method gives another Iz, and a machine or an installation for skilled persons may need no RCD.
+
+![The Check panel on the industrial example: the new checks listed with Contacts without their device, PLC channels without an address and Cables without a target showing nothing found, Devices without a label (1) and Terminals in no terminal strip (11) open with their findings, and Unconnected terminals, Wires too thin for their protection and Residual current devices shown as switched off for this project](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/checks-new-checks.png)
+
+**What a check cannot decide.** When a check could not look at something, the panel says so instead of showing a clean result. The text goes after the check's name (*`<check>`: `<note>`*), and as a tooltip when there are findings too:
+
+* **Interlocks and self-holding** (a check that left something out reads *nothing found, not everything checked*, and the rows below say what): *The project has no coil with two terminals.*, *No coil of the project has a contact.*, *The supply of the control circuit was not found (no wire with the function L+ and M, and no protective device in front): n coil(s) not checked.*, *Never supplied from the rails found, interlock not checked: ...*, and *Circuit too large to follow, not checked: ...*. The supply is found from wires whose function names it (`L+`, `M`, `N`...) or from the protective devices in front.
+* **Wires too thin for their protection**: *n protective device(s) with no current rating, not checked.*; *n protective device(s) whose supply side was not found (no source symbol and no open supply wire), not checked.* (add a source symbol at the infeed); *n wire(s) with no cross-section between 1.5 and 120 mm², not checked.* Main switches and switch-disconnectors protect nothing and are skipped.
+* **Residual current devices**: cases left undecided, such as an RCD with no rated residual current in its texts, an RCD whose supply side was not found, and a socket-outlet whose supply was not followed back to a protective device.
+
+### Fixes
+
+Some findings can be put right from the panel. Right-click the finding and the first entry of the menu is **Fix: ...**, naming what it will do; the finding is shown in **bold** and its tooltip ends with *Fix: ...*. The fix is one step on the project's undo stack, the checks run again, and the panel's summary starts with *Done: ...*. A project that is read-only has no fixes. Only three kinds of finding have one, and only when the right answer is the only one:
+
+| Finding | The fix |
+|---|---|
+| **Devices without a label**, when the symbol follows an element numbering | **Fix: Give it the label -K3** (or *Give it number 3 of `<numbering>`*): the first free number of that numbering, as it would be numbered automatically. |
+| **Contacts without their device**, when exactly one device carries the contact's label | **Fix: Link it to -K1 on folio 3**: links the contact to that device. Not offered for PLC channels, or when the label belongs to two devices or none. |
+| A folio report linked to no other report (**Open wire ends**), when exactly one free report of the other direction on another folio has the same key, the report's label or else the function of its wire | **Fix: Link it to the report `<key>` on folio 4**. |
+
+Findings of every other check have no fix: they are for you to decide. As with any finding, **Accept this finding...** keeps it out of the list (section 7).
+
+![The Check panel with Contacts without their device opened: two findings in bold, and the right-click menu of one of them showing Fix: Link it to desc on folio 5/12, Accept this finding... and Switch this check off for this project](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/checks-fix-menu.png)
+
+---
+
 ## See also
 
 * [Navigating folios](navigating_folios)
@@ -191,6 +236,7 @@ Added in #2008.
 * [Wires per terminal](wires_per_terminal)
 * [Conductors](conductors)
 
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: section 8 by hand: **Project → Check project** on `examples/industrial.qet` and on a copy of `affuteuse_250h.qet` with two contacts unlinked (the nine check names, *switched off for this project*, *nothing found, not everything checked*, the bold findings, **Fix: Link it to desc on folio 5/12** in the right-click menu, and the *Done: ...* line after choosing it); which checks are off by default and what each looks for read from `projectcheck.cpp` and `circuitcheck.cpp`; the other two fixes (device label from a numbering, folio report) read from `checkfixes.cpp`, not run; the check boxes in Project properties read from source.
 > Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 2: the label **Cell numbering starts from:** read from source and seen in Project properties on that build; the stale cells fix read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
 > Checked against build `735bd2aef` on 2026-12-09 (the PLC channels paragraph: switched on and run with Check project on that build). Earlier: checked against build `9daebfce4` on 2026-12-08 (the Designation side paragraph: switched on in Project properties and run with Check project on that build).
 > Checked against build `3a06a1c6d` on 2026-12-01 (the two drawing-scale checks, read from the source; the rest as checked before).

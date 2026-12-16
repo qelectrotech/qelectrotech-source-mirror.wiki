@@ -23,6 +23,9 @@ into the CSV export dialog via `ui/bomexportdialog.{cpp,h}`.
 Both work the same way: pick columns, order them, optionally filter and
 group, and the widget assembles the `SELECT` for you.
 
+The summary's query dialog also has **A heading row before each folio group
+and sub-group**, see [Folio groups](folio_groups#6-headings-in-the-summary).
+
 ---
 
 ## 2. Picking and ordering columns

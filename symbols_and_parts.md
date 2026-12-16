@@ -142,6 +142,25 @@ The materials list is the CSV file of parts that **Choose from materials list...
 opens (the file is set in the settings). Its window, *Materials list*, has a
 tree of parts on the left and the details of the selected part on the right.
 
+### Opening it to manage the list
+
+You do not have to be placing a part to work on the list. Two places open the
+same window as a manager:
+
+* **Project → Manage material list...**
+* **Manage...** beside the *Materials list file* box in **Settings → Configure
+  QElectroTech → General → Collections**.
+
+Both use the file set in the settings, or `qet_material_list.csv` in your
+Documents folder when none is set, and create it with its header line if it
+does not exist yet. In this manager mode the window has a **Close** button
+instead of **Apply** and **Cancel** (nothing is chosen, so there is nothing to
+apply), and **double-clicking** a part opens it for editing, where in the
+choosing window the same double-click picks the part and closes the window.
+Everything else below works the same way.
+
+![The Materials list window opened by Project, Manage material list: parts grouped by category on the left with Contactors open and one part selected, its fields on the right, and a Close button at the bottom right](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/parts-manage-material-list.png)
+
 * **Search:** looks in all columns. **Group:** None, Manufacturer or Category
   (Category by default). **Filter:** a field and a value.
 * The details table shows every column. Select several rows and press Ctrl+C,
@@ -254,4 +273,5 @@ Added in #1807.
 * [Linking elements](element_linking)
 * [Auto-numbering](autonumbering)
 
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Project → Manage material list...** on a list of ten parts: the window opens with a **Close** button, and a double-click on a part opens it for editing (*Editing entry*, **Save**, **Cancel**). The **Manage...** button in Settings read from source, not run. Nothing else on the page re-checked.
 > Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

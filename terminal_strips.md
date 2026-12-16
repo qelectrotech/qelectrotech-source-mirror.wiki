@@ -370,9 +370,11 @@ In the **Terminal manager** window:
 * **Cable** columns: **Cable**, **Color / wire number of the cable**, and
   **Target**. Target holds the installation, location and label (BMK) of the
   piece the cable lands on past this strip, one line per field.
-* The ordering button sorts the terminals the way the drawing is laid out and
-  brings the bridges drawn there in with them. What the drawing brought is
-  read-only in the editor: change it in the drawing.
+* The ordering button (**Automatic position**) sorts the terminals the way the
+  drawing is laid out and nothing else. The bridges drawn on the folios are
+  brought in by the **Set the bridges** button under it (see
+  [Set the bridges](#set-the-bridges-a-button-of-its-own)). What the drawing
+  brought is read-only in the editor: change it in the drawing.
 * A bridge set in the editor alone asks first: **A bridge of your own** - it is
   set there only and is not added to the drawing, where bridges belong.
 * **Add spare terminals** adds a number of terminals at once, optionally
@@ -774,21 +776,44 @@ does.
 
 ### Sorting asks about the bridges
 
-(PR [#2143](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2143))
+(PR [#2143](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2143),
+changed by [#2179](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2179))
 
-**Automatic position** sorts the terminals the way the drawing is laid out and
-brings the bridges drawn on the sheets into the block. It never touched the
-bridges set in the editor, so one whose drawing had gone stayed for ever. When
-the block has any bridge, the button now asks first:
+**Automatic position** used to sort the terminals *and* bring the bridges drawn on
+the sheets into the blocks, for every block of the project at once. #2143 added a
+question to it, *Delete the existing bridges?*, because a bridge set in the
+editor whose drawing had gone stayed for ever. Since #2179 the two are separate:
+**Automatic position** orders the terminals of its block and **touches no bridge**,
+and the question has moved to the **Set the bridges** button, below. A script's
+`sortTerminalStrip` never asks and never rebuilds.
 
-![The question Delete the existing bridges? with the answers No and Yes](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-sort-question.png)
+After a sort alone the bars keep the grooves they had; the grooves are worked
+out when the bridges are set.
 
-* **No** (the default) sorts as it always did.
-* **Yes** deletes the block's bridges **once, the ones set by hand included**,
-  and the bridges of the drawing take their place. One undo brings the old
-  ones back whole. Only the block being sorted is touched.
-* A block with no bridge sorts without the question. A script's
-  `sortTerminalStrip` never asks and never rebuilds.
+### Set the bridges: a button of its own
+
+(PR [#2179](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2179))
+
+![The buttons of the terminal strip editor: Automatic position, Set the bridges, Group the terminals and Ungroup the terminals, one under the other](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-set-bridges-button.png)
+
+The **Set the bridges** button sits under **Automatic position** in the terminal
+strip editor. It brings the bridges drawn on the folios into the terminal blocks,
+and asks two things first:
+
+1. **Delete the existing bridges?** (only when the block you are in has a
+   bridge). The bridges the blocks hold are deleted once, **the ones set by hand
+   included**, and rebuilt from the drawing. **No** (the default) keeps them and
+   adds what the drawing has.
+2. **Set the bridges**: *Set the bridges drawn on the folios in every terminal
+   block of the project, or only in this one?* The answers are **Only this
+   terminal block** (the default), **Every terminal block** and **Cancel**, which
+   changes nothing.
+
+![The Set the bridges question: Set the bridges drawn on the folios in every terminal block of the project, or only in this one? with Cancel, Only this terminal block and Every terminal block](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-set-bridges-question.png)
+
+One undo (*Set the terminal strip bridges*) takes the whole run back, in every
+block it reached, the bridges you had set by hand among them. What the drawing
+brought is read-only in the editor.
 
 ### Deleting a terminal that a bridge joins
 
@@ -803,9 +828,30 @@ The message **Unable to delete the terminal** now ends with a question,
   bridge loses it (a bridge of five joins four), and a bridge left with one
   terminal is no bridge any more. One undo brings back the symbol, the bridge
   and the terminal, in the place it had.
-* A terminal that is **a level of a multi-level terminal** is still refused,
-  with the message only, since which level goes with the symbol is not decided.
-  Unbridge it and remove its levels in the terminal block manager first.
+* A terminal that is **a level of a multi-level terminal** is asked about as
+  well, see the next section.
+
+### Deleting a level of a multi-level terminal
+
+(PR [#2178](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2178))
+
+A terminal block of several levels used to refuse the deletion of one of its
+symbols with a message that sent the reader to the terminal strip editor. The same
+message **Unable to delete the terminal** now ends with *Delete them?* and three
+buttons:
+
+![The Unable to delete the terminal message ending with Delete them? and the buttons Cancel, Delete only the selected terminals and Delete the whole multi-level terminals](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-delete-multilevel-question.png)
+
+| Button | What goes |
+|---|---|
+| **Delete only the selected terminals** | the selected symbols only. Each level that goes leaves its block, the other levels stay, and a block whose last level goes leaves with it |
+| **Delete the whole multi-level terminals** | the selected levels **and the other levels of the same terminals, wherever they stand, even on other folios**, in the same undo step |
+| **Cancel** (the default) | nothing |
+
+* One undo brings every symbol back, and each level goes back to the place it had
+  in its block.
+* A deleted level's bridge is cleaned up the way it is for any deleted terminal:
+  it loses the terminal (see above).
 
 ### A shield linked to a cable
 
@@ -873,6 +919,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
-> Checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Section 13 by hand on that build: the **Break the terminal strip** box ticked at 200 px in *Project properties → Terminal plan* and **Place a terminal plan** opened on a 21-terminal strip (three parts, `1/3` to `3/3`; one part placed, `1/1`, with the box off); the **Drawing style** submenu of a placed plan; **Create a bridge...** and **Edit a bridge...** on `X2:2` with two bridges at it; the **Delete the existing bridges?** question from **Automatic position**. Every label and default read from the source. Not run by hand: the shield link (read from `terminalstripmodel.cpp`), the question before deleting a bridged terminal (`qetdiagrameditor.cpp`), the report naming (`realterminal.cpp`).
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the terminal strip editor with the **Set the bridges** button under **Automatic position**, its scope question (on a block with no bridge, so the first question *Delete the existing bridges?* was not seen), and the **Unable to delete the terminal** question with three buttons after pressing Delete on one symbol of a two-level terminal. Read from source, not run: what each of the three delete answers and each scope answer does, the undo steps, the *Delete the existing bridges?* question, and that sorting leaves the bridges alone (`terminalstripeditor.cpp`, `setstripbridgescommand.cpp`, `qetdiagrameditor.cpp`).
+> Earlier: checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Section 13 by hand on that build: the **Break the terminal strip** box ticked at 200 px in *Project properties → Terminal plan* and **Place a terminal plan** opened on a 21-terminal strip (three parts, `1/3` to `3/3`; one part placed, `1/1`, with the box off); the **Drawing style** submenu of a placed plan; **Create a bridge...** and **Edit a bridge...** on `X2:2` with two bridges at it; the **Delete the existing bridges?** question from **Automatic position**. Every label and default read from the source. Not run by hand: the shield link (read from `terminalstripmodel.cpp`), the question before deleting a bridged terminal (`qetdiagrameditor.cpp`), the report naming (`realterminal.cpp`).
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Project** menu entry and the **Bridges join the circuit** box in *Project properties → General* were opened on that build and found unticked by default; the effect on wire numbers, the number question and the exclusions are taken from the program source and the PR). Sections 1–11: checked against build `3a06a1c6d` on 2026-12-01 and earlier.
 > The Terminal manager window: checked by hand on build `7d5728e20` on 2026-12-05 (opened from Lists on `examples/industrial.qet`, toolbar and explorer seen); what Remove, Reload, Apply and Reset do read from source, `terminalstripeditorwindow.cpp`.

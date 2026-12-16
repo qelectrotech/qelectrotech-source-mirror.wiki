@@ -68,6 +68,7 @@ QElectroTech is restarted.
 | *Draw a connected terminal in the color of its conductor* | off | off, every terminal is drawn in red. Terminals are never printed or exported either way | |
 | *Copy terminal designation label formatting with Format Painter* | off | Copy text format and Apply text format also carry the style of each terminal's name between symbols; each terminal keeps its own name ([PR #2057](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2057)) | [Drawing aids](drawing_aids) §9 |
 | *Outline white and very pale wires in black* | off | draws a thin black line under wires lighter than 85 %, on screen, in print and in exports | [Conductors](conductors) §7 |
+| *Draw the cores of a cable in their core color* | off | a wire that is a core of a cable is drawn in the colour its cable gives that core (`BK`, `GNYE`, or `sw`, `gnge` of DIN 47100); a core of two colours is striped. Nothing is saved in the project: unticked, every wire is drawn in its own colour again | [Conductors](conductors#drawing-the-cores-of-a-cable-in-their-core-color) |
 | *Draw the wires of a terminal strip above it, like its cables below it* | off | in a terminal strip plan, one stub per terminal that has a wire of its own, going up from the strip, with what the wire is made of at its foot and where it lands at its top (`12K1:A1`). Cores of a cable are left out: the cable is drawn below the strip | [Terminal strips](terminal_strips) |
 | *Show the destination terminal of each cable core in terminal strip plans* | off | the cable's destination box in a terminal strip plan shows the device and terminal each connected core goes to | [Terminal strips](terminal_strips) |
 | *Warn about items outside the sheet* | **on** | printing and exporting ask first when symbols, texts, shapes, pictures or tables lie outside the sheet, since they are cut off or left out; saving says so in the status bar | [Printing and exporting](printing_and_export) |
@@ -129,6 +130,7 @@ QElectroTech is restarted.
 | *Offer to restore automatic backups at start* | **on** | unticked, the automatic backups are kept but not offered; the status bar says how many there are | [Saving safely](saving_safely) §4 |
 | *After a crash, offer projects as they were after their last edit (experimental)* | off | the working copy kept after every edit is offered at the next start | [Saving safely](saving_safely) §4 |
 | *Offer saving a project as one database file, .qetdb (experimental)* | off | *Save As* offers `.qetdb` | [The one-file project](qetdb_project_file) §1 |
+| *File type Save As starts on for a new project* | *Zipped project (.qetz)* | the file type selected in *Save As* when a project that has no file yet is saved: *One database file (.qetdb)*, *Zipped project (.qetz)* or *Project (.qet)*. You can still pick another in the dialog. *One database file (.qetdb)* is greyed out while the box above is unticked; the choice is kept, and *Save As* starts on `.qetz` until the box is ticked again. A project opened from a file always starts on `.qetz` | [Project files](project_files) §1 |
 
 **Folios and macros**
 
@@ -144,6 +146,7 @@ QElectroTech is restarted.
 
 | Setting | Default | Effect | Page |
 |---|---|---|---|
+| *When a symbol put on a numbered wire splits it* | *Both sides keep the number* | what happens to the wire number when a symbol that parts the potential, such as a fuse or a contact, is put on a numbered wire with **Automatic disconnection of conductor(s)** on and an automatic wire numbering active. The choices are *Both sides keep the number*, *Ask each time*, *The top or left side keeps it*, *The bottom or right side keeps it* and *Both sides get new numbers*. A terminal block never changes the number; a side whose number is frozen keeps it | [Conductors](conductors#wire-numbers-when-a-symbol-splits-a-numbered-wire) |
 | *Sort the terminal strips by label instead of the plan order* | off | used when the automatic assignment makes a terminal strip and by *Automatic position* in the terminal manager. Off, the order the plan is drawn in, folio by folio then left to right, which keeps N and PE where they are drawn. On, by label: `X1:2` before `X1:10`. A strip already made keeps its order until it is sorted again | [Terminal strips](terminal_strips) |
 | *Apply the projects' conductors-per-terminal rules*, *Maximum conductors per terminal:*, *Only one conductor per sheet reference* | on, *No limit*, off | the rules every project follows unless it sets its own ([PR #1272](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1272)) | [Wires per terminal](wires_per_terminal) §1 |
 
@@ -155,7 +158,7 @@ QElectroTech is restarted.
 |---|---|---|---|
 | *Common collection directory*, *Company collection directory*, *Company title-block directory*, *User collection directory*, *User title blocks directory*, *User Macro Directory* | *By default* | each list chooses between the standard folder and one you pick, so every collection can live somewhere else, for example on a shared drive. Reload the collections to apply a change | [Collection browser](collection_browser) |
 | *Configure prefixes...* (beside the company and user collections) | | the prefix each folder of the collection adds in front of the label of the symbols taken from it | [Designations and structure boxes](designations_and_structure_boxes) |
-| *Materials list file* | not set: `qet_material_list.csv` in your Documents folder | the materials list used to fill in a symbol's parts. **Create...** writes the file with its header line | [Symbols and parts](symbols_and_parts) |
+| *Materials list file* | not set: `qet_material_list.csv` in your Documents folder | the materials list used to fill in a symbol's parts. **Create...** writes the file with its header line; **Manage...** opens the list to view, edit, import and export its parts (the same window as **Project → Manage material list...**) | [Symbols and parts](symbols_and_parts#7-the-materials-list-window) |
 | *Cable type list file* | not set: `qet_cable_types.csv` in your Documents folder | the cable types used to define a cable (number of cores, colours, cross-section). **Create...** writes the file with its header line | [Conductors](conductors) |
 
 > **This is the setting behind a real bug.** Relocating the common
@@ -421,5 +424,6 @@ See also: **[Project XML](project_XML)** · **[Linking elements](element_linking
 **[Symbols already on the sheet](placed_symbols)** · **[Drawing aids](drawing_aids)** ·
 **[Mouse modifiers](mouse_modifiers)** · **[Keyboard-only control](keyboard_control)**
 
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: the **Projects** tab with *File type Save As starts on for a new project* and its three choices, and *Draw the cores of a cable in their core color* on the **Appearance** tab. Read from source, not run: the *When a symbol put on a numbered wire splits it* choices, the **Manage...** button (the code behind it is the one the Project menu entry runs), and the defaults. *Keep the number of columns and rows* (#2163) is in the sheet's border properties, which this page does not describe.
 > Checked against build `7d5728e20` on 2026-12-05 (by hand): the page list of Configure QElectroTech, §3b, §4 and §4c as tabs of Settings > Customize..., and the *Copy terminal designation label formatting with Format Painter* row (its place on General → Appearance → Drawing on the sheet, unticked by default); and on 2026-12-05 all of §1: every tab of *General* opened with empty settings, each control and its default read off the dialog, the effects from the tooltips and the source.
 > Earlier sections: those added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017 were read from the source of build `3a06a1c6d` on 2026-12-01, not run; the rest was checked against build `b49ce16c4` on 2026-11-27.

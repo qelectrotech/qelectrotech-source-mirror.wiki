@@ -139,7 +139,10 @@ real piece of hardware:
 
 **In an exported PDF the links become clickable.** A report's label is turned
 into a hyperlink that jumps to its partner on the other page — so a reader can
-follow a wire through a set of drawings with the mouse.
+follow a wire through a set of drawings with the mouse. The arrow itself of a
+linked report is a link only if **Make the folio report arrows links** is
+ticked in *Export to PDF* (or `--link-report-arrows` is given), see
+[Printing and exporting](printing_and_export#making-the-folio-report-arrows-links).
 
 There is a condition: the link is only injected when the text **actually shows
 the label**, i.e. it is the element-info text `label`, or a composite text

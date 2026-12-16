@@ -27,6 +27,11 @@ under *Settings → General → Projects*. *Save As* then offers
 dialog lists `.qetdb` next to `.qet` and `.qetz` whether or not the setting is
 on, so a file someone sends you always opens.
 
+To make **Save As** start on `.qetdb` for a new project, choose **One database
+file (.qetdb)** under **File type Save As starts on for a new project**, just
+below that box. That choice is available only while the box is ticked; see
+[Project files](project_files#the-file-type-save-as-starts-on).
+
 Opening and saving a `.qetdb` was made faster in #1647, and a damaged one is
 refused instead of being half-read (#1687).
 
@@ -327,4 +332,5 @@ keep the links between symbols, terminals and wires that a hand-written
 * [Project database](project_database)
 * [Command line reference](cli_reference)
 
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: the **File type Save As starts on for a new project** paragraph in section 1: list seen by hand, the dependence on the `.qetdb` box read from `generalconfigurationpage.cpp`; the rest of the page not re-run.
 > Checked against build `7d5728e20` on 2026-12-05 (by hand: every command of section 7 run on that build, on `examples/industrial.qet` saved as `.qetdb`, a copy with damaged pages and a copy changed with SQL; the output shown is from those runs). Sections 1-6: checked against build `b49ce16c4` on 2026-11-27 (read from source).

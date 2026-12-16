@@ -63,7 +63,21 @@ Two more settings in the **Folios and macros** group of the same tab:
 | *List folios by group and sub-group in the Projects panel* | off | the sheets are nested under their group and sub-group; a sheet with no group of its own is listed under its plant and location. A level is shown only where it splits the sheets, so a project without groups stays a flat list |
 | *A new folio takes the group and sub-group of the folio before it* | off | a sheet added after one that has a group typed on it takes that group and sub-group |
 
-Groups and sub-groups are described on
+![The Projects panel with the sheets nested under group and sub-group rows](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/folio-groups-panel-tree.png)
+
+A group or sub-group name can have **levels**, written with a slash and a
+space on each side: `Packing line / Cabinet CP1` gives a row *Packing line*
+with a row *Cabinet CP1* inside it. A level is a row only where it splits the
+sheets. The sheet order is not changed by the grouping; group rows come in the
+order of their first sheet.
+
+**Right-click a group or sub-group row** for one command, **Group
+properties...**: it sets the plant, location, document kind, group and
+sub-group of every sheet under the row in one step (one undo). Sheets that
+have their own value for a field keep it unless the box *Also change the
+folios that have their own value* is ticked.
+
+Both are described on [Folio groups](folio_groups); the fields themselves on
 [Designations and structure boxes](designations_and_structure_boxes).
 
 ---
@@ -101,6 +115,13 @@ What the menu offers depends on the line you right-click.
 Several sheets can be selected (Ctrl+click, Shift+click) and deleted, copied
 or moved together. Every command except **Sheet properties** is greyed out in
 a read-only project.
+
+**On a group or sub-group row** (with *List folios by group and sub-group in
+the Projects panel* on)
+
+| Command | What it does |
+|---|---|
+| **Group properties...** | opens a dialog to set the plant, location, document kind, folio group and sub-group of all the sheets under the row. Greyed out in a read-only project |
 
 **On a title-block template**
 
@@ -178,9 +199,11 @@ sheet, and [Keyboard-only control](keyboard_control) working without a mouse.
 ## See also
 
 * [Preferences reference](preferences) — the settings named on this page
-* [Designations and structure boxes](designations_and_structure_boxes) — folio groups
+* [Folio groups](folio_groups) — levels, Group properties, printing a group
+* [Designations and structure boxes](designations_and_structure_boxes) — the plant and location fields
 * [Title block templates](title_blocks) — the templates listed in the panel
 * [Keyboard-only control](keyboard_control)
 * [User manual](user_manual)
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand: the sheet right-click menu, F8 on a 50-sheet project, the Windows menu with two projects open in tabs mode; the project and template menus, double-click and the tab buttons read from source).
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: the group tree with levels and **Group properties...** on the right-click menu of a group row (dialog opened); the rule that a level shows only where it splits the sheets seen on a 15-sheet project; the dialog fields read from `foliogroupdialog.cpp`.
+> Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the sheet right-click menu, F8 on a 50-sheet project, the Windows menu with two projects open in tabs mode; the project and template menus, double-click and the tab buttons read from source).

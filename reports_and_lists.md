@@ -97,6 +97,18 @@ A table is saved like the parts list: its name and its query. An older QElectroT
 
 Added in #2010.
 
+### The summary as a contents page
+
+The summary table (**Lists → Add a summary**) lists the folios. Its query dialog has a tick box, **A heading row before each folio group and sub-group** (off by default). Ticked, the table has a row of its own with the name of each [folio group](folio_groups), then of each sub-group, above its folios, so it reads as a contents page in two levels.
+
+![A summary table with heading rows: Packing line, Cabinet CP1 set in under it, Power set in under that, then the folios](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/folio-groups-summary.png)
+
+* A name with levels (`PlantA / LocX`) gives a heading for each level that changed, each set in four spaces under the one above. Folios with no group come under **No group**.
+* The heading is written in the first column. The groups are those the folios' title blocks show: their own, else their plant and location.
+* It is saved with the table (`group_headings="true"`) and works for a summary whose query reads only the folio list; a hand-written query with a join, sub-query or union gets no headings.
+
+Added in #2187, #2188.
+
 ### The PLC list: choose the columns
 
 Unlike the other lists, **Add a PLC list** has a **Content** tab where you choose and order the columns, as in the materials list. **Available information** is on the left, **Information to display** on the right; the arrow buttons (**Add selection**, **Delete selection**, **go up the selection**, **go down the selection**) move columns across and up or down. **Custom SQL Query** lets you write the query yourself.
@@ -117,6 +129,8 @@ Added in #2012.
 (PR [#2067](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2067))
 
 **Lists → Add a terminal list** puts the project's terminals on a sheet as a table, the way the cable list is put there. It follows the project: edit a terminal's label and the table changes.
+
+From a script, `qet.exportTerminalList(path)` writes the terminal list to a CSV file with the default columns; see [JavaScript Scripting](scripting).
 
 ![The terminal list placed on a sheet, one row per terminal with the columns Folio, Label (terminal), Terminal strip, Terminal number, Wire and Position](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminals-wires-terminal-list-sheet.png)
 
@@ -225,9 +239,11 @@ Added in #1639.
 * [Project languages, cell numbering and checks](project_languages_and_checks): the Check panel and the other project checks
 * [Device types](device_types)
 * [Plants and locations](plants_and_locations)
+* [Folio groups](folio_groups) (headings in the summary)
 * [Terminal strips](terminal_strips) (the strips the terminal list is sorted by)
 * [Building a custom nomenclature or summary table](nomenclature_query)
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
 
-> Checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2092 merged, plus PR #2099; full suite 375/375, `tst_projectreports` included; the not-yet-merged notice taken out). Earlier: checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
+> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Lists → Add a summary** with **A heading row before each folio group and sub-group** ticked on a 15-folio project with groups of two levels, the result exported as a picture; the rules for names with levels and **No group** read from `projectdbmodel.cpp`.
+> Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2092 merged, plus PR #2099; full suite 375/375, `tst_projectreports` included; the not-yet-merged notice taken out). Earlier: checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
