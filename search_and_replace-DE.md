@@ -13,6 +13,28 @@ Logik), `ui/searchandreplacewidget.cpp` (der Haupt-Geltungsbereichsbaum),
 
 ## 1. Den Geltungsbereich eingrenzen
 
+**Bearbeiten → Suchen/ersetzen** (Strg+F) öffnet eine Leiste am unteren
+Fensterrand. Zunächst zeigt sie nur das Feld **Suchen:** — der Teil, der
+etwas ändert, ist ausgeblendet. Ein Klick auf **Fortgeschrittene Optionen
+anzeigen**, die letzte Schaltfläche rechts in der Suchleiste, blendet die
+Zeile **Ersetzen:** (**Seite**, **Bauteil**, **Leiter**, **fortgeschritten**,
+**Ersetzen**, **Alles ersetzen**) und darunter den Baum der Treffer ein.
+
+1. In **Suchen:** etwas eingeben, um den Baum einzugrenzen, oder es leer
+   lassen: Dann enthält der Baum alles im Projekt.
+2. Im Baum alles abhaken, was unverändert bleiben soll.
+3. **Seite**, **Bauteil** oder **Leiter** anklicken, das sich öffnende
+   Fenster ausfüllen (§2) und **OK** drücken. Die Schaltfläche heißt dann
+   z. B. **Seite [bearbeitet]**. Geändert ist noch nichts.
+4. **Alles ersetzen** wendet es auf jeden angekreuzten Treffer an,
+   **Ersetzen** nur auf den im Baum ausgewählten.
+
+Beispiel: Um einer Schriftfeld-Variable wie `%{project}` auf jedem Folio
+denselben Wert zu geben, **Suchen:** leer lassen, **Seite** anklicken, den
+Reiter **Benutzer-Eigenschaften** öffnen (er listet die eigenen Variablen der
+Folios und ihrer Vorlagen), den Wert eintragen, **OK**, dann **Alles
+ersetzen**. Siehe **[Schriftfeldvorlagen](title_blocks-DE)**.
+
 Der Hauptdialog ist ein Baum von allem Passenden, gruppiert nach Art:
 
 - **Folios**
@@ -67,7 +89,7 @@ Entspricht den vier Zieltypen von `SearchAndReplaceWorker`:
 | Leiter | Text, Funktion, Spannung/Protokoll, Farbe, Querschnitt, Ausrichtung |
 | Unabhängiger Text | der Textinhalt selbst |
 
-Ein **erweiterter** Modus fasst mehrere dieser Kategorien zu einer Operation
+Die Schaltfläche **fortgeschritten** öffnet einen Modus; er fasst mehrere dieser Kategorien zu einer Operation
 über gemischte Auswahlen zusammen, statt Folios/Elemente/Leiter nacheinander
 in je einem Dialog abzuarbeiten.
 

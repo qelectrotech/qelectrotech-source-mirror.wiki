@@ -12,6 +12,28 @@ logic), `ui/searchandreplacewidget.cpp` (the main scoping tree),
 
 ## 1. Scoping what gets changed
 
+**Edit → Search / Replace** (Ctrl+F) opens a panel at the bottom of the
+window. At first it shows only the **Find** box: the part that changes things
+is hidden. Click **Show advanced options**, the last button at the right of
+the Find bar, to show the **Replace** row (**Sheet**, **Element**,
+**Conductor**, **advanced**, **Replace**, **Replace all**) and the tree of
+matches below it.
+
+1. Type in **Find** to narrow the tree, or leave it empty: the tree then
+   holds everything in the project.
+2. Untick anything in the tree that should be left alone.
+3. Click **Sheet**, **Element** or **Conductor**, fill in the window it opens
+   (§2) and press **OK**. The button now reads, for example,
+   **Sheet [edited]**. Nothing has changed yet.
+4. Press **Replace all** to apply it to every ticked match, or **Replace**
+   for only the match selected in the tree.
+
+Example: to give a title-block variable such as `%{project}` the same value
+on every sheet, leave **Find** empty, click **Sheet**, open the **Custom** tab
+(it lists the custom variables of the sheets and their templates), type the
+value, press **OK**, then **Replace all**. See
+**[Title blocks](title_blocks)**.
+
 The main dialog is a tree of everything matched, grouped by kind:
 
 - **Sheets**
@@ -64,7 +86,7 @@ Matches `SearchAndReplaceWorker`'s four target types:
 | Conductor | wire number, formula, function, tension/protocol, wire colour, wire section, drawn colour and second colour, two-colour on/off, dash size, line style, thickness, show-text, text size, text rotation on horizontal and vertical runs, both alignments, and the single-line symbols |
 | Independent text | the text content itself |
 
-An **Advanced** mode combines several of these into one operation across
+The **advanced** button opens a mode that combines several of these into one operation across
 mixed selections, rather than working through sheets/elements/conductors
 one dialog at a time.
 

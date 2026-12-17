@@ -13,6 +13,28 @@ logique), `ui/searchandreplacewidget.cpp` (l'arbre de portée principal),
 
 ## 1. Délimiter ce qui est modifié
 
+**Édition → Chercher/remplacer** (Ctrl+F) ouvre un panneau en bas de la
+fenêtre. Au départ il n'affiche que le champ **Chercher :** — la partie qui
+modifie est masquée. Cliquez sur **Afficher les options avancées**, le
+dernier bouton à droite de la barre de recherche, pour faire apparaître la
+ligne **Remplacer :** (**Folio**, **Élément**, **Conducteur**, **avancé**,
+**Remplacer**, **Tout remplacer**) et, dessous, l'arbre des correspondances.
+
+1. Tapez dans **Chercher :** pour restreindre l'arbre, ou laissez-le vide :
+   l'arbre contient alors tout le projet.
+2. Décochez dans l'arbre ce qui doit rester tel quel.
+3. Cliquez sur **Folio**, **Élément** ou **Conducteur**, remplissez la
+   fenêtre qui s'ouvre (§2) et validez par **OK**. Le bouton affiche alors
+   par exemple **Folio [édité]**. Rien n'est encore changé.
+4. **Tout remplacer** applique à chaque correspondance cochée,
+   **Remplacer** seulement à celle sélectionnée dans l'arbre.
+
+Exemple : pour donner la même valeur à une variable de cartouche comme
+`%{project}` sur tous les folios, laissez **Chercher :** vide, cliquez sur
+**Folio**, ouvrez l'onglet **Personnalisées** (il liste les variables
+personnalisées des folios et de leurs modèles), saisissez la valeur, **OK**,
+puis **Tout remplacer**. Voir **[Modèles de cartouche](title_blocks-FR)**.
+
 Le dialogue principal est un arbre de tout ce qui correspond, groupé par
 type :
 
@@ -70,7 +92,7 @@ Correspond aux quatre types de cible de `SearchAndReplaceWorker` :
 | Conducteur | texte, fonction, tension/protocole, couleur, section, alignement |
 | Texte indépendant | le contenu du texte lui-même |
 
-Un mode **Avancé** combine plusieurs de ces catégories en une seule
+Le bouton **avancé** ouvre un mode qui combine plusieurs de ces catégories en une seule
 opération sur des sélections mixtes, plutôt que de traiter folios/éléments/
 conducteurs un dialogue à la fois.
 
