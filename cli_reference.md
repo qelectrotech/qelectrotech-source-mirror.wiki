@@ -217,7 +217,7 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--export-cables` | CSV (or `.xlsx`) wiring list, built from the document XML; the same file as **Project → Export the wiring diagram**, with the wire's **Cable** as its last column — see **[Conductors](conductors)** |
 | `--export-wires` | CSV (or `.xlsx`) conductor numbers |
 | `--export-labels` | CSV (or `.xlsx`) one label per line for a label printer: `<project> <output> devices\|terminals\|cables\|wires [--full-designation]` — see **[Reports and lists](reports_and_lists)** |
-| `--export-nets` | CSV electrical nets |
+| `--export-nets` | JSON electrical nets |
 | `--export-links` | CSV cross-references |
 | `--info` | JSON structural dump (stdout if no output path) |
 | `--resave` | rewritten project: a `.qetz` when the output name ends in `.qetz`, a `.qetdb` when it ends in `.qetdb`, a `.qet` otherwise — see **[Project files](project_files)**. Refuses to write over a project another session has open unless `--ignore-lock` is given — see **[Saving safely](saving_safely#3-two-people-one-project)** |
@@ -264,10 +264,9 @@ prices, times), which are numbers. The workbook has one sheet, named after the
 file. The same choice, **Excel workbooks (*.xlsx)**, is in the save dialogs of
 the GUI list exports ([Building a nomenclature query](nomenclature_query#saving-as-an-excel-workbook)).
 
-Not covered: `--export-nets` and `--export-links` write their CSV text into
-whatever name you give, so an `.xlsx` name gets a CSV file with the wrong
-ending, which Excel will not open as a workbook (checked on build `7e82f9b88`: the
-`--export-links` file is plain text). The device-type and library exports and the
+Not covered: `--export-links` writes its CSV text, and `--export-nets` its JSON (it is JSON whatever the name), into
+whatever name you give, so an `.xlsx` name gets a file with the wrong
+ending, which Excel will not open as a workbook (checked on build `7e82f9b88`; reported as [#2220](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/2220)). The device-type and library exports and the
 panel wire list are CSV only too.
 
 **`--export-wiring` columns**, one row per wire, sorted by sheet then wire

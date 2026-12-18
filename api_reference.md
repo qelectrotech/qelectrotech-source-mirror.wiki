@@ -57,7 +57,7 @@ qelectrotech --export-pdf myproject.qet out.pdf
 | `--export-cables` | CSV / .xlsx | the same logical list, built from the document XML instead |
 | `--export-wires` | CSV / .xlsx | conductor numbers — same as menu *Project → Export the list of conductor names* |
 | `--export-labels` | CSV / .xlsx | one label per line, `devices`, `terminals`, `cables` or `wires` |
-| `--export-nets` | CSV | electrical nets — terminals grouped into potentials |
+| `--export-nets` | JSON | electrical nets — terminals grouped into potentials |
 | `--export-links` | CSV | cross-references, flagging masters and slaves with no link |
 | `--info` | JSON | structural dump: per-sheet element and conductor counts, unconnected terminals. Writes to **stdout** if no output path is given |
 | `--resave` | `.qet` | loads and writes the XML back out |
