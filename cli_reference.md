@@ -212,10 +212,11 @@ Arguments are **positional**, not `--flag=value`. The shape is always
 | `--export-pdf` | one PDF, all sheets; add `--embed-project` to attach the project to it, `--bookmarks` for one bookmark per folio, `--mark-jump-targets` for a blinking red frame around the target of a cross-reference jump, `--link-report-arrows` to make the arrow of a linked folio report a link too (the label is one anyway) — the same as the four boxes of *Export to PDF*, see **[Printing and exporting](printing_and_export#the-project-file-inside-the-pdf)**. A PDF made with `--embed-project` can be turned back into the project with the **[PDF import](pdf_import)** |
 | `--export-png` / `--export-svg` | a directory, one image per sheet; add `--svg-small-pictures` to `--export-svg` to store each picture at four times the size it is shown instead of its full resolution, the same as **SVG: smaller pictures** in the export dialog — see **[Printing and exporting](printing_and_export)** |
 | `--export-dxf` | a directory, one DXF per sheet; add `--dxf-blocks` to write symbols as DXF blocks, `--dxf-attributes` to also make their texts block attributes — see **[DXF import & export](dxf)** |
-| `--export-bom` | CSV bill of materials (parts list); add `--no-slaves` to leave contact blocks and other slave symbols out, `--no-junctions` to leave junctions out — see **[Building a nomenclature query](nomenclature_query)** |
-| `--export-wiring` | CSV from-to wiring list, from the project database (columns below) |
-| `--export-cables` | CSV wiring list, built from the document XML; the same file as **Project → Export the wiring diagram**, with the wire's **Cable** as its last column — see **[Conductors](conductors)** |
-| `--export-wires` | CSV conductor numbers |
+| `--export-bom` | CSV (or `.xlsx` workbook) bill of materials (parts list); add `--no-slaves` to leave contact blocks and other slave symbols out, `--no-junctions` to leave junctions out — see **[Building a nomenclature query](nomenclature_query)** |
+| `--export-wiring` | CSV (or `.xlsx`) from-to wiring list, from the project database (columns below) |
+| `--export-cables` | CSV (or `.xlsx`) wiring list, built from the document XML; the same file as **Project → Export the wiring diagram**, with the wire's **Cable** as its last column — see **[Conductors](conductors)** |
+| `--export-wires` | CSV (or `.xlsx`) conductor numbers |
+| `--export-labels` | CSV (or `.xlsx`) one label per line for a label printer: `<project> <output> devices\|terminals\|cables\|wires [--full-designation]` — see **[Reports and lists](reports_and_lists)** |
 | `--export-nets` | CSV electrical nets |
 | `--export-links` | CSV cross-references |
 | `--info` | JSON structural dump (stdout if no output path) |
@@ -245,6 +246,29 @@ qelectrotech --export-png --folio-group "Packing line / Cabinet CP1" --folio-sub
 ```
 
 A name that matches no folio exits with `2` and lists the project's groups, as flags you can copy. `--folio-subgroup` without `--folio-group`, either flag without a name or given twice, and either flag on another export exit with `2`. Image files keep the folio's number in the whole project, so a folio has the same file name with or without the flag. See **[Folio groups](folio_groups#5-printing-or-exporting-one-group)**.
+
+### Excel workbooks from the list exports
+
+`--export-bom`, `--export-wiring`, `--export-cables`, `--export-wires` and
+`--export-labels` write an Excel workbook instead of a CSV file when the output
+name ends in `.xlsx` (any case); any other name gives the CSV as before.
+
+```bash
+qelectrotech --export-bom project.qet parts.xlsx
+qelectrotech --export-labels project.qet labels.xlsx terminals
+```
+
+Every cell is text, so labels such as `-K1`, `1-2`, `01` or `1E3` open in Excel as
+written; the exception is the numeric columns of the parts list (quantity,
+prices, times), which are numbers. The workbook has one sheet, named after the
+file. The same choice, **Excel workbooks (*.xlsx)**, is in the save dialogs of
+the GUI list exports ([Building a nomenclature query](nomenclature_query#saving-as-an-excel-workbook)).
+
+Not covered: `--export-nets` and `--export-links` write their CSV text into
+whatever name you give, so an `.xlsx` name gets a CSV file with the wrong
+ending, which Excel will not open as a workbook (checked on build `7e82f9b88`: the
+`--export-links` file is plain text). The device-type and library exports and the
+panel wire list are CSV only too.
 
 **`--export-wiring` columns**, one row per wire, sorted by sheet then wire
 number:
@@ -768,6 +792,6 @@ qelectrotech myproject.qet > output.log 2>&1
 ---
 
 **Ready to automate?** See **[API Reference](api_reference)** for scripting, or ask on **[Forum](https://qelectrotech.org/forum/)** for CLI help!
-> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand, `--export-png` with `--folio-group` and `--folio-subgroup` on a project with groups (4 folios exported, the file numbers are those of the whole project), the exit-2 cases (unknown group with its list, `--folio-subgroup` alone, `--folio-group` on `--export-bom`); `--link-report-arrows` read from `cli_export.cpp` only.
+> Checked against build `7e82f9b88` on 2026-12-19 (Excel workbooks from the list exports: `--export-bom`, `--export-wiring`, `--export-cables`, `--export-wires`, `--export-labels devices` and `--export-links` to `.xlsx` run by hand with that build's binary, the first five read back as zip files with the sheet XML inspected; `--export-links` came out as plain text; `--export-nets` read from source only; `--export-labels` row added to the table from `cli_export.cpp`). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand, `--export-png` with `--folio-group` and `--folio-subgroup` on a project with groups (4 folios exported, the file numbers are those of the whole project), the exit-2 cases (unknown group with its list, `--folio-subgroup` alone, `--folio-group` on `--export-bom`); `--link-report-arrows` read from `cli_export.cpp` only.
 > Earlier: checked against upstream master `98d04e2a9` on 2026-12-14 (build-fast of that tree: `--export-pdf` run with and without `--embed-project --bookmarks --mark-jump-targets` on `examples/schema_indus.qet`; flag names read from `cli_export.cpp`).
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the flags added on 2026-12-05, run on that build; see the pages each row links to). Earlier sections: checked against build `b49ce16c4` on 2026-11-27 (read from source).

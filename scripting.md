@@ -551,6 +551,10 @@ qet.setConductorPathBetween(folioIndex, elementUuidA, terminalIndexA,
 qet.conductorSegmentsByUuid(folioIndex, conductorUuid)
 qet.moveConductorSegmentByUuid(folioIndex, conductorUuid, segmentIndex, dx, dy)
 qet.routeConductorByUuid(folioIndex, conductorUuid)
+
+// a group of wires routed together, one undo step
+qet.routeConductorsByUuid(folioIndex, [conductorUuid, conductorUuid, …])
+// -> "routed", "no-route", or "" (see below)
 ```
 
 The three `...ByUuid` calls do what `conductorSegments()`,
@@ -573,11 +577,33 @@ wire also refuse a read-only project. `routeConductorByUuid()` answers
   except a symbol drawn around one of the wire's own ends, such as a frame.
   Other wires are not obstacles, but the route avoids running along or
   across them where it can. The new path is one undo step and is saved with
-  the project.
+  the project. When a symbol stands in front of a terminal with so little room
+  that the usual margin of 2 px on each side leaves no way out, the route is
+  tried again with no margin and steps out into the gap: a gap of 4 px or more
+  between the two symbols' boxes routes, one under 4 px still gives
+  `"no-route"`.
 - **`routeConductorBetween()`** does the same for the wire joining two given
   terminals. Use it right after `addConductor()` onto a terminal that already
   has a wire: the other calls name a wire by one terminal, and refuse a
   terminal carrying two.
+- **`routeConductorsByUuid()`** routes the wires listed **together**. Routed
+  one at a time, the result depends on the order: three wires between two
+  three-pole breakers can cross or run in three clean lanes depending on which
+  goes first. The call plans the whole group, each wire seeing the ones routed
+  before it in that order, and keeps the best order: the fewest crossings
+  (of the wires with each other and with the other wires of the folio), then the fewest bends, then the shortest
+  wire. Up to 4 wires it tries every order; from 5 to 12 it tries the order
+  given, its reverse and 20 fixed shuffles (the same ones every time, so a
+  call gives the same answer twice). All the paths are applied as one undo
+  step, **Route a group of conductors**, and are saved with the project. Wires
+  of the folio that are not in the list are obstacles as they are for
+  `routeConductor()`. Answers:
+  - `"routed"`: also for an empty list, which changes nothing;
+  - `"no-route"`: no order of the wires could be routed, or the list has more
+    than 12, or a route found was refused. Every wire keeps its path and the
+    reason goes to the log;
+  - `""`: a uuid is not a wire of that folio, a uuid is listed twice, or the
+    project is read-only, with a line in the log. Nothing changes.
 - **`"no-route"`** is not a failure: there was no way round, the wire keeps
   the path it had (still joining the right terminals), and the reason goes to
   the log.
@@ -609,6 +635,12 @@ Added in [PR #1245](https://github.com/qelectrotech/qelectrotech-source-mirror/p
 with fixes in [#1256](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1256)
 and [#1258](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1258)
 (all merged 2026-10-02).
+`routeConductorsByUuid()` and the retry in a narrow gap in front of a terminal were
+added in [#2195](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2195),
+[#2197](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2197) and
+[#2199](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2199)
+(merged 2026-12-16 to 2026-12-18). The assistant side is in
+[MCP server](mcp_server#route-a-group-of-wires-together).
 
 ### The sheet's frame, and paper sizes
 
@@ -719,7 +751,7 @@ from your own build, so it is always right for it.
 | terminals | `elementTerminals`, `terminalIndex`, `terminalPosition` |
 | a symbol's text fields | `elementTexts`, `elementTextIndex`, `addElementText`, `elementTextProperty`, `setElementTextProperty`, `elementTextGeometry`, `deleteElementText` |
 | wires | `conductorCount`, `conductors`, `conductorUuids`, `conductorEnds`, `addConductor`, `deleteConductor`, `conductorProperty`, `setConductorProperty`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `conductorDefault`, `setConductorDefault` |
-| a wire's path | `conductorPath`, `conductorSegments`, `moveConductorSegment`, `routeConductor`, `routeConductorBetween`, `setConductorPathBetween`, `conductorSegmentsByUuid`, `moveConductorSegmentByUuid`, `routeConductorByUuid` |
+| a wire's path | `conductorPath`, `conductorSegments`, `moveConductorSegment`, `routeConductor`, `routeConductorBetween`, `setConductorPathBetween`, `conductorSegmentsByUuid`, `moveConductorSegmentByUuid`, `routeConductorByUuid`, `routeConductorsByUuid` |
 | cross-references and PLC | `elementLinkType`, `linkedElements`, `linkElements`, `unlinkElement`, `elementLinkGroupIndex`, `plcIOs`, `addPlcIO`, `setPlcIO`, `removePlcIO` |
 | free texts | `texts`, `textIndex`, `addText`, `textContent`, `setTextContent`, `setTextColor`, `setTextRotation`, `deleteText` |
 | shapes | `shapes`, `shapeIndex`, `addShape`, `shapeProperty`, `setShapeProperty`, `deleteShape`, `addPolygon`, `shapePolygon`, `setShapePolygon`, `addPath`, `shapePathNodes`, `setShapePathNodes`, `setShapeClosed` |
@@ -861,6 +893,6 @@ change of mind shows up in one obvious place:
 - [PR #891](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/891) — implementation, with the exact tests run against it
 - [Issue #162](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/162) — the original request and design discussion
 
-> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand with `--run`: `exportTerminalList`, `exportQuery` (a `SELECT`, an empty result, a `DELETE` refused with no file, a result past 100000 rows refused with no file), `conductorSegmentsByUuid`, `routeConductorByUuid`, `moveConductorSegmentByUuid`, and the three corner formats of `setConductorPathBetween` on `examples/industrial.qet`. The CSV bytes (byte-order mark, `;`, quoted fields) were read from `bomexport.cpp` and seen in the files.
+> Checked against build `7e82f9b88` on 2026-12-19 (`routeConductorsByUuid`: run headless with `--run` on a copy of `examples/industrial.qet`: three wires of one sheet routed (`"routed"`), a uuid listed twice and an unknown uuid (`""`, with the log line), an empty list (`"routed"`), thirteen wires (`"no-route"`, "a group is limited to 12 wires"); the orders tried, the ranking, the undo step name and the 4 px gap read from `qetscriptapi.cpp` and `conductorrouter.cpp`, not timed or tried on a tight layout by hand). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand with `--run`: `exportTerminalList`, `exportQuery` (a `SELECT`, an empty result, a `DELETE` refused with no file, a result past 100000 rows refused with no file), `conductorSegmentsByUuid`, `routeConductorByUuid`, `moveConductorSegmentByUuid`, and the three corner formats of `setConductorPathBetween` on `examples/industrial.qet`. The CSV bytes (byte-order mark, `;`, quoted fields) were read from `bomexport.cpp` and seen in the files.
 > Checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Run headless with `--run` on a copy of `examples/industrial.qet` with a 21-terminal strip in it: `setFolioProperty` / `folioProperty` with `date` (`today`, `20261214`, `now`, `null`, a bad value, one undo); `terminalStripLayoutProperties` and `setTerminalStripLayoutProperty`; `addTerminalStripDrawing` with a style, `terminalStripDrawings`, `setTerminalStripDrawingStyle` (also with an unknown style); `stripBridges` and `addStripPlanBridge` (two bridges at one terminal); `addCable` with a wire list, `cableProperties`, `setCableProperty`, `addCablePart` and `cableParts`. `tableQuery` and `setTableQuery` read from source, not run.
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: `mirrorElement`, `elementMirror`, `conductorPropertyByUuid`, `setConductorPropertyByUuid`, `setConductorPathBetween`, `exportCableList`, `saveFromDatabase` and `QET_SCRIPT_TIMEOUT_MS` run with `--run` on `examples/industrial.qet`; the terminal strip methods: read from source, not run). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

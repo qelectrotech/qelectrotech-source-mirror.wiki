@@ -184,7 +184,7 @@ exits. **Clear measurements** removes them all.
 
 The format painter copies the *look* of one item and pastes it onto others,
 without touching what they say or where they are. It is two commands in
-**Edit → Texts**:
+**Edit → Texts**, and two brush buttons on the default Tools toolbar, after Duplicate (see [Symbol texts](symbol_texts#4-text-format-painter)):
 
 | Command | Key | Status bar message |
 |---|---|---|
@@ -342,5 +342,5 @@ value 0, shown as **Whole folio**, shows the whole sheet as before. Added in #18
 * [Wiring tools](wiring_tools)
 * [Finding your place on a sheet](navigating_folios)
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand): section 9 (format painter): Edit → Texts opened with a symbol selected (both commands, their keys, Apply greyed out before anything is copied), and the new option on Settings → Configure QElectroTech → General → Appearance, unticked by default. A copy and apply was not run: the item kinds, what each carries, the status messages and the terminal pairing rule are taken from the program source.
+> Checked against build `7e82f9b88` on 2026-12-19 (the toolbar pointer only, the buttons seen on that build's default toolbar by the symbol texts writer). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand): section 9 (format painter): Edit → Texts opened with a symbol selected (both commands, their keys, Apply greyed out before anything is copied), and the new option on Settings → Configure QElectroTech → General → Appearance, unticked by default. A copy and apply was not run: the item kinds, what each carries, the status messages and the terminal pairing rule are taken from the program source.
 > Earlier sections: the labels, menus and defaults added on 2026-11-27 were read from the source of build `b49ce16c4`, not run.

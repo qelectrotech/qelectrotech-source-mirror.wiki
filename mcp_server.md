@@ -379,6 +379,7 @@ scores the result from 0 to 100 and lists what spoils it:
 | `text_far_from_symbol` | info | a text of the symbol is more than 40 px (four grid steps) from it, so it reads as belonging to something else; does not lower the score |
 | `text_apart_from_label` | info | a text of the symbol is on another side of it than its label; does not lower the score. Texts in a text group are not checked, and builds older than 5 October 2026 skip both text rules |
 | `crossing` | info | two wires cross; counted so two drafts can be compared, but does not lower the score |
+| `crossing_at_symbol` | info | wires that leave the same symbol cross each other, as three phases do when routed one at a time in the wrong order. `fix` is one ready `route_conductors` call for the whole group (see [below](#route-a-group-of-wires-together)); a group of more than 12 wires is reported with no `fix`. Does not lower the score. Run the check again after the fix: when a crossing cannot be avoided the wires still cross |
 
 | Argument | |
 |---|---|
@@ -386,6 +387,10 @@ scores the result from 0 to 100 and lists what spoils it:
 | `style` | `iec` (current paths are columns, wires mostly vertical), `nfpa` (ladder rungs are rows, wires mostly horizontal) or `auto` (default: decided from the drawing) |
 | `max_shift` | the largest move a fix may suggest, default 40 px; a bigger jog is taken as meant |
 | `limit` | how many findings to return, default 50; the summary counts them all |
+
+The `summary` counts each finding kind, `crossings_at_symbols` among them (the
+`crossing_at_symbol` findings, one per group of wires). `qet_live_layout_check`
+was not checked for this rule.
 
 The score is 60 % the share of wires with no finding and 40 % the share of
 symbols with none. `fixes` is a list of `move_element` operations, one per
@@ -410,6 +415,50 @@ so: not a failure. Route after placing everything; moving a symbol later
 stretches the path rather than routing it again. What counts as an obstacle
 is on [JavaScript Scripting](scripting#a-wires-path-segments-and-routing-around-symbols)
 ([PR #1245](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1245)).
+
+### Route a group of wires together
+
+Routed one at a time with `route_conductor`, a result can depend on which wire
+goes first: three phases between two three-pole breakers can cross or run in
+three clean lanes. `route_conductors` takes the uuids of the wires of **one
+sheet** (from `qet_conductors`) and chooses the order itself:
+
+```json
+{"op": "route_conductors", "folio": 0,
+ "conductors": ["{4f0c…}", "{7a21…}", "{b9d8…}"]}
+```
+
+| | |
+|---|---|
+| `folio` | the sheet, counted from 0 as for the other ops |
+| `conductors` | a non-empty list of 1 to 12 wire uuids; a list of more than 12 is refused before anything runs (route the rest in another op) |
+
+- Up to 4 wires every order is tried. From 5 to 12 wires the order given, its
+  reverse and 20 fixed shuffles are tried, so the same call gives the same
+  answer twice.
+- Each wire is routed to avoid the symbols and the wires of the sheet outside
+  the group, and the ones routed before it in that order.
+- The best order is the one with the fewest crossings, then the fewest bends,
+  then the shortest wire.
+- The whole group is **one undo step**.
+- The answer is `routed` or `no-route`. When no order can be routed, every
+  wire keeps its path and the op's note says why.
+- It needs `qet.routeConductorsByUuid()` in QElectroTech (see
+  [JavaScript Scripting](scripting#a-wires-path-segments-and-routing-around-symbols));
+  only an edit that uses it requires it.
+
+`qet_layout_check` suggests it: its `crossing_at_symbol` finding carries the
+call, ready to pass to `qet_edit`.
+
+`route_conductor` and `route_conductors` also try again with no margin when a
+symbol stands only a little in front of a terminal: where the two symbols'
+boxes are 4 px or more apart the wire steps out into the gap and goes round;
+under 4 px there is still no route
+([#2199](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2199)).
+Group routing was added in
+[#2195](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2195),
+the layout-check finding in
+[#2197](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2197).
 
 ### Size the sheets for a paper size
 
@@ -630,4 +679,4 @@ regression in the thing under test, not a missing switch.
 - [PR #969](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/969) — the server itself
 - [PR #970](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/970) — the scripting-API verbs it depends on
 
-> Checked against build `7d5728e20` on 2026-12-05 (read from source, not run: `qet_fluidsim_import` and the environment variables added on 2026-12-05, from `misc/qet-mcp/qet_mcp.py` and its README). Earlier sections: checked against build `b49ce16c4` on 2026-11-27 (read from source).
+> Checked against build `7e82f9b88` on 2026-12-19 (`route_conductors`, `crossing_at_symbol` and `crossings_at_symbols`: read from `misc/qet-mcp/qet_mcp.py` and the scripting call, which was run headless with `--run` on `examples/industrial.qet` (a group of three wires, a wire listed twice, an unknown uuid, thirteen wires); the MCP op itself and the layout check were not run through the server. `qet_live_layout_check` not read for this rule). Earlier: checked against build `7d5728e20` on 2026-12-05 (read from source, not run: `qet_fluidsim_import` and the environment variables added on 2026-12-05, from `misc/qet-mcp/qet_mcp.py` and its README). Earlier sections: checked against build `b49ce16c4` on 2026-11-27 (read from source).

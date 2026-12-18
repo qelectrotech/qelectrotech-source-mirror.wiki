@@ -272,6 +272,7 @@ blank columns.
 
 **`--export-cables`** — the from-to wiring list, one row per conductor. The
 menu entry **Project → Export the wiring diagram** writes the same CSV file.
+The save dialog also offers **Excel workbooks (*.xlsx)** (and `--export-cables project.qet wiring.xlsx` writes one), as do the conductor-number export and `--export-wires`; every cell is text, so wire numbers like `1-2` or `01` stay as written. See [CLI reference](cli_reference#excel-workbooks-from-the-list-exports).
 
 | Column | Comes from |
 |---|---|
@@ -944,7 +945,7 @@ Limits:
   have no built-in symbol, so they place the one highlighted in the collection,
   and their chain is whatever that symbol says.
 
-> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the **…** menu of a cable type's **New entry** form (two colours picked, the menu staying open), a cable drawn across two wires, the **Draw the cores of a cable in their core color** box ticked in *Configure QElectroTech > General > Appearance* (before and after on the same folio), the locked **Conductor color** field of a core, and the **Numbers of a split wire** question when a fuse was dropped on a numbered wire with the setting on *Ask each time*. Read from source, not run: the other four entries of the setting, **Remember my choice**, the frozen-number note, the DIN 47100 shorts and striped two-colour cores, and the wires laid in one step.
+> Checked against build `7e82f9b88` on 2026-12-19 (§18, Keep wire texts off other wires: the `grafcet.qet` and `2612_ats_singlephase.qet` examples exported to SVG with the project property off and on and compared, which is where the two pictures come from; the obstacles, the 0.75 mm / 1.5 px gap, the fall-back when no clear place exists and the cases that place the text again read from `conductor.cpp` and `qetproject.cpp`; the box's label read from `projectconfigpages.cpp`). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the **…** menu of a cable type's **New entry** form (two colours picked, the menu staying open), a cable drawn across two wires, the **Draw the cores of a cable in their core color** box ticked in *Configure QElectroTech > General > Appearance* (before and after on the same folio), the locked **Conductor color** field of a core, and the **Numbers of a split wire** question when a fuse was dropped on a numbered wire with the setting on *Ask each time*. Read from source, not run: the other four entries of the setting, **Remember my choice**, the frozen-number note, the DIN 47100 shorts and striped two-colour cores, and the wires laid in one step.
 > Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 19: by hand on a demo project of three sheets, the menu path, the dialog, **Number wires now** and the end text tick box were used and their labels and defaults read from source; the rule for the reserve and the stored property names read from source). Section 17, cable types (#2113, #2115): by hand on that build, the **Cable** window opened after drawing a cable line across two wires, **Edit entry** filled in with a manufacturer and an order number and saved, the two new columns seen in the list; the labels read from `cablecreatedialog.cpp` and `cabletypelist.cpp`; the remembered layout read from source, not tried across a restart. Earlier: checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
 
 > Checked against build `8074bcd22` on 2026-12-08 (by hand: Thru left and Thru right with devices on all three connections, **Project → Wiring list (database)**, before and after; ctest `tst_thrujunctions`).
@@ -1173,16 +1174,35 @@ numbers (15, 16, 17, 19, 50, 35) went above or to the left. The large 15, 21,
 ### Keep wire texts off other wires
 
 *Project properties → General* has **Keep wire texts off other wires**, off by
-default. Ticked, a wire text that QElectroTech placed and that crosses or
-touches a wire of another potential slides along its own straight stretch, 5 px
-at a time on either side, to the nearest place where it crosses none.
+default. Ticked, a wire text that QElectroTech placed slides along its own
+straight stretch, 5 px at a time on either side, to the nearest place where it
+is clear of:
 
-- With no free place along the stretch, the text stays in the middle.
+- a wire of another potential,
+- the drawing of a symbol (a wire corner is not a symbol),
+- a text shown on a symbol, such as its label or its terminal markings.
+
+"Clear" means 0.75 mm of free space all round the written part of the text
+(IEC 61082-1, 7.1.3.5): 0.75 mm at the project's drawing scale when the project
+is drawn to scale (see [Drawing to scale](drawing_to_scale)), and 1.5 px (the 2 px
+per mm of a project in pixels) when it is not. With the box unticked none of
+this applies and nothing changes.
+
+- **No clear place.** When no place along the stretch is clear of wires,
+  symbols and symbol texts together, the text takes the nearest place that is
+  clear of the other wires only. It may then touch a symbol, but it is never
+  left across a wire. Only when no place is clear of wires either does the text
+  stay where it was.
 - Wires of the text's own potential, which carry the same number, are not in
   the way.
+- Other wire numbers and free texts are not obstacles either, only wires and
+  symbols are.
 - A text moved by hand stays where you put it.
 - Drawing or moving a wire across a text slides that text off it too.
-- Only wires are avoided, not symbols or other texts.
+- A symbol dropped or moved onto an existing wire text does not move the text.
+  The text is placed again when its wire is placed again: a new path, a new
+  text, the box ticked, a new drawing scale or module (the gap is in mm, so it
+  changes with them) or opening the project.
 - It is stored as the project property `wire_texts_clear` (`true`) only when
   ticked, so a project without it opens, saves and looks as before. Ticking or
   unticking it places the texts of the open sheets again. It is a setting of
@@ -1197,10 +1217,19 @@ vertical 24V2 wire (top); with the box ticked it moves left, clear of it
 
 ![industrial.qet sheet 20, box on: 0VDC moved left of the vertical wire](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-clear-on.png)
 
+Sheet 1 of the example `grafcet.qet`, exported as SVG with the box off, then
+on: the two short wire texts beside the transition **T 02** touched the
+transition's bar and the step below it; ticked, they stand 5 px further out,
+clear of both:
+
+![grafcet.qet sheet 1, box off: the wire texts touch the transition bar and the step box](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-symbol-off.png)
+
+![grafcet.qet sheet 1, box on: the wire texts stand clear of the transition and the step](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-text-symbol-on.png)
+
 The [Texts on wires check](drawing_to_scale) still reports a text over a wire,
 for instance one moved by hand.
 
-Added in #2116, #2117, #2118.
+Added in #2116, #2117, #2118; symbols and the 0.75 mm gap in #2205.
 
 ---
 

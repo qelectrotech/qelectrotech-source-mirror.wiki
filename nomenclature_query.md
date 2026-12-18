@@ -143,6 +143,33 @@ Above the builder, the export dialog has two ticks of its own:
 | **Format as a part list** | unticked | groups the rows by designation and adds a count column, so each part appears once with its quantity |
 | **Leave out junctions** | unticked | drops the rows of **junctions**: terminal-type elements with no label, no designation, no manufacturer and no manufacturer reference — the splice, corner and cross symbols some people draw where wires branch. A terminal block with a label or a part number stays |
 
+### Saving as an Excel workbook
+
+The save dialog of the export offers two file types, *Files csv (*.csv)* and
+**Excel workbooks (*.xlsx)**. Pick the second, or type a name ending in `.xlsx`,
+to get a workbook with the same rows as the CSV would have. If you pick the
+workbook type and the name typed has no `.xlsx` ending, it is added (a `.csv`
+ending is swapped for it); when that makes the name one of an existing file, you
+are asked **Replace file** before it is overwritten.
+
+Why a workbook: Excel opening a CSV guesses what every cell is, so a label such
+as `-K1` becomes a formula, `1-2` a date, `01` loses its zero and `1E3` becomes
+1000 — and saved again from Excel, the file keeps the wrong value. In the
+workbook every cell is **text**, shown as written, unless the export knows the
+column is numeric. For the parts list those columns are the ones of the
+quantity, the prices (unit and total) and the times (labour and total labour)
+and any column the query returned only numbers (or nothing) in; they are real
+numbers, so Excel can add them up. Even in such a column, a value Excel would
+not show as written (`01`, `1E3`, more than 11 characters) stays text.
+Nothing about the CSV changes.
+
+The workbook has one sheet, named after the file (at most 31 characters; a file
+called `History` gets the sheet name `History_`, because Excel keeps that name
+for itself). No extra library is involved. The same choice is in the save dialogs
+of the other list exports: see [Reports and lists](reports_and_lists),
+[Terminal strips](terminal_strips), [Conductors](conductors) and
+[CLI reference](cli_reference#excel-workbooks-from-the-list-exports).
+
 With junctions drawn as symbols, they can be most of a parts list: on one
 reporter's cabinet, 109 of 151 rows were empty junction rows
 ([issue #1178](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/1178)).
@@ -188,7 +215,8 @@ Both buttons sit next to the existing save/load controls in §5.
 ---
 
 See also: **[The project database](project_database)** ·
+**[CLI reference](cli_reference#excel-workbooks-from-the-list-exports)** ·
 **[Formula columns](formula_columns)** ·
 **[Automating QElectroTech](api_reference)**
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `7e82f9b88` on 2026-12-19 (Saving as an Excel workbook: `--export-bom` to a `.xlsx` run by hand on that build and the file opened as a zip and read, quantity cell a number and label cells text; the save dialog, the replace question, the number columns and the `History` sheet name read from source, `xlsxexport.cpp`, `bomexport.cpp`, `ui/bomexportdialog.cpp`; the dialog itself not run). Earlier: checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

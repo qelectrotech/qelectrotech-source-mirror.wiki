@@ -52,10 +52,11 @@ qelectrotech --export-pdf myproject.qet out.pdf
 | `--export-png` | a directory | one `NN_Title.png` per sheet |
 | `--export-svg` | a directory | one `NN_Title.svg` per sheet |
 | `--export-dxf` | a directory | one DXF per sheet; see **[DXF import & export](dxf)** |
-| `--export-bom` | CSV | bill of materials, from the project database — same source as the GUI export |
-| `--export-wiring` | CSV | from-to wiring list, one row per conductor — same as menu *Project → Wiring list (database)* / *Export the wiring plan* |
-| `--export-cables` | CSV | the same logical list, built from the document XML instead |
-| `--export-wires` | CSV | conductor numbers — same as menu *Project → Export the list of conductor names* |
+| `--export-bom` | CSV / .xlsx | bill of materials, from the project database — same source as the GUI export |
+| `--export-wiring` | CSV / .xlsx | from-to wiring list, one row per conductor — same as menu *Project → Wiring list (database)* / *Export the wiring plan* |
+| `--export-cables` | CSV / .xlsx | the same logical list, built from the document XML instead |
+| `--export-wires` | CSV / .xlsx | conductor numbers — same as menu *Project → Export the list of conductor names* |
+| `--export-labels` | CSV / .xlsx | one label per line, `devices`, `terminals`, `cables` or `wires` |
 | `--export-nets` | CSV | electrical nets — terminals grouped into potentials |
 | `--export-links` | CSV | cross-references, flagging masters and slaves with no link |
 | `--info` | JSON | structural dump: per-sheet element and conductor counts, unconnected terminals. Writes to **stdout** if no output path is given |
@@ -335,4 +336,4 @@ only reads/exports/edits through a narrow, named API, not arbitrary code
 against QET's internals. See **[JavaScript Scripting](scripting)** for what
 it actually does.
 
-> Checked against build `7d5728e20` on 2026-12-05 (by hand for `QET_SCRIPT_TIMEOUT_MS`, `QET_QETDB_OUTSIDE_EDIT` and `QET_WORKING_COPY_DIR`; read from source for `QET_LOG_DISABLE` and `QET_WATCHDOG_DISABLE`).
+> Checked against build `7e82f9b88` on 2026-12-19 (the `.xlsx` export flags run by hand on that build; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand for `QET_SCRIPT_TIMEOUT_MS`, `QET_QETDB_OUTSIDE_EDIT` and `QET_WORKING_COPY_DIR`; read from source for `QET_LOG_DISABLE` and `QET_WATCHDOG_DISABLE`).

@@ -115,6 +115,39 @@ A sequence variable whose index the scheme does not define is **left in the text
 verbatim**. A label reading `%sequ_2` means the scheme has only one unit part —
 it is not a numbering failure, and nothing warns you.
 
+### Choosing variables: the fx button
+
+A formula field that takes the short `%` variables ends in a small **fx**
+button (tooltip *Choose a variable, and see what the formula gives*). It opens
+a window titled **Variables** that lists only the variables that work in that
+field, so a formula can be built without the list above.
+
+![the Variables window opened from the wire formula in Project properties, Auto Numbering, Conductors, with %prefix typed and flagged in red](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/formula-variable-picker.png)
+
+| Part of the window | What it does |
+|---|---|
+| The list | grouped *Folio*, *Symbol*, *Wire* and *Counters*; the columns are **Name**, **Type** (the text typed, such as `%wc`; a counter shows `%sequ_N`) and **Gives, for example** |
+| Hover or select a row | says in a sentence what the variable gives |
+| **Insert**, or double-click a row | puts the variable into the field at the cursor. Greyed while no row is selected, and does nothing while the field is disabled |
+| **Counter number in the numbering rule** | appears for a counter row (`%sequ_`, `%seqt_`...) and is the number that follows the name: 1 is the first part of that family in the scheme |
+| **Formula** and **Gives, with example values** | the field's text and what it works out to with made-up values (a folio `=A1/3`, row B column 4, prefix `K`, wire colour `BU`, counter 7...). It follows the field while you type; the window stays open and you can keep editing the field |
+| Red line | a variable typed in the field that does not work there: *%prefix does not work here: it works in a symbol's label, cross reference and folio report texts.* It appears in the window only, not on the field |
+
+The window is not modal, and it closes with the field it belongs to.
+
+Where the button is, and what its list holds:
+
+| Field | Variables listed |
+|---|---|
+| Project properties → Auto Numbering → **Elements**, the formula | folio, symbol (`%c`, `%l`, `%prefix`) and counters |
+| A symbol's **Label formula**, in the properties of one symbol and in the multiple-selection edit | the same |
+| Project properties → Auto Numbering → **Conductors**, the formula; a wire's **Text Formula**; the formula of the replace-wires dialog | folio, wire (`%wf`, `%wv`, `%wc`, `%ws`, `%wt`, `%wb`) and counters |
+| A sheet's **Sheet:** field, in the title block properties | only `%id`, `%total` and `%autonum` |
+
+For the cross reference and folio report texts the window lists, besides the
+folio variables, `%c`, `%l` and `%prefix`, but no field has the button yet.
+The window and its labels are translatable like the rest of the interface.
+
 ---
 
 ## 4. When numbering runs
@@ -169,7 +202,8 @@ what appears.
 
 Note the consequence: `%f`, `%l`, `%c` and `%{…}` do **nothing** in the sheet
 field — it understands only `%autonum`, `%id` and `%total`. See
-**[Variables & formulas](variables)** §6.
+**[Variables & formulas](variables)** §6. The **fx** button next to the field
+(§3) lists just those three.
 
 ---
 
@@ -272,4 +306,4 @@ See also: **[Variables & formulas](variables)** ·
 **[Terminal strips](terminal_strips)** ·
 [Project XML](project_XML)
 
-> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; the pointer to wire numbers by pattern near the top: read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (read from source: the Numbering menu section added that day, from `terminalnumberingdialog.ui`, `cablenumberingdialog.cpp` and `qetdiagrameditor.cpp`; not run). The rest of the page has no receipt.
+> Checked against build `7e82f9b88` on 2026-12-19 (the fx button and the Variables window, §3: opened by hand on that build from Project properties → Auto Numbering → Conductors with `%prefix` typed in the formula, which gave the red line and `7-BU%prefix`; the picture was taken there. Which fields carry the button, the variables each lists, the labels and the Insert and counter rules: read from `formulavariables.cpp`, `formulavariablepicker.cpp` and the places that call `attach`; the other fields were not opened). Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; the pointer to wire numbers by pattern near the top: read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (read from source: the Numbering menu section added that day, from `terminalnumberingdialog.ui`, `cablenumberingdialog.cpp` and `qetdiagrameditor.cpp`; not run). The rest of the page has no receipt.

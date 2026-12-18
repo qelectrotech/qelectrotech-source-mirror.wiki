@@ -166,7 +166,7 @@ A terminal list already on a sheet: select it and its properties show **Edit col
 
 #### Export to CSV
 
-**Project → Export the terminal list to CSV format**, which is also in the **Lists** menu, opens **Export the terminal list as CSV**. It has the same two column lists, the **Layout** option **include headers** (ticked), a **Preview** button and a table showing what will be written. If you confirm without choosing columns, every column is exported (unlike the table on the sheet). The file is `terminal_list_<project title>.csv`, in the project's folder by default, written as UTF-8 with a byte-order mark so a spreadsheet opens it correctly.
+**Project → Export the terminal list to CSV format**, which is also in the **Lists** menu, opens **Export the terminal list as CSV**. It has the same two column lists, the **Layout** option **include headers** (ticked), a **Preview** button and a table showing what will be written. If you confirm without choosing columns, every column is exported (unlike the table on the sheet). The file is `terminal_list_<project title>.csv`, in the project's folder by default, written as UTF-8 with a byte-order mark so a spreadsheet opens it correctly. The save dialog also offers **Excel workbooks (*.xlsx)**; every cell is text, so terminal numbers such as `1-2`, `01` or `1E3` stay as written. See [Building a nomenclature query](nomenclature_query#saving-as-an-excel-workbook).
 
 Added in #2067.
 
@@ -188,8 +188,10 @@ Added in #2067.
 From the command line:
 
 ```
-qelectrotech --export-labels <project> <out.csv> devices|terminals|cables|wires [--full-designation]
+qelectrotech --export-labels <project> <out.csv|.xlsx> devices|terminals|cables|wires [--full-designation]
 ```
+
+The label list's save dialog also offers **Excel workbooks (*.xlsx)**, and a name ending in `.xlsx` on the command line writes a workbook: every cell is text, so `-K1`, `1-2` and `01` stay as written. See [CLI reference](cli_reference#excel-workbooks-from-the-list-exports).
 
 Added in #1988.
 
@@ -245,5 +247,5 @@ Added in #1639.
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
 
-> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Lists → Add a summary** with **A heading row before each folio group and sub-group** ticked on a 15-folio project with groups of two levels, the result exported as a picture; the rules for names with levels and **No group** read from `projectdbmodel.cpp`.
+> Checked against build `7e82f9b88` on 2026-12-19 (the `--export-labels` ... `.xlsx` run by hand on that build; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Lists → Add a summary** with **A heading row before each folio group and sub-group** ticked on a 15-folio project with groups of two levels, the result exported as a picture; the rules for names with levels and **No group** read from `projectdbmodel.cpp`.
 > Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2092 merged, plus PR #2099; full suite 375/375, `tst_projectreports` included; the not-yet-merged notice taken out). Earlier: checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.

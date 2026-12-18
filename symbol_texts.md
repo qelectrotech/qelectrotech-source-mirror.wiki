@@ -180,6 +180,19 @@ texts themselves are not changed. The same two commands also copy the format of
 shapes, cables, free texts and dimensions, and can carry terminal-name styling
 (off by default): see [Drawing aids](drawing_aids) §9.
 
+Both commands are on the **Tools** toolbar (the main toolbar), two brush
+buttons right after **Duplicate**; they are also in *Edit → Texts*, with the keys
+Ctrl+Alt+C and Ctrl+Alt+V.
+
+![The Tools toolbar: New, Open, Save, Save as, Close, Print, Export to PDF, Undo, Redo, Cut, Copy, Paste, Duplicate, then the two brush buttons Copy text format and Apply text format, greyed out until a symbol is selected](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/textformat-toolbar.png)
+
+The buttons are in the *default* toolbar. If you have changed what the
+**Tools** toolbar holds (*Settings → Customize... → Toolbar contents*), yours
+is kept as you left it and the two buttons do not appear on their own: add
+**Copy text format** and **Apply text format** from *Available commands*, or
+press **Default values** to get the original toolbar back (which also drops your
+other changes to it). See [Customising QElectroTech](customising) §3.
+
 ---
 
 ## 5. Title block cells in bulk
@@ -350,6 +363,6 @@ version.
 * [Title blocks](title_blocks)
 * [Drawing aids](drawing_aids)
 * [Symbols already on the sheet](placed_symbols)
-> Checked against build `057cad105` on 2026-12-09 (§1a, its changes of that day: ctest `tst_designationside`, 20 tests, among them a drag dropping copies, a designation in a text group and a label above a vertical symbol). Earlier: checked against build `9daebfce4` on 2026-12-08 (§1a by hand on that build: a library coil dropped with the setting off and on, turned with Space, Undo and Redo, Designation side switched on and Check project run; ctest `tst_designationside`, full suite 378/378). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
+> Checked against build `7e82f9b88` on 2026-12-19 (§4 toolbar buttons: seen by hand on that build's default main toolbar, the screenshot above is of it, both buttons grey with nothing selected; labels, shortcuts and the default toolbar list read from source, `qetdiagrameditor.cpp` and `diagramtoolbarsettings.cpp`; the kept-customised-toolbar behaviour and the Default values button were not run). Earlier: checked against build `057cad105` on 2026-12-09 (§1a, its changes of that day: ctest `tst_designationside`, 20 tests, among them a drag dropping copies, a designation in a text group and a label above a vertical symbol). Earlier: checked against build `9daebfce4` on 2026-12-08 (§1a by hand on that build: a library coil dropped with the setting off and on, turned with Space, Undo and Redo, Designation side switched on and Check project run; ctest `tst_designationside`, full suite 378/378). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand): §4 is now a pointer to [Drawing aids](drawing_aids) §9; the Edit → Texts commands were opened, the rest is from the program source.
 > The toolbar of the rich text editor: checked by hand on build `7d5728e20` on 2026-12-05 (a free text opened in **Edit text**, toolbar and the Source tab's right-click menu seen); keys read from source, `richtexteditor.cpp`.
 > Earlier sections: the alignment dialog section was read from the source of build `3a06a1c6d` on 2026-12-01 (the Close button and the OK-only composite text dialog confirmed in the source); the rest was checked against build `b49ce16c4` on 2026-11-27.

@@ -1,9 +1,10 @@
 # Revisions, document kinds and drawing standard
 
-Three project-level settings that describe the documents rather than the
+Four project-level settings that describe the documents rather than the
 drawing: what kind of document each folio is, the project's revision history
 (which sheets each revision changed, who made it, and a lock once it is
-closed), and the standard the project is drawn to. None of them changes an existing
+closed), the standard the project is drawn to, and the ISO 7200 document
+fields (owner, document number, type, status, approver). None of them changes an existing
 project; each is saved only when you use it, so a project that does not use
 them saves as before, and an older QElectroTech opens the file and skips them.
 
@@ -262,10 +263,46 @@ Save as* to keep the newer file as it is.
 
 Added in #2005.
 
+## 9. The document fields (ISO 7200)
+
+*Project properties → General* has a group **Document (ISO 7200)** under the
+project title, with five boxes:
+
+![the Document (ISO 7200) group of Project properties with five boxes filled in](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/iso7200-project-properties.png)
+
+| Box | Project variable |
+|---|---|
+| **Legal owner:** | `%{owner}` |
+| **Document number:** | `%{code}` |
+| **Document type:** | `%{type}` |
+| **Document status:** | `%{status}` |
+| **Approved by:** | `%{approval}` |
+
+They are ordinary [project variables](variables) with their own boxes: the
+shipped **ISO7200_A4_V1** title block already reads these five names, and any
+title block of your own can use them in the same way. Nothing in the file
+format changes, so an older QElectroTech opens the project and keeps them as
+variables. Hovering a box shows the variable it fills.
+
+- **The five no longer appear in the variables table** below the group; the
+  boxes are the only place to edit them. A variable of the same name typed in
+  the table while the box is empty is still taken.
+- **A folio's own value wins.** A value typed in the folio's own properties
+  (its additional fields) for the same name shows on that folio; the project's
+  value shows on every folio that has none.
+- **An empty box stores nothing**, so a project that never used the group
+  saves as before. If the project already had the variable, a box you clear
+  keeps it empty rather than removing it, so a title block shows nothing there
+  instead of the literal `%{owner}`.
+- On a read-only project the boxes cannot be edited.
+
+Added in #2204.
+
 ## See also
 
 [Designations and structure boxes](designations_and_structure_boxes) ·
 [Plants and locations](plants_and_locations) · [Title block templates](title_blocks) ·
-[Project database](project_database) · [Variables & formulas](variables)
+[Project database](project_database) · [Variables & formulas](variables) ·
+[Project files](project_files) (the IEC-A3 template)
 
-> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; sections 5 and 8: by hand on a demo project of three sheets, a revision started, edited on two sheets, closed with a description and the next one started, and IEC chosen on a sheet of twelve rows; the index rule, the greyed buttons and the row letters read from source). Earlier: checked against build `1f5c455c0` on 2026-12-08 (section IEC wire text side: by hand on that build, the tooltip and the New sheet defaults after choosing IEC; ctest `tst_wiretextside`). Earlier: checked against build `3a105a86f` on 2026-12-07 (section IEC cross references: ctest `tst_xrefsamefolio::dialogFollowsTheStandardPicked` and `openingTheDialogChangesNothing` on the PR #2105 branch, labels and tooltip read from source). Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
+> Checked against build `7e82f9b88` on 2026-12-19 (section 9: by hand on that build, the five boxes filled in on an example project in Project properties → General and the picture taken there; the variable names, the table exclusion, the folio-over-project rule, the empty-box handling and the read-only state read from `projectconfigpages.cpp`, `qetproject.cpp` and `bordertitleblock.cpp`, and the ISO7200_A4_V1 title block checked to read all five names; saving, reopening and a title block rendering them were not run). Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; sections 5 and 8: by hand on a demo project of three sheets, a revision started, edited on two sheets, closed with a description and the next one started, and IEC chosen on a sheet of twelve rows; the index rule, the greyed buttons and the row letters read from source). Earlier: checked against build `1f5c455c0` on 2026-12-08 (section IEC wire text side: by hand on that build, the tooltip and the New sheet defaults after choosing IEC; ctest `tst_wiretextside`). Earlier: checked against build `3a105a86f` on 2026-12-07 (section IEC cross references: ctest `tst_xrefsamefolio::dialogFollowsTheStandardPicked` and `openingTheDialogChangesNothing` on the PR #2105 branch, labels and tooltip read from source). Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2093 to #2096 merged, plus PR #2099; ctest `tst_revisionlock::undoIsOffWhileLocked` and `tst_revisionautomark::aCancelledDragIsNoEdit`, full suite 375/375, for Undo off while locked and the cancelled drag; the not-yet-merged notices taken out). Earlier: checked against build `a06b8c1e9` on 2026-12-06 (sections 4 to 7: by hand on the example project, Start a revision, a symbol dragged on sheet 4 ticked only that sheet and was framed, Close the revision and the lock, on that branch; ctest `tst_revisionfolios`, `tst_revisionautomark`, `tst_revisionlock`, `tst_revisionusermarks` for the rest, with the Sheets list, the summary column, the table option and Sheet properties read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
