@@ -209,7 +209,8 @@ message in the status bar.
   stays where it is, as locked items always do.
 - **An item off the grid** that you click stays exactly where it is, and the
   others meet it exactly instead of snapping to the nearest grid point.
-- The submenu is only in the right-click menu. **Edit ▸ Align** keeps lining
+- The submenu is only in the right-click menu, and not in a menu opened from
+  the keyboard (Menu key or Shift+F10), which has no click to say which item you mean. **Edit ▸ Align** keeps lining
   up on the edge of the whole selection.
 
 ---
@@ -255,7 +256,8 @@ they sit on the sheet, left to right, or top to bottom for **Distribute vertical
 
 ### Things worth knowing
 
-- **Symbols stay on the grid.** If the distance between the outer two is not a
+- **Symbols keep the first one's place on the grid.** On the grid, they stay on it
+  (if the left-most symbol is off the grid, the others keep its offset). If the distance between the outer two is not a
   whole number of equal steps (for example 5 steps shared by 3 gaps), the extra
   steps go to the **first gaps**, one each, and the status bar says so. The
   gaps then differ by one grid step.
@@ -263,6 +265,8 @@ they sit on the sheet, left to right, or top to bottom for **Distribute vertical
   allows, so their gaps can also differ by one step.
 - **It refuses when there is no room**: if the outer two are closer than the
   items need, nothing moves.
+- **Items that overlap** (one reaching past the last) cannot be spaced evenly:
+  nothing moves.
 - Items only move along the line: **Distribute horizontally** never moves
   anything up or down.
 - Locked items stay where they are and are left out of the spacing; a group
