@@ -30,9 +30,12 @@ translations are updated, with an English gloss in italics.
 |---|---|---|
 | [Snap to grid](#snap-to-grid) | puts the selected items back on the grid | [#1073](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1073) |
 | [Align](#align) left, centre, right, top, middle, bottom | lines the selected items up on one edge or one centre line | [#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087) |
-| Distribute, straighten wires | space items evenly, straighten the wires between them | planned in discussion #1069, not built yet |
+| [Align to this item](#align-to-this-item) | lines the other selected items up on the one you right-click | [#2226](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2226), not merged yet |
+| [Distribute](#distribute) horizontally, vertically | puts equal spaces between three or more items | [#2227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2227), not merged yet |
+| Straighten wires | straightens the wires between symbols | planned in discussion #1069, not built yet |
 
-Snap to grid and Align are both merged. Distribute and straighten wires are
+Snap to grid and Align are merged. Align to this item and Distribute are
+in open pull requests (their sections below say so); straightening wires is
 still to come.
 
 ---
@@ -162,6 +165,106 @@ the group keeps its shape.
 - **No default shortcuts.** Assign your own under **Settings ▸ Customize... ▸ Shortcuts**, in the *Diagram editors* group.
 - **No automatic wiring.** Lining a symbol up with a free terminal does not
   add a wire, unlike dropping it there with the mouse.
+
+---
+
+## Align to this item
+
+> **Status: pending.** Everything in this section describes
+> [PR #2226](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2226),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+The commands above line items up on the edge of the whole selection. Sometimes
+one item is already where you want it, and the rest should come to it.
+
+### Using it
+
+1. Select **two or more** items.
+2. **Right-click one of the selected items** (the one the others should line
+   up on). The menu has an extra submenu, **Align to this item**, just above
+   **Align**.
+3. Choose **Align left**, **Centre horizontally**, **Align right**,
+   **Align top**, **Centre vertically** or **Align bottom**.
+
+![The right-click menu of a selection, with the submenu Align to this item above Align](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-to-item-menu.png)
+
+The item you clicked **does not move**. Every other selected item moves, across
+the line only, until its edge or centre meets the clicked item's. One undo step
+(Ctrl+Z) puts them all back. Unlike the **Edit ▸ Align** commands it shows no
+message in the status bar.
+
+### Things worth knowing
+
+- **A wire over a symbol does not get in the way.** If a wire runs across the
+  symbol where you click, the symbol is still the one the others line up on. A
+  click on one of a symbol's texts counts as a click on the symbol.
+- **The submenu only appears when you right-click a selected item** and two or
+  more items are selected.
+- Edges, centres, groups, locked items and the grid are handled as under
+  **[Align](#align)**: a symbol's centre is its origin point, a group moves as one
+  piece, locked items stay where they are, and every item lands on the grid.
+- The submenu is only in the right-click menu. **Edit ▸ Align** keeps lining
+  up on the edge of the whole selection.
+
+---
+
+## Distribute
+
+> **Status: pending.** Everything in this section describes
+> [PR #2227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2227),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+### Using it
+
+1. Select **three or more** items: symbols, pictures, free texts, shapes or groups.
+2. Choose **Edit ▸ Align ▸ Distribute horizontally** or **Distribute vertically**.
+   They are also in the right-click menu of the selection (under **Align**) and
+   in command search (**Ctrl+Shift+M**, type "distribute").
+
+The two items farthest apart stay where they are. The ones between them move
+until the spaces are equal. With fewer than three items the two commands are
+greyed out.
+
+![Four fuses with uneven spaces, above; the same four after Distribute horizontally, below, evenly spaced with the outer two unmoved](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/distribute-before-after.png)
+
+| Selection | The equal spaces are |
+|---|---|
+| Only symbols | the distances between their **origin points**, in whole grid steps |
+| Anything else mixed in (pictures, texts, shapes, groups) | the **gaps between the edges** of the items |
+
+The order you selected them in does not matter: items are spread in the order
+they sit on the sheet, left to right, or top to bottom for **Distribute vertically**.
+
+| Status bar | Meaning |
+|---|---|
+| *4 items spaced evenly* | the items moved |
+| *…(the space did not divide evenly on the grid: some gaps are one step wider)* | see below |
+| *Select at least three unlocked elements, images, texts, shapes or groups* | fewer than three items could move, usually because the others are locked |
+| *The selection is already evenly spaced, or the outer two are too close together* | nothing moved; no undo step is added |
+| *(1 locked object left in place)* | added when locked items were in the selection |
+
+**One undo step** (Ctrl+Z) puts every item back.
+
+### Things worth knowing
+
+- **Symbols stay on the grid.** If the distance between the outer two is not a
+  whole number of equal steps (for example 5 steps shared by 3 gaps), the extra
+  steps go to the **first gaps**, one each, and the status bar says so. The
+  gaps then differ by one grid step.
+- **Mixed selections** land on the grid as close to their equal place as it
+  allows, so their gaps can also differ by one step.
+- **It refuses when there is no room**: if the outer two are closer than the
+  items need, nothing moves.
+- Items only move along the line: **Distribute horizontally** never moves
+  anything up or down.
+- Locked items stay where they are and are left out of the spacing; a group
+  moves as one piece.
+- **No default shortcut or icon.** Assign a shortcut under
+  **Settings ▸ Customize... ▸ Shortcuts**, in the *Diagram editors* group.
 
 ---
 

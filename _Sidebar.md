@@ -55,7 +55,7 @@
 
 **[3D mouse](3d_mouse)** — SpaceMouse pan, zoom and buttons
 
-**[Aligning items](aligning_items)** — snap symbols back to the grid, or line them up
+**[Aligning items](aligning_items)** — snap symbols back to the grid, line them up, space them evenly
 
 **[Drawing aids](drawing_aids)** — dark mode, snap and grid step, crosshair, dimensions, the tape measure
 
