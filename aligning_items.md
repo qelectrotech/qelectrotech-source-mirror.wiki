@@ -205,6 +205,10 @@ message in the status bar.
 - Edges, centres, groups, locked items and the grid are handled as under
   **[Align](#align)**: a symbol's centre is its origin point, a group moves as one
   piece, locked items stay where they are, and every item lands on the grid.
+- **A locked item can be the one you click.** The others line up on it and it
+  stays where it is, as locked items always do.
+- **An item off the grid** that you click stays exactly where it is, and the
+  others meet it exactly instead of snapping to the nearest grid point.
 - The submenu is only in the right-click menu. **Edit ▸ Align** keeps lining
   up on the edge of the whole selection.
 
