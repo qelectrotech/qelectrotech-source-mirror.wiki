@@ -7,9 +7,9 @@ who build tools around the format (generators, converters, database
 import/export, library synchronisers) and for anyone who wants to write a
 symbol without the symbol editor.
 
-There is no XSD schema. QElectroTech's source code is the authority, and every
-page names the function that writes the part it describes. Checked against
-QElectroTech master of 2026-12-20.
+QElectroTech's source code is the authority, and every page names the function
+that writes the part it describes. Checked against QElectroTech master of
+2026-12-20. To check files by machine, use the XML schema below.
 
 ## A minimal symbol
 
@@ -69,6 +69,53 @@ Children, in the order the symbol editor writes them
 
 QElectroTech looks children up by tag name, so a reader should not depend on
 the order.
+
+## Checking a file: XML schema and checker
+
+> **Status: pending.** Everything in this section describes
+> [PR #2234](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2234),
+> not yet merged. Until it lands, the files are on the PR's branch, linked
+> below. This section will drop this notice once it does.
+
+[`tools/elmt_schema/`](https://github.com/ispyisail/qelectrotech-source-mirror/tree/add/elmt-schema/tools/elmt_schema)
+holds:
+
+| File | What it is |
+|---|---|
+| [`elmt.xsd`](https://github.com/ispyisail/qelectrotech-source-mirror/blob/add/elmt-schema/tools/elmt_schema/elmt.xsd) | An XML Schema (XSD 1.0) for `.elmt` files. Works with any validator. |
+| [`check_elmt.py`](https://github.com/ispyisail/qelectrotech-source-mirror/blob/add/elmt-schema/tools/elmt_schema/check_elmt.py) | Runs the schema, then the checks XSD 1.0 cannot express. Python 3 only. |
+| [`README.md`](https://github.com/ispyisail/qelectrotech-source-mirror/blob/add/elmt-schema/tools/elmt_schema/README.md) | Every check, and the results on the official collection. |
+
+```bash
+xmllint --noout --schema elmt.xsd my_symbol.elmt
+python3 check_elmt.py my_symbol.elmt              # one file
+python3 check_elmt.py --warnings my_collection/   # a folder, warnings too
+```
+
+`check_elmt.py` exits with 0 when no file has an error and 1 when one has, so
+a generator can run it on its own output. It uses `lxml` when it is
+installed, otherwise the system `libxml2`.
+
+What the schema accepts and refuses:
+
+- Everything the symbol editor writes today, and the old forms QElectroTech
+  still reads (`orientation` on `definition`, `<input>`, `size` on `<text>`, …).
+- **It is stricter than QElectroTech on purpose:** uuids are required on the
+  symbol and on every terminal, and an unknown tag or attribute is an error,
+  because QElectroTech would drop it without a word.
+
+The checker adds what a schema cannot say: `kindInformation` values that
+depend on `link_type`, polygon points numbered without a gap, two terminals
+with one uuid, embedded pictures that really are PNG, JPEG or SVG, and
+information keys that look misspelt or use an old name (`provider` for
+`supplier`).
+
+All 9 028 symbols of the official collection pass, except seven with real
+mistakes, fixed in
+[qelectrotech-elements#105](https://github.com/qelectrotech/qelectrotech-elements/pull/105).
+
+`misc/definition_element.dtd` in the source tree is far older than today's
+format; no current symbol passes it.
 
 ## Reading and writing the format safely
 
