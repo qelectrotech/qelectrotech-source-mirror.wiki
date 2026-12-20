@@ -140,6 +140,8 @@ Edits in the table are not written straight away: **Apply** writes them,
 | Form | what the terminal is built as: see [A terminal's form and stage](#a-terminals-form-and-stage) |
 | LED | whether the block carries an indicator |
 | Shield | ticked for the terminal that is the screen of a cable; its Cable cell can then be linked to a project cable: see [A shield linked to a cable](#a-shield-linked-to-a-cable) |
+| Separator plate after | ticked when a separator plate is mounted after the terminal, between it and the next one: drawn in both styles of the plan |
+| End stop after | *(pending, [PR #2235](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2235))* ticked when an end stop is mounted after the terminal: see [An end stop after a terminal](#an-end-stop-after-a-terminal) |
 
 Type and function come from the terminal element's own definition — see
 **[Linking elements](element_linking)** for how an element declares them.
@@ -901,6 +903,42 @@ by where it really goes, as a core of a cable already was:
   Saved files are untouched; only the name shown in the plan and the lists
   changes.
 
+### An end stop after a terminal
+
+> **Status: pending.** This section describes
+> [PR #2235](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2235),
+> not yet merged. Nothing here works until that lands — check the PR
+> before trying any of this against your own build. This section will drop
+> this notice once it does.
+
+A strip often carries more than one group on one rail, for example the
+phase terminals of `X1` in two groups held apart by an end stop. Until now the
+plan could only draw end stops at the two ends of the strip
+(*End stops* in the layout of the realistic styles). Issue #2136 asked for one
+between the groups.
+
+In the terminal table, tick **End stop after** on the last terminal of a group
+and press **Apply**. One undo takes it back.
+
+| Plan style | What is drawn |
+|---|---|
+| Realistic (push-in) and Realistic (screw) | the same end stop as at the ends of the strip, between the terminal and the next one. The plan grows by the width of the end stop, 8 mm at the scale of the plan |
+| Schematic | a black bar over the joint of the two terminals, wider and longer than the line of a separator plate. The plan keeps its width |
+
+* **After the last terminal.** When the strip already has end stops at its ends,
+  an end stop ticked after the last terminal is not drawn a second time. A plan
+  broken into parts (see [Breaking a long strip into parts when it is placed](#breaking-a-long-strip-into-parts-when-it-is-placed))
+  works the same way for the last terminal of each part, which ends with an
+  end stop of its own.
+* **Multi-level terminals.** The box is on every level's row; ticked on any one
+  of them, the end stop is drawn after the whole terminal, as the separator
+  plate is.
+* **Saved** in the terminal's information as `terminal_end_stop`, like the
+  separator plate (`terminal_separator`). The file format does not change, and
+  older versions keep the value without drawing it.
+* **Not yet:** the end stop is not counted in the parts list, and scripts cannot
+  set it.
+
 ### Scripts
 
 A script can list a strip's bridges, create one on a free track, read and set the
@@ -921,6 +959,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
+> *An end stop after a terminal*: checked against the PR #2235 build `b57f2a567` on 2026-12-21 (test `tst_terminalendstop`, and plans of `examples/cabinet_layout_3d.qet` exported in both styles with and without the box ticked; the column ticked through the table in the test, not by hand). Labels read from the source.
 > Checked against build `7e82f9b88` on 2026-12-19 (the Excel pointer only; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the terminal strip editor with the **Set the bridges** button under **Automatic position**, its scope question (on a block with no bridge, so the first question *Delete the existing bridges?* was not seen), and the **Unable to delete the terminal** question with three buttons after pressing Delete on one symbol of a two-level terminal. Read from source, not run: what each of the three delete answers and each scope answer does, the undo steps, the *Delete the existing bridges?* question, and that sorting leaves the bridges alone (`terminalstripeditor.cpp`, `setstripbridgescommand.cpp`, `qetdiagrameditor.cpp`).
 > Earlier: checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Section 13 by hand on that build: the **Break the terminal strip** box ticked at 200 px in *Project properties → Terminal plan* and **Place a terminal plan** opened on a 21-terminal strip (three parts, `1/3` to `3/3`; one part placed, `1/1`, with the box off); the **Drawing style** submenu of a placed plan; **Create a bridge...** and **Edit a bridge...** on `X2:2` with two bridges at it; the **Delete the existing bridges?** question from **Automatic position**. Every label and default read from the source. Not run by hand: the shield link (read from `terminalstripmodel.cpp`), the question before deleting a bridged terminal (`qetdiagrameditor.cpp`), the report naming (`realterminal.cpp`).
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Project** menu entry and the **Bridges join the circuit** box in *Project properties → General* were opened on that build and found unticked by default; the effect on wire numbers, the number question and the exclusions are taken from the program source and the PR). Sections 1–11: checked against build `3a06a1c6d` on 2026-12-01 and earlier.
