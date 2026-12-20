@@ -145,7 +145,7 @@
 <summary><b>File formats</b></summary>
 
 <details>
-<summary><a href="elements_XML">Elements XML</a></summary>
+<summary><a href="elements_XML">Symbol file (.elmt)</a></summary>
 
  * [attribute](elements_definition_attribute)
  * [uuid](elements_child_uuid)
@@ -161,8 +161,11 @@
    * [text](elements_description_child_text)
    * [dynamic_text](elements_description_child_dynamic_text)
    * [terminal](elements_description_child_terminal)
+   * [image](elements_description_child_image)
+   * [plc_table](elements_description_child_plc_table)
  * [kindInformations](elements_child_kindInformations)
  * [elementInformations](elements_child_elementInformations)
+ * [customInformations](elements_child_customInformations)
 
 </details>
 

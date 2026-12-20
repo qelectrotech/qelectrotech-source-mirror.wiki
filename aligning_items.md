@@ -30,8 +30,8 @@ translations are updated, with an English gloss in italics.
 |---|---|---|
 | [Snap to grid](#snap-to-grid) | puts the selected items back on the grid | [#1073](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1073) |
 | [Align](#align) left, centre, right, top, middle, bottom | lines the selected items up on one edge or one centre line | [#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087) |
-| [Align to this item](#align-to-this-item) | lines the other selected items up on the one you right-click | [#2226](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2226), not merged yet |
-| [Distribute](#distribute) horizontally, vertically | puts equal spaces between three or more items | [#2227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2227), not merged yet |
+| [Align to this item](#align-to-this-item) | lines the other selected items up on the one you right-click | [#2226](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2226) |
+| [Distribute](#distribute) horizontally, vertically | puts equal spaces between three or more items | [#2227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2227) |
 | Straighten wires | straightens the wires between symbols | planned in discussion #1069, not built yet |
 
 Snap to grid and Align are merged. Align to this item and Distribute are
@@ -170,12 +170,6 @@ the group keeps its shape.
 
 ## Align to this item
 
-> **Status: pending.** Everything in this section describes
-> [PR #2226](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2226),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
-
 The commands above line items up on the edge of the whole selection. Sometimes
 one item is already where you want it, and the rest should come to it.
 
@@ -216,12 +210,6 @@ message in the status bar.
 ---
 
 ## Distribute
-
-> **Status: pending.** Everything in this section describes
-> [PR #2227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2227),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 ### Using it
 
