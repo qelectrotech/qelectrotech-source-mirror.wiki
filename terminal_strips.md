@@ -933,6 +933,76 @@ and press **Apply**. One undo takes it back.
 * **Not yet:** the end stop is not counted in the parts list, and scripts cannot
   set it.
 
+### The clamping point of each wire
+
+A terminal symbol with several connection points, for example a three-conductor
+feed-through terminal, has one clamping point per connection point. Issue #2136
+asked to see which clamping point each wire lands on. QElectroTech numbers them
+from 1, in the order of the symbol's connection points: top to bottom, then left
+to right. This is the order `%{conductor_text_N}` and the project database
+already use. Nothing is saved: the number is worked out from the wire's
+connection point each time (PR
+[#2238](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2238)).
+
+| Where | What you see |
+|---|---|
+| Terminal block manager | a read-only **Clamping points** column, after **End stop after**: each wire with its clamping point and where it goes, `1: G1:+, 3: B3:1` |
+| Terminal list (table on a sheet, CSV and Excel export) | a **Clamping point** column with the same text. It is not in the default columns: pick it by hand, so lists made before it keep their columns |
+| Terminal plan | with the setting below on, each wire drawn at its clamping point and numbered |
+
+**In the plan.** *Configure QElectroTech > General > Appearance*, group
+**Drawing on the sheet**: **Draw each wire of a terminal strip at its clamping
+point**. It is off by default, and it works together with **Draw the wires of a
+terminal strip above it, like its cables below it** (see
+[Wires above the strip](#wires-above-the-strip)), which must be on too.
+
+With both on:
+
+* **Each wire stands at its own clamping point.** The width of a terminal is
+  shared into one place per clamping point, after the cables, and each wire
+  takes its own. A free clamping point leaves its place empty. Two wires on one
+  clamping point share its place.
+* **The writing at the top of a wire starts with its number**: `3: K1:A1`. A
+  wire with nothing else to say shows just its number, `3`.
+* **Realistic styles: the wires leave from the terminal's own entries.** When the
+  terminal's **Form** (see [A terminal's form and stage](#a-terminals-form-and-stage))
+  has as many wire entries as the symbol has clamping points, the points of the
+  top entries are drawn above the terminal and the others below it. On a
+  3-conductor feed-through terminal, points 1 and 2 are on top and point 3 is
+  below; on a 4-conductor or sensor/actuator one, 1 and 2 on top, 3 and 4 below.
+  Any other form, and no form, counts as one entry on top and one below: on a
+  symbol with two connection points, point 1 is on top and point 2 below. The plan grows
+  under the strip for these wires, and the cables drawn under the strip move
+  down past them.
+* **Schematic style:** every wire is drawn above the strip, at its place.
+
+![A terminal strip X1 with the setting on, Realistic (push-in) style: the first terminal is a 3-conductor feed-through terminal; its wire on clamping point 1 leaves from the top ("1: X1:2"), its wire on clamping point 3 from the bottom ("3: X1:2"), and the next terminal's wires are numbered 2 and 3 at the top](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-clamping-realistic.png)
+![The same strip in the Schematic style: both wires of the first terminal above the strip, "1: X1:2" and "3: X1:2", each at its own place](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-clamping-schematic.png)
+
+When a wire is on a clamping point the symbol does not have, for example a
+block of unknown size, the wires of that terminal are spread evenly over it, as
+with the setting off.
+
+In the realistic styles, when the form's entries do not match the symbol's
+clamping points (a 4-conductor form on a 3-point symbol, or a 3-point symbol
+with no form), the wires keep their places but are all drawn at the top, as in
+the schematic style.
+
+**Things to know.**
+
+* The writing on a wire is shrunk to the room between it and the next wire, the
+  same rule as without the setting. With one place per clamping point the wires
+  of a crowded terminal stand closer together, so their writing is smaller than
+  that of a terminal with one wire.
+* A plan grows when its wires go down from the strip. If it ends up past the
+  edge of the sheet, move it. Printing and exporting ask first, unless
+  **Warn about items outside the sheet** (on the same page of the settings) is unticked; it
+  is ticked by default.
+* The setting is the program's, not the project's: turn it off and every plan is
+  drawn as before. The file is the same either way.
+* A clamping point is the number of the connection point, not the name the
+  symbol may give it (`A1`, `14`).
+
 ### Scripts
 
 A script can list a strip's bridges, create one on a free track, read and set the
@@ -953,6 +1023,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
+> *The clamping point of each wire*: checked against upstream master `e0af28145` (PR #2238 merged) on 2026-12-21: test `tst_terminalclamping`, and the two pictures exported from a test project with both settings on, in both styles. Every label read from the source (`generalconfigurationpage.ui`, `terminalstripmodel.cpp`, `terminallistrows.cpp`). Not looked at by hand in the program: the manager column and the list column picker.
 > *An end stop after a terminal*: checked against the PR #2235 build `b57f2a567` on 2026-12-21 (test `tst_terminalendstop`, and plans of `examples/cabinet_layout_3d.qet` exported in both styles with and without the box ticked; the column ticked through the table in the test, not by hand). Labels read from the source.
 > Checked against build `7e82f9b88` on 2026-12-19 (the Excel pointer only; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the terminal strip editor with the **Set the bridges** button under **Automatic position**, its scope question (on a block with no bridge, so the first question *Delete the existing bridges?* was not seen), and the **Unable to delete the terminal** question with three buttons after pressing Delete on one symbol of a two-level terminal. Read from source, not run: what each of the three delete answers and each scope answer does, the undo steps, the *Delete the existing bridges?* question, and that sorting leaves the bridges alone (`terminalstripeditor.cpp`, `setstripbridgescommand.cpp`, `qetdiagrameditor.cpp`).
 > Earlier: checked against upstream master `98d04e2a9` (build-fast of `/home/user/qet-wiki-dec1`) on 2026-12-14. Section 13 by hand on that build: the **Break the terminal strip** box ticked at 200 px in *Project properties → Terminal plan* and **Place a terminal plan** opened on a 21-terminal strip (three parts, `1/3` to `3/3`; one part placed, `1/1`, with the box off); the **Drawing style** submenu of a placed plan; **Create a bridge...** and **Edit a bridge...** on `X2:2` with two bridges at it; the **Delete the existing bridges?** question from **Automatic position**. Every label and default read from the source. Not run by hand: the shield link (read from `terminalstripmodel.cpp`), the question before deleting a bridged terminal (`qetdiagrameditor.cpp`), the report naming (`realterminal.cpp`).
