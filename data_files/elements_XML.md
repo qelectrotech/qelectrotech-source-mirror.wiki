@@ -72,19 +72,14 @@ the order.
 
 ## Checking a file: XML schema and checker
 
-> **Status: pending.** Everything in this section describes
-> [PR #2234](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2234),
-> not yet merged. Until it lands, the files are on the PR's branch, linked
-> below. This section will drop this notice once it does.
-
-[`tools/elmt_schema/`](https://github.com/ispyisail/qelectrotech-source-mirror/tree/add/elmt-schema/tools/elmt_schema)
+[`tools/elmt_schema/`](https://github.com/qelectrotech/qelectrotech-source-mirror/tree/master/tools/elmt_schema)
 holds:
 
 | File | What it is |
 |---|---|
-| [`elmt.xsd`](https://github.com/ispyisail/qelectrotech-source-mirror/blob/add/elmt-schema/tools/elmt_schema/elmt.xsd) | An XML Schema (XSD 1.0) for `.elmt` files. Works with any validator. |
-| [`check_elmt.py`](https://github.com/ispyisail/qelectrotech-source-mirror/blob/add/elmt-schema/tools/elmt_schema/check_elmt.py) | Runs the schema, then the checks XSD 1.0 cannot express. Python 3 only. |
-| [`README.md`](https://github.com/ispyisail/qelectrotech-source-mirror/blob/add/elmt-schema/tools/elmt_schema/README.md) | Every check, and the results on the official collection. |
+| [`elmt.xsd`](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/tools/elmt_schema/elmt.xsd) | An XML Schema (XSD 1.0) for `.elmt` files. Works with any validator. |
+| [`check_elmt.py`](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/tools/elmt_schema/check_elmt.py) | Runs the schema, then the checks XSD 1.0 cannot express. Python 3 only. |
+| [`README.md`](https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/tools/elmt_schema/README.md) | Every check, and the results on the official collection. |
 
 ```bash
 xmllint --noout --schema elmt.xsd my_symbol.elmt

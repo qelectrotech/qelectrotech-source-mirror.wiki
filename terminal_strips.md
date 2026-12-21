@@ -141,7 +141,7 @@ Edits in the table are not written straight away: **Apply** writes them,
 | LED | whether the block carries an indicator |
 | Shield | ticked for the terminal that is the screen of a cable; its Cable cell can then be linked to a project cable: see [A shield linked to a cable](#a-shield-linked-to-a-cable) |
 | Separator plate after | ticked when a separator plate is mounted after the terminal, between it and the next one: drawn in both styles of the plan |
-| End stop after | *(pending, [PR #2235](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2235))* ticked when an end stop is mounted after the terminal: see [An end stop after a terminal](#an-end-stop-after-a-terminal) |
+| End stop after | ticked when an end stop is mounted after the terminal: see [An end stop after a terminal](#an-end-stop-after-a-terminal) |
 
 Type and function come from the terminal element's own definition — see
 **[Linking elements](element_linking)** for how an element declares them.
@@ -904,12 +904,6 @@ by where it really goes, as a core of a cable already was:
   changes.
 
 ### An end stop after a terminal
-
-> **Status: pending.** This section describes
-> [PR #2235](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2235),
-> not yet merged. Nothing here works until that lands — check the PR
-> before trying any of this against your own build. This section will drop
-> this notice once it does.
 
 A strip often carries more than one group on one rail, for example the
 phase terminals of `X1` in two groups held apart by an end stop. Until now the
