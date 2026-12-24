@@ -87,7 +87,7 @@ The `qet` MCP server counts duplicate labels **per plant and location**. See [MC
 
 ## 4. The check panel
 
-**Project → Check project** opens the **Check** panel under the folios and runs every check at once. **Display > Check** shows or hides the panel without running anything. **Run checks** runs them again; it only reports and never edits the project. The panel does not update by itself, so press **Run checks** again after a change.
+**Project → Check project** opens the **Check** panel under the folios and runs every check at once. **Display > Check** shows or hides the panel without running anything. **Run checks** runs them again; it only reports and never edits the project. The panel does not update by itself, so press **Run checks** again after a change. To hear about a mistake as you make it, see [section 9](#9-checking-while-you-draw).
 
 ![The Check panel with the Run checks and Options buttons, the line 460 finding(s), and the checks listed with their counts: Duplicate signals and components (19), Open wire ends (4), Symbols with no wire (10), Device types (7), Symbols with no part number (395); checks with nothing found carry a tick](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/checks-panel.png)
 
@@ -112,6 +112,18 @@ Findings are listed by check, each with its **Folio** and **Cell**. Double-click
 **Designation side** (IEC 61082-1, 7.1.6.1): a symbol whose designation stands to its right on a vertical line, or below it on a horizontal one. Off in every project until switched on (section 7). See [Symbol texts](symbol_texts#1a-the-designation-left-of-or-above-the-symbol-iec-61082-1-7161).
 
 **PLC channels** (IEC 61082-1, 7.4.7): an entry of a PLC card's I/O table with no channel symbol linked to it, and a PLC channel symbol linked to no card. Off in every project until switched on (section 7). See [PLC modules](plc_modules#8-checking-for-loose-ends).
+
+**Potentials with several wire numbers**: one potential whose wires carry different numbers, such as 101 and 102. Either two signals were joined by mistake, or a number was changed on some of the wires only. It is the opposite of *Duplicate signal*, which finds one number on two potentials. Off in every project until switched on (section 7).
+
+* The finding has a place for each number on each folio, the number on the fewest wires first: that is most likely the wrong one. Double-click a place to go to the wire.
+* Wires are followed through terminals and folio reports, as in the duplicate check. A terminal set to separate potentials ends the potential. Bridges of a terminal strip count only when the project says **Bridges join the circuit** (see [Terminal strips](terminal_strips#bridges-join-the-circuit)).
+* Not listed: wires with no number, and a formula such as `%F-1` that gives each folio its own text.
+
+Added in [#2281](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2281).
+
+![The Check panel with Potentials with several wire numbers switched on: one potential with the numbers 101 and 102, and wire 102 selected on the folio after a double-click](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/checks-several-numbers.png)
+
+**Cable core colors** (IEC 60445): a PE wire on a core that is not green-yellow, or a green-yellow core on a wire known to be something else. Off in every project until switched on (section 7). See [Conductors](conductors#cores-by-colour-the-core-table-and-spares). Added in [#2229](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2229).
 
 **Branches between strip terminals.** The check follows the wire through junctions and linked folio arrows and stops at every other terminal, so wires that meet on a terminal are not flagged. A junction whose symbol sets its chain order, with one wire on each connection, is not flagged. A terminal is named by its label, or `X1:7` when it has none.
 
@@ -225,6 +237,34 @@ Findings of every other check have no fix: they are for you to decide. As with a
 
 ---
 
+## 9. Checking while you draw
+
+*Settings → Configure QElectroTech → General → Projects*, group **Folios and macros**: **Check the project while drawing**. It is off by default.
+
+With it on, a button such as **1 new finding(s)** appears in the status bar a moment (about 1.5 seconds) after an edit that brought in a mistake. Click it for the list, and click a finding to go to its place. A finding with several places, such as two symbols called `-K1`, opens a list of them.
+
+![The status bar button 1 new finding(s) opened after a second relay was called K1: Duplicate component -K1 with its two places, Do not report these again and Check project](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/checks-while-drawing.png)
+
+It runs five of the checks of section 4:
+
+| Check | Tells you |
+|---|---|
+| **Duplicate signals and components** | a label or wire number is now used twice |
+| **Potential types** | wires of two types were joined |
+| **Wires per terminal** | a terminal now has too many wires |
+| **Wires in two cables** | a wire became a core of a second cable |
+| **Cable core colors** | a core does not match its wire, when that check is switched on |
+
+* **Only what is new.** Faults the project had when it was opened are not repeated; the Check panel lists them all.
+* A finding goes away when you put it right. **Do not report these again** takes the ones listed now as known.
+* **Unfinished work is left alone.** Open wire ends and symbols with no wire are normal while you draw, so they stay in the Check panel.
+* A check that is switched off for the project (section 7) is not run here either.
+* With the setting on, every folio is read when the project is opened. On a large project this takes a moment, and a progress bar shows it.
+
+Added in [#2268](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2268).
+
+---
+
 ## See also
 
 * [Navigating folios](navigating_folios)
@@ -236,7 +276,8 @@ Findings of every other check have no fix: they are for you to decide. As with a
 * [Wires per terminal](wires_per_terminal)
 * [Conductors](conductors)
 
-> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: section 8 by hand: **Project → Check project** on `examples/industrial.qet` and on a copy of `affuteuse_250h.qet` with two contacts unlinked (the nine check names, *switched off for this project*, *nothing found, not everything checked*, the bold findings, **Fix: Link it to desc on folio 5/12** in the right-click menu, and the *Done: ...* line after choosing it); which checks are off by default and what each looks for read from `projectcheck.cpp` and `circuitcheck.cpp`; the other two fixes (device label from a numbering, folio report) read from `checkfixes.cpp`, not run; the check boxes in Project properties read from source.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: **Check the project while drawing** on, a relay renamed to a label in use, and the button **1 new finding(s)**. The list it opens and **Potentials with several wire numbers**: tried by hand on builds of #2268 and #2281 before they were merged, which is where the pictures come from. **Cable core colors** read from source).
+> Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: section 8 by hand: **Project → Check project** on `examples/industrial.qet` and on a copy of `affuteuse_250h.qet` with two contacts unlinked (the nine check names, *switched off for this project*, *nothing found, not everything checked*, the bold findings, **Fix: Link it to desc on folio 5/12** in the right-click menu, and the *Done: ...* line after choosing it); which checks are off by default and what each looks for read from `projectcheck.cpp` and `circuitcheck.cpp`; the other two fixes (device label from a numbering, folio report) read from `checkfixes.cpp`, not run; the check boxes in Project properties read from source.
 > Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 2: the label **Cell numbering starts from:** read from source and seen in Project properties on that build; the stale cells fix read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
 > Checked against build `735bd2aef` on 2026-12-09 (the PLC channels paragraph: switched on and run with Check project on that build). Earlier: checked against build `9daebfce4` on 2026-12-08 (the Designation side paragraph: switched on in Project properties and run with Check project on that build).
 > Checked against build `3a06a1c6d` on 2026-12-01 (the two drawing-scale checks, read from the source; the rest as checked before).

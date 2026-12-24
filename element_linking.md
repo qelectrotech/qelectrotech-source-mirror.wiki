@@ -155,6 +155,22 @@ collection, **0** declare `slaveContactGroups` and **0** declare `max_slaves`.
 The feature works, but no element in the shipped collection exercises it yet, so
 a new element using it is breaking new ground rather than following a pattern.
 
+### Draw no cross-references
+
+> **Status: pending.** This section describes
+> [PR #2266](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2266),
+> not yet merged. Nothing here works until that lands: check the PR before
+> trying it in your own build.
+
+Some sheets carry their own references, for example in a table, and the drawn
+ones are then there twice. In the **Cross-references** tab, beside *View
+contacts* and *View cross*, choose **Draw nothing**. It is set for each kind of
+device, as the other two are.
+
+The links between a coil and its contacts stay, and so do the references at the
+contacts. A coil with a contact display of its own still shows it. An older
+version shows the contact symbols for such a project.
+
 ### Cross-references at the bottom of the sheet: stacking
 
 In the same **Cross-references** tab, **Positioning :** chooses where a master's cross-reference is drawn: **Under the label of the element** or **Footer**.
@@ -211,6 +227,61 @@ the `state` vocabulary.
 
 `number` is what makes a master's contact tally larger than its slave count —
 see the `max_slaves` note above.
+
+### Linking a contact by typing the ID of its device
+
+Open the properties of a contact, tab **Cross-reference (slave)**. Above the
+list of devices is a **Device ID** field. Type the ID of the coil or other
+device the contact belongs to and press **Enter**. The same tab in the
+**Selection properties** panel at the side has the field too: there Enter links
+the contact at once. In the properties window a line says *Will be linked to
+-K1.* and **Apply** makes the link.
+
+![The Cross-reference (slave) tab of a contact: the Device ID field holds K1, above the list of devices](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/linking-device-id.png)
+
+| You type | It finds |
+|---|---|
+| `K1` or `-K1` | every device labelled K1 |
+| `+CP1-K1`, `=F1+CP1-K1` | the K1 of that location, or of that plant and location |
+| nothing | the contact is unlinked |
+
+* While you type, matching devices are suggested. Picking one links the contact.
+* **Several devices with the ID**: *Several devices have the ID K1. Which one
+  does this contact belong to?* The devices of the contact's own plant and
+  location come first. QElectroTech never picks one itself.
+* **No device with the ID**: a line under the field says so, and nothing changes.
+* **A device that has all its contacts already** is asked about before the
+  contact is linked. A contact its [device type](device_types) has no room for
+  is refused, as from the list.
+* Another ID moves the contact to that device in one undo step.
+* PLC points, folio reports and pair cross-references do not have the field.
+
+Added in PR [#2251](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2251).
+
+### A contact that waits for its device
+
+> **Status: pending.** This section describes
+> [PR #2263](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2263),
+> not yet merged. Nothing here works until that lands: check the PR before
+> trying it in your own build.
+
+Contacts are often drawn before their coil. Tick **Contacts wait for the device
+of their ID** (*Project properties → General*, off by default), and a contact can
+be given the ID of a device that is not drawn yet:
+
+![A contact shows K2 on the drawing although no K2 is drawn yet; its Device ID field reads K2, and under it: No device has the ID K2 yet: this contact waits for it](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/linking-contact-waits.png)
+
+* Type `K2` in the **Device ID** field while there is no K2. The contact shows K2
+  on the drawing and waits.
+* When **one** device gets the ID K2, the contact is linked to it. Undo takes
+  back both together.
+* **Delete a coil**, and its contacts keep its ID and wait, instead of losing it.
+* When several devices have the ID, nothing is linked by itself. Press Enter in
+  the **Device ID** field to choose one.
+* Deleting a whole folio still clears its contacts, and a copied contact does not
+  keep the ID it waits for.
+
+### A contact drawn twice
 
 A contact can also be drawn a second time on another sheet as a drawing only, a
 *pair cross-reference*; the copy is linked to the same coil but is not counted in
@@ -305,9 +376,26 @@ links back to an original. Before
 [PR #997](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/997) (merged 2026-09-23) every copy arrived unlinked.
 
 If only one side is copied — the contact without its coil — the copy comes in
-unlinked, as before: there is nothing in the paste for it to link to. The
-follow-up for cut and paste, where keeping the link to the *original* partner
-would be right, is
+unlinked, as before: there is nothing in the paste for it to link to.
+
+### Cut and paste that moves a symbol
+
+By default a symbol that is cut and pasted is a copy like any other: a coil
+arrives without its label, and its contacts lose it. Tick **Cut and paste keeps
+the label and the links of an element** (*Settings → Configure QElectroTech →
+General → Projects*, off by default) and cut and paste **moves** it instead:
+
+* a coil, a contact or a folio report keeps its label and stays linked to the
+  same symbols, also on another sheet of the project;
+* wires that were cut with it keep their numbers;
+* the label is kept whatever **Do not store the labels of items in the copy
+  paste** says.
+
+Only the **first** paste of a cut moves. A second paste of the same cut, a paste
+into another project, and copy and paste make a copy as before. A terminal that
+is cut still leaves its terminal strip.
+
+Added in PR [#2260](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2260), asked for in
 [discussion #1174](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1174).
 
 ---
@@ -323,6 +411,7 @@ would be right, is
 | describe a coil's real contact budget | master `<slaveContactGroups>` |
 | break a potential at a terminal | element info `potential_isolating = true` |
 | keep a terminal's number during renumbering | element info `auto_num_locked = true` |
+| move a coil to another sheet and keep its contacts | tick *Cut and paste keeps the label and the links of an element* (§6b) |
 | hide an element from the parts list | element info `exclude_from_bom = true` |
 
 ---
@@ -332,4 +421,5 @@ See also: [Elements XML](elements_XML) ·
 [elementInformations](elements_child_elementInformations) ·
 [definition attribute](elements_definition_attribute)
 
-> Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; the paragraph on pair cross-references in section 3: read from source). The rest of the page has no receipt.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: a contact linked with the **Device ID** field in the side panel and its undo, the same in the window up to **Apply**, the suggestions, an ID no device has; a contact cut and pasted with the setting off and on. Read from source, not run: several devices with one ID, a full device, folio reports and coils cut and pasted). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from.
+> Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; the paragraph on pair cross-references in section 3: read from source). The rest of the page has no receipt.

@@ -405,6 +405,45 @@ where a length should be. The conductor is routed automatically on load and
 the file saves normally from then on. The storage format is described in
 **[conductors (XML)](project_diagram_child_conductors)**.
 
+### Keep the path of automatic wires in the file
+
+A wire nobody reshaped is saved as its two ends only, and each version of
+QElectroTech draws its route again on opening. When a new version routes wires
+better, an old drawing can therefore look a little different in it.
+
+Tick **Save the path of wires drawn automatically** (*Project properties →
+General*, off by default) to save these wires with the path they are drawn
+along. A later version then draws them the same way.
+
+* The saved path is used while the ends of the wire are where they were saved.
+  Moving a symbol routes its wires again, as always.
+* **Reset conductors** (Ctrl+K) routes the selected wires with the version you
+  are using.
+* The file grows a little: about 5 % for a `.qet`, 2 % for a `.qetz`.
+* Older versions open the project and draw the wires their own way; they drop
+  the saved paths when they save.
+
+Added in PR [#2236](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2236).
+
+### Keep the route when a symbol moves
+
+> **Status: pending.** This section describes
+> [PR #2279](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2279),
+> not yet merged. Nothing here works until that lands: check the PR before
+> trying it in your own build.
+
+When you move a symbol, the change is shared among all the lines of a wire you
+shaped by hand. Corners far from the symbol move too, and if the symbol passes to
+the other side of the one it is wired to, your shape is lost.
+
+Tick **Keep the route of a wire when a symbol moves** (*Project properties →
+General*, off by default). Only the part up to the first corner then changes; the
+other corners stay where you put them. If the symbol passes that corner, the next
+line is pushed ahead. Undo gives the old route back. Turning the setting on
+redraws nothing, and a wire nobody shaped is routed anew either way.
+
+![A wire shaped by hand between the lamps H1 and H2, after H1 was moved with the setting on: the corners far from H1 are where they were](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-keep-route.png)
+
 ---
 
 ## 7. Colouring quickly
@@ -945,7 +984,8 @@ Limits:
   have no built-in symbol, so they place the one highlighted in the collection,
   and their chain is whatever that symbol says.
 
-> Checked against build `7e82f9b88` on 2026-12-19 (§18, Keep wire texts off other wires: the `grafcet.qet` and `2612_ats_singlephase.qet` examples exported to SVG with the project property off and on and compared, which is where the two pictures come from; the obstacles, the 0.75 mm / 1.5 px gap, the fall-back when no clear place exists and the cases that place the text again read from `conductor.cpp` and `qetproject.cpp`; the box's label read from `projectconfigpages.cpp`). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the **…** menu of a cable type's **New entry** form (two colours picked, the menu staying open), a cable drawn across two wires, the **Draw the cores of a cable in their core color** box ticked in *Configure QElectroTech > General > Appearance* (before and after on the same folio), the locked **Conductor color** field of a core, and the **Numbers of a split wire** question when a fuse was dropped on a numbered wire with the setting on *Ask each time*. Read from source, not run: the other four entries of the setting, **Remember my choice**, the frozen-number note, the DIN 47100 shorts and striped two-colour cores, and the wires laid in one step.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: the **Cores** table of a cable with five cores, a spare ticked and a wire given to another core, both found in the saved file. The saved path of automatic wires, the cross-section, cores by colour and leaving out the core names read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from.
+> Earlier: checked against build `7e82f9b88` on 2026-12-19 (§18, Keep wire texts off other wires: the `grafcet.qet` and `2612_ats_singlephase.qet` examples exported to SVG with the project property off and on and compared, which is where the two pictures come from; the obstacles, the 0.75 mm / 1.5 px gap, the fall-back when no clear place exists and the cases that place the text again read from `conductor.cpp` and `qetproject.cpp`; the box's label read from `projectconfigpages.cpp`). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the **…** menu of a cable type's **New entry** form (two colours picked, the menu staying open), a cable drawn across two wires, the **Draw the cores of a cable in their core color** box ticked in *Configure QElectroTech > General > Appearance* (before and after on the same folio), the locked **Conductor color** field of a core, and the **Numbers of a split wire** question when a fuse was dropped on a numbered wire with the setting on *Ask each time*. Read from source, not run: the other four entries of the setting, **Remember my choice**, the frozen-number note, the DIN 47100 shorts and striped two-colour cores, and the wires laid in one step.
 > Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 19: by hand on a demo project of three sheets, the menu path, the dialog, **Number wires now** and the end text tick box were used and their labels and defaults read from source; the rule for the reserve and the stored property names read from source). Section 17, cable types (#2113, #2115): by hand on that build, the **Cable** window opened after drawing a cable line across two wires, **Edit entry** filled in with a manufacturer and an order number and saved, the two new columns seen in the list; the labels read from `cablecreatedialog.cpp` and `cabletypelist.cpp`; the remembered layout read from source, not tried across a restart. Earlier: checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
 
 > Checked against build `8074bcd22` on 2026-12-08 (by hand: Thru left and Thru right with devices on all three connections, **Project → Wiring list (database)**, before and after; ctest `tst_thrujunctions`).
@@ -997,6 +1037,72 @@ A cable's properties have three more rows, **Manufacturer**, **Part number** and
   shown only once some cable has a comment.
 - `qet_cables` gains `manufacturer`, `article` and `comment`.
 - They are saved on `<cable>` only when set, so existing projects save as before.
+
+### Cross-section of the cores
+
+**Cross-section** in the cable's properties, for example `1.5 mm²`, is the
+section of each core. Every wire that is a core of the cable shows it as its own
+section, on the drawing and in the lists. The check *Wires too thin for their
+protection* uses it too.
+
+* **The cable owns it.** The section of a core is changed on the cable; Search &
+  Replace and scripts leave it alone on the wire.
+* **A wire's own section comes back** when it leaves the cable, or when the
+  field of the cable is emptied.
+* **From the cable type file:** a new cable, or one whose type is changed, takes
+  the value of the file's `section` column. It is empty when the file gives
+  none.
+* The cable list has a **Cross-section** column, off by default.
+* A section written like `3G1,5` is read as 1.5 mm² by the thin-wire check and
+  the panel wiring, not as 3.
+* One value counts for all cores. A cable whose cores have different sections
+  cannot be described yet.
+
+Added in PR [#2253](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2253).
+
+### Cores by colour, the core table and spares
+
+Drawing a cable gives its cores to the wires it crosses in the order of the
+cable type. A 5G2,5 drawn across L1, L2, L3 and PE then puts the grey core on PE
+and leaves green-yellow free. Tick **Give cable cores to wires by color and
+role** (*Configure QElectroTech > General > Appearance*, group **Drawing on the
+sheet**, off by default), and:
+
+* a PE wire takes the green-yellow core, and an N wire the blue one;
+* a wire with a colour of its own takes the core of that colour;
+* the other wires take the other cores in the order of the cable.
+
+What a wire is comes from its colour, its potential type, its function or a text
+such as `PE` or `N`. Cables drawn from a script keep the order of the cable.
+
+**The core table.** The properties window of a cable has a **Cores** table with
+the columns **Core**, **Color**, **Wire** and **Spare**.
+
+![The Cores table in the properties of a cable: five cores with their colors, a list to choose the wire of each, and the blue core ticked as a spare](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-core-table.png)
+
+* **Wire**: choose the wire of a core from the list. The core that was on that
+  wire takes this core's place.
+* **Spare**: tick a free core to mark it as a spare. It is listed as a spare in
+  the lists of cores, and drawing a cable uses it only when no other core is
+  left.
+
+The check **Cable core colors** finds a PE wire on another core than the
+green-yellow one, and the reverse. See
+[Checks](project_languages_and_checks#4-the-check-panel).
+
+Added in PR [#2229](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2229).
+
+### Leaving the core names off the drawing
+
+A cable drawn as one line writes the name of each core beside its slash. Untick
+**Core colors** in the *Drawing* column of the cable's properties, and that
+cable is drawn without them. The slashes and the wiring stay. Format Painter
+copies the setting, and a script reads and sets it as `show_core_names`.
+
+It is ticked by default, so existing cables look as they did. An older version
+shows the names again, and drops the setting when it saves.
+
+Added in PR [#2265](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2265).
 
 ### Filled from the cable type file
 

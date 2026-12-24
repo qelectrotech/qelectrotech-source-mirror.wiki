@@ -95,6 +95,8 @@
 
 **[Templates](templates)** — reusable multi-element blocks, placed by double-click or drag
 
+**[Circuit types](circuit_types)** — a circuit drawn once and inserted many times, each with its own values
+
 **[Search & Replace](search_and_replace)** — bulk property changes
 
 **[Building a nomenclature query](nomenclature_query)** — the BOM/summary table builder

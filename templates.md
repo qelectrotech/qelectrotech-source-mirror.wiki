@@ -258,8 +258,10 @@ Added in #1817, #1983.
 - **[Using the element editor](element_editor)** — for building the single
   symbols a template is assembled from
 - **[Preferences reference](preferences)** — where the templates folder is set, and the setting that asks for labels (§8)
+- **[Circuit types](circuit_types)** — a circuit kept in the project and inserted many times, each with its own values
 - **[Grouping items](grouping_items)** — keeping items together on the sheet, rather than saving them for reuse
 - **[Tips & Tricks](tips_and_tricks)** — other ways to speed up repeated
   drawing
 
-> Checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; only the link to circuit types, whose page was tried by hand).
+> Earlier: checked against build `b49ce16c4` on 2026-11-27 (read from source: the labels, menus and defaults in the sections added on 2026-11-27, checked against that build's source; not run).

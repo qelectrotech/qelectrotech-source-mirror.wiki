@@ -201,6 +201,32 @@ address, so it stays accepted when entries are added above it.
 
 Added in #2126.
 
+### One address used twice
+
+> **Status: pending.** This section describes
+> [PR #2282](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2282),
+> not yet merged. Nothing here works until that lands: check the PR before
+> trying it in your own build.
+
+When two channels have the same address, such as `I0.2`, one of them is wrong, and
+the program reads or drives the wrong device. The check **PLC addresses used
+twice** lists every such address with the channels that have it. A double-click
+goes to the channel's symbol, or to the card when the channel has none. It is off
+until you switch it on, as **PLC channels** is.
+
+* Letter case, spaces and a leading `%` make no difference: `%i0.2` is `I0.2`.
+* An address with no letter, such as `1.0`, is compared among channels of one
+  type only: an input and an output may both be 1.0.
+* A number of one or two digits is taken as the place on the card, and compared
+  within that card.
+* An address with a `?` still to be answered is left out, and a card drawn on
+  several folios counts once.
+* **Two PLCs that each have an I0.0** are listed too, unless each is in its own
+  plant and the option **Duplicates: a wire number is unique within its plant
+  (=)** is on (*Project properties → General → Checks*).
+
+![Two PLC cards that both have the address I0.2, and the Check panel naming -A1, channel 3 and -A2, channel 2](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/plc-address-twice.png)
+
 ---
 
 ## 9. Ready-made cards and channels in the collection
@@ -291,4 +317,5 @@ Added in #2128.
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)**
 
-> Checked against build `10144e3e2` on 2026-12-09 (§10: by hand on that build, two channels placed on sheet 2 with the collection's symbols, the card's table showing them, and Undo; ctest `tst_plcchannelplacement`). Earlier: checked against build `735bd2aef` on 2026-12-09 (§7: by hand on build `6dace9526`, a card dragged from C3 to E12 and back with Undo, and ctest `tst_plccrossref`; §8: by hand on that build, Check project on a project with two cards and a loose channel, and ctest `tst_plclooseends`; §9: the symbols of qelectrotech-elements#103 placed, linked and checked by hand, and found in the collection search).
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the text on one address used twice is about an open pull request: tried on a build of that branch, which is where its picture comes from). Nothing else on the page re-checked.
+> Earlier: checked against build `10144e3e2` on 2026-12-09 (§10: by hand on that build, two channels placed on sheet 2 with the collection's symbols, the card's table showing them, and Undo; ctest `tst_plcchannelplacement`). Earlier: checked against build `735bd2aef` on 2026-12-09 (§7: by hand on build `6dace9526`, a card dragged from C3 to E12 and back with Undo, and ctest `tst_plccrossref`; §8: by hand on that build, Check project on a project with two cards and a loose channel, and ctest `tst_plclooseends`; §9: the symbols of qelectrotech-elements#103 placed, linked and checked by hand, and found in the collection search).

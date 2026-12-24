@@ -422,6 +422,30 @@ Each change is one undo step, and a picture is moved, copied, deleted and layere
 
 ---
 
+## 12c. Sizes in millimetres
+
+(PRs [#2221](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2221) and [#2224](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2224))
+
+The symbol editor measures in pixels: a rectangle 36 mm wide is 72 px. Tick
+**Symbol editor: show sizes in millimetres** (*Settings → Configure QElectroTech
+→ General → Editor*, off by default) to type `36` and leave the sum to the
+program.
+
+![The properties of a rectangle in the symbol editor with the setting on: X, Y, Width and Height in mm](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-sizes-mm.png)
+
+* **Where.** The position and size fields of the line, rectangle, ellipse, arc,
+  picture, terminal and dynamic text. The arrows of a field step 1 mm.
+* **The scale** is 2 px per mm, the same as the tape measure of the symbol
+  editor. For a symbol of a project [drawn to scale](drawing_to_scale) it is
+  the scale of that project.
+* **Still in pixels:** the position of static texts and the list of points of a
+  polygon.
+* **The file does not change.** Symbols are saved in pixels, as always. Opening
+  a field and leaving it again never changes a value, also when the size in mm
+  has been rounded for display.
+
+---
+
 ## 13. The menus, command by command
 
 The symbol editor has four menus: **File**, **Edit**, **Display** and
@@ -512,5 +536,6 @@ See also: **[Linking elements](element_linking)** ·
 **[Generic devices](generic_devices)** — a box symbol without the editor ·
 **[Symbols already on the sheet](placed_symbols)** — update placed copies after an edit
 
-> Checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14: section 12b was run by hand: a symbol with a PNG picture was opened in the element editor, the picture selected, and its properties panel read; the labels, the limits (2048 pixels, 1 MB) and the cache key are from `imageeditor.cpp`, `eseventaddimage.cpp` and `elementscollectioncache.cpp`. The placing by click, the two size questions and the DXF frame were not run. Earlier sections: checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; §12c by hand: a rectangle of 72 px shown as 36 mm, a step of the arrows, 37 mm typed and saved as 74 px. The other kinds of part in §12c read from source). Nothing else on the page re-checked.
+> Earlier: checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14: section 12b was run by hand: a symbol with a PNG picture was opened in the element editor, the picture selected, and its properties panel read; the labels, the limits (2048 pixels, 1 MB) and the cache key are from `imageeditor.cpp`, `eseventaddimage.cpp` and `elementscollectioncache.cpp`. The placing by click, the two size questions and the DXF frame were not run. Earlier sections: checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
 > §13 checked by hand on build `7d5728e20` on 2026-12-05: the four menus, their keys and greyed-out entries, opened on `relais_niveau.elmt`; the effects of Paste, Rotation, Fine-Rotation, Mirror, Flip, the right-click menu and the status-bar buttons read from source (`qetelementeditor.cpp`, `elementview.cpp`, `editorcommands.cpp`).

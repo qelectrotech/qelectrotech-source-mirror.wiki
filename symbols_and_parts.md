@@ -194,7 +194,9 @@ placed** (off by default). When on, each symbol you place opens the small window
 
 * **Label**: the next free label is proposed (`-K2` after `-K1`). For a
   terminal, the next free terminal of the strip (`X1:4` after `X1:3`); type `X2`
-  to get the next one of strip X2.
+  to get the next one of strip X2. Strip X1 of one plant or location and X1 of
+  another are two strips: only the terminals of the place you draw in are counted
+  (PR [#2280](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2280)).
 * **Part number**: completes from the materials list, or search by words as in
   [section 9](#9-find-part). **Choose...** opens Find part. Under the field, the
   part's description and device type are shown.
@@ -273,5 +275,6 @@ Added in #1807.
 * [Linking elements](element_linking)
 * [Auto-numbering](autonumbering)
 
-> Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Project → Manage material list...** on a list of ten parts: the window opens with a **Close** button, and a double-click on a part opens it for editing (*Editing entry*, **Save**, **Cancel**). The **Manage...** button in Settings read from source, not run. Nothing else on the page re-checked.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the sentence on strips of the same name in two places: ctest of #2280). Nothing else on the page re-checked.
+> Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Project → Manage material list...** on a list of ten parts: the window opens with a **Close** button, and a double-click on a part opens it for editing (*Editing entry*, **Save**, **Cancel**). The **Manage...** button in Settings read from source, not run. Nothing else on the page re-checked.
 > Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

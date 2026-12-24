@@ -87,6 +87,7 @@ The **Lists** menu can put a list on a folio as a table that follows the project
 | **Add a wiring table** | wire | wire number, both ends as `-K1:A1`, cable, core, sheet |
 | **Add a PLC list** | I/O entry | the columns you choose on the **Content** tab (see below) |
 | **Add a signal list** | potential | the columns the dialog offers |
+| **Add a pin table** | wire on one symbol's terminals | terminal, wire number, where the wire goes, sheet ([below](#the-pin-table-of-one-symbol)) |
 
 The wiring table has the same rows and the same order as the *Wiring list* dialog. Two differences:
 
@@ -108,6 +109,22 @@ The summary table (**Lists → Add a summary**) lists the folios. Its query dial
 * It is saved with the table (`group_headings="true"`) and works for a summary whose query reads only the folio list; a hand-written query with a join, sub-query or union gets no headings.
 
 Added in #2187, #2188.
+
+### The pin table of one symbol
+
+A drive or a power supply is often drawn as a plain box. A **pin table** beside it says what each of its terminals is wired to.
+
+Select **one** symbol and choose **Lists → Add a pin table**, or the same command in the right-click menu. A window asks how the table should look, as for the other lists. Untick **Adjust the size of the table to the sheet** for a small table. It arrives at the top left of the sheet; drag it beside the symbol. The table is called *Pins of* and the label of the symbol.
+
+![A pin table on a sheet: one row per wire, with the terminal, the wire number, where the wire goes such as -K2:A1, and the sheet](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/lists-pin-table.png)
+
+* **One row per wire**, in the order of the symbol's terminals. A terminal with two wires has two rows.
+* **A terminal with no wire is not listed.**
+* A terminal with no name is listed by its place in the symbol: 1, 2, 3...
+* The table follows the wiring and the labels. It belongs to that very symbol, also after it is relabelled or moved.
+* It is saved like the other tables, and an older QElectroTech shows it empty.
+
+Added in [#2231](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2231).
 
 ### The PLC list: choose the columns
 
@@ -247,5 +264,6 @@ Added in #1639.
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
 
-> Checked against build `7e82f9b88` on 2026-12-19 (the `--export-labels` ... `.xlsx` run by hand on that build; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Lists → Add a summary** with **A heading row before each folio group and sub-group** ticked on a 15-folio project with groups of two levels, the result exported as a picture; the rules for names with levels and **No group** read from `projectdbmodel.cpp`.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: **Add a pin table** from **Lists** and from the right-click menu on a drive with eight wired terminals. A terminal with two wires, with none or without a name read from source). Nothing else on the page re-checked.
+> Earlier: checked against build `7e82f9b88` on 2026-12-19 (the `--export-labels` ... `.xlsx` run by hand on that build; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Lists → Add a summary** with **A heading row before each folio group and sub-group** ticked on a 15-folio project with groups of two levels, the result exported as a picture; the rules for names with levels and **No group** read from `projectdbmodel.cpp`.
 > Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2092 merged, plus PR #2099; full suite 375/375, `tst_projectreports` included; the not-yet-merged notice taken out). Earlier: checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
