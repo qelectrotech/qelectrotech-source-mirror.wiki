@@ -157,11 +157,6 @@ a new element using it is breaking new ground rather than following a pattern.
 
 ### Draw no cross-references
 
-> **Status: pending.** This section describes
-> [PR #2266](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2266),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 Some sheets carry their own references, for example in a table, and the drawn
 ones are then there twice. In the **Cross-references** tab, beside *View
 contacts* and *View cross*, choose **Draw nothing**. It is set for each kind of
