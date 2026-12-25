@@ -390,19 +390,14 @@ text properties, so the label and the number can be drawn apart.
 
 #### Terminals show their number only
 
-> **Status: pending.** This section describes
-> [PR #2270](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2270),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 On a row of terminals the name of the strip is often written once, and the
 others show only their number. Tick **Terminals show their number only**
 (*Project properties → General*, group **Display of the terminal labelling**, off
 by default) and every terminal shows its number only.
 
-A terminal whose **Show name** box was ticked or unticked by hand keeps that
-choice: tick it on the first terminal of a strip to write the name there. The
-option can be chosen while the label and the terminal number are split. Labels in
+A terminal whose **Show name** box was unticked, or ticked while the option is on,
+keeps that choice: tick it on the first terminal of a strip to write the name
+there. A terminal without a number, such as `PE`, keeps its name. The option can be chosen while the label and the terminal number are split. Labels in
 lists, exports and numbering stay whole.
 
 ![Rows of terminals with the option on: the first of each strip shows its whole label, the others only their number](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-number-only.png)
@@ -1127,7 +1122,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
-> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; **Project → Join terminals with the same label** seen in the menu; the rest of *One terminal block drawn on several folios* read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; **Project → Join terminals with the same label** seen in the menu; the rest of *One terminal block drawn on several folios* read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from. *Terminals show their number only* is merged since (PR #2270, master `e33fb5708`): which terminals keep their name is covered by ctest `tst_terminallabeldisplay`, run on the same files.
 > *The clamping point of each wire*: checked against upstream master `e0af28145` (PR #2238 merged) on 2026-12-21: test `tst_terminalclamping`, and the two pictures exported from a test project with both settings on, in both styles. Every label read from the source (`generalconfigurationpage.ui`, `terminalstripmodel.cpp`, `terminallistrows.cpp`). Not looked at by hand in the program: the manager column and the list column picker.
 > *An end stop after a terminal*: checked against the PR #2235 build `b57f2a567` on 2026-12-21 (test `tst_terminalendstop`, and plans of `examples/cabinet_layout_3d.qet` exported in both styles with and without the box ticked; the column ticked through the table in the test, not by hand). Labels read from the source.
 > Checked against build `7e82f9b88` on 2026-12-19 (the Excel pointer only; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the terminal strip editor with the **Set the bridges** button under **Automatic position**, its scope question (on a block with no bridge, so the first question *Delete the existing bridges?* was not seen), and the **Unable to delete the terminal** question with three buttons after pressing Delete on one symbol of a two-level terminal. Read from source, not run: what each of the three delete answers and each scope answer does, the undo steps, the *Delete the existing bridges?* question, and that sorting leaves the bridges alone (`terminalstripeditor.cpp`, `setstripbridgescommand.cpp`, `qetdiagrameditor.cpp`).

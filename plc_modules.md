@@ -203,11 +203,6 @@ Added in #2126.
 
 ### One address used twice
 
-> **Status: pending.** This section describes
-> [PR #2282](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2282),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 When two channels have the same address, such as `I0.2`, one of them is wrong, and
 the program reads or drives the wrong device. The check **PLC addresses used
 twice** lists every such address with the channels that have it. A double-click
@@ -317,5 +312,5 @@ Added in #2128.
 See also: **[Linking elements](element_linking)** ·
 **[Elements XML](elements_XML)**
 
-> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the text on one address used twice is about an open pull request: tried on a build of that branch, which is where its picture comes from). Nothing else on the page re-checked.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the text on one address used twice was tried on a build of its branch, which is where its picture comes from; merged since, PR #2282, master `e33fb5708`, with ctest `tst_plcaddresstwice` run on the same files). Nothing else on the page re-checked.
 > Earlier: checked against build `10144e3e2` on 2026-12-09 (§10: by hand on that build, two channels placed on sheet 2 with the collection's symbols, the card's table showing them, and Undo; ctest `tst_plcchannelplacement`). Earlier: checked against build `735bd2aef` on 2026-12-09 (§7: by hand on build `6dace9526`, a card dragged from C3 to E12 and back with Undo, and ctest `tst_plccrossref`; §8: by hand on that build, Check project on a project with two cards and a loose channel, and ctest `tst_plclooseends`; §9: the symbols of qelectrotech-elements#103 placed, linked and checked by hand, and found in the collection search).
