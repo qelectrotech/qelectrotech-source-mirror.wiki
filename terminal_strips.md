@@ -1044,20 +1044,15 @@ General*, off by default) to say it yourself.
 
 ### Long texts in a plan
 
-> **Status: pending.** This section describes
-> [PR #2284](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2284),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 Two texts of a terminal plan are cut off when they are long. Each has a setting
 in *Settings → Configure QElectroTech → General → Appearance*, off by default:
 
 | Setting | What it does |
 |---|---|
-| **Write the cross-references of a terminal or connector plan on one line** | the references on the terminals shrink, all to the same size, until the longest fits. Off, a long one is broken over lines that the terminal cuts off |
+| **Write the cross-references of a terminal or connector plan on one line** | the references on the terminals shrink, all to the same size, until the longest fits, so the short ones get smaller too. One that is too long even in the smallest size is broken over lines, and the others keep their size. This is for layouts that write them upright, as the default one does. Off, a long one is broken over lines that the terminal cuts off |
 | **Shrink the name in the header of a terminal or connector plan until it fits** | the installation, the location and the name are written smaller when they are too long. Off, a word that is too long is cut off |
 
-Texts that fit stay as they are. A plan on the open sheet changes when you press
+A header that fits stays as it is. A plan on the open sheet changes when you press
 **OK**.
 
 ![A plan with both settings on: the names in the header and the cross-references are whole](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-long-texts.png)
@@ -1122,6 +1117,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the two boxes for long texts in a plan are there and off by default; ctest `tst_stripplantexts` for the sizes, run on the same files). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; **Project → Join terminals with the same label** seen in the menu; the rest of *One terminal block drawn on several folios* read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from. *Terminals show their number only* is merged since (PR #2270, master `e33fb5708`): which terminals keep their name is covered by ctest `tst_terminallabeldisplay`, run on the same files.
 > *The clamping point of each wire*: checked against upstream master `e0af28145` (PR #2238 merged) on 2026-12-21: test `tst_terminalclamping`, and the two pictures exported from a test project with both settings on, in both styles. Every label read from the source (`generalconfigurationpage.ui`, `terminalstripmodel.cpp`, `terminallistrows.cpp`). Not looked at by hand in the program: the manager column and the list column picker.
 > *An end stop after a terminal*: checked against the PR #2235 build `b57f2a567` on 2026-12-21 (test `tst_terminalendstop`, and plans of `examples/cabinet_layout_3d.qet` exported in both styles with and without the box ticked; the column ticked through the table in the test, not by hand). Labels read from the source.

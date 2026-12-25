@@ -178,11 +178,6 @@ the same setting. Added in #1729.
 
 ### Click the nearest of close symbols
 
-> **Status: pending.** This section describes
-> [PR #2264](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2264),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 A click takes the topmost symbol, even in an empty corner of its frame. Where
 symbols stand close together, that is often the neighbour of the one you aimed
 at. Tick **Where symbols overlap, click the one whose lines are nearest**
@@ -312,5 +307,6 @@ rotating. It keeps its own grid settings, separate from the diagram's.
 - **[3D mouse](3d_mouse)** — panning and zooming with a SpaceMouse
 - **[Tips & Tricks](tips_and_tricks)** — faster drawing generally
 
-> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the text on close symbols is about an open pull request: tried on a build of that branch). Nothing else on the page re-checked.
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the box **Where symbols overlap, click the one whose lines are nearest** is there and off by default; ctest `tst_picknearestsymbol` for what a click takes, run on the same files). Nothing else on the page re-checked.
+> Earlier: checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the text on close symbols is about an open pull request: tried on a build of that branch). Nothing else on the page re-checked.
 > Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: a Ctrl drag on the sheet draws the outline and offers **Connect the selected terminals**; that it selects nothing is read from source, `diagramview.cpp`). The rest: checked against build `b49ce16c4` on 2026-11-27 (read from source).

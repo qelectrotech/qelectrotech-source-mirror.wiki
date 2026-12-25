@@ -984,6 +984,7 @@ Limits:
   have no built-in symbol, so they place the one highlighted in the collection,
   and their chain is whatever that symbol says.
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the part fields in the cable window, in the order of the table, and **Group by article number** in *Export to CSV*, which can be ticked once identical parts are grouped; ctest `tst_cablelist`, `tst_cabletypepick`, `tst_cablecoreroles` and `tst_groupedbom`, which cover the lists, the counting and picking a type, run on the same files). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: the **Cores** table of a cable with five cores, a spare ticked and a wire given to another core, both found in the saved file. The saved path of automatic wires, the cross-section, cores by colour and leaving out the core names read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from.
 > Earlier: checked against build `7e82f9b88` on 2026-12-19 (§18, Keep wire texts off other wires: the `grafcet.qet` and `2612_ats_singlephase.qet` examples exported to SVG with the project property off and on and compared, which is where the two pictures come from; the obstacles, the 0.75 mm / 1.5 px gap, the fall-back when no clear place exists and the cases that place the text again read from `conductor.cpp` and `qetproject.cpp`; the box's label read from `projectconfigpages.cpp`). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the **…** menu of a cable type's **New entry** form (two colours picked, the menu staying open), a cable drawn across two wires, the **Draw the cores of a cable in their core color** box ticked in *Configure QElectroTech > General > Appearance* (before and after on the same folio), the locked **Conductor color** field of a core, and the **Numbers of a split wire** question when a fuse was dropped on a numbered wire with the setting on *Ask each time*. Read from source, not run: the other four entries of the setting, **Remember my choice**, the frozen-number note, the DIN 47100 shorts and striped two-colour cores, and the wires laid in one step.
 > Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 19: by hand on a demo project of three sheets, the menu path, the dialog, **Number wires now** and the end text tick box were used and their labels and defaults read from source; the rule for the reserve and the stored property names read from source). Section 17, cable types (#2113, #2115): by hand on that build, the **Cable** window opened after drawing a cable line across two wires, **Edit entry** filled in with a manufacturer and an order number and saved, the two new columns seen in the list; the labels read from `cablecreatedialog.cpp` and `cabletypelist.cpp`; the remembered layout read from source, not tried across a restart. Earlier: checked against build `1f5c455c0` on 2026-12-08 (section 18: by hand on that build: IEC chosen in the project properties, the Conductor page of New sheet showing Vertical left and Horizontal at the top, Move the texts of the existing wires there too ticked on `affuteuse_250h.qet` and undone in one step; Keep wire texts off other wires by PDF export of `industrial.qet` with and without it; ctest `tst_wiretextside`, `tst_wiretextexisting`, `tst_wiretextclear`, full suite 380/380). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: the **Block global overwrite** box was found, ticked and shown in the conductor properties dialog on that build; what a blocked wire is skipped by, the dash in the panel and the list of what still overwrites are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
@@ -1024,18 +1025,27 @@ Limits:
 A cable groups wires as its cores. This page covers what was added to cables;
 the rest is on the cable's own properties panel and in the cable list.
 
-### Manufacturer, part number and comment
+### Part fields and comment
 
-A cable's properties have three more rows, **Manufacturer**, **Part number** and
+A cable's properties have the part fields of a symbol, with the same names, and a
 **Comment**. They are not drawn on the sheet.
 
-- The grouped parts list counts each cable that has a part number, one row per
-  part, as it does for a symbol.
-- The cable list offers **Manufacturer**, **Part number** and **Comment** as
-  optional columns, off by default.
+| Field | In the file | In `qet_cables` |
+|---|---|---|
+| **Article number** | `article_number` (a symbol uses `designation`, which is the name of a cable) | `article_number` |
+| **Manufacturer** | `manufacturer` | `manufacturer` |
+| **Order number** (called *Part number* before [PR #2295](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2295)) | `manufacturer_reference` | `article` |
+| **Internal number** | `machine_manufacturer_reference` | `internal_number` |
+| **Supplier** | `supplier` | `supplier` |
+| **Comment** | `comment` | `comment` |
+
+- The grouped parts list counts each cable that has an order number, one row per
+  part, as it does for a symbol. With **Group by article number** in *Export to
+  CSV* ([PR #2297](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2297))
+  it counts by article number instead.
+- The cable list offers all of them as optional columns, off by default.
 - In *Project > Reports...* the **Cable list** report gets a **Comment** column,
   shown only once some cable has a comment.
-- `qet_cables` gains `manufacturer`, `article` and `comment`.
 - They are saved on `<cable>` only when set, so existing projects save as before.
 
 ### Cross-section of the cores
@@ -1107,11 +1117,12 @@ Added in PR [#2265](https://github.com/qelectrotech/qelectrotech-source-mirror/p
 ### Filled from the cable type file
 
 When you pick a cable from the cable type file, or change a cable's type, the
-**Manufacturer** and **Part number** are taken from the file's `manufacturer`
-and `manufacturer_reference` columns (the same names the parts list file uses),
-in the same undo step. The two are taken as a pair: a line with both cells empty,
-or picking the same type again, keeps what the cable has, so a part number typed
-by hand is not wiped. A type file without these columns behaves as before.
+part fields above are taken from the file (columns `manufacturer`,
+`manufacturer_reference`, `machine_manufacturer_reference` and `supplier`; the
+article number is the `designation` of the material file), in the same undo step.
+They are taken as one set: another type also replaces a number typed by hand. A
+line without a maker and without any of the numbers, or picking the same line
+again, keeps what the cable has.
 
 ### Manufacturer and order number when editing cable types
 
@@ -1130,7 +1141,7 @@ rewrites the selected one. Both open the same form, now with five fields:
 | **Number of cores** | `cores` | 0 (shown as a dash) means the file does not say |
 | **Core colors** | `core_colors` | one colour per core, separated by commas, in the order of the cores |
 | **Manufacturer** | `manufacturer` | new |
-| **Order number** | `manufacturer_reference` | new. This is the label of the field and of the column in the type list; on the cable's own properties the same value is called **Part number** |
+| **Order number** | `manufacturer_reference` | new. |
 
 Fields left empty stay empty in the file. **Save** writes the file, **Cancel**
 leaves it exactly as it was. The new columns show in the list of types:
@@ -1138,7 +1149,7 @@ leaves it exactly as it was. The new columns show in the list of types:
 ![The New cable tab of the Cable window: three cable types, the first with the manufacturer Example Cables Ltd and the order number EC-2075 in two extra columns](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-cable-type-window.png)
 
 * **A cable taken from that type copies the two values** (see the section above),
-  and they then belong to that cable: editing one cable's manufacturer or part
+  and they then belong to that cable: editing one cable's manufacturer or order
   number leaves the type file and the other cables alone.
 * **An older type file** has only the three columns. Saving an entry that has a
   manufacturer or an order number **adds the missing columns** to the file; an

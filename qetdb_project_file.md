@@ -124,7 +124,7 @@ between versions. A later version only adds columns at the end.
 | `qet_links` | cross-reference | `link_kind` (`contact` or `report`), `device`, `folio_number`, `folio`, `position`, `linked_device`, `linked_folio_number`, `linked_folio`, `linked_position`, `device_uuid`, `linked_uuid` |
 | `qet_device_list` | device | `structure_id`, `plant`, `location`, `label`, `symbols`, `folios`, `folio_number`, `folio`, `position`, `articles`, `designation`, `description`, `head_uuid`, `model` |
 | `qet_terminals` | terminal of a terminal strip | `strip_id`, `plant`, `location`, `strip`, `position`, `level`, `label`, `terminal_id`, `spare`, `folio_number`, `folio`, `element_uuid`, `strip_uuid`, `wires`, `connected_to` |
-| `qet_cables` | cable | `structure_id`, `plant`, `location`, `designation`, `type`, `cores`, `drawn_cores`, `wired_cores`, `length`, `folios`, `folio_number`, `folio`, `cable_uuid` |
+| `qet_cables` | cable | `structure_id`, `plant`, `location`, `designation`, `type`, `cores`, `drawn_cores`, `wired_cores`, `length`, `folios`, `folio_number`, `folio`, `cable_uuid`, `manufacturer`, `article` (the order number), `comment`, `cross_section`, `article_number`, `internal_number`, `supplier` |
 | `qet_cable_cores` | core of a cable | `structure_id`, `plant`, `location`, `designation`, `position`, `core`, `wire_number`, `section`, `colour`, `from_structure_id`, `from_terminal`, `to_structure_id`, `to_terminal`, `folio_number`, `folio`, `cable_uuid`, `wire_uuid` |
 | `qet_plc_io` | entry of a PLC's inputs and outputs table | `structure_id`, `plant`, `location`, `plc`, `article`, `entry`, `address`, `type`, `function`, `comment`, `plc_folio_number`, `folio_number`, `folio`, `position`, `plc_uuid`, `slave_uuid` |
 | `qet_locations` | plant and location in use | `plant`, `location`, `structure_id`, `symbols`, `folios`, `first_folio_number`, `higher_plant`, `higher_location` |
@@ -332,5 +332,6 @@ keep the links between symbols, terminals and wires that a hand-written
 * [Project database](project_database)
 * [Command line reference](cli_reference)
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; the columns of `qet_cables` only, read from source, `projectdatabase.cpp`).
 > Checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: the **File type Save As starts on for a new project** paragraph in section 1: list seen by hand, the dependence on the `.qetdb` box read from `generalconfigurationpage.cpp`; the rest of the page not re-run.
 > Checked against build `7d5728e20` on 2026-12-05 (by hand: every command of section 7 run on that build, on `examples/industrial.qet` saved as `.qetdb`, a copy with damaged pages and a copy changed with SQL; the output shown is from those runs). Sections 1-6: checked against build `b49ce16c4` on 2026-11-27 (read from source).
