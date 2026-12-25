@@ -338,14 +338,8 @@ report formula writes it. Each partner shows the star's position as before
 
 #### All wires of a star are one potential
 
-> **Status: pending.** This section describes
-> [PR #2276](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2276),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
-Until now only the first link of a star was followed: change a wire of the star
-from 24V to 48V with **Apply properties to all conductors of this potential**
-ticked, and only the first sheet followed. With this change:
+Change a wire of a star from 24V to 48V with **Apply properties to all conductors
+of this potential** ticked:
 
 - the change reaches every sheet, whichever wire of the star you start from;
 - the duplicate check no longer reports one number on two branches of a star;
@@ -353,6 +347,8 @@ ticked, and only the first sheet followed. With this change:
   has another number, and all links are kept.
 
 Wires that already differ are not changed when the project is opened.
+
+Added in PR [#2276](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2276). Before, only the first link of a star was followed.
 
 ### A pair cross-reference
 
@@ -402,5 +398,5 @@ See also: **[Linking elements](element_linking)** ·
 **[Auto-numbering](autonumbering)** ·
 **[Automating QElectroTech](api_reference)**
 
-> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the text on the wires of a star is about an open pull request: ctest on that branch). Nothing else on the page re-checked.
+> Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the text on the wires of a star: ctest on the branch of #2276, merged since). Nothing else on the page re-checked.
 > Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 11: by hand on a demo project of three sheets, the Star box ticked and both texts read; the pair cross-reference button, its dialog and messages read from source, not run). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

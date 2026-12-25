@@ -1036,7 +1036,10 @@ General*, off by default) to say it yourself.
 * The terminal list follows the sides, and has two more columns to pick:
   **External target** and **Jumper**.
 * A plan draws the internal side above the strip and the external side below it,
-  in every style.
+  in every style. The wires of a terminal stay where they were until one of its
+  points has a side.
+* A **Jumper** point wired to a device alone, and to no terminal, counts as
+  internal.
 
 ![The same strip X1 as two plans with the option on: the internal side is drawn above the strip and the external side below it, cables and plain wires alike](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-sides.png)
 
@@ -1099,11 +1102,6 @@ Added in PR [#2244](https://github.com/qelectrotech/qelectrotech-source-mirror/p
 
 ### Joining a terminal from the folio
 
-> **Status: pending.** This section describes
-> [PR #2302](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2302),
-> not yet merged. Nothing here works until that lands. This notice goes when it
-> does.
-
 You can also join from the drawing, without opening the terminal strip editor.
 Right-click a terminal symbol and choose **Join to a terminal block...**, or use
 the same entry in **Edit > Symbols**. In the right-click menu it is there only
@@ -1123,12 +1121,9 @@ when there is a block to join.
 
 It is one undo step.
 
-### Where the other symbols of a terminal block are
+Added in PR [#2302](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2302).
 
-> **Status: pending.** This section describes
-> [PR #2301](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2301),
-> not yet merged. Nothing here works until that lands. This notice goes when it
-> does.
+### Where the other symbols of a terminal block are
 
 **On the folio.** A text of a terminal symbol can say where the other symbols of
 its block are, for example `2-C5, 3-C8`. Choose **Other drawings of the terminal**
@@ -1142,6 +1137,8 @@ drawn above the strip. Each wire of a joined block then has the place of its
 symbol behind it: `K1:A1 (12-C4)`. It is off by default.
 
 ![Block 3 of the terminal plan X2 with four wires above it: 1: -S1 (1-C2), 2: -K1 (1-C2), 3: -S2 (2-C5) and 4: -K2 (2-C5)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-plan-other-drawings.png)
+
+Added in PR [#2301](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2301).
 
 ### Scripts
 
@@ -1163,6 +1160,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
+> Checked against build `7db09e37a` on 2026-12-25 (the branch of #2283, only the two sentences on wires without a side and on a jumper point to a device: the first read from source, the second by ctest `tst_terminalsides`). #2301 and #2302 are merged since the check below. Nothing else on the page re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Joining a terminal from the folio* and *Where the other symbols of a terminal block are* are about open pull requests, tried by hand on a local build of that master with pull requests #2276, #2301, #2302 and #2303 merged in: a symbol joined, which is one entry in the undo list, the text on the folio, the places in the plan). Nothing else re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the two boxes for long texts in a plan are there and off by default; ctest `tst_stripplantexts` for the sizes, run on the same files). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; **Project → Join terminals with the same label** seen in the menu; the rest of *One terminal block drawn on several folios* read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from. *Terminals show their number only* is merged since (PR #2270, master `e33fb5708`): which terminals keep their name is covered by ctest `tst_terminallabeldisplay`, run on the same files.
