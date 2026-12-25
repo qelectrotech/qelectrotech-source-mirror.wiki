@@ -142,6 +142,19 @@ The **Device Navigator** is a dock window on the left, beside the Projects panel
 
 Folio reports and conductor definitions are hidden by default.
 
+**Edit several devices at once.** In the *Device Navigator*, select them with Ctrl+click or Shift+click, in the tree or in the list, on as many folios as you like. Right-click and choose **Edit properties... (3 selected)**. The usual properties window opens with its five tabs.
+
+* A field where the devices differ shows `...`. Leave it, and each device keeps its own value. Type something, and all of them get it.
+* A check box that differs is half ticked, which also means: left as it is.
+* **Parts** can take one article from the materials list for all of them.
+* The names and texts of terminals can be edited together only when the devices use the same symbol.
+* **General** has the layer and **Lock Position**.
+* It is one undo step.
+
+![The Device Navigator with three relays selected and the entry Edit properties... (3 selected), and the properties window that opens: its title says 3 selected, five tabs, and the field Label shows three dots because the labels differ](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/devices-edit-several.png)
+
+Cables and symbols on read-only projects are left out of the selection. Added in [#2222](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2222).
+
 **Free parts.** Under a device that has a device type, the parts not drawn yet follow its symbols in italics, for example *free: contact NO 13 14*. Double-click one, or use **Place on the current folio**, to place it as the check does.
 
 ![The Device Navigator filtered by Devices with free parts: devices 10K1, 10K2, 11K1 and 11K2 with their coil and contact, and the free parts in italics, such as free: power NO 1 2](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/device-types-navigator.png) Once placed it is listed with its folio. If you delete it, it is free again. PLC points and parts with no symbol are greyed out with the reason. A linked contact without its own label is listed under its master's device instead of `<unnamed>`.
@@ -245,4 +258,5 @@ Added in #1885, #1893.
 * [Project languages, numbering and checks](project_languages_and_checks)
 * [Building a nomenclature query](nomenclature_query)
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Edit several devices at once*, by hand: three relays given one location, each kept its label, one undo step. Read from source: the half ticked box, the terminals, cables and read-only projects). Nothing else re-checked.
 > Checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).

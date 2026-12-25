@@ -73,6 +73,35 @@ element*): terminals with the same value then stay connected to each other and
 the rest are kept apart. See **[Conductors](conductors)**, *Potentials through
 a terminal block*.
 
+#### Terminals for pipes and signals (P&ID)
+
+**Medium** in a terminal's properties says what it connects:
+
+| Medium | For | Colour of its line |
+|---|---|---|
+| **Electrical** | everything until now; the default | red |
+| **Pipe (nozzle)** | the nozzle of a vessel, a pump or a valve | teal |
+| **Signal** | an instrument | magenta |
+
+*Type* and *Potential* are hidden for the last two: they are electrical.
+
+![The properties of a terminal with Medium set to Pipe (nozzle) and no rows for Type and Potential; beside it a symbol with a teal terminal at the top and a magenta one at the bottom](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-terminal-medium.png)
+
+**On the folio** a new conductor takes the medium of the terminal it starts from.
+A pipe or a signal line carries no potential and gets no automatic wire number.
+
+* Automatic wiring never joins two media. By hand you can, and QElectroTech tells
+  you. To forbid it, tick **Refuse to join terminals of different media** in the
+  wiring rules, in *Configure QElectroTech → General → Projects* or for one project in
+  *Project properties → General*. It is off by default.
+* It is saved as `medium="pipe"` or `medium="signal"`, on the terminal and on the
+  conductor, and only when it is not electrical.
+* Not there yet: a pipe starts with the wire defaults for its look, *Wire numbers
+  by a pattern* still counts it, and its junctions have no dot.
+
+Added in [#2239](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2239) and [#2245](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2245), the first steps of discussion
+[#1475](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1475).
+
 ---
 
 ## 3. Width, height and hotspot are computed, not typed
@@ -536,6 +565,7 @@ See also: **[Linking elements](element_linking)** ·
 **[Generic devices](generic_devices)** — a box symbol without the editor ·
 **[Symbols already on the sheet](placed_symbols)** — update placed copies after an edit
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Terminals for pipes and signals*, by hand: the three media, their colours and the hidden rows. The rest of that section read from source). Nothing else re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; §12c by hand: a rectangle of 72 px shown as 36 mm, a step of the arrows, 37 mm typed and saved as 74 px. The other kinds of part in §12c read from source). Nothing else on the page re-checked.
 > Earlier: checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14: section 12b was run by hand: a symbol with a PNG picture was opened in the element editor, the picture selected, and its properties panel read; the labels, the limits (2048 pixels, 1 MB) and the cache key are from `imageeditor.cpp`, `eseventaddimage.cpp` and `elementscollectioncache.cpp`. The placing by click, the two size questions and the DXF frame were not run. Earlier sections: checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.
 > §13 checked by hand on build `7d5728e20` on 2026-12-05: the four menus, their keys and greyed-out entries, opened on `relais_niveau.elmt`; the effects of Paste, Rotation, Fine-Rotation, Mirror, Flip, the right-click menu and the status-bar buttons read from source (`qetelementeditor.cpp`, `elementview.cpp`, `editorcommands.cpp`).

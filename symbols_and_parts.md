@@ -184,6 +184,56 @@ spreadsheet in the meantime are kept, and the file is written in one step.
 
 Added in #1913, #1924.
 
+### Parts from an online catalogue
+
+The globe button of the *Materials list* window (*Project → Manage material list...*, tooltip *Online Catalog...*)
+opens **Online Material Catalog**. It downloads parts and puts them in your
+materials list file. The default source is an open catalogue kept by a member of
+the community, not by the manufacturers: check the data against their data sheets.
+
+* **Manufacturers** tab: tick whole manufacturers. **Local status** says
+  **Not installed**, **Up to date** or **Update available**; **Select updates**
+  ticks the last ones. Then **Download & import selected manufacturers**.
+* **Articles (Article no. / GTIN)** tab: search, or choose a manufacturer and a
+  category, tick single articles and choose **Import selected articles**. Ticks
+  stay while you search for the next one.
+* **Check / Refresh** asks the source for news. Without a connection the last
+  copy is shown.
+
+**Your own entries are safe.** A downloaded part is matched by manufacturer and
+article number, else by its GTIN. An entry you made or changed yourself is not
+overwritten; the message at the end counts them as *Preserved local edits*.
+Nothing is deleted from your list.
+
+**Another source.** The settings button beside **Check / Refresh** shows **Data source URL (index.json)**. Type
+the address of your own `index.json`, for example on the company network, and
+choose **Apply**. **Reset to default** goes back.
+
+Added in [#2258](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2258).
+
+### Finding a part by its EAN
+
+> **Status: pending.** This section describes
+> [PR #2303](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2303),
+> not yet merged. Nothing here works until that lands. This notice goes when it
+> does.
+
+Order numbers differ from one supplier to the next. An **EAN** (or GTIN) is the
+number under the barcode, and it is the same everywhere. Symbols, terminals and
+cables have a field **EAN** with their other part fields; for a symbol it is the
+last one on the **Parts** tab.
+
+* Choosing a part or a cable type from the materials list fills it in, from the
+  column `ean`, else from `GTIN`, the name the online catalogue uses.
+* Search for it in the *Materials list* window, or type or scan the whole number
+  in **Find part** or in the part field of the label and part window.
+* Cable, terminal and PLC lists offer it as a column, `%{ean}` works in composite
+  texts, and the project database has it as `ean`.
+* A new materials list file has the column `ean`. An existing file gets it when
+  you save an entry that has one.
+* The additional articles of a symbol have no EAN, and the number is not checked
+  for typing errors.
+
 ---
 
 ## 8. Label and part when a symbol is placed
@@ -275,6 +325,7 @@ Added in #1807.
 * [Linking elements](element_linking)
 * [Auto-numbering](autonumbering)
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Parts from an online catalogue*, by hand: one manufacturer downloaded and imported, both tabs, the data source. Read from source: updates, own entries, no connection. *Finding a part by its EAN* is about an open pull request, tried by hand on a local build of that master with pull requests #2276, #2301, #2302 and #2303 merged in: search by the number and choosing the part; the rest read from source). Nothing else re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the sentence on strips of the same name in two places: ctest of #2280). Nothing else on the page re-checked.
 > Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Project → Manage material list...** on a list of ten parts: the window opens with a **Close** button, and a double-click on a part opens it for editing (*Editing entry*, **Save**, **Cancel**). The **Manage...** button in Settings read from source, not run. Nothing else on the page re-checked.
 > Checked against build `3a06a1c6d` on 2026-12-01 (read from source, not run in the GUI: the sections added for #2003, #2014, #2012, #2041, #1972, #1980 and #2017). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

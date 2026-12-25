@@ -984,6 +984,7 @@ Limits:
   have no built-in symbol, so they place the one highlighted in the collection,
   and their chain is whatever that symbol says.
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Drawing the shield of a cable*, by hand: a shield over the wires of one cable, one over none, the two rows and the undo step. Read from source: Ctrl, right-click, several cables, automatic wiring and the terminal strip). Nothing else re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the part fields in the cable window, in the order of the table, and **Group by article number** in *Export to CSV*, which can be ticked once identical parts are grouped; ctest `tst_cablelist`, `tst_cabletypepick`, `tst_cablecoreroles` and `tst_groupedbom`, which cover the lists, the counting and picking a type, run on the same files). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: the **Cores** table of a cable with five cores, a spare ticked and a wire given to another core, both found in the saved file. The saved path of automatic wires, the cross-section, cores by colour and leaving out the core names read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from.
 > Earlier: checked against build `7e82f9b88` on 2026-12-19 (§18, Keep wire texts off other wires: the `grafcet.qet` and `2612_ats_singlephase.qet` examples exported to SVG with the project property off and on and compared, which is where the two pictures come from; the obstacles, the 0.75 mm / 1.5 px gap, the fall-back when no clear place exists and the cases that place the text again read from `conductor.cpp` and `qetproject.cpp`; the box's label read from `projectconfigpages.cpp`). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand in the program: the **…** menu of a cable type's **New entry** form (two colours picked, the menu staying open), a cable drawn across two wires, the **Draw the cores of a cable in their core color** box ticked in *Configure QElectroTech > General > Appearance* (before and after on the same folio), the locked **Conductor color** field of a core, and the **Numbers of a split wire** question when a fuse was dropped on a numbered wire with the setting on *Ask each time*. Read from source, not run: the other four entries of the setting, **Remember my choice**, the frozen-number note, the DIN 47100 shorts and striped two-colour cores, and the wires laid in one step.
@@ -1199,6 +1200,40 @@ Both now come back the way you left them, also after a restart, and so does the
   and nothing changes in drawings or project files. The layout is kept in the
   settings file under `cable-management/cable-type-list-header`,
   `cable-type-list-width` and `cable-type-list-height`.
+
+### Drawing the shield of a cable
+
+Choose *Edit → Add → Draw a shield*. A shield is a dash-dot ring around the
+cable, with a line to a connection point that is wired like a symbol.
+
+1. Click where the connection point goes (Ctrl places it off the grid).
+2. Move over the cable and click again. The first grid step is the line, the
+   ring begins after it. It is always straight, along the direction you moved
+   furthest. Right-click cancels.
+
+![A cable W1 with three wires; below its line a flat dash-dot ring surrounds the wires, and a short line leads from the ring to a connection point on the right](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/cable-shield-drawn.png)
+
+The ring belongs to the cable of the wires it surrounds:
+
+| Under the ring | What happens |
+|---|---|
+| wires of one cable | the shield is that cable's |
+| wires of several cables | you are asked to choose one: a shield belongs to one cable |
+| no cable | you are asked whether to draw it anyway, for an internal connection. **No** is the default |
+
+- Ring and connection point are one group: they are selected, moved, turned,
+  copied and deleted together, and drawing them is one undo step.
+- With automatic wiring on, the connection point is wired to a free terminal in
+  line with it, as a symbol is.
+- With the shield selected, the *Selection properties* panel has two rows:
+  **Connection point faces** (**Up**, **Right**, **Down** or **Left**) and
+  **Shield of**, the name of the cable.
+- **In a terminal strip:** a terminal the shield is wired to is marked as
+  **Shield** by itself, and the plan draws the ring around the cable there. When
+  the shield ends nowhere on the strip, the ring has the protective-earth symbol.
+  See [A shield linked to a cable](terminal_strips#a-shield-linked-to-a-cable).
+
+Added in [#2243](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2243).
 
 ### Cable text fonts
 

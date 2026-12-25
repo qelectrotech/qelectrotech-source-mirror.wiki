@@ -1097,6 +1097,52 @@ connection points. Empty means 1, 2 and so on. The numbers are those of
 Added in PR [#2244](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2244) (issue
 [#2136](https://github.com/qelectrotech/qelectrotech-source-mirror/issues/2136)).
 
+### Joining a terminal from the folio
+
+> **Status: pending.** This section describes
+> [PR #2302](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2302),
+> not yet merged. Nothing here works until that lands. This notice goes when it
+> does.
+
+You can also join from the drawing, without opening the terminal strip editor.
+Right-click a terminal symbol and choose **Join to a terminal block...**, or use
+the same entry in **Edit > Symbols**. In the right-click menu it is there only
+when there is a block to join.
+
+1. **Choose the block.** The list has the blocks of the symbol's own strip, or of
+   every strip when it is in none, with **Drawn at** and **Clamping points
+   taken**, and **Stage** when a block has several levels. A block with the same label comes first. **Filter** shortens
+   the list.
+2. **Check the clamping points.** The field proposes the ones still free, for the
+   connection points with a wire first. A note says when a point is already taken,
+   or when the block has fewer free points than the symbol needs.
+3. Leave **Give this symbol the label of the terminal block** ticked if both
+   should read the same, and press **Join**.
+
+![The window Join to a terminal block: a filter, one block -X2:3 of strip X2 drawn at 1-C2 with clamping points 1,2 taken, the proposed clamping points 3,4 and the ticked box Give this symbol the label of the terminal block](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-join-from-folio.png)
+
+It is one undo step.
+
+### Where the other symbols of a terminal block are
+
+> **Status: pending.** This section describes
+> [PR #2301](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2301),
+> not yet merged. Nothing here works until that lands. This notice goes when it
+> does.
+
+**On the folio.** A text of a terminal symbol can say where the other symbols of
+its block are, for example `2-C5, 3-C8`. Choose **Other drawings of the terminal**
+as the text's element information, or put `%{terminal_strip_other_drawings}` in
+a composite text: `see %{terminal_strip_other_drawings}`. It follows when a
+symbol is moved, joined or deleted and when folios are added or reordered.
+
+**In the terminal plan.** Tick **Show where each wire of a joined terminal block
+is drawn in terminal strip plans** in *Configure QElectroTech → General → Appearance*, with the wires
+drawn above the strip. Each wire of a joined block then has the place of its
+symbol behind it: `K1:A1 (12-C4)`. It is off by default.
+
+![Block 3 of the terminal plan X2 with four wires above it: 1: -S1 (1-C2), 2: -K1 (1-C2), 3: -S2 (2-C5) and 4: -K2 (2-C5)](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-plan-other-drawings.png)
+
 ### Scripts
 
 A script can list a strip's bridges, create one on a free track, read and set the
@@ -1117,6 +1163,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Joining a terminal from the folio* and *Where the other symbols of a terminal block are* are about open pull requests, tried by hand on a local build of that master with pull requests #2276, #2301, #2302 and #2303 merged in: a symbol joined, which is one entry in the undo list, the text on the folio, the places in the plan). Nothing else re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the two boxes for long texts in a plan are there and off by default; ctest `tst_stripplantexts` for the sizes, run on the same files). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; **Project → Join terminals with the same label** seen in the menu; the rest of *One terminal block drawn on several folios* read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from. *Terminals show their number only* is merged since (PR #2270, master `e33fb5708`): which terminals keep their name is covered by ctest `tst_terminallabeldisplay`, run on the same files.
 > *The clamping point of each wire*: checked against upstream master `e0af28145` (PR #2238 merged) on 2026-12-21: test `tst_terminalclamping`, and the two pictures exported from a test project with both settings on, in both styles. Every label read from the source (`generalconfigurationpage.ui`, `terminalstripmodel.cpp`, `terminallistrows.cpp`). Not looked at by hand in the program: the manager column and the list column picker.

@@ -125,6 +125,21 @@ Added in [#2281](https://github.com/qelectrotech/qelectrotech-source-mirror/pull
 
 **Cable core colors** (IEC 60445): a PE wire on a core that is not green-yellow, or a green-yellow core on a wire known to be something else. Off in every project until switched on (section 7). See [Conductors](conductors#cores-by-colour-the-core-table-and-spares). Added in [#2229](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2229).
 
+**Clamping points of terminal blocks**: the numbers in the **Clamping points** field of terminal symbols, for a block [drawn on several folios](terminal_strips#one-terminal-block-drawn-on-several-folios) or a single symbol with that field filled in. Off in every project until switched on (section 7, or right-click it in the Check panel). It lists:
+
+| Finding | Meaning |
+|---|---|
+| *X2:3: clamping point 1 is wired in 2 places* | two connection points with a wire say they are the same clamping point |
+| *X2:3: clamping point 5 is used, the block has 4 (...)* | the block's form has fewer points. Only the feed-through forms with 2, 3 and 4 connections say how many there are; other forms are not checked for this |
+| *X2:3: its joined symbols differ (...)* | the symbols of one block have another type, function or form. One left at its default is not counted as different |
+
+![The Check panel: Clamping points of terminal blocks (3), with -X2:3 clamping point 2 wired in 2 places, and clamping points 5 and 6 used on a block that has 4](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/checks-clamping-points.png)
+
+* A symbol with an empty **Clamping points** field has its points counted from 1. A block drawn by several wired symbols is therefore listed until the field is filled in.
+* Terminals that are in no terminal strip are checked too, each by itself.
+
+Added in [#2298](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2298).
+
 **Branches between strip terminals.** The check follows the wire through junctions and linked folio arrows and stops at every other terminal, so wires that meet on a terminal are not flagged. A junction whose symbol sets its chain order, with one wire on each connection, is not flagged. A terminal is named by its label, or `X1:7` when it has none.
 
 The panel's **Options** menu has three choices for **Symbols with no wire**:
@@ -276,6 +291,7 @@ Added in [#2268](https://github.com/qelectrotech/qelectrotech-source-mirror/pull
 * [Wires per terminal](wires_per_terminal)
 * [Conductors](conductors)
 
+> Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Clamping points of terminal blocks*, by hand: switched on from the panel, the first two findings. The third by ctest `tst_terminaljoin`). Nothing else re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: **Check the project while drawing** on, a relay renamed to a label in use, and the button **1 new finding(s)**. The list it opens and **Potentials with several wire numbers**: tried by hand on builds of #2268 and #2281 before they were merged, which is where the pictures come from. **Cable core colors** read from source).
 > Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: section 8 by hand: **Project → Check project** on `examples/industrial.qet` and on a copy of `affuteuse_250h.qet` with two contacts unlinked (the nine check names, *switched off for this project*, *nothing found, not everything checked*, the bold findings, **Fix: Link it to desc on folio 5/12** in the right-click menu, and the *Done: ...* line after choosing it); which checks are off by default and what each looks for read from `projectcheck.cpp` and `circuitcheck.cpp`; the other two fixes (device label from a numbering, folio report) read from `checkfixes.cpp`, not run; the check boxes in Project properties read from source.
 > Checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; section 2: the label **Cell numbering starts from:** read from source and seen in Project properties on that build; the stale cells fix read from source). Earlier: checked against build `b49ce16c4` on 2026-11-27 (by hand: the screenshots and menu paths in the sections added on 2026-11-27 were taken on that build; the other details of those sections read from source).
