@@ -23,20 +23,18 @@ you. They were proposed in
 [discussion #1069](https://github.com/qelectrotech/qelectrotech-source-mirror/discussions/1069)
 and are built one pull request at a time.
 
-Menu names are given in French, as QElectroTech shows them until the
-translations are updated, with an English gloss in italics.
-
 | Command | What it does | Pull request |
 |---|---|---|
 | [Snap to grid](#snap-to-grid) | puts the selected items back on the grid | [#1073](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1073) |
 | [Align](#align) left, centre, right, top, middle, bottom | lines the selected items up on one edge or one centre line | [#1087](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1087) |
 | [Align to this item](#align-to-this-item) | lines the other selected items up on the one you right-click | [#2226](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2226) |
 | [Distribute](#distribute) horizontally, vertically | puts equal spaces between three or more items | [#2227](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2227) |
-| Straighten wires | straightens the wires between symbols | planned in discussion #1069, not built yet |
+| [Straighten branches](#straighten-branches-and-spread-them-evenly) | puts what is wired one below the other under its top symbol | [#2230](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2230) |
+| [Spread branches evenly](#straighten-branches-and-spread-them-evenly) | puts equal distances between such branches | [#2230](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2230) |
 
-Snap to grid and Align are merged. Align to this item and Distribute are
-in open pull requests (their sections below say so); straightening wires is
-still to come.
+All of them are merged. They are under **Edit ▸ Align**, except *Align to this
+item*, which is in the right-click menu. The **Align** toolbar holds the others;
+it is shown from the start, on a row of its own.
 
 ---
 
@@ -264,6 +262,50 @@ they sit on the sheet, left to right, or top to bottom for **Distribute vertical
 
 ---
 
+## Straighten branches and spread them evenly
+
+A **branch** is what is wired one below the other: a fuse, the contactor under
+it and the motor under that. These two commands work on whole branches.
+Select the symbols, or press **Ctrl+A** for the whole sheet.
+
+![Four motor circuits: as drawn, with bent wires and uneven distances; after Straighten branches, each contactor and motor under its fuse; after Spread branches evenly, the four at equal distances over the sheet](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/align-branches.png)
+
+### Straighten branches
+
+**Edit ▸ Align ▸ Straighten branches** moves the lower symbols sideways until
+they are under the highest one. In the picture the wires from the fuses still
+have a step, because the poles of the contactor are wider apart than those of
+the fuse.
+
+* Nothing is moved if that would bend a straight wire or cover something. The
+  status bar counts what was left as it is.
+
+### Spread branches evenly
+
+Select at least two branches and choose **Edit ▸ Align ▸ Spread branches
+evenly…**. The new places are shown pale on the sheet. Then:
+
+| Do this | Result |
+|---|---|
+| click once, or press **Enter** | spread over the whole sheet |
+| hold and drag a horizontal line | spread along that line |
+| **Esc** or right-click | nothing changes |
+
+Nothing moves, and the status bar says why, when the branches do not fit, when
+they would cover other symbols, texts or wires, or when they are wired to each
+other across the sheet.
+
+### Things worth knowing
+
+* A branch with a locked symbol in it is left where it is, as a whole.
+* A text, picture or shape in the selection goes along with the nearest branch.
+* Each command is **one undo step**, and has no default shortcut. Assign one
+  under **Settings ▸ Customize... ▸ Shortcuts**.
+
+Added in PR [#2230](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2230).
+
+---
+
 ## See also
 
 - **[Grid size and element size](grid_and_element_size)** — the sheet grid,
@@ -274,6 +316,7 @@ they sit on the sheet, left to right, or top to bottom for **Distribute vertical
 - **[Drawing faster](drawing_faster)** — command search and other commands at
   the cursor
 
+> Checked against build `d9e1d3c78` on 2026-12-27 (upstream master with #2283; *Straighten branches* and *Spread branches evenly* over the whole sheet, by hand on four motor circuits, and the **Align** toolbar. Spreading along a line, and what is refused, read from source). Nothing else on the page re-checked.
 > Checked against build `7d5728e20` on 2026-12-05 (by hand): Settings > Customize... holds the Toolbars,
 > Toolbar contents, Shortcut bar, Shortcuts and Mouse gestures tabs, and Settings > Configure QElectroTech
 > only General, New project, Export and Printing. Only the menu routes were rechecked in this build.

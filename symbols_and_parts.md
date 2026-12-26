@@ -184,6 +184,27 @@ spreadsheet in the meantime are kept, and the file is written in one step.
 
 Added in #1913, #1924.
 
+### Cable types in the same file
+
+Cable types have a CSV file of their own. To keep parts and cables in one list,
+tick **Use the materials list file for cable types** (*Settings → Configure
+QElectroTech → General → Collections*, off by default).
+
+* **Your cable types come along.** If you have a file of cable types, the window
+  **Import cable types** offers to copy them into the materials list when you
+  press **OK** in the settings. Types already there are skipped, and the old
+  file is left unchanged.
+* **What counts as a cable:** a line with a number of cores or core colours, or
+  with the category in **Cable category** (`Cable` unless you change it).
+* The **Cable** window then reads, adds and edits cables in the materials list,
+  and leaves the other parts alone. It uses the names of the materials list for
+  its columns. The type shown on the drawing is the textual description, or the
+  designation when there is none.
+* The *Materials list* window can edit the **Number of cores** and the **Core
+  colors** of a part.
+
+Added in PR [#2210](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2210).
+
 ### Parts from an online catalogue
 
 The globe button of the *Materials list* window (*Project → Manage material list...*, tooltip *Online Catalog...*)
@@ -213,11 +234,6 @@ Added in [#2258](https://github.com/qelectrotech/qelectrotech-source-mirror/pull
 
 ### Finding a part by its EAN
 
-> **Status: pending.** This section describes
-> [PR #2303](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2303),
-> not yet merged. Nothing here works until that lands. This notice goes when it
-> does.
-
 Order numbers differ from one supplier to the next. An **EAN** (or GTIN) is the
 number under the barcode, and it is the same everywhere. Symbols, terminals and
 cables have a field **EAN** with their other part fields; for a symbol it is the
@@ -233,6 +249,8 @@ last one on the **Parts** tab.
   you save an entry that has one.
 * The additional articles of a symbol have no EAN, and the number is not checked
   for typing errors.
+
+Added in PR [#2303](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2303).
 
 ---
 
@@ -325,6 +343,7 @@ Added in #1807.
 * [Linking elements](element_linking)
 * [Auto-numbering](autonumbering)
 
+> Checked against build `d9e1d3c78` on 2026-12-27 (upstream master with #2283; *Cable types in the same file*: the settings by hand, the rest from the source and the PR. The notice on the EAN field is gone, PR #2303 is merged). Nothing else on the page re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Parts from an online catalogue*, by hand: one manufacturer downloaded and imported, both tabs, the data source. Read from source: updates, own entries, no connection. *Finding a part by its EAN* is about an open pull request, tried by hand on a local build of that master with pull requests #2276, #2301, #2302 and #2303 merged in: search by the number and choosing the part; the rest read from source). Nothing else re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; the sentence on strips of the same name in two places: ctest of #2280). Nothing else on the page re-checked.
 > Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Project → Manage material list...** on a list of ten parts: the window opens with a **Close** button, and a double-click on a part opens it for editing (*Editing entry*, **Save**, **Cancel**). The **Manage...** button in Settings read from source, not run. Nothing else on the page re-checked.

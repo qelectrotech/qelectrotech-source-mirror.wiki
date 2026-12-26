@@ -1019,11 +1019,6 @@ the schematic style.
 
 ### The internal and the external side of a terminal
 
-> **Status: pending.** This section describes
-> [PR #2283](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2283),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 A terminal joins the inside of a cabinet to the outside. QElectroTech guesses
 which wire is on which side: every plain wire is internal, every cable external.
 Tick **Terminals have an internal and an external side** (*Project properties →
@@ -1044,6 +1039,8 @@ General*, off by default) to say it yourself.
 ![The same strip X1 as two plans with the option on: the internal side is drawn above the strip and the external side below it, cables and plain wires alike](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-sides.png)
 
 ![The Terminals tab in the properties of terminal X1:1 with the new Side column between Name and Drawing](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/terminal-strips-side-column.png)
+
+Added in PR [#2283](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2283).
 
 ### Long texts in a plan
 
@@ -1160,6 +1157,7 @@ See also: **[Symbols already on the sheet](placed_symbols#6-the-names-of-a-symbo
 **[Reports and lists](reports_and_lists#the-terminal-list)** — the terminal list on a sheet ·
 **[JavaScript Scripting](scripting#terminal-strips)**
 
+> Checked on 2026-12-27: PR #2283 is merged, so its notice is gone. Nothing else on the page re-checked.
 > Checked against build `7db09e37a` on 2026-12-25 (the branch of #2283, only the two sentences on wires without a side and on a jumper point to a device: the first read from source, the second by ctest `tst_terminalsides`). #2301 and #2302 are merged since the check below. Nothing else on the page re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Joining a terminal from the folio* and *Where the other symbols of a terminal block are* are about open pull requests, tried by hand on a local build of that master with pull requests #2276, #2301, #2302 and #2303 merged in: a symbol joined, which is one entry in the undo list, the text on the folio, the places in the plan). Nothing else re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the two boxes for long texts in a plan are there and off by default; ctest `tst_stripplantexts` for the sizes, run on the same files). Nothing else on the page re-checked.

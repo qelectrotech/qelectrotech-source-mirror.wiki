@@ -427,11 +427,6 @@ Added in PR [#2236](https://github.com/qelectrotech/qelectrotech-source-mirror/p
 
 ### Keep the route when a symbol moves
 
-> **Status: pending.** This section describes
-> [PR #2279](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2279),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 When you move a symbol, the change is shared among all the lines of a wire you
 shaped by hand. Corners far from the symbol move too, and if the symbol passes to
 the other side of the one it is wired to, your shape is lost.
@@ -443,6 +438,8 @@ line is pushed ahead. Undo gives the old route back. Turning the setting on
 redraws nothing, and a wire nobody shaped is routed anew either way.
 
 ![A wire shaped by hand between the lamps H1 and H2, after H1 was moved with the setting on: the corners far from H1 are where they were](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/conductors-keep-route.png)
+
+Added in PR [#2279](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2279).
 
 ---
 
@@ -984,6 +981,7 @@ Limits:
   have no built-in symbol, so they place the one highlighted in the collection,
   and their chain is whatever that symbol says.
 
+> Checked on 2026-12-27: PR #2279 is merged, so its notice is gone. Nothing else on the page re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Drawing the shield of a cable*, by hand: a shield over the wires of one cable, one over none, the two rows and the undo step. Read from source: Ctrl, right-click, several cables, automatic wiring and the terminal strip). Nothing else re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; by hand: the part fields in the cable window, in the order of the table, and **Group by article number** in *Export to CSV*, which can be ticked once identical parts are grouped; ctest `tst_cablelist`, `tst_cabletypepick`, `tst_cablecoreroles` and `tst_groupedbom`, which cover the lists, the counting and picking a type, run on the same files). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: the **Cores** table of a cable with five cores, a spare ticked and a wire given to another core, both found in the saved file. The saved path of automatic wires, the cross-section, cores by colour and leaving out the core names read from source). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from.
@@ -1124,6 +1122,9 @@ article number is the `designation` of the material file), in the same undo step
 They are taken as one set: another type also replaces a number typed by hand. A
 line without a maker and without any of the numbers, or picking the same line
 again, keeps what the cable has.
+
+The cable types can also be kept in the materials list instead of a file of
+their own: see [Symbols and parts](symbols_and_parts#cable-types-in-the-same-file).
 
 ### Manufacturer and order number when editing cable types
 

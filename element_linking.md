@@ -255,11 +255,6 @@ Added in PR [#2251](https://github.com/qelectrotech/qelectrotech-source-mirror/p
 
 ### A contact that waits for its device
 
-> **Status: pending.** This section describes
-> [PR #2263](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2263),
-> not yet merged. Nothing here works until that lands: check the PR before
-> trying it in your own build.
-
 Contacts are often drawn before their coil. Tick **Contacts wait for the device
 of their ID** (*Project properties → General*, off by default), and a contact can
 be given the ID of a device that is not drawn yet:
@@ -275,6 +270,8 @@ be given the ID of a device that is not drawn yet:
 * When several devices have the ID, nothing is linked by itself. Press Enter in
   the **Device ID** field to choose one.
 * A copied contact does not keep the ID it waits for.
+
+Added in PR [#2263](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2263).
 
 ### A contact drawn twice
 
@@ -416,6 +413,7 @@ See also: [Elements XML](elements_XML) ·
 [elementInformations](elements_child_elementInformations) ·
 [definition attribute](elements_definition_attribute)
 
+> Checked on 2026-12-27: PR #2263 is merged, so its notice is gone. Nothing else on the page re-checked.
 > Checked against build `f1a2aa1fd` on 2026-12-25 (the branch of #2263, only the sentence on deleting the folio of a coil: ctest `tst_waitingcontacts`). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: a contact linked with the **Device ID** field in the side panel and its undo, the same in the window up to **Apply**, the suggestions, an ID no device has; a contact cut and pasted with the setting off and on. Read from source, not run: several devices with one ID, a full device, folio reports and coils cut and pasted). The sections about open pull requests: tried on builds of those branches, which is where their pictures come from.
 > Earlier: checked against build `98d04e2a9` on 2026-12-14 (upstream master, build-fast of that tree; the paragraph on pair cross-references in section 3: read from source). The rest of the page has no receipt.

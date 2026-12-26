@@ -65,10 +65,29 @@ Children, in the order the symbol editor writes them
 | `elementInformations` | `simple`, `master`, `slave`, `terminal`, `junction`, `thumbnail` | [elementInformations](elements_child_elementInformations) |
 | `customInformations` | when the symbol defines custom properties | [customInformations](elements_child_customInformations) |
 | `informations` | when not empty | [informations](elements_child_informations) |
+| `layoutReference` | when the symbol has a cabinet layout picture | [below](#layoutreference-the-cabinet-layout-picture) |
 | `description` | always | [description](elements_child_description) |
 
 QElectroTech looks children up by tag name, so a reader should not depend on
 the order.
+
+## `layoutReference`: the cabinet layout picture
+
+A picture of the device for the [cabinet layout](cabinet_layout), chosen in the
+[symbol editor](element_editor). The file is the text of the tag.
+
+| Attribute | Values | Meaning |
+|---|---|---|
+| `source` | `direct`, `reference` | an embedded file, or another symbol of the collection |
+| `reference` | a collection path | the other symbol; only with `source="reference"` |
+| `format` | `svg`, `png`, `jpg` | the kind of the embedded file; absent when nothing is embedded |
+| `encoding` | `base64` | the text is base64. Absent for an SVG written as is, in a CDATA section |
+
+```xml
+<layoutReference source="direct" format="svg"><![CDATA[<svg ...>...</svg>]]></layoutReference>
+```
+
+Added in PR [#2257](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2257).
 
 ## Checking a file: XML schema and checker
 

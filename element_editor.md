@@ -46,6 +46,7 @@ One toolbar button per primitive type:
 | Text | a fixed label, not editable once placed on a diagram |
 | Dynamic text field | a text item that **can** be edited per-instance on a diagram — this is what element information and formula variables attach to, see **[Variables & formulas](variables)** |
 | Terminal | a connection point |
+| Terminal on a circle, connector pin | a terminal together with its drawing, see [below](#terminals-with-their-drawing) |
 | Picture | a PNG, JPEG or SVG file kept inside the element, section 12 (**Add a picture**) |
 
 ### Placing terminals
@@ -72,6 +73,24 @@ is ticked (**Edit → Edit element properties**, group *Terminal block
 element*): terminals with the same value then stay connected to each other and
 the rest are kept apart. See **[Conductors](conductors)**, *Potentials through
 a terminal block*.
+
+#### Terminals with their drawing
+
+Two buttons under **Add a terminal** place a terminal and its usual drawing in
+one click, which is also one undo step:
+
+| Tool | Draws |
+|---|---|
+| **Add a terminal on a circle** | a circle of 8 px with the terminal on its edge |
+| **Add a connector pin** | a filled contact under an arc of 12 px, with the terminal on top of the arc |
+
+Both add a short line where the wire leaves. The drawing turns with the terminal
+when you press **Space**, before you click. Afterwards the parts are ordinary
+parts that you can move and change one by one.
+
+![The symbol editor with a terminal on a circle at the left and a connector pin at the right, and the two buttons in the toolbar](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-terminal-tools.png)
+
+Added by commit [`4779ffec0`](https://github.com/qelectrotech/qelectrotech-source-mirror/commit/4779ffec0).
 
 #### Terminals for pipes and signals (P&ID)
 
@@ -475,6 +494,34 @@ program.
 
 ---
 
+## 12d. A picture for the cabinet layout
+
+A symbol can carry a picture of the real device, meant for the
+[cabinet layout](cabinet_layout). It is not drawn as part of the symbol.
+
+> **Only the first part is built.** The picture is saved in the symbol, but no
+> cabinet layout shows it yet. That is the next part of
+> [#1400](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/1400).
+
+Choose **Edit → Edit element properties**, tab **Informations**. In **Cabinet
+layout picture** the button **Choose…** offers:
+
+* **File…**: an SVG, PNG or JPEG file of at most 100 KB. It is stored in the
+  symbol.
+* **Symbol…**: another symbol of the collection. Only its path is stored, unless
+  you tick **Convert to SVG**, which stores its drawing too, so the picture no
+  longer depends on the collection. A symbol embedded in a project cannot be
+  used.
+
+**Clear** takes the picture away. A symbol without one is saved as before. In the
+file it is a [`layoutReference`](elements_XML) tag.
+
+![The Informations tab of the element properties with a Cabinet layout picture: a small picture of a motor, the words Embedded SVG file, and the buttons Choose and Clear](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/element-editor-layout-picture.png)
+
+Added in PR [#2257](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2257).
+
+---
+
 ## 13. The menus, command by command
 
 The symbol editor has four menus: **File**, **Edit**, **Display** and
@@ -565,6 +612,7 @@ See also: **[Linking elements](element_linking)** ·
 **[Generic devices](generic_devices)** — a box symbol without the editor ·
 **[Symbols already on the sheet](placed_symbols)** — update placed copies after an edit
 
+> Checked against build `d9e1d3c78` on 2026-12-27 (upstream master with #2283; *Terminals with their drawing* by hand: both tools placed on a symbol; turning them read from source. §12d by hand: a symbol with an SVG picture opened and the group seen; choosing a file or a symbol read from source). Nothing else re-checked.
 > Checked against build `5e424a6f0` on 2026-12-25 (upstream master; *Terminals for pipes and signals*, by hand: the three media, their colours and the hidden rows. The rest of that section read from source). Nothing else re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; §12c by hand: a rectangle of 72 px shown as 36 mm, a step of the arrows, 37 mm typed and saved as 74 px. The other kinds of part in §12c read from source). Nothing else on the page re-checked.
 > Earlier: checked against upstream master `98d04e2a9` (build-fast of that tree) on 2026-12-14: section 12b was run by hand: a symbol with a PNG picture was opened in the element editor, the picture selected, and its properties panel read; the labels, the limits (2048 pixels, 1 MB) and the cache key are from `imageeditor.cpp`, `eseventaddimage.cpp` and `elementscollectioncache.cpp`. The placing by click, the two size questions and the DXF frame were not run. Earlier sections: checked against build `7d5728e20` on 2026-12-05 (by hand: a symbol with the setting and one without were placed on the same red wire and compared on that build; the check box, its label and hover text come from the program source, and the Type tab itself was not opened). Earlier sections: checked against build `b49ce16c4` on 2026-11-27.

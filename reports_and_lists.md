@@ -98,6 +98,28 @@ A table is saved like the parts list: its name and its query. An older QElectroT
 
 Added in #2010.
 
+### A title for the sheets of a list
+
+The **Content** tab of every dialog that puts a list on a sheet, and the dialog
+that places a terminal plan, have a field **Sheet title**. What you type becomes
+the title of every sheet the list lands on, also of the sheets added for the
+rows that do not fit. Leave it empty and the titles stay as they are.
+
+![The Content tab of Add a device list: the sheet title Devices from %{description}, with Insert variable ticked and the list of variables beside it](https://raw.githubusercontent.com/wiki/qelectrotech/qelectrotech-source-mirror/images/reports-sheet-title.png)
+
+Tick **Insert variable** and pick one from the list beside it. A variable takes
+its value from the **first row of each sheet**: `IO list %{label}` reads
+*IO list A01* on one sheet and *IO list A02* on the next.
+
+* The variables are those of the list you are adding, for example `%{device}`,
+  `%{description}` or `%{folio_number}` for a device list.
+* A variable the list does not have is reported under the field.
+* The list and its titles are one undo step.
+* The field is only there while you add the list, not in the properties of a
+  table already on a sheet.
+
+Added in PR [#2209](https://github.com/qelectrotech/qelectrotech-source-mirror/pull/2209).
+
 ### The summary as a contents page
 
 The summary table (**Lists → Add a summary**) lists the folios. Its query dialog has a tick box, **A heading row before each folio group and sub-group** (off by default). Ticked, the table has a row of its own with the name of each [folio group](folio_groups), then of each sub-group, above its folios, so it reads as a contents page in two levels.
@@ -264,6 +286,7 @@ Added in #1639.
 * [Printing and exporting](printing_and_export)
 * [CLI reference](cli_reference)
 
+> Checked against build `d9e1d3c78` on 2026-12-27 (upstream master with #2283; *A title for the sheets of a list*, by hand: the field, the variables of a device list and picking one. The titles on the sheets, the warning and the undo step from the PR and the source). Nothing else on the page re-checked.
 > Checked against build `b5a15bfcc` on 2026-12-25 (upstream master; by hand: **Add a pin table** from **Lists** and from the right-click menu on a drive with eight wired terminals. A terminal with two wires, with none or without a name read from source). Nothing else on the page re-checked.
 > Earlier: checked against build `7e82f9b88` on 2026-12-19 (the `--export-labels` ... `.xlsx` run by hand on that build; the text for this change from the export run by hand on that build, see the CLI reference; the save dialogs read from source). Earlier: checked against upstream master `988c8cfe0` (build-fast of that tree) on 2026-12-17: by hand: **Lists → Add a summary** with **A heading row before each folio group and sub-group** ticked on a 15-folio project with groups of two levels, the result exported as a picture; the rules for names with levels and **No group** read from `projectdbmodel.cpp`.
 > Earlier: checked against build `e5efd62e9` on 2026-12-06 (master `6d5e9385d`, with #2092 merged, plus PR #2099; full suite 375/375, `tst_projectreports` included; the not-yet-merged notice taken out). Earlier: checked against build `245dc067a` on 2026-12-06 (ctest `tst_projectreports`, `sheetsByTheirOwnNumber` included, on the PR #2092 branch: the subsection *Which sheet number the lists show*; the setting name read from source). Earlier: checked against build `7d5728e20` on 2026-12-05 (by hand: **Lists → Add a terminal list** and **Project → Export the terminal list to CSV format** were found in the menus, the dialog's Display and Content tabs were opened, columns chosen and the table placed on a sheet. Page breaks at a strip's end, the order, the CSV dialog and the file name are taken from the program source). Earlier sections: checked against build `3a06a1c6d` on 2026-12-01.
